@@ -10,6 +10,12 @@ Requires a stable Rust toolchain (1.100 or newer), installed with [rustup](https
 cargo build
 ```
 
+To run `hermeneia` from any directory, link an optimised build into `~/.local/bin`, which must be on your `PATH`:
+
+```sh
+make link    # or `make build` to build without linking
+```
+
 ## Usage
 
 Try [three short passages under six readings](docs/demo/reference-passages.md) to compare an exchange in Plato, a blessing in Job and an argument about agency in Nietzsche.
