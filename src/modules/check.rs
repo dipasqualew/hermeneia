@@ -119,6 +119,9 @@ pub struct Report<'a> {
     status: &'static str,
     scope: &'static str,
     library: &'a Library,
+    /// Left out when there are none. A claim's own diagnostics are with the claim.
+    #[serde(skip_serializing_if = "<[_]>::is_empty")]
+    diagnostics: &'a [Diagnostic],
     enabled_assumptions: Vec<&'a str>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     propositions: Vec<Demonstrations<'a>>,
@@ -133,7 +136,10 @@ struct Assessed<'a> {
 
 struct Context<'a> {
     index: BTreeMap<&'a str, &'a Declaration>,
+    /// What the entry selects, including `rejected` ones.
     enabled: Vec<&'a str>,
+    /// The selected assumptions that a cycle makes unusable, with the reason.
+    rejected: BTreeMap<&'a str, &'a str>,
     assessed: BTreeMap<&'a str, Assessed<'a>>,
 }
 
@@ -164,6 +170,15 @@ impl<'a> Context<'a> {
                         proof
                             .diagnostics
                             .push(at.error("inactive_assumption", *name));
+                        continue;
+                    }
+                    if let Some(reason) = self.rejected.get(name) {
+                        // Under `*`, only a principle that would have applied is worth a mention.
+                        if !all || bind(premises, inputs).is_some() {
+                            proof
+                                .diagnostics
+                                .push(at.error("rejected_evidence", *reason));
+                        }
                         continue;
                     }
                     rests_on.assumptions.insert(&d.name);
@@ -206,6 +221,12 @@ impl<'a> Context<'a> {
             module: module.to_owned(),
             span: step.span,
         };
+        if let Some(reason) = &step.rejected {
+            proof
+                .diagnostics
+                .push(at.error("rejected_evidence", reason));
+            return;
+        }
         match &step.operation {
             Operation::Opaque { reason } => proof
                 .diagnostics
@@ -296,6 +317,14 @@ impl<'a> Assessment<'a> {
         }
     }
 
+    /// The statement itself needs rejected evidence, so no step is tried and nothing is a warrant.
+    fn reject(&mut self, diagnostic: Diagnostic) {
+        self.facts.clear();
+        self.outcome = "indeterminate";
+        self.reason = Some("The statement relies on circular evidence.".into());
+        self.diagnostics.push(diagnostic);
+    }
+
     fn finish(&mut self) {
         let Some(target) = self.target else {
             self.outcome = "indeterminate";
@@ -345,20 +374,31 @@ impl Library {
 
     /// Checks only the written steps. Imported modules' own selections never
     /// change the reading chosen by the entry file.
+    ///
+    /// Evidence from a cycle supports nothing, and a step or claim that needs it says so in its
+    /// diagnostics, so that it is never a leap. Everything else is checked as usual.
     #[must_use]
     pub fn check(&self) -> Report<'_> {
         let index = self.index();
-        let enabled = self
+        let selections: Vec<_> = self
             .modules
             .iter()
             .filter(|m| m.name == self.entry)
             .flat_map(|m| &m.enable)
-            .map(|r| r.name.as_str())
-            .filter(|name| matches!(index[name].role, Role::Assumption { .. }))
+            .filter(|r| matches!(index[r.name.as_str()].role, Role::Assumption { .. }))
+            .collect();
+        let rejected = selections
+            .iter()
+            .filter_map(|r| {
+                let reason = r.rejected.as_ref();
+                let reason = reason.or(index[r.name.as_str()].rejected.as_ref())?;
+                Some((r.name.as_str(), reason.as_str()))
+            })
             .collect();
         let mut context = Context {
             index,
-            enabled,
+            enabled: selections.iter().map(|r| r.name.as_str()).collect(),
+            rejected,
             assessed: BTreeMap::new(),
         };
         let mut claims = vec![];
@@ -396,18 +436,31 @@ impl Library {
                 diagnostics: vec![],
                 reason: None,
             };
-            for step in steps {
-                context.step(&mut proof, &d.location.module, step);
+            if let Some(reason) = &d.rejected {
+                proof.reject(d.location.error("rejected_evidence", reason));
+            } else {
+                for step in steps {
+                    context.step(&mut proof, &d.location.module, step);
+                }
+                proof.finish();
             }
-            proof.finish();
             context.assessed.insert(&d.name, proof.assessed());
             claims.push(proof);
         }
         Report {
-            status: "compiled",
+            status: if self.diagnostics.is_empty() {
+                "compiled"
+            } else {
+                "declaration_error"
+            },
             scope: "explicit_steps",
             library: self,
-            enabled_assumptions: context.enabled,
+            diagnostics: &self.diagnostics,
+            enabled_assumptions: context
+                .enabled
+                .into_iter()
+                .filter(|name| !context.rejected.contains_key(name))
+                .collect(),
             propositions: self.propositions(),
             claims,
         }

@@ -1,40 +1,8 @@
 //! Resolve in the declaring module, never in the caller's namespace.
 use std::collections::{BTreeMap, BTreeSet};
 
+use super::cycles::{Cycles, Graph, reject};
 use super::{Declaration, Diagnostic, Library, Literal, Location, Module, Operation, Role};
-
-type Graph = BTreeMap<String, Vec<(String, Location)>>;
-
-/// Iterative postorder. A long chain of imports consumes no Rust call stack.
-fn order(graph: &Graph, code: &'static str) -> Result<Vec<String>, Diagnostic> {
-    let mut done = BTreeSet::new();
-    let mut visiting = BTreeSet::new();
-    let mut result = vec![];
-    for start in graph.keys() {
-        if done.contains(start) {
-            continue;
-        }
-        visiting.insert(start);
-        let mut stack = vec![(start, graph[start].iter())];
-        while let Some((name, children)) = stack.last_mut() {
-            if let Some((child, at)) = children.next() {
-                if done.contains(child) {
-                    continue;
-                }
-                if !visiting.insert(child) {
-                    return Err(at.error(code, format!("cycle from {name} to {child}")));
-                }
-                stack.push((child, graph[child].iter()));
-            } else {
-                result.push((*name).clone());
-                visiting.remove(name);
-                done.insert(*name);
-                stack.pop();
-            }
-        }
-    }
-    Ok(result)
-}
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Kind {
@@ -260,42 +228,24 @@ impl Scope<'_> {
     }
 }
 
-pub(super) fn library(
-    entry: String,
-    mut modules: BTreeMap<String, Module>,
-) -> Result<Library, Diagnostic> {
-    let imports = modules
-        .iter()
-        .map(|(name, m)| {
-            let edges = m
-                .imports
-                .iter()
-                .map(|r| {
-                    (
-                        r.name.clone(),
-                        Location {
-                            module: name.clone(),
-                            span: r.span,
-                        },
-                    )
-                })
-                .collect();
-            (name.clone(), edges)
-        })
-        .collect();
-    let names = order(&imports, "circular_import")?;
-    let all = symbols(&mut modules)?;
+/// Resolves every name in `modules`, in the order of `names`. A cycle is no obstacle, because a name
+/// means the same whatever its evidence is worth. Returns what each definition and claim relies on.
+fn names(
+    names: &[String],
+    all: &Symbols,
+    modules: &mut BTreeMap<String, Module>,
+) -> Result<(Vec<Module>, Graph), Diagnostic> {
     let mut deps = Graph::new();
     let mut sorted = Vec::new();
     for name in names {
-        let mut m = modules.remove(&name).unwrap();
+        let mut m = modules.remove(name).unwrap();
         let mut visible = vec![name.as_str()];
         for import in &m.imports {
             if !visible.contains(&import.name.as_str()) {
                 visible.push(&import.name);
             }
         }
-        let scope = Scope { all: &all, visible };
+        let scope = Scope { all, visible };
         let mut enabled = BTreeSet::new();
         for r in &mut m.enable {
             let at = Location {
@@ -317,17 +267,65 @@ pub(super) fn library(
         }
         sorted.push(m);
     }
-    order(&deps, "circular_justification")?;
+    Ok((sorted, deps))
+}
+
+/// Resolves the modules and marks the evidence that cycles take away.
+pub(super) fn library(
+    entry: String,
+    mut modules: BTreeMap<String, Module>,
+) -> Result<Library, Vec<Diagnostic>> {
+    let imports = modules
+        .iter()
+        .map(|(name, m)| {
+            let edges = m
+                .imports
+                .iter()
+                .map(|r| {
+                    (
+                        r.name.clone(),
+                        Location {
+                            module: name.clone(),
+                            span: r.span,
+                        },
+                    )
+                })
+                .collect();
+            (name.clone(), edges)
+        })
+        .collect();
+    let mut imports = Cycles::find(&imports, "circular_import");
+    let mut diagnostics = std::mem::take(&mut imports.diagnostics);
+    let resolved = symbols(&mut modules)
+        .and_then(|all| names(&imports.order, &all, &mut modules).map(|found| (all, found)));
+    let (all, (mut modules, deps)) = match resolved {
+        Ok(resolved) => resolved,
+        Err(error) => {
+            diagnostics.push(error);
+            return Err(diagnostics);
+        }
+    };
+    let mut justifications = Cycles::find(&deps, "circular_justification");
+    diagnostics.append(&mut justifications.diagnostics);
     for (d, edges) in deps {
         for (target, at) in edges {
             let s = &all[&target];
-            if s.kind == Kind::Claim && s.module == at.module && s.line >= all[&d].line {
-                return Err(at.error("forward_reference", target));
+            if s.kind == Kind::Claim
+                && s.module == at.module
+                && s.line >= all[&d].line
+                && !justifications.rejects(&d, &target)
+            {
+                diagnostics.push(at.error("forward_reference", target));
+                return Err(diagnostics);
             }
         }
     }
+    if !diagnostics.is_empty() {
+        diagnostics.extend(reject(&entry, &mut modules, &imports, &justifications));
+    }
     Ok(Library {
         entry,
-        modules: sorted,
+        modules,
+        diagnostics,
     })
 }

@@ -162,6 +162,7 @@ fn new(
         cited_grounds: vec![],
         location: at.clone(),
         role,
+        rejected: None,
     }
 }
 
@@ -221,7 +222,11 @@ fn annotate(d: &mut Declaration, key: &str, value: &str, span: Span) -> Result<(
                 },
                 _ => return Err("unknown or repeated annotation"),
             };
-            steps.push(Step { span, operation });
+            steps.push(Step {
+                span,
+                operation,
+                rejected: None,
+            });
         }
     }
     d.location.span.end_line = span.end_line;
@@ -304,6 +309,7 @@ pub(super) fn module(file: &str, text: &str) -> Result<Module, Diagnostic> {
                 dest.push(Reference {
                     name: qualified(value).map_err(syntax)?,
                     span: at.span,
+                    rejected: None,
                 });
             }
             "reading" if m.reading.is_none() => {

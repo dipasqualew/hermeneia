@@ -1,0 +1,11 @@
+module Rumour.West
+import Rumour.East
+import Rumour.Grounds
+
+claim Western(p, e): Saw(p, e) => Believes(p, e)
+  apply Bystander from Saw(p, e)
+  apply Sight from Saw(p, e)
+claim Cites(p, e): Saw(p, e) => Believes(p, e)
+  note "A citation across the circular import takes nothing away."
+  cited_grounds Bystander
+  apply Sight from Saw(p, e)

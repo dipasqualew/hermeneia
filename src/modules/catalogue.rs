@@ -46,7 +46,7 @@ fn entry(path: PathBuf) -> Option<Entry> {
         return None;
     }
     let reading = if path.to_str().is_some() {
-        Library::load(&path, None).and_then(|library| library.reading())
+        Library::load_reading(&path, None)
     } else {
         let at = parse::start(&path.file_name().unwrap_or_default().to_string_lossy());
         Err(at.error("read_error", "the file name is not UTF-8"))

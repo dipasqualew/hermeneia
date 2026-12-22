@@ -3,6 +3,7 @@
 //! A narration matches one plain atom against another (AS-5, AS-13). A selected rule that needs
 //! more than that is an error here, because a rule that can never match would look like a leap.
 use std::collections::{BTreeMap, BTreeSet};
+use std::path::Path;
 
 use super::{Declaration, Diagnostic, Library, Literal, Module, Role, parse};
 use crate::hermeneutic::{Hermeneutic, Pattern, PatternArg, PredicateSig, Rule};
@@ -98,6 +99,16 @@ fn narrative_rule(
 }
 
 impl Library {
+    /// Loads the entry file at `path` as a reading.
+    ///
+    /// # Errors
+    /// Returns the first diagnostic from [`Library::load`] or [`Library::reading`].
+    pub fn load_reading(path: &Path, library: Option<&Path>) -> Result<Hermeneutic, Diagnostic> {
+        Self::load(path, library)
+            .map_err(|mut errors| errors.remove(0))?
+            .reading()
+    }
+
     /// The hermeneutic that the entry module selects for narrations.
     ///
     /// Its vocabulary is what the entry declares or imports directly. Its rules are the narrative
@@ -107,12 +118,16 @@ impl Library {
     /// # Errors
     /// Returns a located diagnostic if the entry has no `reading` line, if two predicates or two
     /// selected rules would share a name, or if a selected rule needs more than one plain premise.
+    /// A cycle anywhere in the library is an error too, even if no selected rule depends on it.
     ///
     /// # Panics
     /// Never in practice: a loaded library always contains its entry, and the checks on modules
     /// leave nothing for [`Hermeneutic::validate`] to find. A fault that only it finds is a bug in
     /// the compiler, so it must not look like a fault in the reading.
     pub fn reading(&self) -> Result<Hermeneutic, Diagnostic> {
+        if let Some(cycle) = self.diagnostics.first() {
+            return Err(cycle.clone());
+        }
         let entry = self
             .modules
             .iter()
@@ -221,7 +236,8 @@ assumption Gravity(x): falls(x) => lands(x)";
                     .to_owned(),
             ),
             _ => Err(std::io::ErrorKind::NotFound.into()),
-        })?
+        })
+        .map_err(|mut errors| errors.remove(0))?
         .reading()
     }
 

@@ -3,6 +3,7 @@
 pub mod catalogue;
 mod check;
 pub mod compare;
+mod cycles;
 pub use check::{Assessment, Report};
 mod parse;
 mod reading;
@@ -21,12 +22,31 @@ pub struct Location {
     pub span: Span,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 pub struct Diagnostic {
     pub code: &'static str,
     pub message: String,
     #[serde(flatten)]
     pub location: Location,
+    /// For a cycle, every link in it. None of them supports anything.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub rejected: Vec<Link>,
+}
+
+/// An import, a term of a definition or an application of a claim.
+#[derive(Debug, Clone, Serialize)]
+pub struct Link {
+    pub from: String,
+    pub to: String,
+    #[serde(flatten)]
+    pub location: Location,
+}
+
+/// So that `?` can report one error where several are possible.
+impl From<Diagnostic> for Vec<Diagnostic> {
+    fn from(diagnostic: Diagnostic) -> Self {
+        vec![diagnostic]
+    }
 }
 
 impl Location {
@@ -35,6 +55,7 @@ impl Location {
             code,
             message: message.into(),
             location: self.clone(),
+            rejected: vec![],
         }
     }
 }
@@ -60,6 +81,9 @@ pub struct Step {
     pub span: Span,
     #[serde(flatten)]
     pub operation: Operation,
+    /// Why the step cannot be used, when it needs evidence from a cycle.
+    #[serde(skip)]
+    pub rejected: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -103,12 +127,18 @@ pub struct Declaration {
     pub location: Location,
     #[serde(flatten)]
     pub role: Role,
+    /// Why the formula cannot be used, when it needs evidence from a cycle.
+    #[serde(skip)]
+    pub rejected: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
 pub struct Reference {
     pub name: String,
     pub span: Span,
+    /// Why the entry's selection has no effect, when it needs evidence from a cycle.
+    #[serde(skip)]
+    pub rejected: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -129,6 +159,9 @@ pub struct Library {
     pub entry: String,
     /// In dependency order, with each shared module represented once.
     pub modules: Vec<Module>,
+    /// The cycles, and what they make unusable outside claims. What is left can still be checked.
+    #[serde(skip)]
+    pub diagnostics: Vec<Diagnostic>,
 }
 
 impl Library {
@@ -143,9 +176,12 @@ impl Library {
 
     /// Loads a work from the entry file and optional additional library directory.
     ///
+    /// Cycles do not prevent loading. They are in `diagnostics`.
+    ///
     /// # Errors
-    /// Returns a located diagnostic if parsing, imports or declaration checks fail.
-    pub fn load(path: &Path, library: Option<&Path>) -> Result<Self, Diagnostic> {
+    /// Returns a located diagnostic if parsing, imports or declaration checks fail, after those for
+    /// any cycles already found. There is always at least one.
+    pub fn load(path: &Path, library: Option<&Path>) -> Result<Self, Vec<Diagnostic>> {
         let root = path.parent().unwrap_or(Path::new("."));
         let file = path.file_name().unwrap_or_default().to_string_lossy();
         let source = std::fs::read_to_string(path)
@@ -165,7 +201,7 @@ impl Library {
         file: &str,
         text: &str,
         mut read: impl FnMut(&str) -> std::io::Result<String>,
-    ) -> Result<Self, Diagnostic> {
+    ) -> Result<Self, Vec<Diagnostic>> {
         let first = parse::module(file, text)?;
         let entry = first.name.clone();
         let mut pending = vec![first];
@@ -186,10 +222,8 @@ impl Library {
                 })?;
                 let loaded = parse::module(name, &source)?;
                 if loaded.name != *name {
-                    return Err(at.error(
-                        "wrong_module",
-                        format!("expected {name}, found {}", loaded.name),
-                    ));
+                    let message = format!("expected {name}, found {}", loaded.name);
+                    return Err(at.error("wrong_module", message).into());
                 }
                 pending.push(loaded);
             }
@@ -203,7 +237,7 @@ impl Library {
 mod tests {
     use super::*;
 
-    fn load(text: &str) -> Result<Library, Diagnostic> {
+    fn load(text: &str) -> Result<Library, Vec<Diagnostic>> {
         Library::from_source("Work.hn", text, |name| match name {
             "A" | "B" => Ok(format!(
                 "module {name}\nprimitive P(x)\ndefine D Q(x) := P(x)\nassumption R(x): P(x) => Q(x)\nenable R"
@@ -271,9 +305,48 @@ mod tests {
             ("proposition S\n  opaque \"image\"", "syntax_error"),
             ("import A\nclaim C\n  apply R from P(x)", "syntax_error"),
         ] {
-            let error = load(&format!("module Work\n{source}")).unwrap_err();
+            let found = match load(&format!("module Work\n{source}")) {
+                Ok(library) => library.diagnostics,
+                Err(errors) => errors,
+            };
+            let error = &found[0];
             assert_eq!(error.code, code, "{source}");
             assert!(error.location.span.line >= 2);
+        }
+    }
+
+    #[test]
+    fn a_reading_with_a_cycle_anywhere_is_refused() {
+        for (body, code) in [
+            ("import Loop", "circular_import"),
+            (
+                "import A\nclaim C(x): P(x) => Q(x)\n  apply C from P(x)",
+                "circular_justification",
+            ),
+        ] {
+            let library = load(&format!("module Work\nreading r 1\n{body}")).unwrap();
+            assert_eq!(library.reading().unwrap_err().code, code);
+        }
+    }
+
+    #[test]
+    fn another_error_beside_a_cycle_is_reported_after_it() {
+        let circular = "import A\nclaim C(x): P(x) => Q(x)\n  apply C from P(x)";
+        let forward = "claim D(x): P(x) => Q(x)\n  apply E from P(x)\n\
+                       claim E(x): P(x) => Q(x)\n  apply R from P(x)";
+        for (source, expected) in [
+            (
+                "import Loop\ndefine C(x) := Missing(x)".to_owned(),
+                ["circular_import", "unbound_name"],
+            ),
+            (
+                format!("{circular}\n{forward}"),
+                ["circular_justification", "forward_reference"],
+            ),
+        ] {
+            let errors = load(&format!("module Work\n{source}")).unwrap_err();
+            let codes: Vec<_> = errors.iter().map(|e| e.code).collect();
+            assert_eq!(codes, expected);
         }
     }
 }

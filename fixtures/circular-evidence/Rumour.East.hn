@@ -1,0 +1,9 @@
+module Rumour.East
+import Rumour.West
+import Rumour.Grounds
+
+claim Eastern(p, e): Saw(p, e) => Believes(p, e)
+  apply Western from Saw(p, e)
+claim Bystander(p, e): Saw(p, e) => Believes(p, e)
+  note "Uses nothing from the other side."
+  apply Sight from Saw(p, e)

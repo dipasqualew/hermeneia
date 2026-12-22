@@ -328,8 +328,7 @@ fn enabled_rules_from_two_modules_cannot_share_a_name() {
 fn every_reading_in_the_repository_is_valid() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let load = |path: &str| {
-        let reading = Library::load(&root.join(path), None)
-            .and_then(|library| library.reading())
+        let reading = Library::load_reading(&root.join(path), None)
             .unwrap_or_else(|error| panic!("{path}: {error:?}"));
         assert_eq!(reading.validate(), Ok(()), "{path}");
         reading

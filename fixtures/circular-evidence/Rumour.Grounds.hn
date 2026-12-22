@@ -1,0 +1,10 @@
+module Rumour.Grounds
+
+primitive Saw(who, what)
+primitive Told(who, what)
+primitive Believes(who, what)
+
+assumption Sight(p, e): Saw(p, e) => Believes(p, e)
+  note "Whoever sees something believes it."
+assumption Hearsay(p, e): Told(p, e) => Believes(p, e)
+  note "No entry module here enables this."

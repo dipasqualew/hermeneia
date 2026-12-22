@@ -1,0 +1,10 @@
+module Rumour.Witness
+import Rumour.Grounds
+
+claim Eyewitness(p, e): Saw(p, e) => Believes(p, e)
+  apply Sight from Saw(p, e)
+claim Neighbour(p, e): Saw(p, e) => Believes(p, e)
+  apply Eyewitness from Saw(p, e)
+claim Listener(p, e): Told(p, e) => Believes(p, e)
+  note "A leap, because Hearsay is not enabled."
+  apply * from Told(p, e)

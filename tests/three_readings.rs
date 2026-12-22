@@ -35,7 +35,7 @@ fn fixture(name: &str) -> PathBuf {
 }
 
 fn library(name: &str) -> Library {
-    Library::load(&fixture(name), None).unwrap_or_else(|e| panic!("{name}: {}", e.message))
+    Library::load(&fixture(name), None).unwrap_or_else(|e| panic!("{name}: {}", e[0].message))
 }
 
 fn golden_reports() -> [Value; 3] {
@@ -119,5 +119,5 @@ fn a_joint_ground_holds_as_a_claim_but_not_as_a_reading() {
 #[test]
 fn a_rule_cannot_bring_in_a_new_participant() {
     let error = Library::load(&fixture("Limits.NewParticipant.hn"), None).unwrap_err();
-    assert_eq!(error.code, "unbound_premise_variable");
+    assert_eq!(error[0].code, "unbound_premise_variable");
 }

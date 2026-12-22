@@ -1,0 +1,10 @@
+module CircularCitations
+import Rumour.Witness
+import Rumour.Grounds
+enable Sight
+
+claim First(p, e): Saw(p, e) => Believes(p, e)
+  cited_grounds Second
+  apply Sight from Saw(p, e)
+claim Second(p, e): Told(p, e) => Believes(p, e)
+  cited_grounds First, Second

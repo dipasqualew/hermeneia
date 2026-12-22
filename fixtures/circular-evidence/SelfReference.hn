@@ -1,0 +1,17 @@
+module SelfReference
+import Rumour.Witness
+import Rumour.Grounds
+enable Sight
+
+proposition P1
+  source "Whoever saw it believes it."
+claim P1_dem1(p, e): Saw(p, e) => Believes(p, e)
+  demonstrates P1
+  apply P1_dem1 from Saw(p, e)
+claim P1_dem2(p, e): Saw(p, e) => Believes(p, e)
+  demonstrates P1
+  apply Sight from Saw(p, e)
+claim UsesFirst(p, e): Saw(p, e) => Believes(p, e)
+  apply P1_dem1 from Saw(p, e)
+claim UsesSecond(p, e): Saw(p, e) => Believes(p, e)
+  apply P1_dem2 from Saw(p, e)

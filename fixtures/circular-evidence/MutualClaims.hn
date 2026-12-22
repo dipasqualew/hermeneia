@@ -1,0 +1,21 @@
+module MutualClaims
+import Rumour.Witness
+import Rumour.Grounds
+enable Sight
+
+claim Baker(p, e): Told(p, e) => Believes(p, e)
+  apply Miller from Told(p, e)
+claim Miller(p, e): Told(p, e) => Believes(p, e)
+  apply Baker from Told(p, e)
+claim Gossip(p, e): Told(p, e) => Believes(p, e)
+  note "Outside the circle, but with no other support."
+  apply Baker from Told(p, e)
+
+claim Guard(p, e): Saw(p, e) => Believes(p, e)
+  note "In a circle with Porter, and also a witness."
+  apply Porter from Saw(p, e)
+  apply Sight from Saw(p, e)
+claim Porter(p, e): Saw(p, e) => Believes(p, e)
+  apply Guard from Saw(p, e)
+claim Captain(p, e): Saw(p, e) => Believes(p, e)
+  apply Guard from Saw(p, e)

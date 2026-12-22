@@ -1,0 +1,10 @@
+module CircularImports
+import Rumour.East
+import Rumour.Witness
+import Rumour.Grounds
+enable Sight
+
+claim Reuses(p, e): Saw(p, e) => Believes(p, e)
+  apply Bystander from Saw(p, e)
+claim Waits(p, e): Saw(p, e) => Believes(p, e)
+  apply Eastern from Saw(p, e)

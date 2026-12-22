@@ -99,7 +99,7 @@ ident       = letter { letter | digit | "_" } ;
 - Strings are JSON strings.
 - A name is looked up in this module and its direct imports. When several match, qualify it: `Stories.Icarus.melting`.
 - Arguments are always variables, and each must be a parameter of the declaration. In a rule, assumption or claim, every parameter must occur in a premise.
-- Imports, definitions and claims cannot be circular.
+- Imports, definitions and claims cannot be [circular](#circular-evidence). Citations can.
 
 ## Propositions and their demonstrations
 
@@ -174,6 +174,37 @@ Facts 2 and 4 are enough to verify `Joint`. Fact 4 shows that a verified result 
 - A step can only use facts from earlier steps, so a support written later is not among its `inputs`.
 - Imports, citations, enabled assumptions that no step uses and steps that do not lead to the target are not on any path from `warrants`. The facts of an unused step still appear in `facts`.
 - Each claim appears once in `claims`, however many routes lead to it.
+
+## Circular evidence
+
+A claim cannot support itself, directly or through others. When imports, definitions or claims form a cycle, `check` rejects every link in it, checks the rest and gives a partial report. The exit code is `1`, the `status` is `declaration_error`, and the diagnostics also go to stderr:
+
+```text
+$ hermeneia check fixtures/circular-evidence/MutualClaims.hn
+MutualClaims:7:3: circular_justification: MutualClaims.Baker -> MutualClaims.Miller -> MutualClaims.Baker
+MutualClaims:16:3: circular_justification: MutualClaims.Guard -> MutualClaims.Porter -> MutualClaims.Guard
+```
+
+The report has a top-level `diagnostics` list, which is left out when there are no cycles. Each cycle has one entry there. Its `message` names a shortest loop, and `rejected` lists every rejected link with `from`, `to`, `module` and `span`. Loops that share a member are one entry.
+
+| Cycle | Code | What is rejected |
+| - | - | - |
+| Claims that apply each other, or one that applies itself | `circular_justification` | Each `apply` line in the cycle. |
+| Definitions that expand to each other | `circular_justification` | Those predicates, and every definition, principle, claim or step whose formula uses one. |
+| Modules that import each other | `circular_import` | Every use of a name from another module of the cycle, except in `cited_grounds` and `demonstrates`. |
+
+Wherever something needs rejected evidence, a `rejected_evidence` diagnostic gives the place and the reason. It is among the claim's own `diagnostics` for a step or the statement of a claim, and at the top level for a definition, a principle or an `enable` line of the entry module.
+
+- **Rejected evidence supports nothing.** The step yields no fact. A claim with no other support is `indeterminate`, never a leap. If the statement itself needs rejected evidence, no step is tried and `facts` is empty.
+- **Other support still counts.** `Guard` above has a second step that applies an enabled principle, so it is `verified` and keeps the diagnostic for its first. A second demonstration of the same proposition is unaffected.
+- **All links of a cycle are rejected**, not only the last one. `Porter` cannot apply `Guard`, even though `Guard` is verified on other grounds. A claim outside the cycle can.
+- **Later uses** of an `indeterminate` claim are `conditional`, and `rests_on.unresolved` names it.
+- **Independent claims** have the same facts, warrants and outcomes as they would without the cycle, whatever the order of imports.
+- **A principle that needs rejected evidence** is not active and is left out of `enabled_assumptions`, even if the entry module enables it.
+- **Citations** are not evidence, so claims can cite each other. That gives no error and no support.
+- **Other errors** still stop the run, with an empty `claims` list. A claim that applies a later one outside any cycle is a `forward_reference`. The diagnostics for cycles found by then come first.
+
+`compile` and `hermeneutics` refuse a reading with a cycle anywhere in its modules, and `compare` refuses a partial report. [`fixtures/circular-evidence/`](../fixtures/circular-evidence/README.md) has an example of each kind.
 
 ## Comparing two readings
 
@@ -338,7 +369,7 @@ They are two explanations of one condition, not two pieces of evidence. The kind
 
 ## Errors
 
-The first error stops the run. The diagnostic names the module and the place in it. `compile` reports it with the status `hermeneutic_error`, and never as a leap.
+The first error stops the run, except that `check` goes on after a [cycle](#circular-evidence). The diagnostic names the module and the place in it. `compile` reports it with the status `hermeneutic_error`, and never as a leap.
 
 | Code | Meaning |
 | - | - |
@@ -352,4 +383,5 @@ The first error stops the run. The diagnostic names the module and the place in 
 | `unbound_variable`, `duplicate_variable`, `unbound_premise_variable` | A variable is not a parameter, is one twice, or occurs in no premise. |
 | `expected_proposition` | `demonstrates` names something other than a proposition. |
 | `missing_reason` | A claim with no formula has no `opaque` or `unsupported` line. |
+| `rejected_evidence` | Something needs evidence that a cycle takes away. |
 | `circular_justification`, `forward_reference`, `unsupported_inference` | A definition or claim relies on itself or on a later claim, or a step uses something that cannot support it, such as a narrative rule, a proposition or a claim with no formula. |

@@ -1,0 +1,19 @@
+module CircularDefinitions
+import Rumour.Witness
+import Rumour.Grounds
+enable Sight
+enable Trust
+
+define Credible(p, e) := Reputed(p, e)
+define Reputed(p, e) := Credible(p, e)
+define Settled(p, e) := Saw(p, e) and Credible(p, e)
+  note "Not in the circle, but defined by it."
+assumption Trust(p, e): Saw(p, e) => Reputed(p, e)
+
+claim Unfolds(p, e): Credible(p, e) => Reputed(p, e)
+  unfold Credible(p, e)
+claim States(p, e): Settled(p, e) => Settled(p, e)
+  note "Would be trivial if Settled meant anything."
+claim Tries(p, e): Saw(p, e) => Told(p, e)
+  note "Without the circle, both principles would apply here."
+  apply * from Saw(p, e)

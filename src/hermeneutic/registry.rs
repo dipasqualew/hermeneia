@@ -59,6 +59,7 @@ pub fn get(id: &str) -> Result<Hermeneutic, UnknownHermeneutic> {
     let text = embedded(entry).expect("every alias has an embedded module");
     let hermeneutic =
         Library::from_source(entry, text, |name| embedded(name).map(ToOwned::to_owned))
+            .map_err(|mut errors| errors.remove(0))
             .and_then(|library| library.reading());
     match hermeneutic {
         Ok(hermeneutic) => Ok(hermeneutic),

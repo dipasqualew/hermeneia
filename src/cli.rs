@@ -525,15 +525,20 @@ fn check_file(args: &CompileArgs) -> Outcome {
         args.library.as_deref().map(Path::new),
     ) {
         Ok(library) => Outcome {
-            code: EXIT_OK,
+            code: if library.diagnostics.is_empty() {
+                EXIT_OK
+            } else {
+                EXIT_SYNTAX
+            },
             report: format!(
                 "{}\n",
                 serde_json::to_string_pretty(&library.check()).unwrap()
             ),
-            message: None,
+            message: module_messages(&library.diagnostics),
         },
-        Err(error) => {
-            let status = match error.code {
+        Err(errors) => {
+            // Cycles come first, and the error that stopped the run last.
+            let status = match errors.last().expect("a failure has a diagnostic").code {
                 "syntax_error" => "syntax_error",
                 "read_error" => "read_error",
                 _ => "declaration_error",
@@ -546,9 +551,9 @@ fn check_file(args: &CompileArgs) -> Outcome {
                 },
                 report: format!(
                     "{:#}\n",
-                    serde_json::json!({"status":status,"claims":[],"diagnostics":[error]})
+                    serde_json::json!({"status":status,"claims":[],"diagnostics":errors})
                 ),
-                message: Some(module_message(&error)),
+                message: module_messages(&errors),
             }
         }
     }
@@ -570,6 +575,11 @@ fn module_message(error: &Diagnostic) -> String {
     )
 }
 
+fn module_messages(errors: &[Diagnostic]) -> Option<String> {
+    let lines: Vec<_> = errors.iter().map(module_message).collect();
+    (!lines.is_empty()).then(|| lines.join("\n"))
+}
+
 /// Loads a built-in hermeneutic by name, or a reading by path when `id` ends in `.hn`.
 ///
 /// The outer error is a usage error's message. The inner one is a fault in the reading itself.
@@ -584,7 +594,7 @@ fn load_hermeneutic(
         }
         return registry::get(id).map(Ok).map_err(|error| error.to_string());
     }
-    match Library::load(path, library.map(Path::new)).and_then(|library| library.reading()) {
+    match Library::load_reading(path, library.map(Path::new)) {
         Err(error) if error.code == "read_error" => {
             Err(format!("cannot read {id}: {}", error.message))
         }
