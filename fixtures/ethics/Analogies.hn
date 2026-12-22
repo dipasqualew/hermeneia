@@ -1,0 +1,30 @@
+module Analogies
+import Ethics.I.Definitions
+import Readings.SubstanceBridges
+import Readings.UnityBridges
+enable NoCauseNoProduction
+enable FormedFromWhole
+enable PartInCommon
+
+# Controls for the shared library. Each tests an analogy with the parts of a ship. No ship module is imported.
+
+claim NoCauseToNoProduction(c, e): not CauseOf(c, e) => not ProducedBy(e, c)
+  source "I P6 dem — one cannot be the cause of the other, neither can one be produced by the other"
+  note "The last step of P6 alone. The arguments change places, as they do between PartOf and HasPart. The three claims below are what an inverse would also give."
+  apply * from not CauseOf(c, e)
+claim NoProductionToNoCause(c, e): not ProducedBy(e, c) => not CauseOf(c, e)
+  note "Editorial control. The converse of the step. A cause need not produce."
+  apply * from not ProducedBy(e, c)
+claim CauseToProduction(c, e): CauseOf(c, e) => ProducedBy(e, c)
+  note "Editorial control. The two relations as inverses, read from the cause."
+  apply * from CauseOf(c, e)
+claim ProductionToCause(c, e): ProducedBy(e, c) => CauseOf(c, e)
+  note "Editorial control. The thought behind the step, that what produces a thing is its cause. The checker does not contrapose, so the principle does not give it."
+  apply * from ProducedBy(e, c)
+
+claim PartNotFromWhole(p, w): PartOf(p, w) and not ProducedBy(p, w) => not PartOf(p, w)
+  note "Editorial control. A plank is part of a ship and is not produced from it. In the sense of P12, where a part comes from dividing the whole, it is then no part at all."
+  apply * from not ProducedBy(p, w)
+claim PartsInChain(p, m, w): PartOf(p, m) and PartOf(m, w) => PartOf(p, w)
+  note "Editorial control. Nothing in P12 or P13 chains parts."
+  apply * from PartOf(p, m) and PartOf(m, w)

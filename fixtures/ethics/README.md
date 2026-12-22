@@ -195,3 +195,4 @@ To see everything that differs between `WithUnity` and `UnityWithoutNecessity`, 
 | `NarratedProduction` | A narrative rule with the pattern of *NoCauseNoProduction* supports no claim. The results are those of `WithoutProduction`. |
 | `SharedAttribute` | With every principle enabled, two substances that share an attribute are neither equal nor interchangeable. |
 | `SensesOfExistence` | With every principle enabled, only the move from an essence involving existence to necessary existence is licensed. The other five moves between the three senses are leaps. |
+| `Analogies` | The link between cause and production in P6 is not an inverse, and a part in the sense of P12 is not a part as a plank is. [The review](../../docs/accounts.md#analogies-that-fail) compares both with the ship. |

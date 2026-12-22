@@ -46,7 +46,7 @@ Automatic analogy, universal metaphysical defaults, new inference forms and chan
 
 ## Open questions
 
-Which recurrent structures justify inclusion in `Std`? [E10-06](E10-06-shared-library.md) reviews each E9 candidate after both corpora have been checked.
+None. [E10-06](../completed/E10-06-shared-library.md) asked which recurrent structures justify inclusion in `Std`. The answer is [`Std.Identity` alone](../../accounts.md#what-the-two-works-share).
 
 ## Issues
 
@@ -57,5 +57,5 @@ Which recurrent structures justify inclusion in `Std`? [E10-06](E10-06-shared-li
 | E10-03 | [Keep names, identity and substitution separate](../completed/E10-03-identity.md) |
 | E10-04 | [Check inverse and transitive uses of parthood](../completed/E10-04-parthood.md) |
 | E10-05 | [Trace which grounds each account can reuse](../completed/E10-05-reuse.md) |
-| E10-06 | [Share only what both works use](E10-06-shared-library.md) |
+| E10-06 | [Share only what both works use](../completed/E10-06-shared-library.md) |
 | E10-07 | [Verify E10 through the CLI](E10-07-acceptance.md) |

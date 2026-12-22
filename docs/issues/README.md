@@ -42,7 +42,7 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-Delivery follows priority, independent of the ID. E1, E2, E3, E7, E8 and E9 are complete. [E10](pending/E10-library.md#issues) is in progress, and [E10-06](pending/E10-06-shared-library.md) is next. [Decision 001](../decisions/001-reconstructions.md) put E8 ahead of it.
+Delivery follows priority, independent of the ID. E1, E2, E3, E7, E8 and E9 are complete. [E10](pending/E10-library.md#issues) is in progress, and [E10-07](pending/E10-07-acceptance.md) is next. [Decision 001](../decisions/001-reconstructions.md) put E8 ahead of it.
 
 | ID | Epic | Requirements |
 | - | - | - |
