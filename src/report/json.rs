@@ -1,0 +1,411 @@
+//! The JSON report.
+//!
+//! The types here are the report's contract. They mirror the compiler's types instead of
+//! serialising them directly, so that a change inside the compiler cannot silently change the
+//! report. Struct field order is the key order in the output.
+
+use std::collections::BTreeMap;
+
+use serde::Serialize;
+
+use crate::compile::{self, CompileResult, Severity};
+use crate::hermeneutic::Hermeneutic;
+use crate::syntax::{self, SyntaxDiagnostic};
+
+/// A report, ready to serialise. The variant becomes the `status` key, which comes first.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(tag = "status", rename_all = "snake_case")]
+pub enum Report<'a> {
+    /// The program compiled, whatever its relationships turned out to be.
+    Compiled {
+        hermeneutic: HermeneuticRef<'a>,
+        scope: &'a str,
+        atoms: Vec<Atom<'a>>,
+        relationships: Vec<Relationship<'a>>,
+        unassessed: Vec<Move<'a>>,
+        diagnostics: Vec<Diagnostic<'a>>,
+    },
+    /// The program could not be parsed. `atoms` and `relationships` are always empty.
+    SyntaxError {
+        hermeneutic: HermeneuticRef<'a>,
+        atoms: [Atom<'a>; 0],
+        relationships: [Relationship<'a>; 0],
+        diagnostics: Vec<Diagnostic<'a>>,
+    },
+}
+
+/// Which hermeneutic the program was compiled under.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct HermeneuticRef<'a> {
+    pub id: &'a str,
+    pub version: &'a str,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Atom<'a> {
+    pub id: &'a str,
+    /// `null` when the atom has no `source` line.
+    pub source: Option<&'a str>,
+    pub expression: Expression<'a>,
+    pub span: Span,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Expression<'a> {
+    pub predicate: &'a str,
+    pub args: Vec<Arg<'a>>,
+}
+
+/// An argument with its type, such as `{"constant": "Orpheus"}`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Arg<'a> {
+    Constant(&'a str),
+    String(&'a str),
+}
+
+/// What a rule variable stands for.
+///
+/// A constant is written as its bare name, as in the brief. A quoted string keeps its type, as
+/// in `{"string": "Orpheus"}`, because it is not the entity of the same name.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(untagged)]
+pub enum Binding<'a> {
+    Constant(&'a str),
+    String { string: &'a str },
+}
+
+/// Lines and columns are 1-based, and `end_column` is exclusive (AS-9).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub struct Span {
+    pub line: usize,
+    pub column: usize,
+    pub end_line: usize,
+    pub end_column: usize,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(untagged)]
+pub enum Relationship<'a> {
+    Licensed {
+        from: &'a str,
+        to: &'a str,
+        kind: &'a str,
+        rule: &'a str,
+        bindings: BTreeMap<&'a str, Binding<'a>>,
+        supporting_atoms: &'a [String],
+    },
+    Leap {
+        from: &'a str,
+        to: &'a str,
+        kind: &'a str,
+        /// Always `null`: no rule licenses a leap.
+        rule: (),
+        reason: Option<&'a str>,
+    },
+}
+
+/// A pair of atoms outside the scope.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Move<'a> {
+    pub from: &'a str,
+    pub to: &'a str,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Diagnostic<'a> {
+    pub code: &'a str,
+    pub severity: &'static str,
+    pub message: &'a str,
+    pub span: Span,
+}
+
+/// The report for a program that compiled under `hermeneutic`.
+#[must_use]
+pub fn to_report<'a>(result: &'a CompileResult<'a>, hermeneutic: &'a Hermeneutic) -> Report<'a> {
+    Report::Compiled {
+        hermeneutic: hermeneutic.into(),
+        scope: result.scope,
+        atoms: result.atoms.iter().map(Into::into).collect(),
+        relationships: result.relationships.iter().map(Into::into).collect(),
+        unassessed: result
+            .unassessed
+            .iter()
+            .map(|mv| Move {
+                from: &mv.from.id,
+                to: &mv.to.id,
+            })
+            .collect(),
+        diagnostics: result.diagnostics.iter().map(Into::into).collect(),
+    }
+}
+
+/// The report for a program with a syntax error. It has no relationships, so no leaps.
+#[must_use]
+pub fn syntax_error_report<'a>(
+    error: &'a SyntaxDiagnostic,
+    hermeneutic: &'a Hermeneutic,
+) -> Report<'a> {
+    Report::SyntaxError {
+        hermeneutic: hermeneutic.into(),
+        atoms: [],
+        relationships: [],
+        diagnostics: vec![Diagnostic {
+            code: error.code.as_str(),
+            severity: severity_name(Severity::Error),
+            message: &error.message,
+            span: error.span.into(),
+        }],
+    }
+}
+
+/// Writes `report` as JSON with 2-space indentation and a trailing newline.
+///
+/// The same report always gives the same text (AS-7).
+///
+/// # Panics
+///
+/// Never in practice: a report has only string keys and plain values, which always serialise.
+#[must_use]
+pub fn to_json(report: &Report<'_>) -> String {
+    let mut json = serde_json::to_string_pretty(report).expect("a report always serialises");
+    json.push('\n');
+    json
+}
+
+const fn severity_name(severity: Severity) -> &'static str {
+    match severity {
+        Severity::Error => "error",
+        Severity::Warning => "warning",
+    }
+}
+
+impl<'a> From<&'a Hermeneutic> for HermeneuticRef<'a> {
+    fn from(hermeneutic: &'a Hermeneutic) -> Self {
+        Self {
+            id: &hermeneutic.id,
+            version: &hermeneutic.version,
+        }
+    }
+}
+
+impl<'a> From<&'a syntax::Atom> for Atom<'a> {
+    fn from(atom: &'a syntax::Atom) -> Self {
+        Self {
+            id: &atom.id,
+            source: atom.source.as_deref(),
+            expression: Expression {
+                predicate: &atom.expression.predicate,
+                args: atom.expression.args.iter().map(Into::into).collect(),
+            },
+            span: atom.span.into(),
+        }
+    }
+}
+
+impl<'a> From<&'a syntax::Arg> for Arg<'a> {
+    fn from(arg: &'a syntax::Arg) -> Self {
+        match arg {
+            syntax::Arg::Constant(name) => Self::Constant(name),
+            syntax::Arg::String(text) => Self::String(text),
+        }
+    }
+}
+
+impl<'a> From<&'a syntax::Arg> for Binding<'a> {
+    fn from(arg: &'a syntax::Arg) -> Self {
+        match arg {
+            syntax::Arg::Constant(name) => Self::Constant(name),
+            syntax::Arg::String(text) => Self::String { string: text },
+        }
+    }
+}
+
+impl From<syntax::Span> for Span {
+    fn from(span: syntax::Span) -> Self {
+        Self {
+            line: span.line,
+            column: span.column,
+            end_line: span.end_line,
+            end_column: span.end_column,
+        }
+    }
+}
+
+impl<'a> From<&'a compile::Relationship> for Relationship<'a> {
+    fn from(relationship: &'a compile::Relationship) -> Self {
+        let compile::Relationship {
+            from,
+            to,
+            kind,
+            rule,
+            bindings,
+            supporting_atoms,
+            reason,
+        } = relationship;
+        match rule {
+            Some(rule) => Self::Licensed {
+                from,
+                to,
+                kind,
+                rule,
+                bindings: bindings
+                    .iter()
+                    .map(|(variable, arg)| (variable.as_str(), arg.into()))
+                    .collect(),
+                supporting_atoms,
+            },
+            None => Self::Leap {
+                from,
+                to,
+                kind,
+                rule: (),
+                reason: reason.as_deref(),
+            },
+        }
+    }
+}
+
+impl<'a> From<&'a compile::Diagnostic> for Diagnostic<'a> {
+    fn from(diagnostic: &'a compile::Diagnostic) -> Self {
+        Self {
+            code: &diagnostic.code,
+            severity: severity_name(diagnostic.severity),
+            message: &diagnostic.message,
+            span: diagnostic.span.into(),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use serde_json::{Value, json};
+
+    use super::*;
+    use crate::compile::{AdjacentForward, compile};
+    use crate::hermeneutic::builtin::orpheus::orpheus_v1;
+    use crate::syntax::parse;
+
+    const PROGRAM: &str = include_str!("../../fixtures/backward-glance/program.hn");
+    const REFERENCE: &str = include_str!("../../fixtures/backward-glance/expected.report.json");
+    const CONTROL: &str =
+        include_str!("../../fixtures/backward-glance/expected.no-return-rule.report.json");
+
+    /// Compiles `text` from scratch and returns the JSON report.
+    fn compile_to_json(text: &str, hermeneutic: &Hermeneutic) -> String {
+        let program = parse(text).unwrap();
+        let result = compile(&program, hermeneutic, &AdjacentForward);
+        to_json(&to_report(&result, hermeneutic))
+    }
+
+    fn value(json: &str) -> Value {
+        serde_json::from_str(json).unwrap()
+    }
+
+    #[test]
+    fn the_reference_run_equals_the_golden_report() {
+        assert_eq!(compile_to_json(PROGRAM, &orpheus_v1()), REFERENCE);
+    }
+
+    #[test]
+    fn the_control_run_equals_the_golden_report() {
+        let control = orpheus_v1().without_rule("return_condition");
+        assert_eq!(compile_to_json(PROGRAM, &control), CONTROL);
+    }
+
+    #[test]
+    fn emitting_twice_gives_identical_text() {
+        let hermeneutic = orpheus_v1();
+        let program = parse(PROGRAM).unwrap();
+        let result = compile(&program, &hermeneutic, &AdjacentForward);
+        let emit = || to_json(&to_report(&result, &hermeneutic));
+        assert_eq!(emit(), emit());
+    }
+
+    #[test]
+    fn an_atom_without_a_source_has_a_null_source() {
+        let report = value(&compile_to_json("A1 p(X)", &orpheus_v1()));
+        assert_eq!(report["atoms"][0].get("source"), Some(&Value::Null));
+        assert_eq!(report["relationships"], json!([]));
+    }
+
+    #[test]
+    fn a_string_binding_is_distinct_from_a_constant() {
+        let report = value(&compile_to_json(
+            "A1 looks_back_before_daylight(\"Orpheus\", Eurydice)\n\
+             A2 loses_again(\"Orpheus\", Eurydice)",
+            &orpheus_v1(),
+        ));
+        assert_eq!(
+            report["relationships"][0]["bindings"],
+            json!({ "x": { "string": "Orpheus" }, "y": "Eurydice" })
+        );
+    }
+
+    #[test]
+    fn a_licensed_move_without_variables_keeps_empty_bindings() {
+        let mut hermeneutic = orpheus_v1();
+        hermeneutic.rules[0].premise.args.clear();
+        hermeneutic.rules[0].conclusion.args.clear();
+        let report = value(&compile_to_json(
+            "A1 looks_back_before_daylight()\nA2 loses_again()",
+            &hermeneutic,
+        ));
+        assert_eq!(report["relationships"][0]["rule"], "return_condition");
+        assert_eq!(report["relationships"][0]["bindings"], json!({}));
+    }
+
+    #[test]
+    fn compile_diagnostics_are_reported() {
+        let hermeneutic = orpheus_v1();
+        let program = parse("A1 p(X)").unwrap();
+        let mut result = compile(&program, &hermeneutic, &AdjacentForward);
+        result.diagnostics.push(compile::Diagnostic {
+            code: "W001".to_owned(),
+            severity: Severity::Warning,
+            message: "odd".to_owned(),
+            span: program.atoms[0].span,
+        });
+        assert_eq!(
+            value(&to_json(&to_report(&result, &hermeneutic)))["diagnostics"],
+            json!([{
+                "code": "W001",
+                "severity": "warning",
+                "message": "odd",
+                "span": { "line": 1, "column": 1, "end_line": 1, "end_column": 8 },
+            }])
+        );
+    }
+
+    #[test]
+    fn a_syntax_error_is_located_and_has_no_relationships() {
+        let error = parse("A1 p(X)\nA2 p(\"open").unwrap_err();
+        let expected = r#"{
+  "status": "syntax_error",
+  "hermeneutic": {
+    "id": "orpheus",
+    "version": "1"
+  },
+  "atoms": [],
+  "relationships": [],
+  "diagnostics": [
+    {
+      "code": "E002",
+      "severity": "error",
+      "message": "string has no closing `\"` on this line",
+      "span": {
+        "line": 2,
+        "column": 6,
+        "end_line": 2,
+        "end_column": 11
+      }
+    }
+  ]
+}
+"#;
+        assert_eq!(
+            to_json(&syntax_error_report(&error, &orpheus_v1())),
+            expected
+        );
+    }
+}

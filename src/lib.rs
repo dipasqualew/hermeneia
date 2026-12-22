@@ -3,6 +3,7 @@
 pub mod cli;
 pub mod compile;
 pub mod hermeneutic;
+pub mod report;
 pub mod syntax;
 
 /// The crate version, as declared in `Cargo.toml`.
