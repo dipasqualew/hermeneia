@@ -68,5 +68,5 @@ A person or a model can write a narration program from a short documented gramma
 | E2-04 | [Opaque expressions](../completed/E2-04-opaque-expressions.md) |
 | E2-05 | [Uncertainty annotations and source spans](../completed/E2-05-uncertainty-and-source-spans.md) |
 | E2-06 | [Program header](../completed/E2-06-program-header.md) |
-| E2-07 | [Error recovery and multiple diagnostics](E2-07-error-recovery.md) |
+| E2-07 | [Error recovery and multiple diagnostics](../completed/E2-07-error-recovery.md) |
 | E2-08 | [Failure classes and E2 acceptance tests](E2-08-failure-classes-and-acceptance.md) |

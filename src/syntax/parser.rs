@@ -1,7 +1,8 @@
 //! A hand-written, line-oriented parser for narration programs (the current grammar).
 //!
-//! See `docs/language.md` for the grammar. The parser stops at the first error and returns only
-//! that diagnostic, never a partly built program.
+//! See `docs/language.md` for the grammar. After an error the parser goes on at the next line,
+//! so it reports every broken line. It then returns only the diagnostics, never a partly built
+//! program.
 
 use std::collections::HashMap;
 use std::fmt;
@@ -91,86 +92,198 @@ impl std::error::Error for SyntaxDiagnostic {}
 ///
 /// # Errors
 ///
-/// Returns the first syntax error in the text. No partial program is returned.
-pub fn parse(text: &str) -> Result<Program, SyntaxDiagnostic> {
-    let mut header: Option<Header> = None;
-    let mut atoms = Vec::new();
-    // The last atom, kept back while annotation lines may still follow it.
-    let mut pending: Option<Atom> = None;
-    let mut ids = AtomIds::default();
-
+/// Returns every syntax error it finds, in textual order and at most one for each line. There is
+/// always at least one. No partial program is returned.
+pub fn parse(text: &str) -> Result<Program, Vec<SyntaxDiagnostic>> {
+    let mut parser = Parser::default();
+    let mut errors = Vec::new();
     for (index, raw) in text.split('\n').enumerate() {
         let raw = raw.strip_suffix('\r').unwrap_or(raw);
-        let mut cur = Cursor::new(raw, index + 1);
-        let indent = cur.skip_ws();
+        errors.extend(parser.line(&mut Cursor::new(raw, index + 1)).err());
+    }
+    if !errors.is_empty() {
+        return Err(errors);
+    }
+    parser.close_atom();
+    Ok(Program {
+        header: parser.header,
+        atoms: parser.atoms,
+    })
+}
 
+/// What the lines read so far have in common.
+///
+/// After an error, this is what keeps one mistake from being reported again on later lines. When a
+/// broken line leaves something unknown, later lines get the benefit of the doubt.
+#[derive(Default)]
+struct Parser {
+    header: Option<Header>,
+    /// The line of the first header that was in the right place, even if it is malformed.
+    header_line: Option<usize>,
+    atoms: Vec<Atom>,
+    /// What an annotation line would belong to now.
+    open: Option<OpenAtom>,
+    ids: AtomIds,
+}
+
+/// The last atom, kept back while annotation lines may still follow it.
+#[derive(Default)]
+struct OpenAtom {
+    /// `None` after a broken line that annotation lines may have been meant for. They are still
+    /// checked, but have nothing to belong to.
+    atom: Option<Atom>,
+    /// The line of its `source`, even if that line is malformed.
+    source_line: Option<usize>,
+}
+
+impl Parser {
+    /// Parses one line. After an error, the parser is ready for the next one.
+    fn line(&mut self, cur: &mut Cursor) -> Result<(), SyntaxDiagnostic> {
+        let indent = cur.skip_ws();
         if cur.at_end() || cur.peek() == Some('#') {
             // Blank and comment lines end an atom: annotations must follow it directly.
-            atoms.extend(pending.take());
+            self.close_atom();
+            Ok(())
         } else if indent > 0 {
-            let annotation = parse_annotation_keyword(&mut cur)?;
-            let keyword = annotation.keyword();
-            let keyword_error =
-                |code, message| Err(cur.error_at(code, message, indent, indent + keyword.len()));
-            let Some(atom) = pending.as_mut() else {
-                return keyword_error(
-                    DiagnosticCode::AnnotationWithoutAtom,
-                    format!("`{keyword}` line does not directly follow an atom"),
-                );
-            };
-            match annotation {
-                Annotation::Source if atom.source.is_some() => {
-                    return keyword_error(
-                        DiagnosticCode::RepeatedAnnotation,
-                        format!("atom `{}` already has a `source` line", atom.id),
-                    );
-                }
-                Annotation::Source => {
-                    atom.source = Some(parse_annotation_string(&mut cur, keyword)?);
-                    atom.source_span = parse_source_span(&mut cur)?;
-                }
-                Annotation::Marker => {
-                    atom.markers
-                        .push(parse_annotation_string(&mut cur, keyword)?);
-                }
-                Annotation::Uncertain => atom.uncertainties.push(parse_uncertainty(&mut cur)?),
-            }
-            finish_annotation(&mut cur, keyword)?;
-            atom.span.end_line = cur.line;
-            atom.span.end_column = cur.column();
-        } else if at_header(&cur) {
-            let misplaced = if let Some(first) = &header {
-                Some(format!(
-                    "second `{HEADER}` line (the first is on line {})",
-                    first.span.line
-                ))
-            } else if pending.is_some() || !atoms.is_empty() {
-                Some(format!("`{HEADER}` line must come before the first atom"))
-            } else {
-                None
-            };
-            if let Some(message) = misplaced {
-                let code = DiagnosticCode::MisplacedHeader;
-                return Err(cur.error_at(code, message, 0, HEADER.len()));
-            }
-            header = Some(parse_header(&mut cur)?);
+            self.annotation_line(cur)
+        } else if at_header(cur) {
+            self.header_line(cur)
         } else {
-            atoms.extend(pending.take());
-            let line = parse_atom_line(&mut cur)?;
-            let id = ids.resolve(&cur, &line, atoms.len() + 1)?;
-            pending = Some(Atom {
-                id,
-                expression: line.expression,
-                source: None,
-                source_span: None,
-                markers: vec![],
-                uncertainties: vec![],
-                span: line.span,
-            });
+            self.atom_line(cur)
         }
     }
-    atoms.extend(pending);
-    Ok(Program { header, atoms })
+
+    fn close_atom(&mut self) {
+        self.atoms
+            .extend(self.open.take().and_then(|open| open.atom));
+    }
+
+    /// An annotation line, with the cursor after the indentation.
+    fn annotation_line(&mut self, cur: &mut Cursor) -> Result<(), SyntaxDiagnostic> {
+        let start = cur.pos;
+        let annotation = parse_annotation_keyword(cur).inspect_err(|_| {
+            // This may be an atom line indented by mistake, so the lines after it may be its own.
+            self.open = Some(OpenAtom::default());
+        })?;
+        let keyword = annotation.keyword();
+        let is_source = matches!(annotation, Annotation::Source);
+        let end = cur.pos;
+
+        let Some(open) = &mut self.open else {
+            // The lines directly after this one are misplaced for the same reason.
+            self.open = Some(OpenAtom {
+                atom: None,
+                source_line: is_source.then_some(cur.line),
+            });
+            return Err(cur.error_at(
+                DiagnosticCode::AnnotationWithoutAtom,
+                format!("`{keyword}` line does not directly follow an atom"),
+                start,
+                end,
+            ));
+        };
+        if is_source {
+            if let Some(first) = open.source_line {
+                return Err(cur.error_at(
+                    DiagnosticCode::RepeatedAnnotation,
+                    format!("second `{keyword}` line on one atom (the first is on line {first})"),
+                    start,
+                    end,
+                ));
+            }
+            open.source_line = Some(cur.line);
+        }
+
+        let atom = open.atom.as_mut();
+        match annotation {
+            Annotation::Source => {
+                let source = parse_annotation_string(cur, keyword)?;
+                let source_span = parse_source_span(cur)?;
+                finish_annotation(cur, keyword)?;
+                if let Some(atom) = atom {
+                    atom.source = Some(source);
+                    atom.source_span = source_span;
+                    atom.end_at(cur);
+                }
+            }
+            Annotation::Marker => {
+                let marker = parse_annotation_string(cur, keyword)?;
+                finish_annotation(cur, keyword)?;
+                if let Some(atom) = atom {
+                    atom.markers.push(marker);
+                    atom.end_at(cur);
+                }
+            }
+            Annotation::Uncertain => {
+                let uncertainty = parse_uncertainty(cur)?;
+                finish_annotation(cur, keyword)?;
+                if let Some(atom) = atom {
+                    atom.uncertainties.push(uncertainty);
+                    atom.end_at(cur);
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// A header line, with the cursor at its start.
+    fn header_line(&mut self, cur: &mut Cursor) -> Result<(), SyntaxDiagnostic> {
+        let misplaced = if let Some(first) = self.header_line {
+            format!("second `{HEADER}` line (the first is on line {first})")
+        } else if self.ids.style.is_some() {
+            format!("`{HEADER}` line must come before the first atom")
+        } else {
+            self.header_line = Some(cur.line);
+            self.open = None;
+            self.header = Some(parse_header(cur)?);
+            return Ok(());
+        };
+        // The atom stays open: without this line, annotations after it would belong to the atom.
+        Err(cur.error_at(DiagnosticCode::MisplacedHeader, misplaced, 0, HEADER.len()))
+    }
+
+    /// An atom line, with the cursor at its start.
+    fn atom_line(&mut self, cur: &mut Cursor) -> Result<(), SyntaxDiagnostic> {
+        self.close_atom();
+        // Until the whole line is known to be right, annotations after it belong to a broken atom.
+        let open = self.open.insert(OpenAtom::default());
+
+        let written = parse_atom_start(cur)?;
+        let is_atom = written.is_some() || starts_with_call(cur);
+        let expression = match parse_atom_expression(cur) {
+            // Such as `a1 p(X)` or a line of prose. It says nothing about the IDs of other atoms.
+            Err(error) if !is_atom => return Err(error),
+            expression => expression,
+        };
+        // A broken expression does not hide the ID from later lines, but is reported first.
+        let id = self
+            .ids
+            .resolve(cur, written.as_deref(), self.atoms.len() + 1);
+        let expression = expression?;
+        open.atom = Some(Atom {
+            id: id?,
+            expression,
+            source: None,
+            source_span: None,
+            markers: vec![],
+            uncertainties: vec![],
+            span: Span {
+                line: cur.line,
+                column: 1,
+                end_line: cur.line,
+                end_column: cur.column(),
+            },
+        });
+        Ok(())
+    }
+}
+
+impl Atom {
+    /// Extends the span to the cursor.
+    fn end_at(&mut self, cur: &Cursor) {
+        self.span.end_line = cur.line;
+        self.span.end_column = cur.column();
+    }
 }
 
 /// The word that starts a header line.
@@ -221,33 +334,27 @@ fn parse_header(cur: &mut Cursor) -> Result<Header, SyntaxDiagnostic> {
     })
 }
 
-/// An atom line as written, before its ID is settled.
-struct AtomLine {
-    /// `None` when the line starts with its expression.
-    id: Option<String>,
-    expression: Expression,
-    span: Span,
-}
-
 /// Settles atom IDs: either every atom has a written one, or the compiler assigns them all.
 #[derive(Default)]
 struct AtomIds {
-    /// Whether the first atom has a written ID, and its line. Every other atom must agree.
+    /// Whether the first atom has a written ID, and its line. Every other atom must agree. `None`
+    /// until there is an atom.
     style: Option<(bool, usize)>,
     /// Written atom ID -> the line it was first defined on.
     seen: HashMap<String, usize>,
 }
 
 impl AtomIds {
-    /// The ID of the atom on `line`, the atom at the 1-based `position` in the program.
+    /// The ID of the atom on the cursor's line, given the `id` written there and the 1-based
+    /// `position` of the atom in the program.
     fn resolve(
         &mut self,
         cur: &Cursor,
-        line: &AtomLine,
+        id: Option<&str>,
         position: usize,
     ) -> Result<String, SyntaxDiagnostic> {
-        let (written, first) = *self.style.get_or_insert((line.id.is_some(), cur.line));
-        match &line.id {
+        let (written, first) = *self.style.get_or_insert((id.is_some(), cur.line));
+        match id {
             Some(id) if !written => Err(cur.error_at(
                 DiagnosticCode::MixedAtomIds,
                 format!(
@@ -258,7 +365,8 @@ impl AtomIds {
                 id.len(),
             )),
             Some(id) => {
-                if let Some(first) = self.seen.insert(id.clone(), cur.line) {
+                let first = *self.seen.entry(id.to_owned()).or_insert(cur.line);
+                if first != cur.line {
                     return Err(cur.error_at(
                         DiagnosticCode::DuplicateAtomId,
                         format!("duplicate atom ID `{id}` (first defined on line {first})"),
@@ -266,7 +374,7 @@ impl AtomIds {
                         id.len(),
                     ));
                 }
-                Ok(id.clone())
+                Ok(id.to_owned())
             }
             None if written => Err(cur.error_at(
                 DiagnosticCode::MixedAtomIds,
@@ -275,36 +383,43 @@ impl AtomIds {
                      give every atom an ID, or none"
                 ),
                 0,
-                line.expression.first_word().len(),
+                cur.chars.iter().take_while(|c| is_word(**c)).count(),
             )),
             None => Ok(format!("A{position}")),
         }
     }
 }
 
-/// `[ atom_id ws ] expression`, with the cursor at the start of the line.
-fn parse_atom_line(cur: &mut Cursor) -> Result<AtomLine, SyntaxDiagnostic> {
-    let id = match cur.peek() {
-        Some('A') => Some(parse_atom_id(cur)?),
-        Some(c) if c.is_ascii_lowercase() => None,
-        _ => return Err(cur.unexpected("an atom ID such as `A1`, or a predicate name")),
-    };
+/// `[ atom_id ws ]`, with the cursor at the start of an atom line.
+fn parse_atom_start(cur: &mut Cursor) -> Result<Option<String>, SyntaxDiagnostic> {
+    match cur.peek() {
+        Some('A') => parse_atom_id(cur).map(Some),
+        Some(c) if c.is_ascii_lowercase() => Ok(None),
+        _ => Err(cur.unexpected("an atom ID such as `A1`, or a predicate name")),
+    }
+}
+
+/// Whether what follows the cursor starts like an expression: a word, then `(`.
+fn starts_with_call(cur: &Cursor) -> bool {
+    cur.chars[cur.pos..].iter().find(|c| !is_word(**c)) == Some(&'(')
+}
+
+/// The expression of an atom line. Only whitespace can follow it, and the cursor is left before
+/// that.
+fn parse_atom_expression(cur: &mut Cursor) -> Result<Expression, SyntaxDiagnostic> {
     let expression = parse_expression(cur, 0)?;
-    let end_column = cur.column();
+    let end = cur.pos;
     cur.skip_ws();
     if !cur.at_end() {
         return Err(cur.unexpected("the end of the line after the expression"));
     }
-    Ok(AtomLine {
-        id,
-        expression,
-        span: Span {
-            line: cur.line,
-            column: 1,
-            end_line: cur.line,
-            end_column,
-        },
-    })
+    cur.pos = end;
+    Ok(expression)
+}
+
+/// Whether `c` can be part of a predicate, wrapper or `opaque`.
+fn is_word(c: char) -> bool {
+    c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_'
 }
 
 /// `atom_id ws`, with the cursor on the `A`.
@@ -332,7 +447,7 @@ fn parse_expression(cur: &mut Cursor, depth: usize) -> Result<Expression, Syntax
         }));
     }
     let start = cur.pos;
-    let word = cur.take_while(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_');
+    let word = cur.take_while(is_word);
     if cur.peek() != Some('(') {
         return Err(cur.unexpected(&format!("`(` after `{word}`")));
     }
@@ -787,8 +902,20 @@ mod tests {
         }
     }
 
+    /// The only syntax error in `text`.
     fn error(text: &str) -> SyntaxDiagnostic {
-        parse(text).expect_err("expected a syntax error")
+        let mut errors = parse(text).expect_err("expected a syntax error");
+        assert_eq!(errors.len(), 1, "{text:?}: {errors:?}");
+        errors.remove(0)
+    }
+
+    /// The line and code of every syntax error in `text`.
+    fn errors(text: &str) -> Vec<(usize, &'static str)> {
+        parse(text)
+            .expect_err("expected a syntax error")
+            .iter()
+            .map(|e| (e.span.line, e.code.as_str()))
+            .collect()
     }
 
     #[test]
@@ -1284,6 +1411,101 @@ mod tests {
             assert_eq!(diagnostic.code, DiagnosticCode::MisplacedHeader, "{text:?}");
             assert_eq!(diagnostic.span, span(line, 1, line, 12), "{text:?}");
             assert!(diagnostic.message.contains(message), "{diagnostic}");
+        }
+    }
+
+    #[test]
+    fn every_broken_line_is_reported_in_order() {
+        let text = "hermeneutic orpheus\nA1 p(X\n  source \"open\n  marker x\nA2 q(Y)\n\
+                    A2 r(Z)\n  source \"a\" at 2..1\n\n  marker \"b\"\ns(X)\nA3 t(\"open)";
+        assert_eq!(
+            errors(text),
+            [
+                (1, "E001"),
+                (2, "E003"),
+                (3, "E002"),
+                (4, "E001"),
+                (6, "E006"),
+                (7, "E009"),
+                (9, "E004"),
+                (10, "E007"),
+                (11, "E002"),
+            ]
+        );
+    }
+
+    #[test]
+    fn annotations_of_a_broken_line_are_not_errors() {
+        let annotations = "  source \"x\" at 0..1\n  marker \"y\"\n  uncertain meaning \"z\"";
+        for line in [
+            "A1 p(X",
+            "A1 p(x)",
+            "A1",
+            "B1 p(X)",
+            "p(X",
+            "  A1 p(X)",                          // an atom line indented by mistake
+            "A1 p(X)\n  source \"x\"\n  A2 q(Y)", // the same, after an annotated atom
+            "A1 p(X)\nA1 q(Y)",                   // a duplicate
+            "A1 p(X)\nq(Y)",                      // no ID
+            "A1 p(X)\nhermeneutic orpheus 1",     // without the header, they belong to A1
+        ] {
+            error(&format!("{line}\n{annotations}"));
+        }
+    }
+
+    #[test]
+    fn a_blank_line_ends_a_broken_atom_too() {
+        assert_eq!(
+            errors("A1 p(X\n\n  source \"x\""),
+            [(1, "E003"), (3, "E004")]
+        );
+    }
+
+    #[test]
+    fn misplaced_annotation_lines_are_reported_once_for_each_group() {
+        assert_eq!(
+            errors("A1 p(X)\n\n  source \"x\"\n  marker \"y\"\n  marker z\n# c\n  marker \"y\""),
+            [(3, "E004"), (5, "E001"), (7, "E004")]
+        );
+    }
+
+    #[test]
+    fn a_broken_source_line_is_still_the_first() {
+        let found = parse("A1 p(X\n  source x\n  source \"y\"").unwrap_err();
+        assert_eq!(found.len(), 3);
+        assert_eq!(found[2].code, DiagnosticCode::RepeatedAnnotation);
+        assert!(found[2].message.contains("line 2"), "{}", found[2]);
+    }
+
+    #[test]
+    fn a_broken_atom_keeps_its_id() {
+        let found = parse("A1 p(X\nA1 q(Y)\nA1 r(Z)\ns(X)").unwrap_err();
+        let codes: Vec<_> = found.iter().map(|e| e.code.as_str()).collect();
+        assert_eq!(codes, ["E003", "E006", "E006", "E007"]);
+        for diagnostic in &found[1..] {
+            assert!(diagnostic.message.contains("line 1"), "{diagnostic}");
+        }
+        assert_eq!(errors("p(X\nA2 q(Y)"), [(1, "E003"), (2, "E007")]);
+    }
+
+    #[test]
+    fn a_line_that_may_not_be_an_atom_says_nothing_about_later_lines() {
+        // A mistyped ID, and a title without its `#`.
+        for text in [
+            "a1 p(X)\nA2 q(Y)\nA3 r(Z)",
+            "The backward glance\nhermeneutic orpheus 1\nA1 p(X)",
+            "the backward glance\nhermeneutic orpheus 1\nA1 p(X)",
+        ] {
+            assert_eq!(error(text).span.line, 1, "{text:?}");
+        }
+    }
+
+    #[test]
+    fn a_header_after_a_broken_header_or_atom_is_misplaced() {
+        for first in ["hermeneutic orpheus", "A1 p(X", "p(X"] {
+            let found = errors(&format!("{first}\nhermeneutic orpheus 1"));
+            assert_eq!(found.len(), 2, "{first:?}");
+            assert_eq!(found[1], (2, "E010"), "{first:?}");
         }
     }
 

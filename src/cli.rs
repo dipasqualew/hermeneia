@@ -19,7 +19,7 @@ use crate::syntax::parse;
 
 /// The program compiled, even if every move is a leap.
 pub const EXIT_OK: u8 = 0;
-/// The program has a syntax error, or its header names another hermeneutic.
+/// The program has syntax errors, or its header names another hermeneutic.
 pub const EXIT_SYNTAX: u8 = 1;
 /// The command line is wrong, or a file it names cannot be read or written.
 pub const EXIT_USAGE: u8 = 2;
@@ -232,11 +232,17 @@ fn compile_file(args: &CompileArgs) -> Result<Outcome, String> {
                 message: None,
             }
         }
-        Err(error) => Outcome {
-            code: EXIT_SYNTAX,
-            report: to_json(&syntax_error_report(&error, &hermeneutic)),
-            message: Some(format!("{}:{error}", args.program)),
-        },
+        Err(errors) => {
+            let lines: Vec<_> = errors
+                .iter()
+                .map(|error| format!("{}:{error}", args.program))
+                .collect();
+            Outcome {
+                code: EXIT_SYNTAX,
+                report: to_json(&syntax_error_report(&errors, &hermeneutic)),
+                message: Some(lines.join("\n")),
+            }
+        }
     })
 }
 

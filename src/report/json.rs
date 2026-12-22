@@ -206,22 +206,25 @@ pub fn to_report<'a>(result: &'a CompileResult<'a>, hermeneutic: &'a Hermeneutic
     }
 }
 
-/// The report for a program with a syntax error. It has no relationships, so no leaps.
+/// The report for a program with syntax errors, in the order given. It has no relationships, so no leaps.
 #[must_use]
 pub fn syntax_error_report<'a>(
-    error: &'a SyntaxDiagnostic,
+    errors: &'a [SyntaxDiagnostic],
     hermeneutic: &'a Hermeneutic,
 ) -> Report<'a> {
     Report::SyntaxError {
         hermeneutic: hermeneutic.into(),
         atoms: [],
         relationships: [],
-        diagnostics: vec![Diagnostic {
-            code: error.code.as_str(),
-            severity: severity_name(Severity::Error),
-            message: &error.message,
-            span: Some(error.span.into()),
-        }],
+        diagnostics: errors
+            .iter()
+            .map(|error| Diagnostic {
+                code: error.code.as_str(),
+                severity: severity_name(Severity::Error),
+                message: &error.message,
+                span: Some(error.span.into()),
+            })
+            .collect(),
     }
 }
 
@@ -535,7 +538,7 @@ mod tests {
 
     #[test]
     fn a_syntax_error_is_located_and_has_no_relationships() {
-        let error = parse("A1 p(X)\nA2 p(\"open").unwrap_err();
+        let errors = parse("A1 p(X)\nA2 p(\"open").unwrap_err();
         let expected = r#"{
   "status": "syntax_error",
   "hermeneutic": {
@@ -561,7 +564,7 @@ mod tests {
 "#;
         assert_eq!(
             to_json(&syntax_error_report(
-                &error,
+                &errors,
                 &registry::get("orpheus").unwrap()
             )),
             expected

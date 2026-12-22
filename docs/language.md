@@ -202,15 +202,15 @@ Lines and columns are 1-based. A column counts Unicode characters (scalar values
 
 ## Syntax diagnostics
 
-The parser stops at the first error and never returns a partial program.
+The parser reports every broken line, in order, with at most one diagnostic for each. When a line has an error, the rest of that line is skipped and parsing goes on at the next one. A program with any error is never compiled in part: the report has `status: syntax_error`, no atoms and no relationships. The same diagnostics go to stderr, one on each line.
 
 | Code | Meaning | Where the span points |
 | - | - | - |
 | `E001` | Unexpected token: a character, or the end of a line, that the grammar does not allow there. | The offending character, or zero width at the end of the line. |
 | `E002` | Unterminated string: no closing `"` on the line. | From the opening `"` to the end of the line. |
-| `E003` | Missing closing parenthesis: the argument list reaches the end of the line. | Zero width at the end of the line, where the `)` should be. |
-| `E004` | An annotation line that does not belong to an atom. | The keyword, such as `source`. |
-| `E005` | A second `source` line on the same atom. | The second `source` keyword. |
+| `E003` | Missing closing parenthesis: the line ends inside the `(…)` of a predicate, a wrapper or `opaque`. | Zero width at the end of the line, where the `)` should be. |
+| `E004` | An annotation line that does not directly follow an atom. Reported once for a group of adjacent annotation lines. | The keyword of the first one, such as `source`. |
+| `E005` | A second `source` line on the same atom. The message names the line of the first one. | The second `source` keyword. |
 | `E006` | Duplicate atom ID. The message names the line of the first one. | The second ID. |
 | `E007` | Mixed atom IDs: an atom without an ID in a program whose first atom has one, or the other way round. | The ID, or the first word of the expression when there is no ID. |
 | `E008` | More than 32 wrappers inside one another. | The name of the first wrapper past the limit. |
@@ -222,6 +222,15 @@ For example, `A1 looks_back(Orpheus, Eurydice` (31 characters) gives:
 ```text
 1:32: E003: missing `)` to close the argument list opened at column 14
 ```
+
+One mistake should not be reported again on later lines:
+
+- Annotation lines after a broken atom line are checked, but are not `E004`. The same holds after an indented line that starts with none of the annotation keywords, because it may be an atom line indented by mistake.
+- A broken atom line still counts as an atom when it starts with an ID, or with a word and `(`. A later atom with the same ID is `E006`, for example. Any other broken line, such as a title without its `#`, says nothing about later lines.
+
+An error can therefore stay hidden until the line before it is corrected. A string or an argument list that is split over several lines gives an error on each of them, because each construct must fit on its line.
+
+`H001` is not in the table because it is not a syntax error. See [Header](#header).
 
 ## Planned grammar
 
