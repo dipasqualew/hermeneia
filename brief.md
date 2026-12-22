@@ -23,7 +23,7 @@ The same passage can sustain different readings. A connection licensed by a myth
 | ID | Capability | Acceptance criterion |
 | - | - | - |
 | R1 | Define a hermeneutic | The system can specify the forms of expression it recognises and the rules that license relationships. One hardcoded hermeneutic is sufficient for the MVP. |
-| R2 | Compile every syntactically valid narration | Compilation returns the atoms and their assessed relationships. Where no rule licenses an inference between the atoms being assessed, the result is a `hermeneutical_leap`. Even a narration consisting entirely of leaps compiles. |
+| R2 | Compile every syntactically valid narration | Compilation returns the atoms and the outcome of each in-scope move. A move touching opaque content is `indeterminate`. Otherwise report every licensed relationship, or one `hermeneutical_leap` if no rule matches. Even a narration consisting entirely of leaps compiles. |
 | R3 | Support translation by LLMs | An LLM given the selected hermeneutic, its syntax and a passage can produce a narration program that the compiler can read. A person can inspect and edit that program before compilation. |
 | R4 | Return an inspectable report | The compiler emits JSON or an HTML report showing the atoms, their relationships and the grounds for each classification. One format suffices for the MVP. |
 
@@ -35,7 +35,9 @@ The same passage can sustain different readings. A connection licensed by a myth
 
 - **Atom** — The smallest unit the program treats as independently addressable. It could represent an event, claim, belief, image or other unit of meaning. A sentence may contain several atoms.
 
-- **Relationship** — A directed connection assessed under a particular hermeneutic. Textual order, an author's assertion of causality and a rule licensing that causality are three distinct facts.
+- **Relationship** — A directed connection assessed under a particular hermeneutic. Several rules can independently license relationships between the same atoms. Textual order, an author's assertion of causality and a rule licensing that causality are three distinct facts.
+
+- **Indeterminate** — The translator left content opaque at either end of an in-scope move. The reader can see where the representation prevented assessment.
 
 - **Hermeneutical leap** — An assessed move for which the active hermeneutic supplies no valid inference. This says nothing about whether the destination claim is true or whether a different hermeneutic could support it.
 
@@ -77,7 +79,7 @@ These are defaults for the implementation agent. The four requirements above tak
 
 ### 1. Make the scope of assessment explicit
 
-Start by assessing every consecutive pair in narrative order. Report that policy in the output. For three atoms, assess A1 → A2 and A2 → A3. A1 → A3 is unassessed. Never label an unexamined pair a leap.
+Start by selecting every consecutive pair in narrative order, whether or not the author asserts a connection. Report that policy in the output. For three atoms, select A1 → A2 and A2 → A3. A1 → A3 is unassessed. Never label an unexamined pair a leap.
 
 This deliberately limits what the first prototype can claim. Earlier context, multiple premises and explicit non-local links are natural extensions. Keep the choice of which moves to assess separate from the rules used to assess them.
 
@@ -135,8 +137,10 @@ Include the parsed expression for each atom in the full report. Give each licens
 | Rule removed | Same program, two leaps, successful compilation. |
 | Participant mismatch | Replace Eurydice with a different person in A2. The return rule no longer matches. |
 | Single atom | Successful report with the atom and no relationships. |
-| Opposing claims | Both claims survive. The selected hermeneutic determines their relationship. |
-| Unrecognised but grammatical expression | The atom survives. Where no rule applies to an assessed move, the report records a leap. |
+| Overlapping rules | Each matching rule supplies its own relationship and grounds. Removing the last warrant turns an assessable move into one leap. |
+| Opposing claims | Both claims survive. Only a rule in the selected hermeneutic can classify their relationship as a contradiction. |
+| Opaque expression | The text survives. Each in-scope move touching it is `indeterminate`, with a reason. |
+| Unrecognised but grammatical predicate | The atom survives. Where no rule applies to an assessable move, the report records a leap. |
 | Malformed syntax | A localised diagnostic identifies the problem. No fabricated leap. |
 | Unseen prose | Translate a fresh passage with an LLM. Check the source mapping, inspect for invented premises and compile the result. Record any manual repairs. |
 | Repeat compilation | The same saved program, hermeneutic version and settings yield the same classifications and evidence without an LLM. |

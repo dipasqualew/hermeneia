@@ -2,7 +2,7 @@
 id: E5
 title: "LLM translation packet and handoff"
 type: epic
-priority: 5
+priority: 6
 requirements: [R3]
 depends_on: [E2, E3]
 ---
@@ -26,6 +26,7 @@ A person runs `hermeneia packet --hermeneutic orpheus`. They paste the result an
 
 - `hermeneia packet --hermeneutic <id>` emits a reusable translation packet (markdown). It contains the hermeneutic's vocabulary and rules, a grammar summary, worked examples (including the backward glance), guidance on ambiguity, opaque expressions and uncertainty, and output instructions.
 - Explicit instructions in the packet: preserve negation, modality, speaker attribution and claims of inference. Keep implicit premises out of the source atoms. Put any proposed additions in a separate, optional, clearly marked section that the compiler ignores unless the person adopts them.
+- Teach the distinction between explicit opacity (FL-1), uncertainty about a formal expression and an unfamiliar predicate. Preserve opposing claims without resolving them (FL-2). Quote an asserted inference without supplying missing grounds or inferring an unstated premise from a marker (FL-3).
 - A translation fixture format in `fixtures/translations/<name>/`: `passage.txt`, `packet.md` (exactly as sent), `model.txt` (model name and settings), `raw_response.txt`, `program.hn` (after human edits), `edits.md` (or a diff of the edits) and `report.json`.
 - `hermeneia check-translation` (or a documented manual checklist). It checks that each atom's quotation appears in the passage and lists atoms that have no source evidence.
 - An unseen-passage run, done by a person with a real model in a separate chat. No API integration is needed.
@@ -35,6 +36,7 @@ A person runs `hermeneia packet --hermeneutic orpheus`. They paste the result an
 | Case | Observable result |
 | - | - |
 | Packet is complete | The packet contains the vocabulary, the rules, the grammar, at least two worked examples and the instructions on implicit premises. A snapshot test covers it. |
+| Evidence and limits | Worked examples show an opaque passage producing an indeterminate move and a marked but unsupported inference producing a leap. Both retain the source words. |
 | Reference handoff | The backward-glance passage is translated by a real model and saved as a fixture. The compiled report matches the E1 classifications, or any differences are explained in `edits.md`. |
 | Unseen prose | A new passage (not about Orpheus) is translated and saved. The source mapping is checked, invented premises are looked for and reported, and the program compiles. Manual repairs are recorded. |
 | No model on recompile | The test suite recompiles every translation fixture offline and checks it against `report.json`. |

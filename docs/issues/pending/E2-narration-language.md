@@ -2,7 +2,7 @@
 id: E2
 title: "Narration language: grammar, evidence and diagnostics"
 type: epic
-priority: 2
+priority: 3
 requirements: [R2, R3]
 depends_on: [E1]
 ---
@@ -21,6 +21,7 @@ A person or a model can write a narration program from a short documented gramma
 ## Dependencies
 
 - E1, which supplies the parser skeleton, the AST and the report pipeline.
+- After E2-03, [E7](E7-three-readings.md) tests the current grammar against three readings. E2-04 resumes grammar work with those findings.
 
 ## Scope
 
@@ -33,7 +34,7 @@ A person or a model can write a narration program from a short documented gramma
 - Uncertainty annotations covering segmentation, reference and meaning, each with a free-text note.
 - An optional program header (`hermeneutic orpheus 1`) that must agree with the CLI flag (AS-3).
 - Diagnostics with a code, a severity, a line and column span and a message. The parser recovers and reports several errors where it can.
-- Three distinct failure classes: syntax error, internal compiler error, and a normal compilation in which some moves are leaps.
+- Separate syntax and internal errors from successful compilations, including leaps and indeterminate moves.
 
 ## Acceptance tests
 
@@ -41,7 +42,7 @@ A person or a model can write a narration program from a short documented gramma
 | - | - |
 | Malformed syntax | Each error gets a located diagnostic (code, line, column). `status: syntax_error`. There are no relationships. |
 | Duplicate atom ID | A located diagnostic, with no crash. |
-| Opaque atom | The atom survives in the report with its quotation. Moves that touch it follow FL-1. |
+| Opaque atom | The atom survives in the report with its quotation. In-scope moves touching it are `indeterminate` with reasons, even under wrappers (FL-1). |
 | Inference marker | "Therefore" appears in A3's evidence. The classification of A2 → A3 is unchanged. |
 | Negation, modality and attribution | Each round-trips: parsing it and emitting it in the report keeps the information. |
 | Internal error | An injected fault gives `status: internal_error` and exit code `70`, never a leap. |
@@ -54,7 +55,7 @@ A person or a model can write a narration program from a short documented gramma
 
 ## Open questions
 
-- FL-1: how a move that touches an opaque atom is classified.
+- FL-1 is resolved. See [the move outcomes](../../assumptions.md#how-to-read-a-move).
 - Attribution as a wrapper expression or as an annotation. **Decided in E2-01:** a wrapper expression (AS-13).
 
 ## Issues

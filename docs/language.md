@@ -110,7 +110,7 @@ For example, `A1 looks_back(Orpheus, Eurydice` (31 characters) gives:
 
 ## Planned grammar
 
-This is the target for the end of E2. The parser rejects these forms until the issue named beside each one is done.
+This is the target for the end of E2. These features are pending. Until E2-04, `opaque("…")` parses as an ordinary predicate.
 
 What changes the meaning of an atom is part of its **expression**. What describes how the atom relates to the passage is an **annotation** (AS-13).
 
@@ -151,6 +151,6 @@ offset      = digit { digit } ;
 | `at START..END` | Where the quotation is in the passage file. Offsets count characters from 0, and `END` is exclusive. | E2-05 |
 | Header | At most one, before the first atom. It must agree with `--hermeneutic`. | E2-06 |
 
-`opaque` becomes reserved and can no longer be an ordinary predicate.
+E2-04 will reserve `opaque`. An in-scope move touching opaque content, even inside a wrapper, will be `indeterminate` (FL-1). An uncertainty note leaves the expression available for assessment. An unfamiliar predicate can still yield a leap. See [move outcomes](assumptions.md#how-to-read-a-move).
 
 Links between atoms that are not neighbours, and moves with several premises, are outside the MVP. The grammar leaves room for them: they can be a new keyword at the start of a line, as the header is.

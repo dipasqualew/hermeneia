@@ -1,0 +1,30 @@
+---
+id: E4-03
+title: "Version the report and verify the acceptance fixtures"
+type: issue
+epic: E4
+priority: 3
+requirements: [R2, R4]
+depends_on: [E4-02]
+---
+
+# E4-03 · Version the report and verify the acceptance fixtures
+
+## Goal
+
+Give readers and downstream tools a reproducible contract for every move outcome and compilation failure.
+
+## Tasks
+
+- [ ] Write the versioned JSON Schema and field reference specified in E4. Explain how to read repeated endpoints and implicit scope.
+- [ ] Cover every case in the epic table with fixtures and named tests. Refresh the recorded demo and validate all golden reports in CI.
+- [ ] Check deterministic output and reject contradictory outcomes for the same move in acceptance tests.
+
+## Acceptance criteria
+
+- Every golden report validates. Repeated runs with identical settings are byte-identical.
+- Tests distinguish a move with several warrants, a leap, an indeterminate move and an unassessed pair. Error reports contain no invented assessments.
+
+## Notes
+
+- E5 owns the real model handoff. E6 checks the complete suite including those fixtures.

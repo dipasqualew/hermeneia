@@ -5,27 +5,28 @@ type: issue
 epic: E2
 priority: 4
 requirements: [R2, R3]
-depends_on: [E2-03]
+depends_on: [E2-03, E7-02]
 ---
 
 # E2-04 · Opaque expressions
 
 ## Goal
 
-Let a translator keep a passage it cannot formalise faithfully, as `opaque("…")`, instead of forcing it into a predicate.
+Let a translator preserve a passage it cannot formalise and show where that limits assessment.
 
 ## Tasks
 
-- [ ] Get the product owner's decision on FL-1 and record it in `docs/assumptions.md`.
-- [ ] Parse `opaque("…")`, alone and inside a wrapper, and report it.
-- [ ] Classify the moves that touch an opaque atom as FL-1 decides.
-- [ ] Move the construct from planned to current in `docs/language.md`.
+- [x] Record the product owner's FL-1 decision in `docs/assumptions.md` and R2.
+- [ ] Reserve and parse `opaque("…")`, alone and inside wrappers. Preserve its text, wrappers and source evidence.
+- [ ] For each selected move, check both expressions for opaque content before matching. Emit one `indeterminate` result identifying the affected atom IDs and the reason.
+- [ ] Test opacity at either end, at both ends and inside a wrapper. Update `docs/language.md` and the report examples.
 
 ## Acceptance criteria
 
-- The opaque atom survives in the report with its text and its quotation.
-- Moves that touch it follow the decision on FL-1.
+- A valid program with an opaque middle atom compiles successfully. Both adjacent moves are indeterminate, with no leap, rule or invented support. The non-adjacent pair remains unassessed.
+- Two opaque endpoints give one result naming both. An out-of-scope pair touching opaque text remains unassessed.
+- A grammatical, unfamiliar predicate still produces a leap on an assessable move with no match. Malformed opaque syntax gives a located syntax error.
 
 ## Notes
 
-- **Blocked on FL-1** for the classification. FL-1 touches the meaning of R2, so ask before acting on it.
+- FL-1 is resolved. Opacity is explicit in the expression. A wrapper, an uncertainty note or an unknown predicate alone does not prevent assessment.

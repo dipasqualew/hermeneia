@@ -2,7 +2,7 @@
 id: E6
 title: "Reproducible workflow and MVP review"
 type: epic
-priority: 6
+priority: 7
 requirements: [R1, R2, R3, R4]
 depends_on: [E4, E5]
 ---
@@ -28,7 +28,7 @@ R1–R4 (verification and documentation).
 - A single command that runs every acceptance test (`cargo test`, or `make acceptance`).
 - CI that runs the tests and the schema validation.
 - A gap review in `docs/mvp-review.md`. It records the status of each of R1–R4, the known limitations (adjacent-only scope, single-premise rules, hardcoded hermeneutic, JSON only) and the decisions on FL-1 to FL-3.
-- Candidate next steps from the brief's deferred list, without committing to them.
+- Link the E7 comparison and explain which differences the model could express. Record joint support from several atoms as a possible extension, with its implications for scope and `supporting_atoms`.
 
 ## Acceptance tests
 
@@ -36,8 +36,13 @@ R1–R4 (verification and documentation).
 | - | - |
 | Fresh clone | A person (or a clean container) follows the README and gets the documented output for the reference and control runs. |
 | Full suite | Every acceptance case in the brief maps to a passing test. A table in `docs/mvp-review.md` cross-references them. |
+| Three readings | The documented offline command reproduces the comparison, including simultaneous warrants under one reading. |
 | Gap record | `docs/mvp-review.md` covers each requirement, saying what is met, what is partial and what is missing. |
 
 ## Exclusions
 
 - A hosted service, an HTML viewer and a visual editor.
+
+## Open questions
+
+- Which limitation exposed by the three readings most affects what a reader can learn from the report?

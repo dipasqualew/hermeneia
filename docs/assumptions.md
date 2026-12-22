@@ -1,6 +1,6 @@
 # Assumptions and flagged decisions
 
-This file records assumptions made while planning and building the MVP. Reversible decisions are listed under **Assumptions**. Decisions that could change the meaning of R1–R4 are listed under **Flagged** and need the product owner to decide.
+This file records assumptions made while planning and building the MVP. Reversible decisions are listed under **Assumptions**. Questions that could change the meaning of R1–R4 go under **Flagged** until the product owner decides. The decisions below describe the target behaviour. The linked issues track implementation.
 
 ## Assumptions
 
@@ -9,9 +9,9 @@ This file records assumptions made while planning and building the MVP. Reversib
 | AS-1 | **Decided (E1-01, revised).** The compiler is written in Rust (edition 2024, MSRV 1.100) for performance, as one Cargo crate with a library and a `hermeneia` binary. It is tested with `cargo test` and linted with `clippy` (pedantic) and `rustfmt`. An earlier Python scaffold was replaced at the product owner's request. Runtime dependencies are kept small: `serde` and `serde_json` (since E1-06, for the report), and anything else is noted in the issue that adds it. The parser is hand-written, which keeps location diagnostics under our control and avoids a parser-generator dependency. | Yes, while the codebase is small | E1-01 |
 | AS-2 | Narration program files use the `.hn` extension. | Yes | E1-02 |
 | AS-3 | The hermeneutic is chosen on the command line (`--hermeneutic orpheus`). E2 may add an optional header to the program, which must agree with the flag. | Yes | E1-07, E2 |
-| AS-4 | The MVP has a single scope policy, `adjacent_forward`. It is a separate component from rule assessment, and the report names it. Pairs outside the scope are listed as unassessed and are never reported as leaps. | Yes | E1-05 |
-| AS-5 | In the MVP, a rule has one premise and one conclusion. Its patterns are a predicate plus positional arguments, which are variables or constants. Matching uses one-way pattern matching against the ground arguments of an atom. This is not general unification or proof search. | Yes | E1-04, E1-05 |
-| AS-6 | Hermeneutics are written in Rust for the MVP. There is no public configuration language (as the brief allows). Test fixtures can switch individual rules off. | Yes | E1-04, E3 |
+| AS-4 | The MVP has a single scope policy, `adjacent_forward`. It is a separate component from rule assessment, and the report names it. Other forward pairs are unassessed. E1 lists them explicitly. E4-01 will make the list opt-in and derive unassessed pairs from atom order and scope by default. | Yes | E1-05, E4-01 |
+| AS-5 | In the MVP, a rule has one premise and one conclusion. Its patterns are a predicate plus positional arguments, which are variables or constants. Matching uses one-way pattern matching against the ground arguments of an atom. Keep `supporting_atoms` as a list for possible joint premises after the MVP. | Yes | E1-04, E1-05, E7 |
+| AS-6 | Hermeneutics are written in Rust for the MVP. There is no public configuration language (as the brief allows). E7 compares three readings in test fixtures. Only `orpheus` v1 ships in the MVP registry. | Yes | E1-04, E7, E3 |
 | AS-7 | The JSON report is deterministic: keys and lists are in a stable order, and it contains no timestamps or absolute paths. Golden-file tests compare reports byte for byte. | Yes | E1-06 |
 | AS-8 | Exit codes: `0` when compilation succeeds (including all-leap narrations), `1` for a syntax error, `2` for a usage error (including a program that cannot be read as UTF-8 text, or a report that cannot be written), `70` for an internal error. | Yes | E1-07 |
 | AS-9 | Spans in the report use 1-based lines and columns. `end_column` is exclusive (one past the last character). An atom's span runs from the start of its first line (its ID, or its expression when IDs are left out) to the end of its last line (its last annotation line, such as `source`, when it has any). Columns count Unicode scalar values, not bytes (E1-03). | Yes | E1-02, E1-03, E1-06 |
@@ -23,10 +23,31 @@ This file records assumptions made while planning and building the MVP. Reversib
 | AS-15 | In the report, a wrapped expression is an object with the wrapper's name as its only key: `{"not": …}`, `{"possibly": …}`, `{"must": …}` or `{"says": {"speaker": …, "content": …}}`. A plain expression keeps `predicate` and `args`. E4 may revisit this when it writes the formal schema. | Yes | E2-03, E4 |
 | AS-16 | At most 32 wrappers can be inside one another (`E008`). The limit is part of the grammar, so a program that exceeds it is not syntactically valid. It keeps a hostile line from overflowing the stack, which would end the process with no report. | Yes | E2-03 |
 
+| AS-17 | E1 stops at the first match. E7 will give each matching rule its own directed relationship, including rules of the same kind. Preserve narrative order, then rule declaration order for display. Rule order confers no priority. | Yes | E7-01, E3, E4 |
+
+## Product decisions
+
+The product owner resolved FL-1 through FL-3 in the roadmap review after E2-03.
+
+| ID | Decision | Why it matters | Follow-up |
+| - | - | - | - |
+| FL-1 | A selected move touching `opaque("…")` at either end, even inside a wrapper, is `indeterminate`. Preserve the text and explain which atom prevented assessment. | A limit of translation says nothing about the author's grounds. R2 reserves leaps for completed assessments. | [E2-04](issues/pending/E2-04-opaque-expressions.md), E4, E5 |
+| FL-2 | Leave contradiction to the hermeneutic. Preserve both opposing claims. Only an explicit rule can license a `contradiction` relationship. | Readings may treat opposition differently. Under `orpheus` v1 an assessable opposing pair has no warrant and yields a leap. | E3, E4 |
+| FL-3 | Consider every in-scope move. Keep the author's asserted connection and its evidence visible alongside the hermeneutic's independent judgement. | Readers can see an asserted inference without a warrant or a warrant without an assertion. A marker alone identifies neither an exact premise nor a particular causal relationship. | E2-01, E4, E5 |
+
+### How to read a move
+
+Apply the rows in order. These are outcomes for forward pairs in a successful compilation. A licensed relationship keeps its specific kind, such as `narrative_consequence`.
+
+| Condition | Outcome | What the reader can inspect |
+| - | - | - |
+| Outside the chosen scope | `unassessed` | Atom order and scope, even when an endpoint is opaque. |
+| In scope, either expression contains opaque content | `indeterminate` | One explanation identifying the opaque endpoint(s), with no warrant or leap. |
+| Assessment finds one or more warrants | `licensed` | Each relationship with its rule, bindings and supporting atoms. |
+| Assessment finds no warrant | `hermeneutical_leap` | One reason naming the hermeneutic and version. |
+
+An unfamiliar predicate is still a formal expression. Uncertainty annotations and inference markers remain evidence. None of these alone makes a move indeterminate. Syntax and internal errors remain compilation failures.
+
 ## Flagged — needs a decision
 
-| ID | Question | Why it matters | Proposed default |
-| - | - | - | - |
-| FL-1 | When an assessed move involves an **opaque** atom (one the translator could not formalise), what is the result? | R2 says that a move no rule licenses is a `hermeneutical_leap`. The brief also says that translator failures must never masquerade as leaps. An opaque atom is arguably a translator limitation, and the two statements pull against each other. | Report a `hermeneutical_leap`, as R2 says, but add `involves_opaque_atom: true` and a diagnostic. Do not invent a third kind without approval. |
-| FL-2 | Should a contradiction between two atoms have its own relationship kind (for example `contradiction`)? | The "opposing claims" case says the hermeneutic determines the relationship. A built-in contradiction check would be a judgement made outside the hermeneutic. | No built-in check. Contradiction is a relationship kind only if a hermeneutic's rule produces it. Under `orpheus` v1, opposing claims are a leap. |
-| FL-3 | Does a relationship require the author to have asserted a connection, or is every adjacent pair assessed? | The brief separates textual order, asserted causality and licensed causality. The MVP assesses every adjacent pair whatever the author asserted. | Assess every pair in scope. Record asserted inference (for example "Therefore") on the atom as evidence. Do not let it affect the classification. |
+None outstanding.

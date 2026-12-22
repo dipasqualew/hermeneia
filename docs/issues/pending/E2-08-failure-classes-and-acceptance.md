@@ -12,7 +12,7 @@ depends_on: [E2-07]
 
 ## Goal
 
-Close E2 by showing, through the built binary, that a syntax error, an internal error and a compilation with leaps are always told apart.
+Close E2 by showing, through the built binary, that syntax and internal errors remain distinct from successful compilations with leaps or indeterminate moves.
 
 ## Tasks
 
@@ -23,6 +23,7 @@ Close E2 by showing, through the built binary, that a syntax error, an internal 
 ## Acceptance criteria
 
 - An injected fault gives `status: internal_error`, exit code `70` and no relationships.
+- An opaque move and a fully represented but unsupported move in the same program give `indeterminate` and `hermeneutical_leap` respectively, with exit code `0`.
 - Every acceptance test in the E2 epic is covered by a named test.
 - `cargo test` is green, and `cargo clippy --all-targets -- -D warnings` is clean.
 

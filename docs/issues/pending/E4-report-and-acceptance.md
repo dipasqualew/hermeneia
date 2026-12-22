@@ -2,7 +2,7 @@
 id: E4
 title: "Report contract and acceptance suite"
 type: epic
-priority: 4
+priority: 5
 requirements: [R2, R4]
 depends_on: [E2, E3]
 ---
@@ -11,12 +11,12 @@ depends_on: [E2, E3]
 
 ## User outcome
 
-A reader, or a downstream tool such as a later HTML view, can rely on a documented and versioned JSON report. Every case in the brief's acceptance table has a checked-in fixture and a passing test. The reader can trust that every classification is traceable and can be reproduced.
+A reader, or a downstream tool such as a later HTML view, can rely on a documented and versioned JSON report. Every compiler case in the brief's acceptance table has a checked-in fixture and a passing test. The reader can trust that every classification is traceable and can be reproduced.
 
 ## Requirements covered
 
 - **R2:** all compilable inputs give a report, including single atoms, all-leap programs and opposing claims.
-- **R4:** the complete report: atoms with their parsed expressions and evidence, relationships with grounds and supporting atoms, the scope policy, unassessed pairs and diagnostics.
+- **R4:** the complete report: atoms with their parsed expressions and evidence, relationships with grounds and supporting atoms, the scope policy, optional enumeration of unassessed pairs and diagnostics.
 
 ## Dependencies
 
@@ -27,6 +27,7 @@ A reader, or a downstream tool such as a later HTML view, can rely on a document
 
 - A JSON Schema for the report in `schema/report.schema.json`, with a `report_version` field. Every golden file is validated against it in CI.
 - Report documentation in `docs/report.md`, with a field-by-field description and the reference example.
+- [Move outcomes](../../assumptions.md#how-to-read-a-move) with separate assertion evidence. A move can have several licensed relationships. An indeterminate move identifies its opaque endpoints and gives a reason.
 - Grounds for each relationship. A licensed relationship has the rule, the bindings, the supporting atom IDs and the rule's gloss. A leap has `rule: null` and a reason that is precise but generic ("No matching rule in orpheus v1"), unless a more specific reason can be derived.
 - A fixture layout in `fixtures/<case>/`, containing the program, the hermeneutic settings and the expected report.
 - The acceptance cases from the brief that earlier epics do not cover.
@@ -35,7 +36,11 @@ A reader, or a downstream tool such as a later HTML view, can rely on a document
 
 | Case | Observable result |
 | - | - |
-| Reference passage | Unchanged from E1, and valid against the schema. |
+| Reference passage | Same atoms and classifications as E1. A1 → A3 is unassessed by scope. The versioned report validates. |
+| Compact scope | Unassessed pairs are implicit by default. Optional enumeration agrees with the scope and changes no assessment. |
+| Multiple warrants | Every match appears with independent grounds, including matches of the same kind. No leap accompanies a match. |
+| Opaque content | In-scope moves touching opaque text are indeterminate. Other forward pairs outside scope remain unassessed. |
+| Asserted inference | The report preserves “Therefore” alongside the unsupported conclusion. Marker changes leave the rule results unchanged. |
 | Rule removed | Two leaps. The atoms are identical to the reference. |
 | Participant mismatch | The return rule does not match, and the move is a leap. |
 | Single atom | `status: compiled`. One atom, `relationships: []`, nothing unassessed. |
@@ -48,8 +53,16 @@ A reader, or a downstream tool such as a later HTML view, can rely on a document
 ## Exclusions
 
 - The HTML report (deferred, although the schema is designed so that a renderer can consume it).
-- Performance work.
+- Performance tuning beyond eliminating eager enumeration of unassessed pairs.
 
 ## Open questions
 
-- None beyond FL-1 and FL-2.
+- How should the schema signal the transition from E1's required list to optional enumeration?
+
+## Issues
+
+| ID | Title |
+| - | - |
+| E4-01 | [Make unassessed pairs implicit by default](E4-01-implicit-scope.md) |
+| E4-02 | [Show asserted connections alongside warrants](E4-02-assertions-and-warrants.md) |
+| E4-03 | [Version the report and verify the acceptance fixtures](E4-03-report-contract.md) |
