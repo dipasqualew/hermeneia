@@ -42,7 +42,7 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-Delivery follows priority, independent of the ID. E1, E2, E3, E7, E8, E9 and E10 are complete. [E5](pending/E5-llm-translation.md#issues) is in progress, and [E5-02](pending/E5-02-translation-packet.md) is next. [Decision 001](../decisions/001-reconstructions.md) put E8 ahead of it.
+Delivery follows priority, independent of the ID. E1, E2, E3, E7, E8, E9 and E10 are complete. [E5](pending/E5-llm-translation.md#issues) is in progress, and [E5-03](pending/E5-03-fidelity-review.md) is next. [Decision 001](../decisions/001-reconstructions.md) put E8 ahead of it.
 
 | ID | Epic | Requirements |
 | - | - | - |

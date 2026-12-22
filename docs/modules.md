@@ -348,6 +348,8 @@ hermeneia hermeneutics show fixtures/three-readings/Readings.Motive.hn --json
 
 If the reading has an [error](#errors), its diagnostic goes to stderr and the exit code is `1`. An unknown ID or rule name, or an entry file that cannot be read, gives `2`. Nothing goes to stdout in either case, even with `--json`.
 
+`hermeneia packet --hermeneutic ID|READING.hn` puts the same description in a set of instructions for a model, which can then write a narration for the reading. It takes `-I` and `--disable-rule` too, and fails in the same way. The [saved packet](../fixtures/translation-packet/expected.orpheus.md) shows the result for `orpheus`.
+
 ### Rules with the same condition
 
 Two rules have the same condition when their premises and conclusions are identical apart from the names of the variables. They license exactly the same moves. `p(x, y) => q(x)` and `p(a, b) => q(a)` are the same condition. `p(x, y) => q(y)` and `p(x, x) => q(x)` are two others.

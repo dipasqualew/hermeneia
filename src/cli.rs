@@ -13,8 +13,8 @@ use crate::hermeneutic::{Hermeneutic, registry};
 use crate::modules::compare::{Saved, compare};
 use crate::modules::{Diagnostic, Library, catalogue};
 use crate::report::{
-    Reading, internal_error_report, mismatch_report, one_line, syntax_error_report, to_json,
-    to_report,
+    Reading, internal_error_report, mismatch_report, one_line, packet, syntax_error_report,
+    to_json, to_report,
 };
 use crate::syntax::parse;
 
@@ -42,7 +42,9 @@ usage: hermeneia [-h] [--version]
        hermeneia compare BEFORE.json AFTER.json [-o COMPARISON.json]
        hermeneia hermeneutics list [-I DIR]
        hermeneia hermeneutics show ID|READING.hn [-I LIBRARY]
-                         [--disable-rule NAME]... [--json]";
+                         [--disable-rule NAME]... [--json]
+       hermeneia packet --hermeneutic ID|READING.hn [-I LIBRARY]
+                         [--disable-rule NAME]...";
 
 const HELP: &str = "\
 Compile narration programs under a hermeneutic.
@@ -53,6 +55,8 @@ commands:
   compile              compile a narration program and print its JSON report
   hermeneutics list    list the readings that --hermeneutic can select
   hermeneutics show    show the vocabulary and rules of one reading
+  packet               print Markdown instructions that ask a model to translate a passage into
+                       a narration program for one reading
 
 options:
   -h, --help           show this help message and exit
@@ -80,9 +84,14 @@ hermeneutics show options:
                        as for compile, to show the reading that it would use
   --json               print JSON instead of text: the `hermeneutic` object of the report
 
+packet options:
+  --hermeneutic ID|READING.hn, -I LIBRARY, --disable-rule NAME
+                       as for compile, to describe the reading that it would use
+
 examples:
   hermeneia hermeneutics show orpheus
-  hermeneia hermeneutics show READING.hn --disable-rule NAME --json";
+  hermeneia hermeneutics show READING.hn --disable-rule NAME --json
+  hermeneia packet --hermeneutic orpheus > packet.md";
 
 /// Runs the CLI with `args` (excluding the program name) and returns the exit code.
 ///
@@ -106,6 +115,7 @@ pub fn run(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
         }
         Some("compare") => run_compare(&args[1..], out, err),
         Some("hermeneutics") => run_hermeneutics(&args[1..], out, err),
+        Some("packet") => run_packet(&args[1..], out, err),
         Some(other) => usage_error(&format!("unrecognized argument: {other}"), err),
         None => {
             let _ = writeln!(err, "{USAGE}");
@@ -305,12 +315,29 @@ fn run_hermeneutics(args: &[String], out: &mut impl Write, err: &mut impl Write)
     let result = match args.split_first() {
         Some((command, args)) if command == "list" => parse_list(args)
             .and_then(|directory| catch_internal_errors(|| list_readings(directory.as_deref()))),
-        Some((command, args)) if command == "show" => {
-            ShowArgs::parse(args).and_then(|args| catch_internal_errors(|| show_reading(&args)))
-        }
+        Some((command, args)) if command == "show" => ShowArgs::parse(args, false)
+            .and_then(|args| catch_internal_errors(|| show_reading(&args))),
         Some((other, _)) => Err(format!("unrecognized argument: {other}")),
         None => Err("hermeneutics needs a command: list or show".to_owned()),
     };
+    deliver_reading(result, out, err)
+}
+
+fn run_packet(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
+    if args.iter().any(|arg| arg == "-h" || arg == "--help") {
+        return print_help(out);
+    }
+    let result =
+        ShowArgs::parse(args, true).and_then(|args| catch_internal_errors(|| show_reading(&args)));
+    deliver_reading(result, out, err)
+}
+
+/// Prints what a command says about readings. The error is a usage error's message.
+fn deliver_reading(
+    result: Result<Outcome, String>,
+    out: &mut impl Write,
+    err: &mut impl Write,
+) -> u8 {
     match result {
         Ok(mut outcome) => {
             if outcome.code == EXIT_INTERNAL {
@@ -336,28 +363,40 @@ fn parse_list(args: &[String]) -> Result<Option<String>, String> {
     Ok(directory)
 }
 
-/// The arguments of `hermeneia hermeneutics show`.
+/// How to print a reading.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Format {
+    Text,
+    Json,
+    Packet,
+}
+
+/// The arguments of `hermeneia hermeneutics show` and `hermeneia packet`.
 #[derive(Debug, PartialEq, Eq)]
 struct ShowArgs {
     reading: String,
     library: Option<String>,
     disabled_rules: Vec<String>,
-    json: bool,
+    format: Format,
 }
 
 impl ShowArgs {
-    fn parse(args: &[String]) -> Result<Self, String> {
+    /// `packet` takes the reading as an option, as `compile` does, and has one format.
+    fn parse(args: &[String], packet: bool) -> Result<Self, String> {
         let (mut reading, mut library) = (None, None);
         let mut disabled_rules = Vec::new();
-        let mut json = false;
+        let mut format = if packet { Format::Packet } else { Format::Text };
 
         let mut args = args.iter();
         while let Some(arg) = args.next() {
             match arg.as_str() {
                 "-I" => set_once(&mut library, option_value(arg, args.next())?, arg)?,
                 "--disable-rule" => disabled_rules.push(option_value(arg, args.next())?),
-                "--json" => json = true,
-                other if other.starts_with('-') => {
+                "--hermeneutic" if packet => {
+                    set_once(&mut reading, option_value(arg, args.next())?, arg)?;
+                }
+                "--json" if !packet => format = Format::Json,
+                other if packet || other.starts_with('-') => {
                     return Err(format!("unrecognized argument: {other}"));
                 }
                 id => set_once(&mut reading, id.to_owned(), "ID|READING.hn")?,
@@ -365,10 +404,14 @@ impl ShowArgs {
         }
 
         Ok(Self {
-            reading: reading.ok_or("ID|READING.hn is required")?,
+            reading: reading.ok_or(if packet {
+                "--hermeneutic is required"
+            } else {
+                "ID|READING.hn is required"
+            })?,
             library,
             disabled_rules,
-            json,
+            format,
         })
     }
 }
@@ -389,10 +432,10 @@ fn show_reading(args: &ShowArgs) -> Result<Outcome, String> {
     let reading = Reading::from(&hermeneutic);
     Ok(Outcome {
         code: EXIT_OK,
-        report: if args.json {
-            to_json(&reading)
-        } else {
-            reading.to_string()
+        report: match args.format {
+            Format::Text => reading.to_string(),
+            Format::Json => to_json(&reading),
+            Format::Packet => packet(&reading),
         },
         message: None,
     })

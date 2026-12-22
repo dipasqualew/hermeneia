@@ -38,6 +38,12 @@ cargo run -- hermeneutics list -I fixtures/icarus
 cargo run -- hermeneutics show fixtures/three-readings/Readings.Motive.hn
 ```
 
+`packet` prints Markdown instructions for translating a passage with a language model. Paste them into a separate chat with your passage, review the `program.hn` that comes back, and compile it with the same `--hermeneutic`. Hermeneia itself never contacts a model:
+
+```sh
+cargo run -- packet --hermeneutic orpheus > packet.md
+```
+
 `check` checks the explicit steps of a formal reconstruction. `-I DIR` adds a second directory for imports to `check` or `compile`:
 
 ```sh
@@ -69,7 +75,7 @@ cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus -
 | Exit code | Meaning |
 | - | - |
 | `0` | The program compiled, even if every move is a leap or `indeterminate`. |
-| `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_mismatch` for a narration whose header names another hermeneutic or version, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check`. After a cycle, the `check` report still has the claims. `hermeneutics list` and `hermeneutics show` have no report: they name the faulty reading on stderr. |
+| `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_mismatch` for a narration whose header names another hermeneutic or version, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check`. After a cycle, the `check` report still has the claims. `hermeneutics list`, `hermeneutics show` and `packet` have no report: they name the faulty reading on stderr. |
 | `2` | Usage error, a file that could not be read or written, or two reports that cannot be compared. |
 | `70` | Internal compiler error. The report has `status: internal_error`. |
 
