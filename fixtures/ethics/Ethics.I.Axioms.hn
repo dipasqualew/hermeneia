@@ -11,3 +11,6 @@ assumption A4(c, e): CauseOf(c, e) => ConceivedThrough(e, c)
 assumption A5(x, y): NothingInCommon(x, y) => not ConceivedThrough(x, y)
   source "I A5 — Things which have nothing in common cannot be understood, the one by means of the other"
   note "The text denies both directions. This gives one. The other needs NothingInCommon(y, x), because no symmetry is assumed."
+assumption A7(x): ConceivableAsNonexistent(x) => not EssenceInvolvesExistence(x)
+  source "I A7 — If a thing can be conceived as non-existing, its essence does not involve existence."
+  note "The text gives this direction only."

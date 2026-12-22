@@ -1,0 +1,132 @@
+module Ethics.I.Existence
+import Ethics.I.Definitions
+import Ethics.I.Axioms
+import Ethics.I.Substance
+import Std.Identity
+
+# The conventions are those of Ethics.I.Substance. In addition, a claim without "demonstrates" checks one part of
+# a demonstration, such as a case or what follows from a supposition. Its source says which. It proves no proposition.
+
+proposition P7
+  source "I P7 — Existence belongs to the nature of substances."
+claim P7_dem(s, x): Substance(s) and Distinct(s, x) => EssenceInvolvesExistence(s)
+  demonstrates P7
+  source "I P7 dem — Substance cannot be produced by anything external (Corollary, Prop vi.)"
+  cited_grounds P6_C
+  note "Shows how far the corollary goes. It says of one given thing x that it does not produce s. Both of its demonstrations are applied, because the text does not choose. P7_dem_in_general takes up the argument after the gap."
+  apply P6_C_dem1 from Substance(s) and Distinct(s, x)
+  apply P6_C_dem2 from Substance(s) and Distinct(s, x)
+  unsupported "Generalisation from 'not produced by x' to 'not produced by anything external'. The checker cannot tell an arbitrary x from a particular one."
+claim P7_dem_in_general(s): Substance(s) => EssenceInvolvesExistence(s)
+  demonstrates P7
+  source "I P7 dem — it must, therefore, be its own cause—that is, its essence necessarily involves existence"
+  cited_grounds P6_C
+  note "A second proposal for the same demonstration. The corollary is cited but not applied: its general form has to come from the reading. The text then moves from having no external cause to being its own cause, which presupposes that everything has a cause. The last step is D1, which the Latin cites and this edition does not."
+  apply * from Substance(s)
+  apply * from Substance(s) and not ProducedExternally(s)
+  unfold SelfCaused(s)
+
+proposition P8
+  source "I P8 — Every substance is necessarily infinite."
+  note "The formula leaves out 'necessarily'. The note numbered 2 has further arguments, on P7 and on the number of substances of one nature. They are not reconstructed."
+claim P8_dem(s): Substance(s) => Infinite(s)
+  demonstrates P8
+  source "I P8 dem — its nature, therefore, involves existence, either as finite or infinite"
+  cited_grounds P7, D2, P5
+  note "Stops at the division into finite and infinite. P8_dem_finite follows the finite case."
+  apply P7_dem_in_general from Substance(s)
+  unsupported "Division into finite and infinite, and rejection of the finite case as absurd. The checker has neither cases nor reductio."
+claim P8_dem_finite(s, t): Substance(s) and Substance(t) and LimitedInKind(s, t) => NoSharedAttribute(s, t)
+  source "I P8 dem — there would be two substances with an identical attribute, which is absurd (Prop. v.)"
+  note "The finite case, with the limiting thing t as a hypothesis. That t is a substance is one too: the text says only 'of the same kind'. The result conflicts with SameNature(s, t) if sharing a nature is sharing an attribute, but no step says that it is."
+  unfold LimitedInKind(s, t)
+  apply P5_dem from Substance(s) and Substance(t) and Distinct(s, t)
+claim P8_n1(s): Substance(s) => Infinite(s)
+  demonstrates P8
+  source "I P8 n1 — infinite existence is the absolute affirmation of the given nature, it follows (solely from Prop. vii.) that every substance is necessarily infinite"
+  cited_grounds P7
+  note "The alternative argument. It uses neither D2 nor P5. That existence from a thing's own nature is unlimited is stated in the note without a ground."
+  apply P7_dem_in_general from Substance(s)
+  apply * from EssenceInvolvesExistence(s)
+
+proposition P9
+  source "I P9 — The more reality or being a thing has, the greater the number of its attributes (Def. iv.)."
+  cited_grounds AttributeOf
+  note "This edition prints no demonstration. The Latin has one, which only refers to D4."
+claim P9_from_D4(x, y): MoreReality(x, y) => MoreAttributes(x, y)
+  demonstrates P9
+  source "I P9 — (Def. iv.)"
+  cited_grounds AttributeOf
+  note "The direct appeal to D4. D4 says what an attribute is and compares nothing, so it offers no step. A principle that licensed this one would be P9 itself, so no reading here supplies it."
+  apply * from MoreReality(x, y)
+
+proposition P10
+  source "I P10 — Each particular attribute of the one substance must be conceived through itself."
+claim P10_dem(a, s): Substance(s) and AttributeOf(a, s) => ConceivedThrough(a, a)
+  demonstrates P10
+  source "I P10 dem — An attribute is that which the intellect perceives of substance, as constituting its essence (Def. iv.), and, therefore, must be conceived through itself (Def. iii.)."
+  cited_grounds AttributeOf, D3
+  note "D3 says of the substance that it is conceived through itself. Carrying that over to the attribute needs more than D4 as declared, because having an attribute is not being it."
+  unfold Substance(s)
+  apply * from AttributeOf(a, s) and ConceivedThrough(s, s)
+
+proposition P11
+  source "I P11 — God, or substance, consisting of infinite attributes, of which each expresses eternal and infinite essentiality, necessarily exists."
+  note "Each formula below is about a given g that is God by D6. It says that g necessarily exists, not that there is such a g. A variable in a hypothesis asserts no existence."
+
+# First proof.
+claim P11_dem1(g): God(g) => NecessarilyExists(g)
+  demonstrates P11
+  source "I P11 dem 1 — If this be denied, conceive, if possible, that God does not exist"
+  cited_grounds P7
+  note "P11_dem1_supposition checks what follows from the supposition. It conflicts with the result of P7 here, and only the discharge is missing. Discharged, it would give that g exists. The text concludes that g necessarily exists."
+  unfold God(g)
+  apply P7_dem_in_general from Substance(g)
+  unsupported "Reductio: the checker cannot discharge the supposition that God does not exist."
+claim P11_dem1_supposition(g): God(g) and not Exists(g) => not EssenceInvolvesExistence(g)
+  source "I P11 dem 1 — conceive, if possible, that God does not exist : then his essence does not involve existence"
+  note "The supposition is a hypothesis of this claim only. The Latin cites A7 here. A7 is about what can be conceived as non-existing, so a step from not existing comes first. That g is God is not used."
+  apply * from not Exists(g)
+  apply A7 from ConceivableAsNonexistent(g)
+claim P11_dem1_directly(g): God(g) => NecessarilyExists(g)
+  demonstrates P11
+  source "I P11 dem 1 — But this (Prop. vii.) is absurd. Therefore God necessarily exists."
+  cited_grounds P7
+  note "A second proposal for the same demonstration, with no supposition. It depends on identifying an essence that involves existence with necessary existence, or at least on moving from the first to the second."
+  unfold God(g)
+  apply P7_dem_in_general from Substance(g)
+  apply * from EssenceInvolvesExistence(g)
+
+# Second proof.
+claim P11_dem2(g): God(g) => NecessarilyExists(g)
+  demonstrates P11
+  source "I P11 dem 2 — neither in the nature of God, nor externally to his nature, can a cause or reason be assigned which would annul his existence"
+  cited_grounds P7, P2
+  note "P7 is applied for the remark that the existence of substance follows from its nature. P11_dem2_external checks the external case. The last step needs that nothing at all prevents g, which no step supplies."
+  unfold God(g)
+  apply P7_dem_in_general from Substance(g)
+  unsupported "Division into reasons within God's nature and reasons outside it. The first case is rejected as a contradiction, and the second is about every other substance. The checker has no cases, reductio or generalisation."
+  apply * from not Prevented(g)
+claim P11_dem2_external(g, t): God(g) and Substance(t) and Distinct(t, g) and NoSharedAttribute(t, g) => not Prevents(t, g)
+  source "I P11 dem 2 — substance of another nature could have nothing in common with God (by Prop. ii.), and therefore would be unable either to cause or to destroy his existence"
+  note "The external case, for one given substance t. Takes 'of another nature' to mean that no attribute is shared. That what has nothing in common with a thing cannot destroy it is not in P3, which is about causes."
+  unfold God(g)
+  apply P2_dem from Substance(t) and Substance(g) and Distinct(t, g) and NoSharedAttribute(t, g)
+  apply * from NothingInCommon(t, g)
+
+# Third proof.
+claim P11_dem3(g, w): God(g) and Exists(w) => NecessarilyExists(g)
+  demonstrates P11
+  source "I P11 dem 3 — Now we exist either in ourselves, or in something else which necessarily exists (see Axiom. i. and Prop. vii.)."
+  cited_grounds A1, P7, D6
+  note "That something exists is a premise from experience, which the other proofs do not have. It stays a hypothesis: w stands for 'we'. The last step needs something that necessarily exists, which no step supplies. P11_dem3_in_itself checks one case."
+  unfold God(g)
+  unsupported "Division into existing in oneself and existing in something else (A1). The checker has no cases, and the second introduces a thing that is not given."
+  apply * from AbsolutelyInfinite(g) and NecessarilyExists(w)
+claim P11_dem3_in_itself(g, w): God(g) and Substance(w) => NecessarilyExists(g)
+  source "I P11 dem 3 — If, then, that which necessarily exists is nothing but finite beings, such finite beings are more powerful than a being absolutely infinite"
+  note "The case in which what exists is in itself, taken to be a substance w. P7 is applied to w and not to g, so that the comparison of power carries the argument. It needs the same move to necessary existence as P11_dem1_directly."
+  unfold God(g)
+  apply P7_dem_in_general from Substance(w)
+  apply * from EssenceInvolvesExistence(w)
+  apply * from AbsolutelyInfinite(g) and NecessarilyExists(w)

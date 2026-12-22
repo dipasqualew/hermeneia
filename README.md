@@ -42,7 +42,7 @@ cargo run -- hermeneutics show fixtures/three-readings/Readings.Motive.hn
 cargo run -- check fixtures/ethics/WithPriority.hn -I library
 ```
 
-[`fixtures/ethics/README.md`](fixtures/ethics/README.md) shows how far P1–P6 are supported under different selections. [`fixtures/ethics/source/`](fixtures/ethics/source/README.md) has the text of the *Ethics* that these modules reconstruct, with the references it prints.
+[`fixtures/ethics/README.md`](fixtures/ethics/README.md) shows how far P1–P11 are supported under different selections. [`fixtures/ethics/source/`](fixtures/ethics/source/README.md) has the text of the *Ethics* that these modules reconstruct, with the references it prints.
 
 [`docs/modules.md`](docs/modules.md) describes how to write modules, and [`docs/language.md`](docs/language.md) how to write narrations.
 

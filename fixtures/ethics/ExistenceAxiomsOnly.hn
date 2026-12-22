@@ -1,0 +1,10 @@
+module ExistenceAxiomsOnly
+import Ethics.I.Existence
+import Ethics.I.Axioms
+import Readings.DependencePriority
+import Readings.SubstanceBridges
+import Readings.ExistenceBridges
+# The editorial principles are visible, but only the axioms are selected.
+enable A4
+enable A5
+enable A7

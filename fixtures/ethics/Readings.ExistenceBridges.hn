@@ -1,0 +1,23 @@
+module Readings.ExistenceBridges
+import Ethics.I.Definitions
+
+# Editorial principles for P7–P11. As in Readings.SubstanceBridges, each closes one gap that the text leaves open.
+
+assumption NoExternalProducer(s): Substance(s) => not ProducedExternally(s)
+  note "Used in P7_dem_in_general. The corollary to P6 in its general form, which the checker cannot derive from its claims about one given thing. Selecting this does not check the corollary. A reading that drops the grounds of P6_C_dem2 should drop this too."
+assumption OwnCause(s): Substance(s) and not ProducedExternally(s) => SelfCaused(s)
+  note "Used in P7_dem_in_general. What nothing external produces is its own cause. This presupposes that everything has a cause. The text says so only later, in the second note to P8 and the second proof of P11. A3 does not say it."
+assumption UnlimitedAffirmation(s): EssenceInvolvesExistence(s) => Infinite(s)
+  note "Used in P8_n1. Existence that belongs to a thing's own nature is affirmed without limit."
+assumption AttributeAsEssence(a, s): AttributeOf(a, s) and ConceivedThrough(s, s) => ConceivedThrough(a, a)
+  note "Used in P10. What constitutes the essence of a thing conceived through itself is conceived through itself."
+assumption EssenceToNecessity(x): EssenceInvolvesExistence(x) => NecessarilyExists(x)
+  note "Used in P11_dem1_directly and P11_dem3_in_itself. The commitment that an essence involving existence amounts to necessary existence. It gives no actual existence, and has no converse."
+assumption ConceivableIfNot(x): not Exists(x) => ConceivableAsNonexistent(x)
+  note "Used in P11_dem1_supposition. What does not exist can be conceived as non-existing. A7 needs this to say anything about what does not exist."
+assumption NoPowerToPrevent(t, x): NothingInCommon(t, x) => not Prevents(t, x)
+  note "Used in P11_dem2_external. Extends P3 from causing a thing to destroying it."
+assumption SufficientReason(x): not Prevented(x) => NecessarilyExists(x)
+  note "For the last step of P11_dem2. The text calls it self-evident that a thing necessarily exists if no reason is granted which prevents it. The step is never reached."
+assumption GreaterPower(g, w): AbsolutelyInfinite(g) and NecessarilyExists(w) => NecessarilyExists(g)
+  note "Used in P11_dem3_in_itself. To exist is a power, and what is absolutely infinite lacks no power that another thing has."

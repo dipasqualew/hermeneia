@@ -308,6 +308,7 @@ fn quotations_in_the_modules_match_the_text() {
         "Ethics.I.Axioms",
         "Ethics.I.Propositions",
         "Ethics.I.Substance",
+        "Ethics.I.Existence",
     ] {
         let path = format!("fixtures/ethics/{module}.hn");
         for line in std::fs::read_to_string(path).unwrap().lines() {
@@ -320,7 +321,14 @@ fn quotations_in_the_modules_match_the_text() {
             checked.push(locator.to_owned());
         }
     }
-    for locator in ["I D3", "I D5", "I A5", "I P1", "I P6 C dem 2"] {
+    for locator in [
+        "I D3",
+        "I D5",
+        "I A5",
+        "I P1",
+        "I P6 C dem 2",
+        "I P11 dem 3",
+    ] {
         assert!(checked.iter().any(|c| c == locator), "{locator}");
     }
 }

@@ -1,0 +1,41 @@
+module SensesOfExistence
+import Ethics.I.Definitions
+import Ethics.I.Axioms
+import Readings.DependencePriority
+import Readings.SubstanceBridges
+import Readings.ExistenceBridges
+enable A4
+enable A5
+enable A7
+enable Priority
+enable Independence
+enable NothingShared
+enable A4_backwards
+enable SetAside
+enable SetAsideByPriority
+enable TotalDifference
+enable NoCauseNoProduction
+enable NoExternalProducer
+enable OwnCause
+enable UnlimitedAffirmation
+enable AttributeAsEssence
+enable EssenceToNecessity
+enable ConceivableIfNot
+enable NoPowerToPrevent
+enable SufficientReason
+enable GreaterPower
+
+# Editorial control. Every principle is selected, and each claim moves from one sense of existence to another.
+claim ActualFromEssence(x): EssenceInvolvesExistence(x) => Exists(x)
+  apply * from EssenceInvolvesExistence(x)
+claim ActualFromNecessary(x): NecessarilyExists(x) => Exists(x)
+  apply * from NecessarilyExists(x)
+claim NecessaryFromActual(x): Exists(x) => NecessarilyExists(x)
+  apply * from Exists(x)
+claim EssenceFromActual(x): Exists(x) => EssenceInvolvesExistence(x)
+  apply * from Exists(x)
+claim EssenceFromNecessary(x): NecessarilyExists(x) => EssenceInvolvesExistence(x)
+  apply * from NecessarilyExists(x)
+claim NecessaryFromEssence(x): EssenceInvolvesExistence(x) => NecessarilyExists(x)
+  note "The one move that the reading licenses, by EssenceToNecessity."
+  apply * from EssenceInvolvesExistence(x)

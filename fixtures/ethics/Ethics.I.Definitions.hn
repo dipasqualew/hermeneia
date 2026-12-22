@@ -33,6 +33,38 @@ primitive CauseOf(cause, effect)
   note "Reading of I A4 and P3. Kept apart from conceptual dependence, which A4 connects with it."
 primitive ProducedBy(product, producer)
   note "Reading of I P6. Kept apart from CauseOf, because P6 moves from one to the other without citing a ground."
-primitive God(being)
-  source "I D6 — a being absolutely infinite"
-  note "Not expanded. The language cannot count attributes. Declared here because the printed proof of P5 cites it."
+primitive AbsolutelyInfinite(being)
+  note "Reading of I D6: consisting in infinite attributes, of which each expresses eternal and infinite essentiality. A primitive, because the language cannot count attributes."
+define D6 God(being) := Substance(being) and AbsolutelyInfinite(being)
+  source "I D6 — a being absolutely infinite—that is, a substance consisting in infinite attributes"
+  note "Says what it takes to be God. It does not say that anything meets the description."
+
+# The vocabulary below is used from P7 onwards. The three relations of existence are kept apart, and nothing here connects them.
+primitive EssenceInvolvesExistence(thing)
+  note "Reading of I D1, P7 and A7. Something about what a thing is. Kept apart from Exists and NecessarilyExists."
+primitive Exists(thing)
+  note "Actual existence. Reading of I P11, first proof ('that God does not exist') and third proof ('we exist')."
+primitive NecessarilyExists(thing)
+  note "Reading of I P11. The conclusion of all three proofs. Neither of the other two relations is part of it."
+primitive ConceivableAsNonexistent(thing)
+  note "Reading of I A7. That a thing does not exist and that it can be so conceived are two claims."
+define D1 SelfCaused(thing) := EssenceInvolvesExistence(thing)
+  source "I D1 — By that which is self-caused, I mean that of which the essence involves existence"
+  note "D1 goes on: 'or that of which the nature is only conceivable as existent'. That clause is left out, because the link between the two is what A7 states in the other direction. Kept apart from CauseOf(x, x)."
+primitive ProducedExternally(product)
+  note "Reading of I P7: produced by something external, whatever it is. A primitive, because the language cannot say 'something'. ProducedBy names one producer."
+primitive SameNature(left, right)
+  note "Reading of I D2. The text treats this as sharing an attribute in P5 and P8. Nothing here says so."
+define D2 LimitedInKind(thing, limit) := Distinct(thing, limit) and SameNature(thing, limit)
+  source "I D2 — it can be limited by another thing of the same nature"
+  note "Names the limiting thing, where the text says only that there can be one. That it limits is left to the name of this relation."
+primitive Infinite(thing)
+  note "Reading of I P8: not finite after its kind. Kept apart from AbsolutelyInfinite, as the explanation of D6 requires."
+primitive MoreReality(left, right)
+  note "Reading of I P9: the left has more reality or being."
+primitive MoreAttributes(left, right)
+  note "Reading of I P9: the left has the greater number of attributes."
+primitive Prevents(cause, thing)
+  note "Reading of the second proof of I P11: the cause is a reason why the thing does not exist."
+primitive Prevented(thing)
+  note "Reading of the second proof of I P11: there is some reason, within the thing or outside it, why it does not exist. A primitive for the same reason as ProducedExternally."

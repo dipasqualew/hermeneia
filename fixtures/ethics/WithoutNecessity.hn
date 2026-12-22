@@ -1,0 +1,26 @@
+module WithoutNecessity
+import Ethics.I.Existence
+import Ethics.I.Axioms
+import Readings.DependencePriority
+import Readings.SubstanceBridges
+import Readings.ExistenceBridges
+enable A4
+enable A5
+enable A7
+enable Priority
+enable Independence
+enable NothingShared
+enable A4_backwards
+enable SetAside
+enable SetAsideByPriority
+enable TotalDifference
+enable NoCauseNoProduction
+enable NoExternalProducer
+enable OwnCause
+enable UnlimitedAffirmation
+enable AttributeAsEssence
+enable ConceivableIfNot
+enable NoPowerToPrevent
+enable SufficientReason
+enable GreaterPower
+# EssenceToNecessity is visible but not selected.
