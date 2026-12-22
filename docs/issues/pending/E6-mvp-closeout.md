@@ -1,0 +1,43 @@
+---
+id: E6
+title: "Reproducible workflow and MVP review"
+type: epic
+priority: 6
+requirements: [R1, R2, R3, R4]
+depends_on: [E4, E5]
+---
+
+# E6 · Reproducible workflow and MVP review
+
+## User outcome
+
+Someone new to the project can clone the repository, follow the README and reproduce every MVP result. That includes compiling the reference passage, running the control experiment, generating a translation packet and recompiling the saved model translations. They can also read an honest account of what the MVP does not yet do against R1–R4.
+
+## Requirements covered
+
+R1–R4 (verification and documentation).
+
+## Dependencies
+
+- E4, which supplies the acceptance suite.
+- E5, which supplies the translation fixtures.
+
+## Scope
+
+- A README with install, quick start, the workflow (passage → packet → model → edit → compile → inspect) and links to `docs/language.md` and `docs/report.md`.
+- A single command that runs every acceptance test (`uv run pytest`, or `make acceptance`).
+- CI that runs the tests and the schema validation.
+- A gap review in `docs/mvp-review.md`. It records the status of each of R1–R4, the known limitations (adjacent-only scope, single-premise rules, hardcoded hermeneutic, JSON only) and the decisions on FL-1 to FL-3.
+- Candidate next steps from the brief's deferred list, without committing to them.
+
+## Acceptance tests
+
+| Case | Observable result |
+| - | - |
+| Fresh clone | A person (or a clean container) follows the README and gets the documented output for the reference and control runs. |
+| Full suite | Every acceptance case in the brief maps to a passing test. A table in `docs/mvp-review.md` cross-references them. |
+| Gap record | `docs/mvp-review.md` covers each requirement, saying what is met, what is partial and what is missing. |
+
+## Exclusions
+
+- A hosted service, an HTML viewer and a visual editor.
