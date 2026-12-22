@@ -12,11 +12,16 @@ pub struct Hermeneutic {
     pub id: String,
     pub version: String,
     pub description: String,
+    /// The name of the entry module, which has the `reading` line.
+    pub module: String,
+    /// The modules that the entry imports directly, in the order written.
+    pub imports: Vec<String>,
     /// The forms of expression it recognises.
     pub predicates: Vec<PredicateSig>,
-    /// The rules that license relationships, in declaration order.
+    /// Every rule the reading selects, in declaration order. It includes the disabled ones, so that
+    /// they can still be inspected. Only [`Hermeneutic::active_rules`] license relationships.
     pub rules: Vec<Rule>,
-    /// The names of rules taken out by [`Hermeneutic::without_rule`]. Empty for a normal reading.
+    /// The names of rules switched off by [`Hermeneutic::without_rule`]. Empty for a normal reading.
     pub disabled_rules: BTreeSet<String>,
 }
 
@@ -24,6 +29,8 @@ pub struct Hermeneutic {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PredicateSig {
     pub name: String,
+    /// The name of the module that declares it.
+    pub module: String,
     pub arity: usize,
     /// The role of each argument, in order.
     pub roles: Vec<String>,
@@ -50,6 +57,8 @@ pub enum PatternArg {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Rule {
     pub name: String,
+    /// The name of the module that declares it.
+    pub module: String,
     pub premise: Pattern,
     pub conclusion: Pattern,
     /// The kind of relationship the rule licenses, such as `narrative_consequence`.
@@ -123,15 +132,25 @@ impl fmt::Display for InvalidHermeneutic {
 impl std::error::Error for InvalidHermeneutic {}
 
 impl Hermeneutic {
-    /// A copy of this hermeneutic without the rule called `name`.
+    /// Whether `rule` can license relationships, because it has not been switched off.
+    #[must_use]
+    pub fn is_active(&self, rule: &Rule) -> bool {
+        !self.disabled_rules.contains(&rule.name)
+    }
+
+    /// The rules that license relationships, in declaration order.
+    pub fn active_rules(&self) -> impl Iterator<Item = &Rule> {
+        self.rules.iter().filter(|rule| self.is_active(rule))
+    }
+
+    /// A copy of this hermeneutic with the rule called `name` switched off.
     ///
-    /// The ID and version stay the same, and the name is added to `disabled_rules` so that the
-    /// variant can be told apart. If there is no such rule, the copy is identical.
+    /// The ID, version and definitions stay the same, and the name is added to `disabled_rules` so
+    /// that the variant can be told apart. If there is no such rule, the copy is identical.
     #[must_use]
     pub fn without_rule(&self, name: &str) -> Self {
         let mut variant = self.clone();
-        variant.rules.retain(|rule| rule.name != name);
-        if variant.rules.len() < self.rules.len() {
+        if self.rules.iter().any(|rule| rule.name == name) {
             variant.disabled_rules.insert(name.to_owned());
         }
         variant
@@ -218,6 +237,7 @@ mod tests {
     fn rule(name: &str, premise: Vec<PatternArg>, conclusion: Vec<PatternArg>) -> Rule {
         Rule {
             name: name.to_owned(),
+            module: "Test".to_owned(),
             premise: Pattern {
                 predicate: "p".to_owned(),
                 args: premise,
@@ -234,6 +254,7 @@ mod tests {
     fn signature(name: &str, arity: usize) -> PredicateSig {
         PredicateSig {
             name: name.to_owned(),
+            module: "Test".to_owned(),
             arity,
             roles: (1..=arity).map(|n| format!("role{n}")).collect(),
             gloss: String::new(),
@@ -246,6 +267,8 @@ mod tests {
             id: "test".to_owned(),
             version: "1".to_owned(),
             description: String::new(),
+            module: "Test".to_owned(),
+            imports: vec![],
             predicates: vec![signature("p", p), signature("q", q)],
             rules,
             disabled_rules: BTreeSet::new(),
@@ -253,7 +276,7 @@ mod tests {
     }
 
     #[test]
-    fn without_rule_removes_only_the_named_rule() {
+    fn without_rule_switches_off_only_the_named_rule() {
         let original = hermeneutic(
             0,
             0,
@@ -262,7 +285,10 @@ mod tests {
         let before = original.clone();
 
         let variant = original.without_rule("a");
-        assert_eq!(variant.rules, [rule("b", vec![], vec![])]);
+        let active: Vec<_> = variant.active_rules().collect();
+        assert_eq!(active, [&rule("b", vec![], vec![])]);
+        assert_eq!(variant.rules, original.rules);
+        assert_eq!(variant.without_rule("a"), variant);
         assert_eq!(variant.disabled_rules, BTreeSet::from(["a".to_owned()]));
         assert_eq!(original, before);
         assert_eq!(original.without_rule("missing"), original);

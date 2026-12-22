@@ -2,7 +2,166 @@
   "status": "compiled",
   "hermeneutic": {
     "id": "symbol",
-    "version": "1"
+    "version": "1",
+    "description": "Reads the climb as a trial of faith between a mortal and a god.",
+    "module": "Readings.Symbol",
+    "imports": [
+      "Stories.Climb"
+    ],
+    "vocabulary": [
+      {
+        "name": "loves",
+        "module": "Stories.Climb",
+        "arity": 2,
+        "roles": [
+          "lover",
+          "beloved"
+        ],
+        "gloss": null
+      },
+      {
+        "name": "forbids_looking_back",
+        "module": "Stories.Climb",
+        "arity": 3,
+        "roles": [
+          "authority",
+          "rescuer",
+          "rescued"
+        ],
+        "gloss": "The authority forbids the rescuer to look back at the rescued before daylight."
+      },
+      {
+        "name": "stops_hearing",
+        "module": "Stories.Climb",
+        "arity": 2,
+        "roles": [
+          "listener",
+          "other"
+        ],
+        "gloss": "The listener no longer hears the steps of the other, who walks behind."
+      },
+      {
+        "name": "looks_back_before_daylight",
+        "module": "Stories.Climb",
+        "arity": 2,
+        "roles": [
+          "rescuer",
+          "rescued"
+        ],
+        "gloss": null
+      },
+      {
+        "name": "loses_again",
+        "module": "Stories.Climb",
+        "arity": 2,
+        "roles": [
+          "rescuer",
+          "rescued"
+        ],
+        "gloss": null
+      },
+      {
+        "name": "loves_no_other",
+        "module": "Stories.Climb",
+        "arity": 1,
+        "roles": [
+          "lover"
+        ],
+        "gloss": "The lover takes no new love."
+      }
+    ],
+    "rules": [
+      {
+        "name": "trial_by_silence",
+        "module": "Readings.Symbol",
+        "active": true,
+        "kind": "religious_symbol",
+        "premise": {
+          "predicate": "forbids_looking_back",
+          "args": [
+            {
+              "variable": "g"
+            },
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "conclusion": {
+          "predicate": "stops_hearing",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "gloss": "The silence is the trial that the command sets: to go on without a sign."
+      },
+      {
+        "name": "failure_of_trust",
+        "module": "Readings.Symbol",
+        "active": true,
+        "kind": "religious_symbol",
+        "premise": {
+          "predicate": "stops_hearing",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "conclusion": {
+          "predicate": "looks_back_before_daylight",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "gloss": "To turn for a sign is to stop trusting the promise."
+      },
+      {
+        "name": "broken_command",
+        "module": "Readings.Symbol",
+        "active": true,
+        "kind": "religious_symbol",
+        "premise": {
+          "predicate": "looks_back_before_daylight",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "conclusion": {
+          "predicate": "loses_again",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "gloss": "Whoever breaks the god's command forfeits the gift. The command itself is not a premise here."
+      }
+    ]
   },
   "scope": "adjacent_forward",
   "atoms": [

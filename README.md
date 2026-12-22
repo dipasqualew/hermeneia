@@ -32,7 +32,7 @@ cargo run -- check fixtures/ethics/WithPriority.hn -I library
 
 [`docs/modules.md`](docs/modules.md) describes how to write modules, and [`docs/language.md`](docs/language.md) how to write narrations.
 
-`--disable-rule NAME` switches off one of the hermeneutic's rules, and can be repeated. It exists for control experiments and tests: it shows which moves depend on a rule. The report lists the rule under `hermeneutic.disabled_rules`.
+`--disable-rule NAME` switches off one of the hermeneutic's rules, and can be repeated. It exists for control experiments and tests: it shows which moves depend on a rule. The report lists the rule under `hermeneutic.disabled_rules`. [`docs/modules.md`](docs/modules.md#the-reading-in-a-report) explains the rest of `hermeneutic`, which describes the reading that was used.
 
 ```sh
 cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus --disable-rule return_condition

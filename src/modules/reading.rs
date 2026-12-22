@@ -12,6 +12,17 @@ fn local(name: &str) -> &str {
     name.rsplit_once('.').map_or(name, |(_, local)| local)
 }
 
+/// The modules that `entry` imports directly, in the order written, each of them once.
+fn imports(entry: &Module) -> Vec<String> {
+    let mut names = vec![];
+    for import in &entry.imports {
+        if !names.contains(&import.name) {
+            names.push(import.name.clone());
+        }
+    }
+    names
+}
+
 /// Whether a narration can write `name` as a predicate. The narration parser decides, so that its
 /// reserved words need no second list.
 fn is_narratable(name: &str) -> bool {
@@ -78,6 +89,7 @@ fn narrative_rule(
     };
     Ok(Some(Rule {
         name: local(&d.name).to_owned(),
+        module: d.location.module.clone(),
         premise: pattern(premise, vocabulary, d)?,
         conclusion: pattern(conclusion, vocabulary, d)?,
         kind: kind.clone(),
@@ -139,6 +151,7 @@ impl Library {
             }
             predicates.push(PredicateSig {
                 name: name.to_owned(),
+                module: d.location.module.clone(),
                 arity: d.parameters.len(),
                 roles: d.parameters.clone(),
                 gloss: gloss(d),
@@ -166,6 +179,8 @@ impl Library {
             id: id.clone(),
             version: version.clone(),
             description: entry.description.clone().unwrap_or_default(),
+            module: entry.name.clone(),
+            imports: imports(entry),
             predicates,
             rules,
             disabled_rules: BTreeSet::new(),
@@ -223,11 +238,15 @@ assumption Gravity(x): falls(x) => lands(x)";
         assert_eq!(names, ["falls", "lands"]);
         assert_eq!(h.predicates[0].roles, ["who"]);
         assert_eq!(h.predicates[0].gloss, "Someone falls.");
+        assert_eq!(h.predicates[0].module, "Story");
+        assert_eq!(h.module, "Entry");
+        assert_eq!(h.imports, ["Story"]);
         let [rule] = h.rules.as_slice() else {
             panic!("expected one rule: {:?}", h.rules);
         };
         assert_eq!(rule.name, "first");
         assert_eq!(rule.gloss, "What falls lands.");
+        assert_eq!(rule.module, "Story");
         assert_eq!(h.validate(), Ok(()));
     }
 

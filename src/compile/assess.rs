@@ -34,7 +34,7 @@ pub struct Relationship {
     pub reason: Option<String>,
 }
 
-/// Classifies `mv` under every rule of `hermeneutic`.
+/// Classifies `mv` under every active rule of `hermeneutic`.
 ///
 /// Each rule that matches licenses its own relationship, in declaration order, with bindings that
 /// owe nothing to the other rules. The order is only for display: no rule takes priority (AS-17).
@@ -57,8 +57,7 @@ pub fn assess(mv: Move<'_>, hermeneutic: &Hermeneutic) -> Vec<Relationship> {
     }
 
     let warrants: Vec<_> = hermeneutic
-        .rules
-        .iter()
+        .active_rules()
         .filter_map(|rule| license(mv, rule))
         .collect();
     if warrants.is_empty() {

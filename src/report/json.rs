@@ -8,6 +8,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use serde::Serialize;
 
+use super::reading::Reading;
 use crate::compile::{self, CompileResult, Severity};
 use crate::hermeneutic::Hermeneutic;
 use crate::syntax::{self, SyntaxDiagnostic};
@@ -18,7 +19,7 @@ use crate::syntax::{self, SyntaxDiagnostic};
 pub enum Report<'a> {
     /// The program compiled, whatever its relationships turned out to be.
     Compiled {
-        hermeneutic: HermeneuticRef<'a>,
+        hermeneutic: Reading<'a>,
         scope: &'a str,
         atoms: Vec<Atom<'a>>,
         relationships: Vec<Relationship<'a>>,
@@ -49,7 +50,8 @@ pub enum Report<'a> {
     },
 }
 
-/// Which hermeneutic the program was compiled under.
+/// Which hermeneutic was given, in a report that made no judgement under it. A successful report has
+/// the whole [`Reading`] instead.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct HermeneuticRef<'a> {
     pub id: &'a str,

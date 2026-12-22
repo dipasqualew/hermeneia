@@ -2,7 +2,98 @@
   "status": "compiled",
   "hermeneutic": {
     "id": "icarus",
-    "version": "1"
+    "version": "1",
+    "description": "Reads the fall by what heat and height do to the wings.",
+    "module": "Readings.Icarus",
+    "imports": [
+      "Stories.Icarus"
+    ],
+    "vocabulary": [
+      {
+        "name": "flies_close_to_sun",
+        "module": "Stories.Icarus",
+        "arity": 1,
+        "roles": [
+          "flyer"
+        ],
+        "gloss": "The flyer comes close to the sun on wings held together by wax."
+      },
+      {
+        "name": "loses_wings",
+        "module": "Stories.Icarus",
+        "arity": 1,
+        "roles": [
+          "flyer"
+        ],
+        "gloss": "The wax melts and the flyer's wings come apart."
+      },
+      {
+        "name": "falls_into_sea",
+        "module": "Stories.Icarus",
+        "arity": 1,
+        "roles": [
+          "flyer"
+        ],
+        "gloss": null
+      },
+      {
+        "name": "curses_craft",
+        "module": "Stories.Icarus",
+        "arity": 1,
+        "roles": [
+          "maker"
+        ],
+        "gloss": "The maker curses the skill that made the wings."
+      }
+    ],
+    "rules": [
+      {
+        "name": "melting",
+        "module": "Stories.Icarus",
+        "active": true,
+        "kind": "narrative_consequence",
+        "premise": {
+          "predicate": "flies_close_to_sun",
+          "args": [
+            {
+              "variable": "x"
+            }
+          ]
+        },
+        "conclusion": {
+          "predicate": "loses_wings",
+          "args": [
+            {
+              "variable": "x"
+            }
+          ]
+        },
+        "gloss": "The heat of the sun melts the wax."
+      },
+      {
+        "name": "falling",
+        "module": "Stories.Icarus",
+        "active": true,
+        "kind": "narrative_consequence",
+        "premise": {
+          "predicate": "loses_wings",
+          "args": [
+            {
+              "variable": "x"
+            }
+          ]
+        },
+        "conclusion": {
+          "predicate": "falls_into_sea",
+          "args": [
+            {
+              "variable": "x"
+            }
+          ]
+        },
+        "gloss": "Without wings, the flyer falls."
+      }
+    ]
   },
   "scope": "adjacent_forward",
   "atoms": [

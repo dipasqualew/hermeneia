@@ -2,7 +2,105 @@
   "status": "compiled",
   "hermeneutic": {
     "id": "cause",
-    "version": "1"
+    "version": "1",
+    "description": "Asks what brings each event about in the world of the story.",
+    "module": "Readings.Cause",
+    "imports": [
+      "Stories.Climb"
+    ],
+    "vocabulary": [
+      {
+        "name": "loves",
+        "module": "Stories.Climb",
+        "arity": 2,
+        "roles": [
+          "lover",
+          "beloved"
+        ],
+        "gloss": null
+      },
+      {
+        "name": "forbids_looking_back",
+        "module": "Stories.Climb",
+        "arity": 3,
+        "roles": [
+          "authority",
+          "rescuer",
+          "rescued"
+        ],
+        "gloss": "The authority forbids the rescuer to look back at the rescued before daylight."
+      },
+      {
+        "name": "stops_hearing",
+        "module": "Stories.Climb",
+        "arity": 2,
+        "roles": [
+          "listener",
+          "other"
+        ],
+        "gloss": "The listener no longer hears the steps of the other, who walks behind."
+      },
+      {
+        "name": "looks_back_before_daylight",
+        "module": "Stories.Climb",
+        "arity": 2,
+        "roles": [
+          "rescuer",
+          "rescued"
+        ],
+        "gloss": null
+      },
+      {
+        "name": "loses_again",
+        "module": "Stories.Climb",
+        "arity": 2,
+        "roles": [
+          "rescuer",
+          "rescued"
+        ],
+        "gloss": null
+      },
+      {
+        "name": "loves_no_other",
+        "module": "Stories.Climb",
+        "arity": 1,
+        "roles": [
+          "lover"
+        ],
+        "gloss": "The lover takes no new love."
+      }
+    ],
+    "rules": [
+      {
+        "name": "rescue_undone",
+        "module": "Readings.Cause",
+        "active": true,
+        "kind": "narrative_consequence",
+        "premise": {
+          "predicate": "looks_back_before_daylight",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "conclusion": {
+          "predicate": "loses_again",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "gloss": "Looking back before daylight undoes the rescue."
+      }
+    ]
   },
   "scope": "adjacent_forward",
   "atoms": [

@@ -2,7 +2,160 @@
   "status": "compiled",
   "hermeneutic": {
     "id": "motive",
-    "version": "1"
+    "version": "1",
+    "description": "Asks why a person acts. Says nothing about what is done to them.",
+    "module": "Readings.Motive",
+    "imports": [
+      "Stories.Climb"
+    ],
+    "vocabulary": [
+      {
+        "name": "loves",
+        "module": "Stories.Climb",
+        "arity": 2,
+        "roles": [
+          "lover",
+          "beloved"
+        ],
+        "gloss": null
+      },
+      {
+        "name": "forbids_looking_back",
+        "module": "Stories.Climb",
+        "arity": 3,
+        "roles": [
+          "authority",
+          "rescuer",
+          "rescued"
+        ],
+        "gloss": "The authority forbids the rescuer to look back at the rescued before daylight."
+      },
+      {
+        "name": "stops_hearing",
+        "module": "Stories.Climb",
+        "arity": 2,
+        "roles": [
+          "listener",
+          "other"
+        ],
+        "gloss": "The listener no longer hears the steps of the other, who walks behind."
+      },
+      {
+        "name": "looks_back_before_daylight",
+        "module": "Stories.Climb",
+        "arity": 2,
+        "roles": [
+          "rescuer",
+          "rescued"
+        ],
+        "gloss": null
+      },
+      {
+        "name": "loses_again",
+        "module": "Stories.Climb",
+        "arity": 2,
+        "roles": [
+          "rescuer",
+          "rescued"
+        ],
+        "gloss": null
+      },
+      {
+        "name": "loves_no_other",
+        "module": "Stories.Climb",
+        "arity": 1,
+        "roles": [
+          "lover"
+        ],
+        "gloss": "The lover takes no new love."
+      }
+    ],
+    "rules": [
+      {
+        "name": "fear_of_loss",
+        "module": "Readings.Motive",
+        "active": true,
+        "kind": "psychological_motive",
+        "premise": {
+          "predicate": "stops_hearing",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "conclusion": {
+          "predicate": "looks_back_before_daylight",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "gloss": "The silence makes him afraid that she is gone."
+      },
+      {
+        "name": "need_to_see",
+        "module": "Readings.Motive",
+        "active": true,
+        "kind": "psychological_motive",
+        "premise": {
+          "predicate": "stops_hearing",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "conclusion": {
+          "predicate": "looks_back_before_daylight",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "gloss": "Without her steps he has only a promise, and he needs to see for himself."
+      },
+      {
+        "name": "grief",
+        "module": "Readings.Motive",
+        "active": true,
+        "kind": "psychological_motive",
+        "premise": {
+          "predicate": "loses_again",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "conclusion": {
+          "predicate": "loves_no_other",
+          "args": [
+            {
+              "variable": "x"
+            }
+          ]
+        },
+        "gloss": "Grief for her closes him to anyone else."
+      }
+    ]
   },
   "scope": "adjacent_forward",
   "atoms": [

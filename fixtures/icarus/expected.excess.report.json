@@ -2,7 +2,75 @@
   "status": "compiled",
   "hermeneutic": {
     "id": "excess",
-    "version": "1"
+    "version": "1",
+    "description": "Reads the loss of the wings as the price of going too far. Leaves the fall itself unexplained.",
+    "module": "Readings.Excess",
+    "imports": [
+      "Stories.Icarus"
+    ],
+    "vocabulary": [
+      {
+        "name": "flies_close_to_sun",
+        "module": "Stories.Icarus",
+        "arity": 1,
+        "roles": [
+          "flyer"
+        ],
+        "gloss": "The flyer comes close to the sun on wings held together by wax."
+      },
+      {
+        "name": "loses_wings",
+        "module": "Stories.Icarus",
+        "arity": 1,
+        "roles": [
+          "flyer"
+        ],
+        "gloss": "The wax melts and the flyer's wings come apart."
+      },
+      {
+        "name": "falls_into_sea",
+        "module": "Stories.Icarus",
+        "arity": 1,
+        "roles": [
+          "flyer"
+        ],
+        "gloss": null
+      },
+      {
+        "name": "curses_craft",
+        "module": "Stories.Icarus",
+        "arity": 1,
+        "roles": [
+          "maker"
+        ],
+        "gloss": "The maker curses the skill that made the wings."
+      }
+    ],
+    "rules": [
+      {
+        "name": "price_of_excess",
+        "module": "Readings.Excess",
+        "active": true,
+        "kind": "moral_consequence",
+        "premise": {
+          "predicate": "flies_close_to_sun",
+          "args": [
+            {
+              "variable": "x"
+            }
+          ]
+        },
+        "conclusion": {
+          "predicate": "loses_wings",
+          "args": [
+            {
+              "variable": "x"
+            }
+          ]
+        },
+        "gloss": "Whoever goes beyond the measure loses the means of going."
+      }
+    ]
   },
   "scope": "adjacent_forward",
   "atoms": [

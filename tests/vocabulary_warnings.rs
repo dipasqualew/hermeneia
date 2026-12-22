@@ -79,7 +79,7 @@ A2 loses_again(Orpheus)
         run.report,
         json!({
             "status": "compiled",
-            "hermeneutic": { "id": "orpheus", "version": "1" },
+            "hermeneutic": run.report["hermeneutic"],
             "scope": "adjacent_forward",
             "atoms": [
                 {

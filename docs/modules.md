@@ -104,6 +104,34 @@ ident       = letter { letter | digit | "_" } ;
 - `hermeneutical_leap`, `indeterminate` and `unassessed` cannot be the kind of a rule.
 - A definition is not expanded in a narration. Rules match the predicate as it is written.
 
+## The reading in a report
+
+A successful report from `compile` describes the reading it used under `hermeneutic`, so a relationship can be traced to its rule even if the module changes later. These are the fields, in order:
+
+| Field | Meaning |
+| - | - |
+| `id`, `version` | From the `reading` line. |
+| `description` | The note under the `reading` line, or `null`. |
+| `module` | The name of the entry module. It is never a path, so a built-in name and the path of the same module give the same report. |
+| `imports` | The modules that the entry imports directly, in the order written. |
+| `vocabulary` | The predicates that a narration can use. Each has its `name`, the `module` that declares it, its `arity`, its `roles` in argument order, and its note as `gloss`, or `null`. |
+| `rules` | The narrative rules that the entry enables. A rule that is only imported is not listed, and neither is an assumption. |
+| `disabled_rules` | The names of the rules switched off with `--disable-rule`, sorted. Left out when there are none. |
+
+`vocabulary` and `rules` follow dependency order: a module comes after those it imports. Within a module they are in declaration order.
+
+Each rule has these fields:
+
+| Field | Meaning |
+| - | - |
+| `name`, `module` | The name that relationships give as `rule`, and the module that declares it. |
+| `active` | Whether the rule was in use. It is `false` for a rule in `disabled_rules`, which keeps its definition here but licenses nothing. |
+| `kind` | The kind of relationship it licenses. |
+| `premise`, `conclusion` | A `predicate` and its `args` in order. An argument is `{"variable": "x"}`, and the relationship's `bindings` say what `x` stands for. |
+| `gloss` | The rule's note, or `null`. |
+
+[`demo/E1.md`](demo/E1.md) has a full example, with and without its rule. A report with the status `syntax_error` or `hermeneutic_mismatch` made no judgement, so it has only `id`, `version` and `disabled_rules`. One with `hermeneutic_error` or `internal_error` has no `hermeneutic`.
+
 ## Limits
 
 - A rule cannot name a particular person, or conclude something about someone its premise does not mention. [`demo/E7.md`](demo/E7.md) works through this and other limits.
