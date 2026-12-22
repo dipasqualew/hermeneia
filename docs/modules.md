@@ -7,6 +7,8 @@ A module is a `.hn` file that declares vocabulary, principles, narrative rules o
 | `hermeneia compile PROGRAM.hn --hermeneutic ENTRY.hn` | Uses it as a **reading**: its enabled rules assess the narration. |
 | `hermeneia check ENTRY.hn` | Checks the **claims** in it and in everything it imports, under its enabled assumptions. |
 
+`hermeneia hermeneutics list` [finds readings](#finding-a-reading) to compile with.
+
 [`demo/E8.md`](demo/E8.md) shows both with their results.
 
 ## A reading
@@ -131,6 +133,30 @@ Each rule has these fields:
 | `gloss` | The rule's note, or `null`. |
 
 [`demo/E1.md`](demo/E1.md) has a full example, with and without its rule. A report with the status `syntax_error` or `hermeneutic_mismatch` made no judgement, so it has only `id`, `version` and `disabled_rules`. One with `hermeneutic_error` or `internal_error` has no `hermeneutic`.
+
+## Finding a reading
+
+`hermeneia hermeneutics list` prints the built-in readings. With `-I DIR` it adds those among the `.hn` files directly inside `DIR`:
+
+```text
+$ hermeneia hermeneutics list -I fixtures/icarus
+orpheus 1
+  Reads the story of Orpheus and Eurydice by the myth's internal rules.
+  --hermeneutic orpheus
+excess 1
+  Reads the loss of the wings as the price of going too far. Leaves the fall itself unexplained.
+  --hermeneutic fixtures/icarus/Readings.Excess.hn
+icarus 1
+  Reads the fall by what heat and height do to the wings.
+  --hermeneutic fixtures/icarus/Readings.Icarus.hn
+```
+
+Each entry has the ID and version, the note under the `reading` line if there is one, and the option that selects the reading in `compile`. The path starts with `DIR` as you wrote it, and is quoted when a shell needs it. Built-in readings come first, then files in order of file name.
+
+- **What is listed.** Any module with a `reading` line, whatever its file name. Narrations and modules without that line are left out silently, even when they have errors. Subdirectories are not searched.
+- **Imports.** A listed reading must find its imports in `DIR`. One that needs a second directory is reported with `missing_import`, but `compile` can still use it with its own `-I`.
+- **Same ID.** Readings that share an ID, or an ID and version, are all listed. The path tells them apart. `--hermeneutic orpheus` is always the built-in reading, whatever `DIR` contains.
+- **Faults.** A reading with an [error](#errors) is not listed. Its path and diagnostic go to stderr, the valid ones are still printed, and the exit code is `1`. A `.hn` file that cannot be read might be a reading, so it is reported in the same way with exit code `2`. If `DIR` itself cannot be read, nothing is listed and the exit code is `2`.
 
 ## Limits
 

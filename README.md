@@ -24,7 +24,13 @@ This prints a JSON report to stdout. Use `-o REPORT.json` to write it to a file 
 cargo run -- compile fixtures/icarus/program.hn --hermeneutic fixtures/icarus/Readings.Excess.hn
 ```
 
-`check` checks the explicit steps of a formal reconstruction. `-I DIR` adds a second directory for imports to either command:
+`hermeneutics list` shows the readings you can select and how. `-I DIR` adds those in a directory:
+
+```sh
+cargo run -- hermeneutics list -I fixtures/icarus
+```
+
+`check` checks the explicit steps of a formal reconstruction. `-I DIR` adds a second directory for imports to `check` or `compile`:
 
 ```sh
 cargo run -- check fixtures/ethics/WithPriority.hn -I library
@@ -43,7 +49,7 @@ cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus -
 | Exit code | Meaning |
 | - | - |
 | `0` | The program compiled, even if every move is a leap or `indeterminate`. |
-| `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_mismatch` for a narration whose header names another hermeneutic or version, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check`. |
+| `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_mismatch` for a narration whose header names another hermeneutic or version, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check`. `hermeneutics list` has no report: it found a faulty reading, and names it on stderr. |
 | `2` | Usage error, or a file that could not be read or written. |
 | `70` | Internal compiler error. The report has `status: internal_error`. |
 

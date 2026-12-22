@@ -1,5 +1,6 @@
 //! File-based vocabulary, readings and explicit reconstructions.
 
+pub mod catalogue;
 mod check;
 pub use check::{Assessment, Report};
 mod parse;

@@ -190,6 +190,25 @@ fn annotate(d: &mut Declaration, key: &str, value: &str, span: Span) -> Result<(
     Ok(())
 }
 
+/// Whether `text` is meant to be a reading, even if it has errors.
+///
+/// No valid narration has a line that starts with the word `reading`. Without a module header, only
+/// a whole `reading ID VERSION` line counts, so that stray prose in a narration does not.
+pub(super) fn declares_reading(text: &str) -> bool {
+    let mut lines = text
+        .lines()
+        .map(|line| word(line.trim()))
+        .filter(|(key, _)| !key.is_empty() && !key.starts_with('#'))
+        .peekable();
+    let is_module = lines.peek().is_some_and(|(key, _)| *key == "module");
+    lines.any(|(key, value)| {
+        let (id, version) = word(value);
+        let is_whole =
+            ident(id).is_ok() && !version.is_empty() && version.bytes().all(|b| b.is_ascii_digit());
+        key == "reading" && (is_module || is_whole)
+    })
+}
+
 pub(super) fn module(file: &str, text: &str) -> Result<Module, Diagnostic> {
     let mut lines = text
         .lines()
