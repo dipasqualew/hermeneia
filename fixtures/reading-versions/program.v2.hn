@@ -1,0 +1,7 @@
+hermeneutic song 2
+A1 falls_silent(Orpheus)
+   source "Orpheus fell silent."
+A2 is_forgotten(Orpheus)
+   source "He was forgotten."
+A3 dies(Orpheus)
+   source "He died."

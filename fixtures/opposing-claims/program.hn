@@ -1,0 +1,5 @@
+# A claim and its denial
+A1 loses_again(Orpheus, Eurydice)
+   source "Orpheus lost Eurydice again."
+A2 not(loses_again(Orpheus, Eurydice))
+   source "Orpheus did not lose Eurydice again."

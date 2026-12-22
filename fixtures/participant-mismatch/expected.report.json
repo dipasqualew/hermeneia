@@ -1,0 +1,160 @@
+{
+  "status": "compiled",
+  "hermeneutic": {
+    "id": "orpheus",
+    "version": "1",
+    "description": "Reads the story of Orpheus and Eurydice by the myth's internal rules.",
+    "module": "Readings.Orpheus",
+    "imports": [
+      "Stories.BackwardGlance"
+    ],
+    "vocabulary": [
+      {
+        "name": "looks_back_before_daylight",
+        "module": "Stories.BackwardGlance",
+        "arity": 2,
+        "roles": [
+          "rescuer",
+          "rescued"
+        ],
+        "gloss": "The rescuer looks back at the person being rescued before reaching daylight."
+      },
+      {
+        "name": "loses_again",
+        "module": "Stories.BackwardGlance",
+        "arity": 2,
+        "roles": [
+          "rescuer",
+          "rescued"
+        ],
+        "gloss": "The rescuer loses the person being rescued again."
+      },
+      {
+        "name": "universal_claim",
+        "module": "Stories.BackwardGlance",
+        "arity": 1,
+        "roles": [
+          "text"
+        ],
+        "gloss": "A claim, given as text, that is said to hold in every case."
+      }
+    ],
+    "rules": [
+      {
+        "name": "return_condition",
+        "module": "Stories.BackwardGlance",
+        "active": true,
+        "kind": "narrative_consequence",
+        "premise": {
+          "predicate": "looks_back_before_daylight",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "conclusion": {
+          "predicate": "loses_again",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "gloss": "Looking back at the person being rescued before reaching daylight causes the rescuer to lose that person again."
+      }
+    ]
+  },
+  "scope": "adjacent_forward",
+  "atoms": [
+    {
+      "id": "A1",
+      "source": "Orpheus looked back at Eurydice before they reached daylight.",
+      "expression": {
+        "predicate": "looks_back_before_daylight",
+        "args": [
+          {
+            "constant": "Orpheus"
+          },
+          {
+            "constant": "Eurydice"
+          }
+        ]
+      },
+      "span": {
+        "line": 2,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 74
+      }
+    },
+    {
+      "id": "A2",
+      "source": "He lost Persephone again.",
+      "expression": {
+        "predicate": "loses_again",
+        "args": [
+          {
+            "constant": "Orpheus"
+          },
+          {
+            "constant": "Persephone"
+          }
+        ]
+      },
+      "span": {
+        "line": 4,
+        "column": 1,
+        "end_line": 5,
+        "end_column": 38
+      }
+    },
+    {
+      "id": "A3",
+      "source": "Therefore love always destroys what it loves.",
+      "expression": {
+        "predicate": "universal_claim",
+        "args": [
+          {
+            "string": "love always destroys what it loves"
+          }
+        ]
+      },
+      "span": {
+        "line": 6,
+        "column": 1,
+        "end_line": 7,
+        "end_column": 58
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "A1",
+      "to": "A2",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in orpheus v1"
+    },
+    {
+      "from": "A2",
+      "to": "A3",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in orpheus v1"
+    }
+  ],
+  "unassessed": [
+    {
+      "from": "A1",
+      "to": "A3"
+    }
+  ],
+  "diagnostics": []
+}

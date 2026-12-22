@@ -1,0 +1,6 @@
+module Readings.SongV1
+import Stories.Song
+
+reading song 1
+  note "Reads the singer's fate by what the song keeps alive."
+enable memory_needs_song

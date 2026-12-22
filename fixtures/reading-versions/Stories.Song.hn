@@ -1,0 +1,13 @@
+module Stories.Song
+
+primitive falls_silent(singer)
+  note "The singer stops singing."
+primitive is_forgotten(singer)
+  note "No one remembers the singer any more."
+primitive dies(singer)
+  note "The singer dies."
+
+rule narrative_consequence memory_needs_song(x): falls_silent(x) => is_forgotten(x)
+  note "A singer is remembered only for as long as the song is heard."
+rule narrative_consequence life_in_memory(x): is_forgotten(x) => dies(x)
+  note "A singer lives only for as long as someone remembers."

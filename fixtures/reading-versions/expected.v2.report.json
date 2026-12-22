@@ -1,0 +1,179 @@
+{
+  "status": "compiled",
+  "hermeneutic": {
+    "id": "song",
+    "version": "2",
+    "description": "Reads the singer's fate by what the song keeps alive, death included.",
+    "module": "Readings.SongV2",
+    "imports": [
+      "Stories.Song"
+    ],
+    "vocabulary": [
+      {
+        "name": "falls_silent",
+        "module": "Stories.Song",
+        "arity": 1,
+        "roles": [
+          "singer"
+        ],
+        "gloss": "The singer stops singing."
+      },
+      {
+        "name": "is_forgotten",
+        "module": "Stories.Song",
+        "arity": 1,
+        "roles": [
+          "singer"
+        ],
+        "gloss": "No one remembers the singer any more."
+      },
+      {
+        "name": "dies",
+        "module": "Stories.Song",
+        "arity": 1,
+        "roles": [
+          "singer"
+        ],
+        "gloss": "The singer dies."
+      }
+    ],
+    "rules": [
+      {
+        "name": "memory_needs_song",
+        "module": "Stories.Song",
+        "active": true,
+        "kind": "narrative_consequence",
+        "premise": {
+          "predicate": "falls_silent",
+          "args": [
+            {
+              "variable": "x"
+            }
+          ]
+        },
+        "conclusion": {
+          "predicate": "is_forgotten",
+          "args": [
+            {
+              "variable": "x"
+            }
+          ]
+        },
+        "gloss": "A singer is remembered only for as long as the song is heard."
+      },
+      {
+        "name": "life_in_memory",
+        "module": "Stories.Song",
+        "active": true,
+        "kind": "narrative_consequence",
+        "premise": {
+          "predicate": "is_forgotten",
+          "args": [
+            {
+              "variable": "x"
+            }
+          ]
+        },
+        "conclusion": {
+          "predicate": "dies",
+          "args": [
+            {
+              "variable": "x"
+            }
+          ]
+        },
+        "gloss": "A singer lives only for as long as someone remembers."
+      }
+    ]
+  },
+  "scope": "adjacent_forward",
+  "atoms": [
+    {
+      "id": "A1",
+      "source": "Orpheus fell silent.",
+      "expression": {
+        "predicate": "falls_silent",
+        "args": [
+          {
+            "constant": "Orpheus"
+          }
+        ]
+      },
+      "span": {
+        "line": 2,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 33
+      }
+    },
+    {
+      "id": "A2",
+      "source": "He was forgotten.",
+      "expression": {
+        "predicate": "is_forgotten",
+        "args": [
+          {
+            "constant": "Orpheus"
+          }
+        ]
+      },
+      "span": {
+        "line": 4,
+        "column": 1,
+        "end_line": 5,
+        "end_column": 30
+      }
+    },
+    {
+      "id": "A3",
+      "source": "He died.",
+      "expression": {
+        "predicate": "dies",
+        "args": [
+          {
+            "constant": "Orpheus"
+          }
+        ]
+      },
+      "span": {
+        "line": 6,
+        "column": 1,
+        "end_line": 7,
+        "end_column": 21
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "A1",
+      "to": "A2",
+      "kind": "narrative_consequence",
+      "rule": "memory_needs_song",
+      "bindings": {
+        "x": "Orpheus"
+      },
+      "supporting_atoms": [
+        "A1"
+      ]
+    },
+    {
+      "from": "A2",
+      "to": "A3",
+      "kind": "narrative_consequence",
+      "rule": "life_in_memory",
+      "bindings": {
+        "x": "Orpheus"
+      },
+      "supporting_atoms": [
+        "A2"
+      ]
+    }
+  ],
+  "unassessed": [
+    {
+      "from": "A1",
+      "to": "A3"
+    }
+  ],
+  "diagnostics": []
+}

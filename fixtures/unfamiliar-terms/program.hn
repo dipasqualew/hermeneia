@@ -1,0 +1,7 @@
+# One predicate that orpheus does not declare, and one with an argument missing
+A1 looks_back_before_daylight(Orpheus, Eurydice)
+   source "Orpheus looked back at Eurydice before they reached daylight."
+A2 weeps(Orpheus)
+   source "He wept."
+A3 loses_again(Orpheus)
+   source "He lost again."

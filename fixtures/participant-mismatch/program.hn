@@ -1,0 +1,7 @@
+# The backward glance, with someone else lost in A2
+A1 looks_back_before_daylight(Orpheus, Eurydice)
+   source "Orpheus looked back at Eurydice before they reached daylight."
+A2 loses_again(Orpheus, Persephone)
+   source "He lost Persephone again."
+A3 universal_claim("love always destroys what it loves")
+   source "Therefore love always destroys what it loves."

@@ -337,6 +337,8 @@ fn every_reading_in_the_repository_is_valid() {
     for path in [
         "fixtures/icarus/Readings.Icarus.hn",
         "fixtures/icarus/Readings.Excess.hn",
+        "fixtures/reading-versions/Readings.SongV1.hn",
+        "fixtures/reading-versions/Readings.SongV2.hn",
         "fixtures/three-readings/Readings.Cause.hn",
         "fixtures/three-readings/Readings.Motive.hn",
         "fixtures/three-readings/Readings.Symbol.hn",

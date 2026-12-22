@@ -50,7 +50,7 @@ cargo run -- check fixtures/ethics/WithPriority.hn -I library
 cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus --disable-rule return_condition
 ```
 
-[`docs/demo/E1.md`](docs/demo/E1.md) shows the two `orpheus` commands with their output and explains how to read it. [`docs/demo/E8.md`](docs/demo/E8.md) does the same for readings and reconstructions, and [`docs/demo/E7.md`](docs/demo/E7.md) compares three readings of one passage.
+[`docs/demo/E1.md`](docs/demo/E1.md) shows the two `orpheus` commands with their output and explains how to read it. [`docs/demo/E8.md`](docs/demo/E8.md) does the same for readings and reconstructions, and [`docs/demo/E7.md`](docs/demo/E7.md) compares three readings of one passage. [`docs/demo/E3.md`](docs/demo/E3.md) goes from choosing and inspecting a reading to a warrant, and then disables its rule.
 
 | Exit code | Meaning |
 | - | - |
