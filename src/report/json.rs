@@ -32,6 +32,14 @@ pub enum Report<'a> {
         relationships: [Relationship<'a>; 0],
         diagnostics: Vec<Diagnostic<'a>>,
     },
+    /// The program's header names another hermeneutic, or another version of it, so the program was
+    /// not compiled. `hermeneutic` is the one that was given.
+    HermeneuticMismatch {
+        hermeneutic: HermeneuticRef<'a>,
+        atoms: [Atom<'a>; 0],
+        relationships: [Relationship<'a>; 0],
+        diagnostics: Vec<Diagnostic<'a>>,
+    },
     /// The compiler itself failed. This says nothing about the program, so nothing is reported
     /// about it.
     InternalError {
@@ -214,6 +222,21 @@ pub fn syntax_error_report<'a>(
             message: &error.message,
             span: Some(error.span.into()),
         }],
+    }
+}
+
+/// The report for a program whose header does not agree with `hermeneutic`. It has no
+/// relationships, so no leaps.
+#[must_use]
+pub fn mismatch_report<'a>(
+    error: &'a compile::Diagnostic,
+    hermeneutic: &'a Hermeneutic,
+) -> Report<'a> {
+    Report::HermeneuticMismatch {
+        hermeneutic: hermeneutic.into(),
+        atoms: [],
+        relationships: [],
+        diagnostics: vec![error.into()],
     }
 }
 

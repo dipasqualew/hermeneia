@@ -43,7 +43,7 @@ cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus -
 | Exit code | Meaning |
 | - | - |
 | `0` | The program compiled, even if every move is a leap or `indeterminate`. |
-| `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check`. |
+| `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_mismatch` for a narration whose header names another hermeneutic or version, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check`. |
 | `2` | Usage error, or a file that could not be read or written. |
 | `70` | Internal compiler error. The report has `status: internal_error`. |
 

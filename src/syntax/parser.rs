@@ -7,7 +7,8 @@ use std::collections::HashMap;
 use std::fmt;
 
 use super::ast::{
-    Arg, Atom, Expression, Predication, Program, SourceSpan, Span, UncertainAspect, Uncertainty,
+    Arg, Atom, Expression, Header, Predication, Program, SourceSpan, Span, UncertainAspect,
+    Uncertainty,
 };
 
 /// How many wrappers, such as `not(…)`, can be inside one another.
@@ -37,6 +38,8 @@ pub enum DiagnosticCode {
     NestedTooDeeply,
     /// `E009`: a source span that ends before it starts, or an offset too large to record.
     InvalidSourceSpan,
+    /// `E010`: a header after an atom, or a second header.
+    MisplacedHeader,
 }
 
 impl DiagnosticCode {
@@ -53,6 +56,7 @@ impl DiagnosticCode {
             Self::MixedAtomIds => "E007",
             Self::NestedTooDeeply => "E008",
             Self::InvalidSourceSpan => "E009",
+            Self::MisplacedHeader => "E010",
         }
     }
 }
@@ -89,6 +93,7 @@ impl std::error::Error for SyntaxDiagnostic {}
 ///
 /// Returns the first syntax error in the text. No partial program is returned.
 pub fn parse(text: &str) -> Result<Program, SyntaxDiagnostic> {
+    let mut header: Option<Header> = None;
     let mut atoms = Vec::new();
     // The last atom, kept back while annotation lines may still follow it.
     let mut pending: Option<Atom> = None;
@@ -133,6 +138,22 @@ pub fn parse(text: &str) -> Result<Program, SyntaxDiagnostic> {
             finish_annotation(&mut cur, keyword)?;
             atom.span.end_line = cur.line;
             atom.span.end_column = cur.column();
+        } else if at_header(&cur) {
+            let misplaced = if let Some(first) = &header {
+                Some(format!(
+                    "second `{HEADER}` line (the first is on line {})",
+                    first.span.line
+                ))
+            } else if pending.is_some() || !atoms.is_empty() {
+                Some(format!("`{HEADER}` line must come before the first atom"))
+            } else {
+                None
+            };
+            if let Some(message) = misplaced {
+                let code = DiagnosticCode::MisplacedHeader;
+                return Err(cur.error_at(code, message, 0, HEADER.len()));
+            }
+            header = Some(parse_header(&mut cur)?);
         } else {
             atoms.extend(pending.take());
             let line = parse_atom_line(&mut cur)?;
@@ -149,7 +170,55 @@ pub fn parse(text: &str) -> Result<Program, SyntaxDiagnostic> {
         }
     }
     atoms.extend(pending);
-    Ok(Program { atoms })
+    Ok(Program { header, atoms })
+}
+
+/// The word that starts a header line.
+const HEADER: &str = "hermeneutic";
+
+/// Whether the line starts with the word `hermeneutic`, with the cursor at its start.
+///
+/// `hermeneutic(…)` is an expression: only the parenthesis tells the two apart.
+fn at_header(cur: &Cursor) -> bool {
+    let mut rest = cur.chars.iter().copied();
+    HEADER.chars().all(|c| rest.next() == Some(c))
+        && rest
+            .next()
+            .is_none_or(|c| c != '(' && c != '_' && !c.is_ascii_alphanumeric())
+}
+
+/// `"hermeneutic" ws hermeneutic_id ws version`, with the cursor at the start of the line.
+fn parse_header(cur: &mut Cursor) -> Result<Header, SyntaxDiagnostic> {
+    cur.pos += HEADER.len();
+    if cur.skip_ws() == 0 {
+        return Err(cur.unexpected(&format!("whitespace after `{HEADER}`")));
+    }
+    if !cur.peek().is_some_and(|c| c.is_ascii_alphabetic()) {
+        return Err(cur.unexpected("the ID of a hermeneutic, such as `orpheus`"));
+    }
+    let id = cur.take_while(|c| c.is_ascii_alphanumeric() || c == '_');
+    if cur.skip_ws() == 0 {
+        return Err(cur.unexpected("whitespace and a version after the ID"));
+    }
+    let version = cur.take_while(|c| c.is_ascii_digit());
+    if version.is_empty() {
+        return Err(cur.unexpected("a whole-number version such as `1`"));
+    }
+    let end_column = cur.column();
+    cur.skip_ws();
+    if !cur.at_end() {
+        return Err(cur.unexpected("the end of the line after the version"));
+    }
+    Ok(Header {
+        id,
+        version,
+        span: Span {
+            line: cur.line,
+            column: 1,
+            end_line: cur.line,
+            end_column,
+        },
+    })
 }
 
 /// An atom line as written, before its ID is settled.
@@ -1139,6 +1208,83 @@ mod tests {
         let program = parse("A7 p(X)\nA2 q(Y)").unwrap();
         let ids: Vec<_> = program.atoms.iter().map(|a| a.id.as_str()).collect();
         assert_eq!(ids, ["A7", "A2"]);
+    }
+
+    #[test]
+    fn a_header_can_come_before_the_first_atom() {
+        let program = parse("# c\n\nhermeneutic  Late_2\t07 \r\n\nA1 p(X)").unwrap();
+        assert_eq!(
+            program.header,
+            Some(Header {
+                id: "Late_2".to_owned(),
+                version: "07".to_owned(),
+                span: span(3, 1, 3, 23),
+            })
+        );
+        assert_eq!(program.atoms.len(), 1);
+
+        assert_eq!(parse("A1 p(X)").unwrap().header, None);
+        assert_eq!(parse("hermeneutic orpheus 1").unwrap().atoms, []);
+    }
+
+    #[test]
+    fn hermeneutic_can_still_be_a_predicate() {
+        for text in ["hermeneutic(X)", "hermeneutic_2(X)", "A1 hermeneutic(X)"] {
+            let program = parse(text).unwrap();
+            assert_eq!(program.header, None, "{text:?}");
+            assert_eq!(program.atoms.len(), 1, "{text:?}");
+        }
+    }
+
+    #[test]
+    fn malformed_headers_are_located() {
+        let cases = [
+            ("hermeneutic", 12),
+            ("hermeneutic: orpheus 1", 12),
+            ("hermeneutic ", 13),
+            ("hermeneutic 1", 13),
+            ("hermeneutic orpheus", 20),
+            ("hermeneutic Readings.Orpheus 1", 21),
+            ("hermeneutic orpheus v1", 21),
+            ("hermeneutic orpheus 1.0", 22),
+            ("hermeneutic orpheus 1 # c", 23),
+        ];
+        for (text, column) in cases {
+            let diagnostic = error(text);
+            assert_eq!(
+                diagnostic.code,
+                DiagnosticCode::UnexpectedToken,
+                "{text:?}: {diagnostic}"
+            );
+            assert_eq!(diagnostic.span.column, column, "{text:?}: {diagnostic}");
+        }
+        // A header is not an atom, so an annotation cannot follow it.
+        let diagnostic = error("hermeneutic orpheus 1\n  marker \"x\"");
+        assert_eq!(diagnostic.code, DiagnosticCode::AnnotationWithoutAtom);
+    }
+
+    #[test]
+    fn e010_misplaced_header() {
+        let cases = [
+            ("A1 p(X)\nhermeneutic orpheus 1", 2, "before the first atom"),
+            ("p(X)\n\nhermeneutic orpheus 1", 3, "before the first atom"),
+            (
+                "hermeneutic orpheus 1\nhermeneutic orpheus 1",
+                2,
+                "the first is on line 1",
+            ),
+            (
+                "hermeneutic orpheus 1\nA1 p(X)\nhermeneutic orpheus 1",
+                3,
+                "the first is on line 1",
+            ),
+        ];
+        for (text, line, message) in cases {
+            let diagnostic = error(text);
+            assert_eq!(diagnostic.code, DiagnosticCode::MisplacedHeader, "{text:?}");
+            assert_eq!(diagnostic.span, span(line, 1, line, 12), "{text:?}");
+            assert!(diagnostic.message.contains(message), "{diagnostic}");
+        }
     }
 
     #[test]

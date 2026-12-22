@@ -15,10 +15,22 @@ pub struct Span {
     pub end_column: usize,
 }
 
-/// A parsed narration program: its atoms, in textual order.
+/// A parsed narration program: its optional header, and its atoms in textual order.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Program {
+    /// The hermeneutic that the program says it was written for.
+    pub header: Option<Header>,
     pub atoms: Vec<Atom>,
+}
+
+/// The line `hermeneutic ID VERSION`, such as `hermeneutic orpheus 1`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Header {
+    pub id: String,
+    /// The digits as written.
+    pub version: String,
+    /// From `hermeneutic` to the end of the version.
+    pub span: Span,
 }
 
 /// One narrative atom, such as `A1 loses_again(Orpheus, Eurydice)`.

@@ -2,7 +2,7 @@
 
 This page covers narration programs. Readings, stories and formal reconstructions are [modules](modules.md), with their own grammar.
 
-The first part of this page describes what the parser accepts today. [Planned grammar](#planned-grammar) gives the agreed syntax for the rest of E2, which is **not built yet**. Each E2 issue moves its construct from the second part to the first.
+The first part of this page describes what the parser accepts today. [Planned grammar](#planned-grammar) says what is left for later.
 
 A narration program is a `.hn` file (AS-2). Each atom is one line: an optional ID, then an expression. Indented **annotation lines** may follow it directly. They say how the atom relates to the passage:
 
@@ -22,6 +22,29 @@ A2 universal_claim("love always destroys what it loves")
 | `uncertain … "…"` | What the translator is unsure of, with a note. See [Uncertainty](#uncertainty). | Any number |
 
 An annotation is evidence. It never licenses a move or changes how one is classified: a marker shows that the narrator presents a conclusion, not that the conclusion follows. The compiler does not check that a marker occurs in the `source` quotation.
+
+## Header
+
+A program can say which hermeneutic it was written for, and which version of it:
+
+```text
+hermeneutic orpheus 1
+
+A1 looks_back_before_daylight(Orpheus, Eurydice)
+   source "Orpheus looked back at Eurydice before they reached daylight."
+```
+
+The header is optional. There is at most one, and it comes before the first atom. `--hermeneutic` is still required, and the header must agree with what it loads. For a reading, that is the ID and version on the module's `reading` line, not its file name. Both are compared as text, so `01` is not `1`.
+
+When they agree, the program compiles as it would without the header. When they differ, it is not compiled. The exit code is `1`, and the report has `status: hermeneutic_mismatch`, the hermeneutic that was given and no relationships:
+
+```text
+program.hn:1:1: H001: program is written for orpheus v2, but the hermeneutic given is orpheus v1
+```
+
+`H001` is not a syntax error: the same program compiles under the hermeneutic it names. Its span is the header. `--disable-rule` does not cause a mismatch, because it changes neither the ID nor the version.
+
+`hermeneutic` is not reserved: `hermeneutic(…)` is still an ordinary expression.
 
 ## Source spans
 
@@ -137,7 +160,8 @@ When both ends are opaque, there is still one result, and `opaque_atoms` lists b
 ## Grammar
 
 ```ebnf
-program     = { blank | comment | atom } ;
+program     = { blank | comment } [ header ] { blank | comment | atom } ;
+header      = "hermeneutic" ws hermeneutic_id ws version newline ;
 atom        = [ atom_id ws ] expression newline { annotation } ;
 annotation  = indent ( source | marker | uncertain ) newline ;
 source      = "source" ws string [ ws "at" ws offset ".." offset ] ;
@@ -153,6 +177,8 @@ opaque      = "opaque" "(" string ")" ;
 predicate   = lower { lower | digit | "_" } ;
 argument    = constant | string ;
 constant    = upper { letter | digit | "_" } ;
+hermeneutic_id = letter { letter | digit | "_" } ;
+version     = digit { digit } ;
 string      = '"' { char | '\"' } '"' ;
 comment     = "#" { any } newline ;
 ```
@@ -189,6 +215,7 @@ The parser stops at the first error and never returns a partial program.
 | `E007` | Mixed atom IDs: an atom without an ID in a program whose first atom has one, or the other way round. | The ID, or the first word of the expression when there is no ID. |
 | `E008` | More than 32 wrappers inside one another. | The name of the first wrapper past the limit. |
 | `E009` | A source span that ends before it starts, or an offset that is too large. | The whole `START..END`, or the offset that is too large. |
+| `E010` | A header after an atom, or a second header. | The word `hermeneutic`. |
 
 For example, `A1 looks_back(Orpheus, Eurydice` (31 characters) gives:
 
@@ -198,27 +225,6 @@ For example, `A1 looks_back(Orpheus, Eurydice` (31 characters) gives:
 
 ## Planned grammar
 
-This is the target for the end of E2. Everything the grammar below adds to the current one is pending.
-
-What changes the meaning of an atom is part of its **expression**. What describes how the atom relates to the passage is an **annotation** (AS-13).
-
-```text
-hermeneutic orpheus 1
-
-A1 looks_back_before_daylight(Orpheus, Eurydice)
-   source "Orpheus looked back at Eurydice before they reached daylight."
-```
-
-```ebnf
-program     = { blank | comment } [ header ] { blank | comment | atom } ;
-header      = "hermeneutic" ws hermeneutic_id ws version newline ;
-
-hermeneutic_id = lower { lower | digit | "_" } ;
-version     = digit { digit } ;
-```
-
-| Construct | Rules | Issue |
-| - | - | - |
-| Header | At most one, before the first atom. It must agree with `--hermeneutic`. | E2-06 |
+Every construct planned for E2 is built. What changes the meaning of an atom is part of its **expression**. What describes how the atom relates to the passage is an **annotation** (AS-13).
 
 Links between atoms that are not neighbours, and moves with several premises, are outside the MVP. The grammar leaves room for them: they can be a new keyword at the start of a line, as the header is.

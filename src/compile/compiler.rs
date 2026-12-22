@@ -37,10 +37,36 @@ pub enum Severity {
     Warning,
 }
 
+/// Checks that `hermeneutic` is the one that the program's header names, if it has a header.
+///
+/// The ID and the version must both be the same text. Rules that were switched off do not matter,
+/// because they change neither (AS-23).
+///
+/// # Errors
+///
+/// Returns `H001`, located at the header, when they differ. The program should not be compiled
+/// under `hermeneutic` then.
+pub fn check_header(program: &Program, hermeneutic: &Hermeneutic) -> Result<(), Diagnostic> {
+    match &program.header {
+        Some(header) if header.id != hermeneutic.id || header.version != hermeneutic.version => {
+            Err(Diagnostic {
+                code: "H001".to_owned(),
+                severity: Severity::Error,
+                message: format!(
+                    "program is written for {} v{}, but the hermeneutic given is {} v{}",
+                    header.id, header.version, hermeneutic.id, hermeneutic.version
+                ),
+                span: header.span,
+            })
+        }
+        _ => Ok(()),
+    }
+}
+
 /// Compiles `program` under `hermeneutic`, assessing the moves that `scope` selects.
 ///
 /// Every valid program compiles, even when every move is a leap or indeterminate. The hermeneutic is
-/// expected to pass [`Hermeneutic::validate`].
+/// expected to pass [`Hermeneutic::validate`], and the program to pass [`check_header`].
 #[must_use]
 pub fn compile<'a>(
     program: &'a Program,

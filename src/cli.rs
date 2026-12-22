@@ -7,17 +7,19 @@ use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::Path;
 
 use crate::VERSION;
-use crate::compile::{AdjacentForward, compile};
+use crate::compile::{AdjacentForward, check_header, compile};
 use crate::hermeneutic::{Hermeneutic, registry};
 use crate::modules::{Diagnostic, Library};
-use crate::report::{internal_error_report, syntax_error_report, to_json, to_report};
+use crate::report::{
+    internal_error_report, mismatch_report, syntax_error_report, to_json, to_report,
+};
 use crate::syntax::parse;
 
 // Exit codes (AS-8).
 
 /// The program compiled, even if every move is a leap.
 pub const EXIT_OK: u8 = 0;
-/// The program has a syntax error.
+/// The program has a syntax error, or its header names another hermeneutic.
 pub const EXIT_SYNTAX: u8 = 1;
 /// The command line is wrong, or a file it names cannot be read or written.
 pub const EXIT_USAGE: u8 = 2;
@@ -212,6 +214,17 @@ fn compile_file(args: &CompileArgs) -> Result<Outcome, String> {
 
     Ok(match parse(&text) {
         Ok(program) => {
+            if let Err(error) = check_header(&program, &hermeneutic) {
+                let at = error.span;
+                return Ok(Outcome {
+                    code: EXIT_SYNTAX,
+                    report: to_json(&mismatch_report(&error, &hermeneutic)),
+                    message: Some(format!(
+                        "{}:{}:{}: {}: {}",
+                        args.program, at.line, at.column, error.code, error.message
+                    )),
+                });
+            }
             let result = compile(&program, &hermeneutic, &AdjacentForward);
             Outcome {
                 code: EXIT_OK,

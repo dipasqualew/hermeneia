@@ -4,6 +4,7 @@ pub mod ast;
 pub mod parser;
 
 pub use ast::{
-    Arg, Atom, Expression, Predication, Program, SourceSpan, Span, UncertainAspect, Uncertainty,
+    Arg, Atom, Expression, Header, Predication, Program, SourceSpan, Span, UncertainAspect,
+    Uncertainty,
 };
 pub use parser::{DiagnosticCode, SyntaxDiagnostic, parse};
