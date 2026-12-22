@@ -1,0 +1,110 @@
+{
+  "status": "compared",
+  "before": {
+    "entry": "WithPriority",
+    "enabled_assumptions": [
+      "Readings.DependencePriority.Priority"
+    ]
+  },
+  "after": {
+    "entry": "ReplacePriority",
+    "enabled_assumptions": [
+      "Readings.Restricted.OnlyModes"
+    ]
+  },
+  "commitments": {
+    "lost": [
+      "Readings.DependencePriority.Priority"
+    ],
+    "added": [
+      "Readings.Restricted.OnlyModes"
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Ethics.I.Propositions.P1",
+      "source": "I P1 — Substance is by nature prior to its modifications.",
+      "outcome": {
+        "before": "verified",
+        "after": "verified"
+      },
+      "because": [
+        "Readings.DependencePriority.Priority",
+        "Readings.Restricted.OnlyModes"
+      ],
+      "changes": [
+        {
+          "change": "lost",
+          "result": "Ethics.I.Definitions.PriorByNature(s, m)",
+          "via": "assumption",
+          "declaration": "Readings.DependencePriority.Priority",
+          "bindings": {
+            "a": "m",
+            "b": "s"
+          },
+          "requires": [
+            "Ethics.I.Definitions.DependsOn(m, s)"
+          ],
+          "because": [
+            "Readings.DependencePriority.Priority"
+          ],
+          "before": {
+            "fact": 9,
+            "line": 13,
+            "inputs": [
+              [
+                2
+              ]
+            ],
+            "verified": true,
+            "rests_on": {
+              "assumptions": [
+                "Readings.DependencePriority.Priority"
+              ],
+              "unresolved": []
+            }
+          },
+          "after": null
+        },
+        {
+          "change": "added",
+          "result": "Ethics.I.Definitions.PriorByNature(s, m)",
+          "via": "assumption",
+          "declaration": "Readings.Restricted.OnlyModes",
+          "bindings": {
+            "a": "m",
+            "b": "s"
+          },
+          "requires": [
+            "Ethics.I.Definitions.DependsOn(m, s)",
+            "Ethics.I.Definitions.Substance(s)"
+          ],
+          "because": [
+            "Readings.Restricted.OnlyModes"
+          ],
+          "before": null,
+          "after": {
+            "fact": 9,
+            "line": 14,
+            "inputs": [
+              [
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "verified": true,
+            "rests_on": {
+              "assumptions": [
+                "Readings.Restricted.OnlyModes"
+              ],
+              "unresolved": []
+            }
+          }
+        }
+      ],
+      "unchanged_warrants": []
+    }
+  ]
+}

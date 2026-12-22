@@ -1,0 +1,8 @@
+module WellOnly
+import Garden
+import Waterings
+enable Shade
+enable Well
+enable Grows
+enable Blooms
+# Rain is visible but not selected.

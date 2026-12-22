@@ -1,0 +1,32 @@
+module Garden
+
+primitive Seed(x)
+primitive Root(x)
+primitive Stem(x)
+primitive Bud(x)
+primitive Flower(x)
+
+assumption Grows(a): Root(a) => Stem(a)
+assumption Blooms(a): Bud(a) => Flower(a)
+
+claim Rooted(a): Seed(a) => Root(a)
+  note "Each reading may support this in several ways."
+  apply * from Seed(a)
+claim Sprouted(a): Seed(a) => Stem(a)
+  note "Uses Rooted, so it depends on the reading at one remove."
+  apply Rooted from Seed(a)
+  apply Grows from Root(a)
+claim Gap(a): Root(a) => Stem(a)
+  note "No step supports this."
+claim Waiting(a): Seed(a) => Stem(a)
+  note "Whatever supports Root(a), this still waits for Gap."
+  apply * from Seed(a)
+  apply Gap from Root(a)
+claim Unrelated(a): Seed(a) and Bud(a) => Flower(a)
+  note "The first step gives facts that the result does not use."
+  apply * from Seed(a)
+  apply Blooms from Bud(a)
+claim Cites(a): Bud(a) => Flower(a)
+  note "Cites Rooted without applying it."
+  cited_grounds Rooted
+  apply Blooms from Bud(a)

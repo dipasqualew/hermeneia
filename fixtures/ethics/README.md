@@ -186,6 +186,8 @@ Under `UnityWithoutNecessity` the outcomes of the first two are the same, but th
 
 The `rests_on` field of a warrant gives the ends of all its routes at once. For `P15_dem_mode_being` under `WithUnity`, `unresolved` lists `P4_dem`, `P11_dem1` and `P11_dem2`. The last two are the alternatives to `P11_dem1_directly`, and a verified claim lists them too: `P13_dem_lost_nature` is `verified` through `P11_dem1_directly` alone.
 
+To see everything that differs between `WithUnity` and `UnityWithoutNecessity`, save both reports and [compare them](../../docs/modules.md#comparing-two-readings). [`expected.replace-priority.comparison.json`](expected.replace-priority.comparison.json) is a shorter example, which compares P1 under `WithPriority` and `ReplacePriority`.
+
 ## Controls
 
 | Entry module | What it shows |

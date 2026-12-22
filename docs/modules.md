@@ -7,7 +7,7 @@ A module is a `.hn` file that declares vocabulary, principles, narrative rules o
 | `hermeneia compile PROGRAM.hn --hermeneutic ENTRY.hn` | Uses it as a **reading**: its enabled rules assess the narration. |
 | `hermeneia check ENTRY.hn` | Checks the **claims** in it and in everything it imports, under its enabled assumptions. |
 
-`hermeneia hermeneutics list` [finds readings](#finding-a-reading) to compile with, and `hermeneia hermeneutics show` [describes one](#inspecting-a-reading).
+`hermeneia compare BEFORE.json AFTER.json` [compares](#comparing-two-readings) two reports from `check`. `hermeneia hermeneutics list` [finds readings](#finding-a-reading) to compile with, and `hermeneia hermeneutics show` [describes one](#inspecting-a-reading).
 
 [`demo/E8.md`](demo/E8.md) shows both with their results.
 
@@ -174,6 +174,44 @@ Facts 2 and 4 are enough to verify `Joint`. Fact 4 shows that a verified result 
 - A step can only use facts from earlier steps, so a support written later is not among its `inputs`.
 - Imports, citations, enabled assumptions that no step uses and steps that do not lead to the target are not on any path from `warrants`. The facts of an unused step still appear in `facts`.
 - Each claim appears once in `claims`, however many routes lead to it.
+
+## Comparing two readings
+
+`hermeneia compare BEFORE.json AFTER.json` shows which proof paths differ between two saved reports from `check`. To compare two readings of one work, check an entry module for each and compare the reports:
+
+```sh
+hermeneia check fixtures/ethics/WithPriority.hn -I library -o before.json
+hermeneia check fixtures/ethics/ReplacePriority.hn -I library -o after.json
+hermeneia compare before.json after.json
+```
+
+The [result](../fixtures/ethics/expected.replace-priority.comparison.json) has one claim, P1. It is `verified` in both, but the support by `Priority` is lost and one by `OnlyModes` is added, which also requires `Substance(s)`. [`fixtures/reading-comparison/`](../fixtures/reading-comparison/README.md) follows a change through several claims.
+
+| Field | Meaning |
+| - | - |
+| `before`, `after` | The `entry` module of each report and its `enabled_assumptions`. |
+| `commitments` | The assumptions that only one reading enables: `lost` for those only in the first, `added` for those only in the second. |
+| `claims` | The claims with a difference, by module and then in the order of the text. A claim that is not listed is supported in the same way in both. |
+
+Each claim has its `outcome` before and after, the changed commitments behind its differences in `because`, and two lists. `changes` has every support that differs on a route to the target. `unchanged_warrants` has the warrants that stand as they did. A support has these fields:
+
+| Field | Meaning |
+| - | - |
+| `change` | `lost` or `added` when only one report has the support. `changed` when both have it, but something behind it differs. Left out in `unchanged_warrants`. |
+| `result`, `via`, `declaration`, `bindings` | As in a [fact](#following-a-proof-path), with the formula as text. |
+| `requires` | The formula for each required premise, in the order of `inputs`. |
+| `because` | The changed commitments that lead to this difference. |
+| `before`, `after` | The support in each report, or `null`. `fact` is its ID among the `facts` of this claim in that report. `line`, `inputs`, `verified` and `rests_on` are copied from there. |
+
+To trace a `changed` support back to its cause, look in the same claim for a change to one of its `inputs`. If its `via` is `claim`, look also for that claim in `claims`. Repeat until you reach a support that is `lost` or `added` and whose `declaration` is one of the `commitments`.
+
+- A change counts even when the outcome stays the same. A `verified` claim can lose one of its routes, and a `conditional` claim can change its grounds and still wait for the same claim.
+- Supports are matched by step, declaration and result. Fact numbers, line numbers and the order of modules make no difference.
+- A support that both reports have in the same form is not a change, even if only one of them uses it. The support that uses it is listed.
+- Citations, unused steps and unused assumptions cause no differences. A commitment that no `because` names had no effect on a path or an outcome.
+- A claim without a route in either report is listed when its outcome differs, for example from `indeterminate` to `hermeneutical_leap`. Its `changes` are empty, and `because` names what changed the steps that were reached.
+- Both reports must check the same claims with the same steps, and whatever they both declare must have the same formula. Otherwise a difference could come from the work, so the comparison is refused with exit code `2`. To change a principle, give the new version its own name.
+- The exit code is `0` whether or not there are differences.
 
 ## Readings and narrations
 

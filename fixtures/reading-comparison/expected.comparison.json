@@ -1,0 +1,332 @@
+{
+  "status": "compared",
+  "before": {
+    "entry": "RainAndWell",
+    "enabled_assumptions": [
+      "Garden.Blooms",
+      "Garden.Grows",
+      "Waterings.Rain",
+      "Waterings.Well"
+    ]
+  },
+  "after": {
+    "entry": "WellOnly",
+    "enabled_assumptions": [
+      "Garden.Blooms",
+      "Garden.Grows",
+      "Waterings.Shade",
+      "Waterings.Well"
+    ]
+  },
+  "commitments": {
+    "lost": [
+      "Waterings.Rain"
+    ],
+    "added": [
+      "Waterings.Shade"
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Garden.Rooted",
+      "source": null,
+      "outcome": {
+        "before": "verified",
+        "after": "verified"
+      },
+      "because": [
+        "Waterings.Rain"
+      ],
+      "changes": [
+        {
+          "change": "lost",
+          "result": "Garden.Root(a)",
+          "via": "assumption",
+          "declaration": "Waterings.Rain",
+          "bindings": {
+            "a": "a"
+          },
+          "requires": [
+            "Garden.Seed(a)"
+          ],
+          "because": [
+            "Waterings.Rain"
+          ],
+          "before": {
+            "fact": 1,
+            "line": 14,
+            "inputs": [
+              [
+                0
+              ]
+            ],
+            "verified": true,
+            "rests_on": {
+              "assumptions": [
+                "Waterings.Rain"
+              ],
+              "unresolved": []
+            }
+          },
+          "after": null
+        }
+      ],
+      "unchanged_warrants": [
+        {
+          "result": "Garden.Root(a)",
+          "via": "assumption",
+          "declaration": "Waterings.Well",
+          "bindings": {
+            "a": "a"
+          },
+          "requires": [
+            "Garden.Seed(a)"
+          ],
+          "before": {
+            "fact": 2,
+            "line": 14,
+            "inputs": [
+              [
+                0
+              ]
+            ],
+            "verified": true,
+            "rests_on": {
+              "assumptions": [
+                "Waterings.Well"
+              ],
+              "unresolved": []
+            }
+          },
+          "after": {
+            "fact": 2,
+            "line": 14,
+            "inputs": [
+              [
+                0
+              ]
+            ],
+            "verified": true,
+            "rests_on": {
+              "assumptions": [
+                "Waterings.Well"
+              ],
+              "unresolved": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "claim": "Garden.Sprouted",
+      "source": null,
+      "outcome": {
+        "before": "verified",
+        "after": "verified"
+      },
+      "because": [
+        "Waterings.Rain"
+      ],
+      "changes": [
+        {
+          "change": "changed",
+          "result": "Garden.Root(a)",
+          "via": "claim",
+          "declaration": "Garden.Rooted",
+          "bindings": {
+            "a": "a"
+          },
+          "requires": [
+            "Garden.Seed(a)"
+          ],
+          "because": [
+            "Waterings.Rain"
+          ],
+          "before": {
+            "fact": 1,
+            "line": 17,
+            "inputs": [
+              [
+                0
+              ]
+            ],
+            "verified": true,
+            "rests_on": {
+              "assumptions": [
+                "Waterings.Rain",
+                "Waterings.Well"
+              ],
+              "unresolved": []
+            }
+          },
+          "after": {
+            "fact": 1,
+            "line": 17,
+            "inputs": [
+              [
+                0
+              ]
+            ],
+            "verified": true,
+            "rests_on": {
+              "assumptions": [
+                "Waterings.Well"
+              ],
+              "unresolved": []
+            }
+          }
+        },
+        {
+          "change": "changed",
+          "result": "Garden.Stem(a)",
+          "via": "assumption",
+          "declaration": "Garden.Grows",
+          "bindings": {
+            "a": "a"
+          },
+          "requires": [
+            "Garden.Root(a)"
+          ],
+          "because": [
+            "Waterings.Rain"
+          ],
+          "before": {
+            "fact": 2,
+            "line": 18,
+            "inputs": [
+              [
+                1
+              ]
+            ],
+            "verified": true,
+            "rests_on": {
+              "assumptions": [
+                "Garden.Grows",
+                "Waterings.Rain",
+                "Waterings.Well"
+              ],
+              "unresolved": []
+            }
+          },
+          "after": {
+            "fact": 2,
+            "line": 18,
+            "inputs": [
+              [
+                1
+              ]
+            ],
+            "verified": true,
+            "rests_on": {
+              "assumptions": [
+                "Garden.Grows",
+                "Waterings.Well"
+              ],
+              "unresolved": []
+            }
+          }
+        }
+      ],
+      "unchanged_warrants": []
+    },
+    {
+      "claim": "Garden.Waiting",
+      "source": null,
+      "outcome": {
+        "before": "conditional",
+        "after": "conditional"
+      },
+      "because": [
+        "Waterings.Rain"
+      ],
+      "changes": [
+        {
+          "change": "lost",
+          "result": "Garden.Root(a)",
+          "via": "assumption",
+          "declaration": "Waterings.Rain",
+          "bindings": {
+            "a": "a"
+          },
+          "requires": [
+            "Garden.Seed(a)"
+          ],
+          "because": [
+            "Waterings.Rain"
+          ],
+          "before": {
+            "fact": 1,
+            "line": 23,
+            "inputs": [
+              [
+                0
+              ]
+            ],
+            "verified": true,
+            "rests_on": {
+              "assumptions": [
+                "Waterings.Rain"
+              ],
+              "unresolved": []
+            }
+          },
+          "after": null
+        },
+        {
+          "change": "changed",
+          "result": "Garden.Stem(a)",
+          "via": "claim",
+          "declaration": "Garden.Gap",
+          "bindings": {
+            "a": "a"
+          },
+          "requires": [
+            "Garden.Root(a)"
+          ],
+          "because": [
+            "Waterings.Rain"
+          ],
+          "before": {
+            "fact": 3,
+            "line": 24,
+            "inputs": [
+              [
+                1,
+                2
+              ]
+            ],
+            "verified": false,
+            "rests_on": {
+              "assumptions": [
+                "Waterings.Rain",
+                "Waterings.Well"
+              ],
+              "unresolved": [
+                "Garden.Gap"
+              ]
+            }
+          },
+          "after": {
+            "fact": 3,
+            "line": 24,
+            "inputs": [
+              [
+                2
+              ]
+            ],
+            "verified": false,
+            "rests_on": {
+              "assumptions": [
+                "Waterings.Well"
+              ],
+              "unresolved": [
+                "Garden.Gap"
+              ]
+            }
+          }
+        }
+      ],
+      "unchanged_warrants": []
+    }
+  ]
+}

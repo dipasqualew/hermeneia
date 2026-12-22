@@ -42,6 +42,14 @@ cargo run -- hermeneutics show fixtures/three-readings/Readings.Motive.hn
 cargo run -- check fixtures/ethics/WithPriority.hn -I library
 ```
 
+`compare` takes two saved reports from `check` and shows which [proof paths differ](docs/modules.md#comparing-two-readings) between the two readings:
+
+```sh
+cargo run -- check fixtures/ethics/WithPriority.hn -I library -o before.json
+cargo run -- check fixtures/ethics/ReplacePriority.hn -I library -o after.json
+cargo run -- compare before.json after.json
+```
+
 [`fixtures/ethics/README.md`](fixtures/ethics/README.md) shows how far P1–P15 are supported under different selections. [`fixtures/ethics/source/`](fixtures/ethics/source/README.md) has the text of the *Ethics* that these modules reconstruct, with the references it prints.
 
 [Following a proof path](docs/modules.md#following-a-proof-path) explains how to trace a result in the report back to its grounds. [`docs/modules.md`](docs/modules.md) describes how to write modules, and [`docs/language.md`](docs/language.md) how to write narrations.
@@ -58,7 +66,7 @@ cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus -
 | - | - |
 | `0` | The program compiled, even if every move is a leap or `indeterminate`. |
 | `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_mismatch` for a narration whose header names another hermeneutic or version, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check`. `hermeneutics list` and `hermeneutics show` have no report: they name the faulty reading on stderr. |
-| `2` | Usage error, or a file that could not be read or written. |
+| `2` | Usage error, a file that could not be read or written, or two reports that cannot be compared. |
 | `70` | Internal compiler error. The report has `status: internal_error`. |
 
 ## Development

@@ -2,6 +2,7 @@
 
 pub mod catalogue;
 mod check;
+pub mod compare;
 pub use check::{Assessment, Report};
 mod parse;
 mod reading;
@@ -10,7 +11,7 @@ mod resolve;
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use crate::report::json::Span;
 
@@ -38,7 +39,7 @@ impl Location {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
 pub struct Literal {
     pub predicate: String,
     pub args: Vec<String>,

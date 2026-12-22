@@ -1,0 +1,9 @@
+module Waterings
+import Garden
+
+primitive Shaded(x)
+
+assumption Rain(a): Seed(a) => Root(a)
+assumption Well(a): Seed(a) => Root(a)
+assumption Shade(a): Seed(a) => Shaded(a)
+  note "Applies in several claims, but no result uses it."

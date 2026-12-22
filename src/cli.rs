@@ -10,6 +10,7 @@ use std::path::Path;
 use crate::VERSION;
 use crate::compile::{self, AdjacentForward, check_header, compile};
 use crate::hermeneutic::{Hermeneutic, registry};
+use crate::modules::compare::{Saved, compare};
 use crate::modules::{Diagnostic, Library, catalogue};
 use crate::report::{
     Reading, internal_error_report, mismatch_report, one_line, syntax_error_report, to_json,
@@ -38,6 +39,7 @@ usage: hermeneia [-h] [--version]
        hermeneia compile PROGRAM.hn --hermeneutic ID|READING.hn [-I LIBRARY]
                          [--disable-rule NAME]... [-o REPORT.json]
        hermeneia check ENTRY.hn [-I LIBRARY] [-o REPORT.json]
+       hermeneia compare BEFORE.json AFTER.json [-o COMPARISON.json]
        hermeneia hermeneutics list [-I DIR]
        hermeneia hermeneutics show ID|READING.hn [-I LIBRARY]
                          [--disable-rule NAME]... [--json]";
@@ -47,6 +49,7 @@ Compile narration programs under a hermeneutic.
 
 commands:
   check                check the claims imported by an entry module
+  compare              show which proof paths differ between two reports from check
   compile              compile a narration program and print its JSON report
   hermeneutics list    list the readings that --hermeneutic can select
   hermeneutics show    show the vocabulary and rules of one reading
@@ -65,6 +68,9 @@ compile options:
 options of compile and check:
   -I LIBRARY           a second directory for imports, after the entry module's own
   -o REPORT.json       write the report to a file instead of stdout
+
+compare options:
+  -o COMPARISON.json   write the comparison to a file instead of stdout
 
 hermeneutics list options:
   -I DIR               also list the readings among the .hn files in this directory
@@ -98,6 +104,7 @@ pub fn run(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
                 Err(message) => usage_error(&message, err),
             }
         }
+        Some("compare") => run_compare(&args[1..], out, err),
         Some("hermeneutics") => run_hermeneutics(&args[1..], out, err),
         Some(other) => usage_error(&format!("unrecognized argument: {other}"), err),
         None => {
@@ -222,6 +229,73 @@ fn deliver(
             outcome.code.max(EXIT_USAGE)
         }
     }
+}
+
+fn run_compare(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
+    if args.iter().any(|arg| arg == "-h" || arg == "--help") {
+        return print_help(out);
+    }
+    let result = CompareArgs::parse(args).and_then(|args| {
+        let outcome = catch_internal_errors(|| compare_files(&args))?;
+        Ok((args, outcome))
+    });
+    match result {
+        Ok((args, outcome)) => deliver(&outcome, args.output.as_deref(), out, err),
+        Err(message) => usage_error(&message, err),
+    }
+}
+
+/// The arguments of `hermeneia compare`.
+#[derive(Debug, PartialEq, Eq)]
+struct CompareArgs {
+    before: String,
+    after: String,
+    output: Option<String>,
+}
+
+impl CompareArgs {
+    fn parse(args: &[String]) -> Result<Self, String> {
+        let mut reports = vec![];
+        let mut output = None;
+        let mut args = args.iter();
+        while let Some(arg) = args.next() {
+            match arg.as_str() {
+                "-o" => set_once(&mut output, option_value(arg, args.next())?, arg)?,
+                other if other.starts_with('-') => {
+                    return Err(format!("unrecognized argument: {other}"));
+                }
+                path => reports.push(path.to_owned()),
+            }
+        }
+        let [before, after] = <[String; 2]>::try_from(reports)
+            .map_err(|_| "compare needs two reports: BEFORE.json and AFTER.json")?;
+        Ok(Self {
+            before,
+            after,
+            output,
+        })
+    }
+}
+
+/// Compares two saved reports. The error is a usage error's message.
+fn compare_files(args: &CompareArgs) -> Result<Outcome, String> {
+    let load = |path: &str| {
+        let text =
+            fs::read_to_string(path).map_err(|error| format!("cannot read {path}: {error}"))?;
+        Saved::parse(&text).map_err(|error| format!("cannot compare {path}: {error}"))
+    };
+    let (before, after) = (load(&args.before)?, load(&args.after)?);
+    let comparison = compare(&before, &after).map_err(|error| {
+        format!(
+            "cannot compare {} with {}: {error}",
+            args.before, args.after
+        )
+    })?;
+    Ok(Outcome {
+        code: EXIT_OK,
+        report: format!("{}\n", serde_json::to_string_pretty(&comparison).unwrap()),
+        message: None,
+    })
 }
 
 fn run_hermeneutics(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
