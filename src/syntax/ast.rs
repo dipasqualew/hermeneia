@@ -29,6 +29,9 @@ pub struct Atom {
     pub expression: Expression,
     /// The quotation from the passage on the atom's `source` line, unescaped.
     pub source: Option<String>,
+    /// The words that present the atom as an inference, such as `Therefore`, in textual order.
+    /// They are evidence of what the narrator claims, never a warrant for it (FL-3).
+    pub markers: Vec<String>,
     /// From the start of the ID to the end of the atom's last line (AS-9).
     pub span: Span,
 }

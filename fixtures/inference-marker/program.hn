@@ -1,0 +1,8 @@
+# The backward glance, with "Therefore" recorded as an inference marker
+A1 looks_back_before_daylight(Orpheus, Eurydice)
+   source "Orpheus looked back at Eurydice before they reached daylight."
+A2 loses_again(Orpheus, Eurydice)
+   source "He lost her again."
+A3 universal_claim("love always destroys what it loves")
+   source "Therefore love always destroys what it loves."
+   marker "Therefore"

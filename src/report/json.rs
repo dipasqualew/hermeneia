@@ -56,6 +56,9 @@ pub struct Atom<'a> {
     pub id: &'a str,
     /// `null` when the atom has no `source` line.
     pub source: Option<&'a str>,
+    /// The atom's inference markers. Left out when it has none.
+    #[serde(skip_serializing_if = "<[_]>::is_empty")]
+    pub markers: &'a [String],
     pub expression: Expression<'a>,
     pub span: Span,
 }
@@ -221,6 +224,7 @@ impl<'a> From<&'a syntax::Atom> for Atom<'a> {
         Self {
             id: &atom.id,
             source: atom.source.as_deref(),
+            markers: &atom.markers,
             expression: Expression {
                 predicate: &atom.expression.predicate,
                 args: atom.expression.args.iter().map(Into::into).collect(),

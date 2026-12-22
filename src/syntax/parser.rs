@@ -1,4 +1,4 @@
-//! A hand-written, line-oriented parser for narration programs (the E1 grammar).
+//! A hand-written, line-oriented parser for narration programs (the current grammar).
 //!
 //! See `docs/language.md` for the grammar. The parser stops at the first error and returns only
 //! that diagnostic, never a partly built program.
@@ -17,8 +17,10 @@ pub enum DiagnosticCode {
     UnterminatedString,
     /// `E003`: an argument list that reaches the end of its line without a `)`.
     MissingClosingParen,
-    /// `E004`: a `source` line that does not directly follow an atom line.
-    SourceWithoutAtom,
+    /// `E004`: an annotation line that does not belong to an atom.
+    AnnotationWithoutAtom,
+    /// `E005`: a second annotation of a kind that an atom can have only once.
+    RepeatedAnnotation,
 }
 
 impl DiagnosticCode {
@@ -29,7 +31,8 @@ impl DiagnosticCode {
             Self::UnexpectedToken => "E001",
             Self::UnterminatedString => "E002",
             Self::MissingClosingParen => "E003",
-            Self::SourceWithoutAtom => "E004",
+            Self::AnnotationWithoutAtom => "E004",
+            Self::RepeatedAnnotation => "E005",
         }
     }
 }
@@ -67,7 +70,7 @@ impl std::error::Error for SyntaxDiagnostic {}
 /// Returns the first syntax error in the text. No partial program is returned.
 pub fn parse(text: &str) -> Result<Program, SyntaxDiagnostic> {
     let mut atoms = Vec::new();
-    // The last atom line, kept back until we know whether a `source` line follows it.
+    // The last atom, kept back while annotation lines may still follow it.
     let mut pending: Option<Atom> = None;
     // Atom ID -> the line it was first defined on.
     let mut seen: HashMap<String, usize> = HashMap::new();
@@ -78,22 +81,36 @@ pub fn parse(text: &str) -> Result<Program, SyntaxDiagnostic> {
         let indent = cur.skip_ws();
 
         if cur.at_end() || cur.peek() == Some('#') {
-            // Blank and comment lines end an atom: a `source` line must follow its atom directly.
+            // Blank and comment lines end an atom: annotations must follow it directly.
             atoms.extend(pending.take());
         } else if indent > 0 {
-            expect_source_keyword(&mut cur)?;
-            let Some(mut atom) = pending.take() else {
-                return Err(cur.error_at(
-                    DiagnosticCode::SourceWithoutAtom,
-                    "`source` line does not directly follow an atom line".to_owned(),
-                    indent,
-                    indent + "source".len(),
-                ));
+            let annotation = parse_annotation_keyword(&mut cur)?;
+            let keyword = annotation.keyword();
+            let keyword_error =
+                |code, message| Err(cur.error_at(code, message, indent, indent + keyword.len()));
+            let Some(atom) = pending.as_mut() else {
+                return keyword_error(
+                    DiagnosticCode::AnnotationWithoutAtom,
+                    format!("`{keyword}` line does not directly follow an atom"),
+                );
             };
-            atom.source = Some(parse_source_string(&mut cur)?);
+            match annotation {
+                Annotation::Source if atom.source.is_some() => {
+                    return keyword_error(
+                        DiagnosticCode::RepeatedAnnotation,
+                        format!("atom `{}` already has a `source` line", atom.id),
+                    );
+                }
+                Annotation::Source => {
+                    atom.source = Some(parse_annotation_string(&mut cur, keyword)?);
+                }
+                Annotation::Marker => {
+                    atom.markers
+                        .push(parse_annotation_string(&mut cur, keyword)?);
+                }
+            }
             atom.span.end_line = cur.line;
             atom.span.end_column = cur.column();
-            atoms.push(atom);
         } else {
             atoms.extend(pending.take());
             let atom = parse_atom_line(&mut cur)?;
@@ -140,6 +157,7 @@ fn parse_atom_line(cur: &mut Cursor) -> Result<Atom, SyntaxDiagnostic> {
         id,
         expression,
         source: None,
+        markers: vec![],
         span: Span {
             line: cur.line,
             column: 1,
@@ -197,33 +215,52 @@ fn parse_argument(cur: &mut Cursor) -> Result<Arg, SyntaxDiagnostic> {
     }
 }
 
-/// The `"source"` keyword, with the cursor after the indentation.
-fn expect_source_keyword(cur: &mut Cursor) -> Result<(), SyntaxDiagnostic> {
-    let start = cur.pos;
-    let word = cur.take_while(|c| c.is_ascii_alphanumeric() || c == '_');
-    if word != "source" {
-        cur.pos = start;
-        return Err(cur.unexpected("`source` on an indented line"));
-    }
-    Ok(())
+/// The kinds of annotation line.
+#[derive(Debug, Clone, Copy)]
+enum Annotation {
+    Source,
+    Marker,
 }
 
-/// `ws string` after the `source` keyword. Leaves the cursor just after the closing quote.
-fn parse_source_string(cur: &mut Cursor) -> Result<String, SyntaxDiagnostic> {
+impl Annotation {
+    const fn keyword(self) -> &'static str {
+        match self {
+            Self::Source => "source",
+            Self::Marker => "marker",
+        }
+    }
+}
+
+/// The keyword that starts an annotation line, with the cursor after the indentation.
+fn parse_annotation_keyword(cur: &mut Cursor) -> Result<Annotation, SyntaxDiagnostic> {
+    let start = cur.pos;
+    let word = cur.take_while(|c| c.is_ascii_alphanumeric() || c == '_');
+    match word.as_str() {
+        "source" => Ok(Annotation::Source),
+        "marker" => Ok(Annotation::Marker),
+        _ => {
+            cur.pos = start;
+            Err(cur.unexpected("`source` or `marker` on an indented line"))
+        }
+    }
+}
+
+/// `ws string` after an annotation's keyword. Leaves the cursor just after the closing quote.
+fn parse_annotation_string(cur: &mut Cursor, keyword: &str) -> Result<String, SyntaxDiagnostic> {
     if cur.skip_ws() == 0 {
-        return Err(cur.unexpected("whitespace after `source`"));
+        return Err(cur.unexpected(&format!("whitespace after `{keyword}`")));
     }
     if cur.peek() != Some('"') {
-        return Err(cur.unexpected("a quoted string after `source`"));
+        return Err(cur.unexpected(&format!("a quoted string after `{keyword}`")));
     }
-    let source = parse_string(cur)?;
+    let value = parse_string(cur)?;
     let end = cur.pos;
     cur.skip_ws();
     if !cur.at_end() {
-        return Err(cur.unexpected("the end of the line after the source string"));
+        return Err(cur.unexpected(&format!("the end of the line after the {keyword} string")));
     }
     cur.pos = end;
-    Ok(source)
+    Ok(value)
 }
 
 /// A double-quoted string on one line. `\"` and `\\` are the only escapes.
@@ -406,6 +443,7 @@ mod tests {
                     args: vec![constant("Orpheus"), constant("Eurydice")],
                 },
                 source: None,
+                markers: vec![],
                 span: span(1, 1, 1, 34),
             }]
         );
@@ -417,6 +455,24 @@ mod tests {
         let atom = &program.atoms[0];
         assert_eq!(atom.source.as_deref(), Some("Quote."));
         assert_eq!(atom.span, span(1, 1, 2, 18));
+    }
+
+    #[test]
+    fn annotations_come_in_any_order_and_markers_repeat() {
+        let text = "A1 p(X)\n  marker \"So\"\n  source \"So, then.\"\n  marker \"then\"\nA2 q(Y)";
+        let program = parse(text).unwrap();
+        let atom = &program.atoms[0];
+        assert_eq!(atom.source.as_deref(), Some("So, then."));
+        assert_eq!(atom.markers, ["So", "then"]);
+        assert_eq!(atom.span, span(1, 1, 4, 16));
+        assert_eq!(program.atoms[1].markers, [""; 0]);
+    }
+
+    #[test]
+    fn a_marker_does_not_need_a_source() {
+        let program = parse("A1 p(X)\n  marker \"Therefore\"").unwrap();
+        assert_eq!(program.atoms[0].source, None);
+        assert_eq!(program.atoms[0].markers, ["Therefore"]);
     }
 
     #[test]
@@ -469,18 +525,20 @@ mod tests {
     #[test]
     fn e001_unexpected_token() {
         let cases = [
-            ("B1 p(X)", 1, 2),                // not an atom ID
-            ("A p(X)", 2, 3),                 // no digits
-            ("A1p(X)", 3, 4),                 // no whitespace after the ID
-            ("A1 P(X)", 4, 5),                // uppercase predicate
-            ("A1 p X", 5, 6),                 // no `(`
-            ("A1 p(x)", 6, 7),                // lowercase argument
-            ("A1 p(X Y)", 8, 9),              // missing comma
-            ("A1 p(X) extra", 9, 10),         // trailing text
-            ("A1", 3, 3),                     // end of line after the ID
-            ("A1 p(\"a\\n\")", 9, 10),        // unknown escape
-            ("A1 p(X)\n  sauce \"x\"", 3, 4), // not `source`
-            ("A1 p(X)\n  source x", 10, 11),  // source without a string
+            ("B1 p(X)", 1, 2),                 // not an atom ID
+            ("A p(X)", 2, 3),                  // no digits
+            ("A1p(X)", 3, 4),                  // no whitespace after the ID
+            ("A1 P(X)", 4, 5),                 // uppercase predicate
+            ("A1 p X", 5, 6),                  // no `(`
+            ("A1 p(x)", 6, 7),                 // lowercase argument
+            ("A1 p(X Y)", 8, 9),               // missing comma
+            ("A1 p(X) extra", 9, 10),          // trailing text
+            ("A1", 3, 3),                      // end of line after the ID
+            ("A1 p(\"a\\n\")", 9, 10),         // unknown escape
+            ("A1 p(X)\n  sauce \"x\"", 3, 4),  // not an annotation
+            ("A1 p(X)\n  source x", 10, 11),   // source without a string
+            ("A1 p(X)\n  marker x", 10, 11),   // marker without a string
+            ("A1 p(X)\n  marker\"x\"", 9, 10), // no whitespace after the keyword
         ];
         for (text, column, end_column) in cases {
             let diagnostic = error(text);
@@ -533,21 +591,32 @@ mod tests {
     }
 
     #[test]
-    fn e004_source_line_without_atom() {
+    fn e004_annotation_line_without_atom() {
         let cases = [
-            ("  source \"x\"", 1),                          // first line
-            ("A1 p(X)\n\n  source \"x\"", 3),               // after a blank line
-            ("A1 p(X)\n# c\n  source \"x\"", 3),            // after a comment
-            ("  source \"unterminated", 1),                 // reported before the string is read
-            ("A1 p(X)\n  source \"x\"\n  source \"y\"", 3), // second source line
+            ("  source \"x\"", 1),                            // first line
+            ("A1 p(X)\n\n  source \"x\"", 3),                 // after a blank line
+            ("A1 p(X)\n# c\n  source \"x\"", 3),              // after a comment
+            ("  source \"unterminated", 1),                   // reported before the string is read
+            ("A1 p(X)\n  source \"x\"\n\n  marker \"y\"", 4), // after an annotated atom
         ];
         for (text, line) in cases {
             let diagnostic = error(text);
             assert_eq!(
                 diagnostic.code,
-                DiagnosticCode::SourceWithoutAtom,
+                DiagnosticCode::AnnotationWithoutAtom,
                 "{text:?}"
             );
+            assert_eq!(diagnostic.span, span(line, 3, line, 9), "{text:?}");
+        }
+    }
+
+    #[test]
+    fn e005_second_source_line() {
+        for between in ["", "  marker \"m\"\n"] {
+            let text = format!("A1 p(X)\n  source \"x\"\n{between}  source \"y\"");
+            let line = text.lines().count();
+            let diagnostic = error(&text);
+            assert_eq!(diagnostic.code, DiagnosticCode::RepeatedAnnotation);
             assert_eq!(diagnostic.span, span(line, 3, line, 9), "{text:?}");
         }
     }

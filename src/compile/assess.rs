@@ -28,8 +28,8 @@ pub struct Relationship {
 
 /// Classifies `mv` by the first rule, in declaration order, that licenses it.
 ///
-/// Only the two expressions count. Textual order and words such as "Therefore" in the source are
-/// not a warrant (FL-3).
+/// Only the two expressions count. Textual order and words such as "Therefore", in the source or
+/// as a marker, are not a warrant (FL-3).
 #[must_use]
 pub fn assess(mv: Move<'_>, hermeneutic: &Hermeneutic) -> Relationship {
     let from = mv.from.id.clone();
@@ -141,7 +141,7 @@ mod tests {
     fn an_inference_marker_in_the_source_is_not_a_warrant() {
         assert_leap(&assess_pair(
             "A1 loses_again(Orpheus, Eurydice)\nA2 universal_claim(\"love destroys\")\n   \
-             source \"Therefore love destroys.\"",
+             source \"Therefore love destroys.\"\n   marker \"Therefore\"",
             &orpheus_v1(),
         ));
     }

@@ -55,4 +55,17 @@ A person or a model can write a narration program from a short documented gramma
 ## Open questions
 
 - FL-1: how a move that touches an opaque atom is classified.
-- Attribution as a wrapper expression or as an annotation. Decide in the first E2 issue and record the choice.
+- Attribution as a wrapper expression or as an annotation. **Decided in E2-01:** a wrapper expression (AS-13).
+
+## Issues
+
+| ID | Title |
+| - | - |
+| E2-01 | [Grammar design and inference markers](../completed/E2-01-grammar-design-and-markers.md) |
+| E2-02 | [Assigned and duplicate atom IDs](E2-02-atom-ids.md) |
+| E2-03 | [Negation, modality and speaker attribution](E2-03-negation-modality-attribution.md) |
+| E2-04 | [Opaque expressions](E2-04-opaque-expressions.md) |
+| E2-05 | [Uncertainty annotations and source spans](E2-05-uncertainty-and-source-spans.md) |
+| E2-06 | [Program header](E2-06-program-header.md) |
+| E2-07 | [Error recovery and multiple diagnostics](E2-07-error-recovery.md) |
+| E2-08 | [Failure classes and E2 acceptance tests](E2-08-failure-classes-and-acceptance.md) |
