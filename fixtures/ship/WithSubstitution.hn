@@ -1,0 +1,8 @@
+module WithSubstitution
+import Stories.Ship
+import Stories.Ship.Identity
+import Std.Identity
+
+assumption EqualShipsSharePlanks(x, y, planks): Equal(x, y) and planked_with(x, planks) => planked_with(y, planks)
+  note "Editorial control. Substitution for one predicate and in one direction. Neither account of the ship selects it."
+enable EqualShipsSharePlanks

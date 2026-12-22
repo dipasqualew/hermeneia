@@ -13,8 +13,10 @@ A short retelling written for this project. It is not a translation or a quotati
 | `ImportsOnly.hn` | `imports_only` v1, a control. It imports both accounts and enables nothing. |
 | `expected.*.report.json` | The report under each of the three. |
 | `observed.md` | The results beside the predictions, and what the readings cannot express. |
+| `Stories.Ship.Identity.hn` | Controls for `check`: what a shared name, an equality and a distinction each support. It enables nothing. |
+| `WithSubstitution.hn` | The same controls with one principle of substitution selected. |
 
-To find an atom in the passage, use the span after its quotation. It counts the characters of `passage.txt` from 0, locators included. The quotations, read in order, give the whole passage. Later modules cite a sentence by its locator, as in `S6`. `tests/ship.rs` checks all of this, and `tests/ship_readings.rs` checks the readings.
+To find an atom in the passage, use the span after its quotation. It counts the characters of `passage.txt` from 0, locators included. The quotations, read in order, give the whole passage. Later modules cite a sentence by its locator, as in `S6`. `tests/ship.rs` checks all of this, `tests/ship_readings.rs` checks the readings, and `tests/ship_identity.rs` checks the controls below.
 
 ## Who and what
 
@@ -45,3 +47,29 @@ The program marks these with `uncertain` where they belong to one atom.
 - **The planks as a group.** S3 says "every old plank", so the bow plank is among them. No atom says so, and a claim that needs it must add it as a hypothesis.
 - **"Over the years" (S3)** is in the quotation but not in the expression. The narration does not say that the repair was gradual.
 - **The question (S11)** asserts nothing, so it is `opaque`. It also assumes that one of the two is the ship, which neither account has to accept.
+
+## Names, identity and substitution
+
+```sh
+cargo run --quiet -- check fixtures/ship/Stories.Ship.Identity.hn -I library
+cargo run --quiet -- check fixtures/ship/WithSubstitution.hn -I library
+```
+
+`Equal` and `Distinct` come from [`Std.Identity`](../../library/Std.Identity.hn), which has no laws of equality. The first three claims cite the passage. The others are hypothetical tests. None of them says which ship is the original.
+
+| Claim | Nothing enabled | `WithSubstitution` | What it shows |
+| - | - | - | - |
+| `SharedNameEqual` | leap | leap | The ship in the harbour has the name (S7), and that does not make it the one Theseus sailed. |
+| `SharedNameDistinct` | leap | leap | The shared name does not make them different either. |
+| `SharedNamePlanks` | leap | leap | Its new planks (S4) are not carried over to the ship Theseus sailed. |
+| `OneNameEqual` | leap | leap | Two bearers of one name need not be one ship. |
+| `OneNamePlanks` | leap | leap | Nor do they share their planks. |
+| `TwoVariablesEqual` | leap | leap | Two variables do not say that there is one ship. |
+| `TwoVariablesDistinct` | leap | leap | They do not say that there are two. |
+| `GivenEqualPlanks` | leap | verified | Even a supplied equality transfers nothing until the entry selects a principle for it. |
+| `GivenDistinct` | verified | verified | `Distinct` unfolds to `not Equal` by its definition alone. |
+| `ImportedDistinct` | indeterminate | indeterminate | Importing `Distinct` supplies no fact, so there is nothing to unfold (`missing_premise`). |
+
+`OneNameEqual` and `OneNamePlanks` have the same form as `Same` and `Exchanged` in the *Ethics* control [`SharedAttribute`](../ethics/SharedAttribute.hn), with a name in place of an attribute. All four are leaps.
+
+`EqualShipsSharePlanks` in `WithSubstitution` is there for contrast. It covers one predicate in one direction, and neither account of the ship uses it.

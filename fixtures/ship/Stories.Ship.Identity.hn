@@ -1,0 +1,42 @@
+module Stories.Ship.Identity
+import Stories.Ship
+import Std.Identity
+
+# Controls. Each claim has hypotheses of its own, so none can settle another. Nothing is enabled.
+
+claim SharedNameEqual(later, earlier): shares_name(later, earlier) => Equal(later, earlier)
+  source "S7 — It bore the same name."
+  note "A10 as a hypothesis. A shared name does not make two descriptions one ship."
+  apply * from shares_name(later, earlier)
+claim SharedNameDistinct(later, earlier): shares_name(later, earlier) => not Equal(later, earlier)
+  source "S7 — It bore the same name."
+  note "The same hypothesis gives no denial either."
+  apply * from shares_name(later, earlier)
+claim SharedNamePlanks(later, earlier, planks): shares_name(later, earlier) and planked_with(later, planks) => planked_with(earlier, planks)
+  source "S4 — Now every plank of the ship in the harbour was new."
+  note "A7, with the shared name from S7 (A10). The planks of the ship in the harbour are not carried over to the one Theseus sailed."
+  apply * from shares_name(later, earlier) and planked_with(later, planks)
+
+claim OneNameEqual(x, y, name): bears_name(x, name) and bears_name(y, name) => Equal(x, y)
+  note "Hypothetical test. Two ships bear one name, as two substances have one attribute in the Ethics control SharedAttribute."
+  apply * from bears_name(x, name) and bears_name(y, name)
+claim OneNamePlanks(x, y, name, planks): bears_name(x, name) and bears_name(y, name) and planked_with(x, planks) => planked_with(y, planks)
+  note "Hypothetical test. What holds of one bearer of a name is not carried over to the other."
+  apply * from bears_name(x, name) and bears_name(y, name) and planked_with(x, planks)
+
+claim TwoVariablesEqual(x, y, p, q): planked_with(x, p) and planked_with(y, q) => Equal(x, y)
+  note "Hypothetical test. Two variables may stand for one ship, but nothing says that they do."
+  apply * from planked_with(x, p) and planked_with(y, q)
+claim TwoVariablesDistinct(x, y, p, q): planked_with(x, p) and planked_with(y, q) => not Equal(x, y)
+  note "Hypothetical test. Different variables do not say that the ships, or their planks, are different."
+  apply * from planked_with(x, p) and planked_with(y, q)
+
+claim GivenEqualPlanks(x, y, planks): Equal(x, y) and planked_with(x, planks) => planked_with(y, planks)
+  note "Hypothetical test. Equality is granted, and the transfer still needs a principle that the entry selects."
+  apply * from Equal(x, y) and planked_with(x, planks)
+claim GivenDistinct(x, y): Distinct(x, y) => not Equal(x, y)
+  note "Hypothetical test. The denial is what the hypothesis means, so no assumption is needed."
+  unfold Distinct(x, y)
+claim ImportedDistinct(x, y): shares_name(x, y) => not Equal(x, y)
+  note "Hypothetical test. Distinct is imported but is not a hypothesis, so there is nothing to unfold."
+  unfold Distinct(x, y)
