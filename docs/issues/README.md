@@ -42,7 +42,7 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-Delivery follows priority, independent of the ID. E1, E2, E7 and E8 are complete. E3 is next, and its issues are still to be written. [Decision 001](../decisions/001-reconstructions.md) put E8 ahead of it.
+Delivery follows priority, independent of the ID. E1, E2, E7 and E8 are complete. [E3](pending/E3-hermeneutic-model.md#issues) is next, starting with [E3-01](pending/E3-01-reading-validation.md). [Decision 001](../decisions/001-reconstructions.md) put E8 ahead of it.
 
 | ID | Epic | Requirements |
 | - | - | - |
