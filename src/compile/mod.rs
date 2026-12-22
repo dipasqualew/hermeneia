@@ -5,7 +5,7 @@ pub mod compiler;
 pub mod matching;
 pub mod scope;
 
-pub use assess::{HERMENEUTICAL_LEAP, Relationship, assess};
+pub use assess::{HERMENEUTICAL_LEAP, INDETERMINATE, Relationship, assess};
 pub use compiler::{CompileResult, Diagnostic, Severity, compile};
 pub use matching::{Bindings, match_pattern};
 pub use scope::{AdjacentForward, Move, ScopePolicy};

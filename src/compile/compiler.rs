@@ -9,9 +9,9 @@ use crate::syntax::{Atom, Program, Span};
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CompileResult<'a> {
     pub atoms: &'a [Atom],
-    /// Every relationship of each assessed move: one per licensing rule, or a single leap. Moves
-    /// are in scope order, and the rules of one move are in declaration order (AS-17), so the same
-    /// pair of atoms can appear several times.
+    /// Every relationship of each move in scope: one per licensing rule, a single leap, or a single
+    /// indeterminate result. Moves are in scope order, and the rules of one move are in declaration
+    /// order (AS-17), so the same pair of atoms can appear several times.
     pub relationships: Vec<Relationship>,
     /// The moves outside the scope. These are not leaps.
     pub unassessed: Vec<Move<'a>>,
@@ -39,8 +39,8 @@ pub enum Severity {
 
 /// Compiles `program` under `hermeneutic`, assessing the moves that `scope` selects.
 ///
-/// Every valid program compiles, even when every move is a leap. The hermeneutic is expected to
-/// pass [`Hermeneutic::validate`].
+/// Every valid program compiles, even when every move is a leap or indeterminate. The hermeneutic is
+/// expected to pass [`Hermeneutic::validate`].
 #[must_use]
 pub fn compile<'a>(
     program: &'a Program,

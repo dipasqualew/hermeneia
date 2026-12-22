@@ -65,7 +65,7 @@ A person or a model can write a narration program from a short documented gramma
 | E2-01 | [Grammar design and inference markers](../completed/E2-01-grammar-design-and-markers.md) |
 | E2-02 | [Assigned and duplicate atom IDs](../completed/E2-02-atom-ids.md) |
 | E2-03 | [Negation, modality and speaker attribution](../completed/E2-03-negation-modality-attribution.md) |
-| E2-04 | [Opaque expressions](E2-04-opaque-expressions.md) |
+| E2-04 | [Opaque expressions](../completed/E2-04-opaque-expressions.md) |
 | E2-05 | [Uncertainty annotations and source spans](E2-05-uncertainty-and-source-spans.md) |
 | E2-06 | [Program header](E2-06-program-header.md) |
 | E2-07 | [Error recovery and multiple diagnostics](E2-07-error-recovery.md) |

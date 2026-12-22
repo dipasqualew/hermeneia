@@ -18,7 +18,7 @@ pub fn match_pattern(pattern: &Pattern, expression: &Expression) -> Option<Bindi
 ///
 /// A variable that is already bound matches only an equal argument. A pattern constant matches
 /// only a constant: the string `"Orpheus"` is not the entity `Orpheus`. A pattern is always plain,
-/// so it never matches a wrapped expression such as `not(…)` (AS-13).
+/// so it never matches a wrapped expression such as `not(…)` (AS-13), nor an opaque one.
 pub(super) fn match_with(
     pattern: &Pattern,
     expression: &Expression,

@@ -23,7 +23,7 @@ fn location(module: &str, line: usize, raw: &str) -> Location {
 /// Kinds that would make a licensed relationship read as a different outcome.
 const RESERVED_KINDS: [&str; 3] = [
     crate::compile::HERMENEUTICAL_LEAP,
-    "indeterminate",
+    crate::compile::INDETERMINATE,
     "unassessed",
 ];
 

@@ -36,13 +36,16 @@ pub struct Atom {
     pub span: Span,
 }
 
-/// What an atom says: a plain statement, or one wrapped in negation, modality or attribution.
+/// What an atom says: a plain statement, opaque text, or either of these wrapped in negation,
+/// modality or attribution.
 ///
 /// A wrapped statement is not the plain one, so a rule for the plain one never applies to it
 /// (AS-13). Wrappers nest, and their order is kept: `not(possibly(…))` is not `possibly(not(…))`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Expression {
     Plain(Predication),
+    /// `opaque("…")`: words that the translator could not formalise, unescaped.
+    Opaque(String),
     /// `not(…)`: it did not happen, or is not so.
     Not(Box<Expression>),
     /// `possibly(…)`: it may be so.
@@ -66,11 +69,25 @@ impl Expression {
         }
     }
 
-    /// The word the expression starts with: its predicate, or its outermost wrapper.
+    /// Whether any part of the expression is opaque, however many wrappers are around it.
+    #[must_use]
+    pub fn has_opaque_content(&self) -> bool {
+        match self {
+            Self::Plain(_) => false,
+            Self::Opaque(_) => true,
+            Self::Not(inner) | Self::Possibly(inner) | Self::Must(inner) => {
+                inner.has_opaque_content()
+            }
+            Self::Says { content, .. } => content.has_opaque_content(),
+        }
+    }
+
+    /// The word the expression starts with: its predicate, `opaque`, or its outermost wrapper.
     #[must_use]
     pub fn first_word(&self) -> &str {
         match self {
             Self::Plain(predication) => &predication.predicate,
+            Self::Opaque(_) => "opaque",
             Self::Not(_) => "not",
             Self::Possibly(_) => "possibly",
             Self::Must(_) => "must",

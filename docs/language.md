@@ -53,7 +53,36 @@ A wrapper holds one expression, which can be another wrapper. The order is kept:
 
 A rule for a plain expression does not match a wrapped one. If Eurydice only *says* that Orpheus looked back, `return_condition` does not apply (AS-13).
 
-`not`, `possibly`, `must` and `says` are reserved and cannot be ordinary predicates.
+`not`, `possibly`, `must`, `says` and `opaque` are reserved and cannot be ordinary predicates.
+
+## Opaque text
+
+`opaque("…")` keeps words that cannot be formalised faithfully. It can stand alone or inside a wrapper. Use it for an image, for reported words, or for a modality that neither `possibly` nor `must` fits:
+
+```text
+A2 opaque("the dark closed like water")
+   source "The dark closed like water."
+A3 says(Eurydice, opaque("words he could not make out"))
+```
+
+A move in scope that touches opaque text at either end, even inside a wrapper, is `indeterminate` (FL-1). No rule is tried. The report names the opaque atoms:
+
+```json
+{
+  "from": "A1",
+  "to": "A2",
+  "kind": "indeterminate",
+  "rule": null,
+  "opaque_atoms": [
+    "A2"
+  ],
+  "reason": "Cannot be assessed: A2 contains opaque text"
+}
+```
+
+When both ends are opaque, there is still one result, and `opaque_atoms` lists both. The [opaque fixture](../fixtures/opaque/README.md) has a full report.
+
+`opaque` is about the words, not the reading. When the words can be formalised but the reading has no rule or predicate for them, write the plain expression. The move is then a leap, which is the right result. See [move outcomes](assumptions.md#how-to-read-a-move).
 
 ## Grammar
 
@@ -62,10 +91,11 @@ program     = { blank | comment | atom } ;
 atom        = [ atom_id ws ] expression newline { annotation } ;
 annotation  = indent ( "source" | "marker" ) ws string newline ;
 atom_id     = "A" digit { digit } ;
-expression  = plain | wrapped ;
+expression  = plain | wrapped | opaque ;
 plain       = predicate "(" [ argument { "," argument } ] ")" ;
 wrapped     = ( "not" | "possibly" | "must" ) "(" expression ")"
             | "says" "(" argument "," expression ")" ;
+opaque      = "opaque" "(" string ")" ;
 predicate   = lower { lower | digit | "_" } ;
 argument    = constant | string ;
 constant    = upper { letter | digit | "_" } ;
@@ -75,7 +105,7 @@ comment     = "#" { any } newline ;
 
 Details the grammar leaves open:
 
-- `ws` and `indent` are one or more spaces or tabs. Spaces and tabs are also allowed around arguments and wrapped expressions, after `(`, before `)` and around commas. None are allowed between a predicate or wrapper and its `(`. Trailing whitespace on a line is ignored.
+- `ws` and `indent` are one or more spaces or tabs. Spaces and tabs are also allowed around arguments, wrapped expressions and opaque text, after `(`, before `)` and around commas. None are allowed between a predicate, wrapper or `opaque` and its `(`. Trailing whitespace on a line is ignored.
 - At most 32 wrappers can be inside one another.
 - Letters and digits are ASCII. Strings may contain any character except a newline.
 - In a string, `\"` stands for `"` and `\\` stands for `\`. Any other backslash sequence is an error.
@@ -112,7 +142,7 @@ For example, `A1 looks_back(Orpheus, Eurydice` (31 characters) gives:
 
 ## Planned grammar
 
-This is the target for the end of E2. These features are pending. Until E2-04, `opaque("…")` parses as an ordinary predicate.
+This is the target for the end of E2. Everything the grammar below adds to the current one is pending.
 
 What changes the meaning of an atom is part of its **expression**. What describes how the atom relates to the passage is an **annotation** (AS-13).
 
@@ -138,9 +168,6 @@ source      = "source" ws string [ ws "at" ws offset ".." offset ] ;
 marker      = "marker" ws string ;
 uncertain   = "uncertain" ws ( "segmentation" | "reference" | "meaning" ) ws string ;
 
-expression  = plain | wrapped | opaque ;
-opaque      = "opaque" "(" string ")" ;
-
 hermeneutic_id = lower { lower | digit | "_" } ;
 version     = digit { digit } ;
 offset      = digit { digit } ;
@@ -148,11 +175,10 @@ offset      = digit { digit } ;
 
 | Construct | Rules | Issue |
 | - | - | - |
-| `opaque("…")` | Content that cannot be formalised faithfully, alone or inside a wrapper. This includes reported words, and a modality that neither `possibly` nor `must` fits. | E2-04 |
 | `uncertain` | What the translator is unsure of, with a note. An atom can have several. | E2-05 |
 | `at START..END` | Where the quotation is in the passage file. Offsets count characters from 0, and `END` is exclusive. | E2-05 |
 | Header | At most one, before the first atom. It must agree with `--hermeneutic`. | E2-06 |
 
-E2-04 will reserve `opaque`. An in-scope move touching opaque content, even inside a wrapper, will be `indeterminate` (FL-1). An uncertainty note leaves the expression available for assessment. An unfamiliar predicate can still yield a leap. See [move outcomes](assumptions.md#how-to-read-a-move).
+An uncertainty note leaves the expression available for assessment. See [move outcomes](assumptions.md#how-to-read-a-move).
 
 Links between atoms that are not neighbours, and moves with several premises, are outside the MVP. The grammar leaves room for them: they can be a new keyword at the start of a line, as the header is.

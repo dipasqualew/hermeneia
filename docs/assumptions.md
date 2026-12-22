@@ -26,6 +26,7 @@ This file records assumptions made while planning and building the MVP. Reversib
 | AS-18 | Explicit reconstruction scope uses one domain, forward definition expansion and ordered joint premises. Import grants visibility. Only entry selections activate assumptions. No implicit equality laws. | Yes | E8–E10 |
 | AS-19 | **Decided (E8-03).** A narration names predicates without their module. A reading's vocabulary is what its entry module declares or imports directly, and two predicates with the same name there are an error. A selected rule needs one plain premise and only variables. Anything else is an error when the reading loads, so that a rule that cannot match never shows up as a leap. | Yes | E8-03, E7, E3 |
 | AS-20 | A fault in a reading gives `compile` the status `hermeneutic_error` and exit code `1`, with the module's name in the diagnostic. A reading file that cannot be read is a usage error (`2`), as for a program (AS-8). | Yes | E8-03, E4 |
+| AS-21 | In the report, opaque text is `{"opaque": "…"}`. An `indeterminate` relationship has `rule: null`, a `reason` and `opaque_atoms`, the one or two endpoints with opaque content. It has no `bindings` or `supporting_atoms`, and no other kind has `opaque_atoms`. E4 may revisit this when it writes the formal schema. | Yes | E2-04, E4 |
 
 ## Product decisions
 
@@ -33,7 +34,7 @@ The product owner resolved FL-1 through FL-3 in the roadmap review after E2-03.
 
 | ID | Decision | Why it matters | Follow-up |
 | - | - | - | - |
-| FL-1 | A selected move touching `opaque("…")` at either end, even inside a wrapper, is `indeterminate`. Preserve the text and explain which atom prevented assessment. | A limit of translation says nothing about the author's grounds. R2 reserves leaps for completed assessments. | [E2-04](issues/pending/E2-04-opaque-expressions.md), E4, E5 |
+| FL-1 | A selected move touching `opaque("…")` at either end, even inside a wrapper, is `indeterminate`. Preserve the text and explain which atom prevented assessment. | A limit of translation says nothing about the author's grounds. R2 reserves leaps for completed assessments. | [E2-04](issues/completed/E2-04-opaque-expressions.md), E4, E5 |
 | FL-2 | Leave contradiction to the hermeneutic. Preserve both opposing claims. Only an explicit rule can license a `contradiction` relationship. | Readings may treat opposition differently. Under `orpheus` v1 an assessable opposing pair has no warrant and yields a leap. | E3, E4 |
 | FL-3 | Consider every in-scope move. Keep the author's asserted connection and its evidence visible alongside the hermeneutic's independent judgement. | Readers can see an asserted inference without a warrant or a warrant without an assertion. A marker alone identifies neither an exact premise nor a particular causal relationship. | E2-01, E4, E5 |
 

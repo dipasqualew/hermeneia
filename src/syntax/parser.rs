@@ -241,7 +241,7 @@ fn parse_atom_id(cur: &mut Cursor) -> Result<String, SyntaxDiagnostic> {
     Ok(format!("A{digits}"))
 }
 
-/// `plain | wrapped`, with the cursor at its first word.
+/// `plain | wrapped | opaque`, with the cursor at its first word.
 ///
 /// `depth` is the number of wrappers already open around this expression.
 fn parse_expression(cur: &mut Cursor, depth: usize) -> Result<Expression, SyntaxDiagnostic> {
@@ -264,6 +264,7 @@ fn parse_expression(cur: &mut Cursor, depth: usize) -> Result<Expression, Syntax
         "not" => Expression::Not,
         "possibly" => Expression::Possibly,
         "must" => Expression::Must,
+        "opaque" => return parse_opaque_text(cur, open_column).map(Expression::Opaque),
         "says" => {
             check_depth(cur, depth, start)?;
             let speaker = parse_speaker(cur, open_column)?;
@@ -295,6 +296,26 @@ fn check_depth(cur: &Cursor, depth: usize, start: usize) -> Result<(), SyntaxDia
         start,
         cur.pos - 1,
     ))
+}
+
+/// `string ")"`, with the cursor just after the `(` of `opaque`.
+fn parse_opaque_text(cur: &mut Cursor, open_column: usize) -> Result<String, SyntaxDiagnostic> {
+    cur.skip_ws();
+    match cur.peek() {
+        Some('"') => {}
+        None => return Err(cur.missing_paren(open_column)),
+        Some(_) => return Err(cur.unexpected("a quoted string in `opaque`")),
+    }
+    let text = parse_string(cur)?;
+    cur.skip_ws();
+    match cur.peek() {
+        Some(')') => {
+            cur.bump();
+            Ok(text)
+        }
+        None => Err(cur.missing_paren(open_column)),
+        Some(_) => Err(cur.unexpected("`)` after the opaque text")),
+    }
 }
 
 /// `argument ","`, with the cursor just after the `(` of `says`.
@@ -844,6 +865,45 @@ mod tests {
     fn only_the_whole_word_is_reserved() {
         assert_eq!(expression("not_yet()"), plain("not_yet", vec![]));
         assert_eq!(expression("must2()"), plain("must2", vec![]));
+        assert_eq!(expression("opaque_glass()"), plain("opaque_glass", vec![]));
+    }
+
+    #[test]
+    fn opaque_text_is_kept_alone_and_inside_wrappers() {
+        let opaque = |text: &str| Expression::Opaque(text.to_owned());
+        assert_eq!(
+            expression(r#"opaque( "a \"dark\" sea" )"#),
+            opaque(r#"a "dark" sea"#)
+        );
+        assert_eq!(
+            expression(r#"says(Y, not(opaque("words")))"#),
+            Expression::Says {
+                speaker: constant("Y"),
+                content: Box::new(Expression::Not(Box::new(opaque("words")))),
+            }
+        );
+    }
+
+    #[test]
+    fn malformed_opaque_expressions_are_located() {
+        use DiagnosticCode::{MissingClosingParen, UnexpectedToken, UnterminatedString};
+        let cases = [
+            ("opaque()", UnexpectedToken, 8),              // no text
+            ("opaque(X)", UnexpectedToken, 8),             // a constant
+            ("opaque(p(X))", UnexpectedToken, 8),          // an expression
+            ("opaque(\"a\", \"b\")", UnexpectedToken, 11), // one string only
+            ("opaque \"a\"", UnexpectedToken, 7),          // no `(`
+            ("p(opaque(\"a\"))", UnexpectedToken, 3),      // not an argument
+            ("not(opaque(\"a\") X)", UnexpectedToken, 17), // trailing text in a wrapper
+            ("opaque(\"a)", UnterminatedString, 8),
+            ("opaque(", MissingClosingParen, 8),
+            ("opaque(\"a\"", MissingClosingParen, 11),
+        ];
+        for (text, code, column) in cases {
+            let diagnostic = error(text);
+            assert_eq!(diagnostic.code, code, "{text:?}: {diagnostic}");
+            assert_eq!(diagnostic.span.column, column, "{text:?}: {diagnostic}");
+        }
     }
 
     #[test]

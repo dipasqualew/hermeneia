@@ -64,10 +64,11 @@ pub struct Atom<'a> {
 }
 
 /// A wrapper is an object with its name as the only key, such as `{"not": …}`. A plain expression
-/// has no such key, only `predicate` and `args` (AS-15).
+/// has no such key, only `predicate` and `args` (AS-15). Opaque text is `{"opaque": "…"}`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Expression<'a> {
+    Opaque(&'a str),
     Not(Box<Expression<'a>>),
     Possibly(Box<Expression<'a>>),
     Must(Box<Expression<'a>>),
@@ -127,6 +128,16 @@ pub enum Relationship<'a> {
         kind: &'a str,
         /// Always `null`: no rule licenses a leap.
         rule: (),
+        reason: Option<&'a str>,
+    },
+    Indeterminate {
+        from: &'a str,
+        to: &'a str,
+        kind: &'a str,
+        /// Always `null`: no rule was tried.
+        rule: (),
+        /// The endpoints with opaque content: one or both of `from` and `to`.
+        opaque_atoms: &'a [String],
         reason: Option<&'a str>,
     },
 }
@@ -252,6 +263,7 @@ impl<'a> From<&'a syntax::Expression> for Expression<'a> {
                 predicate: &predication.predicate,
                 args: predication.args.iter().map(Into::into).collect(),
             },
+            syntax::Expression::Opaque(text) => Self::Opaque(text),
             syntax::Expression::Not(inner) => Self::Not(boxed(inner)),
             syntax::Expression::Possibly(inner) => Self::Possibly(boxed(inner)),
             syntax::Expression::Must(inner) => Self::Must(boxed(inner)),
@@ -301,6 +313,7 @@ impl<'a> From<&'a compile::Relationship> for Relationship<'a> {
             rule,
             bindings,
             supporting_atoms,
+            opaque_atoms,
             reason,
         } = relationship;
         match rule {
@@ -314,6 +327,14 @@ impl<'a> From<&'a compile::Relationship> for Relationship<'a> {
                     .map(|(variable, arg)| (variable.as_str(), arg.into()))
                     .collect(),
                 supporting_atoms,
+            },
+            None if !opaque_atoms.is_empty() => Self::Indeterminate {
+                from,
+                to,
+                kind,
+                rule: (),
+                opaque_atoms,
+                reason: reason.as_deref(),
             },
             None => Self::Leap {
                 from,

@@ -1,0 +1,127 @@
+{
+  "status": "compiled",
+  "hermeneutic": {
+    "id": "orpheus",
+    "version": "1"
+  },
+  "scope": "adjacent_forward",
+  "atoms": [
+    {
+      "id": "A1",
+      "source": "Orpheus looked back at Eurydice before they reached daylight.",
+      "expression": {
+        "predicate": "looks_back_before_daylight",
+        "args": [
+          {
+            "constant": "Orpheus"
+          },
+          {
+            "constant": "Eurydice"
+          }
+        ]
+      },
+      "span": {
+        "line": 2,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 74
+      }
+    },
+    {
+      "id": "A2",
+      "source": "The dark closed like water.",
+      "expression": {
+        "opaque": "the dark closed like water"
+      },
+      "span": {
+        "line": 4,
+        "column": 1,
+        "end_line": 5,
+        "end_column": 40
+      }
+    },
+    {
+      "id": "A3",
+      "source": "He lost her again.",
+      "expression": {
+        "predicate": "loses_again",
+        "args": [
+          {
+            "constant": "Orpheus"
+          },
+          {
+            "constant": "Eurydice"
+          }
+        ]
+      },
+      "span": {
+        "line": 6,
+        "column": 1,
+        "end_line": 7,
+        "end_column": 31
+      }
+    },
+    {
+      "id": "A4",
+      "source": "Therefore love always destroys what it loves.",
+      "expression": {
+        "predicate": "universal_claim",
+        "args": [
+          {
+            "string": "love always destroys what it loves"
+          }
+        ]
+      },
+      "span": {
+        "line": 8,
+        "column": 1,
+        "end_line": 9,
+        "end_column": 58
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "A1",
+      "to": "A2",
+      "kind": "indeterminate",
+      "rule": null,
+      "opaque_atoms": [
+        "A2"
+      ],
+      "reason": "Cannot be assessed: A2 contains opaque text"
+    },
+    {
+      "from": "A2",
+      "to": "A3",
+      "kind": "indeterminate",
+      "rule": null,
+      "opaque_atoms": [
+        "A2"
+      ],
+      "reason": "Cannot be assessed: A2 contains opaque text"
+    },
+    {
+      "from": "A3",
+      "to": "A4",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in orpheus v1"
+    }
+  ],
+  "unassessed": [
+    {
+      "from": "A1",
+      "to": "A3"
+    },
+    {
+      "from": "A1",
+      "to": "A4"
+    },
+    {
+      "from": "A2",
+      "to": "A4"
+    }
+  ],
+  "diagnostics": []
+}
