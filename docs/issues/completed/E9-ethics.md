@@ -21,8 +21,8 @@ Follow an argument back through definitions, axioms and earlier results across a
 
 ## Dependencies
 
-- [E8](../completed/E8-reconstructions.md) supplies [P1 and its controls](../../demo/E8.md#the-first-move-in-the-ethics), explicit steps, alternative supports within a claim and conditional reuse of earlier claims.
-- [E3](../completed/E3-hermeneutic-model.md) supplies reading validation and inspection for narrations. Keep formal assumptions visible in `check` even though the narrative catalogue describes rules.
+- [E8](E8-reconstructions.md) supplies [P1 and its controls](../../demo/E8.md#the-first-move-in-the-ethics), explicit steps, alternative supports within a claim and conditional reuse of earlier claims.
+- [E3](E3-hermeneutic-model.md) supplies reading validation and inspection for narrations. Keep formal assumptions visible in `check` even though the narrative catalogue describes rules.
 
 ## Scope
 
@@ -42,19 +42,19 @@ Completing every proof, treating one reconstruction as canonical, general proof 
 
 ## Open questions
 
-Which uses of sameness, causation and existence need distinct formal accounts? Record examples and competing interpretations in E9-03 through E9-05 and review them in E9-10.
+Which uses of sameness, causation and existence need distinct formal accounts? Record examples and competing interpretations in E9-03 through E9-05 and review them in E9-10. The answer is in [Sameness, causation and existence](../../accounts.md).
 
 ## Issues
 
 | ID | Title |
 | - | - |
-| E9-01 | [Record the text and cited grounds of P1–P15](../completed/E9-01-source-record.md) |
-| E9-02 | [Keep demonstrations of one proposition separate](../completed/E9-02-demonstrations.md) |
-| E9-03 | [Check P1–P6 and the corollary to P6](../completed/E9-03-substance-and-causation.md) |
-| E9-04 | [Check P7–P11 and preserve the three proofs of P11](../completed/E9-04-existence.md) |
-| E9-05 | [Trace P12–P15 back to earlier results](../completed/E9-05-indivisibility-and-unity.md) |
-| E9-06 | [Trace the grounds of each proof path](../completed/E9-06-proof-paths.md) |
-| E9-07 | [Compare proof paths under two readings](../completed/E9-07-reading-comparison.md) |
-| E9-08 | [Reject circular evidence and retain independent results](../completed/E9-08-circular-evidence.md) |
-| E9-09 | [Exercise a chain of hundreds of modules](../completed/E9-09-long-chain.md) |
+| E9-01 | [Record the text and cited grounds of P1–P15](E9-01-source-record.md) |
+| E9-02 | [Keep demonstrations of one proposition separate](E9-02-demonstrations.md) |
+| E9-03 | [Check P1–P6 and the corollary to P6](E9-03-substance-and-causation.md) |
+| E9-04 | [Check P7–P11 and preserve the three proofs of P11](E9-04-existence.md) |
+| E9-05 | [Trace P12–P15 back to earlier results](E9-05-indivisibility-and-unity.md) |
+| E9-06 | [Trace the grounds of each proof path](E9-06-proof-paths.md) |
+| E9-07 | [Compare proof paths under two readings](E9-07-reading-comparison.md) |
+| E9-08 | [Reject circular evidence and retain independent results](E9-08-circular-evidence.md) |
+| E9-09 | [Exercise a chain of hundreds of modules](E9-09-long-chain.md) |
 | E9-10 | [Verify E9 through the CLI](E9-10-acceptance.md) |

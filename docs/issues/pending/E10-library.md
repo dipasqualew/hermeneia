@@ -33,4 +33,4 @@ Automatic analogy and universal metaphysical defaults.
 
 ## Open questions
 
-Which recurrent structures justify inclusion in Std?
+Which recurrent structures justify inclusion in Std? Start from the [candidates found in E9](../../accounts.md#candidates-for-e10).

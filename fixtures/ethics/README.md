@@ -8,7 +8,7 @@ target/debug/hermeneia check fixtures/ethics/WithExistence.hn -I library
 target/debug/hermeneia check fixtures/ethics/WithUnity.hn -I library
 ```
 
-To read the argument from its end, start at [Back from P15](#back-from-p15).
+To read the argument from its end, start at [Back from P15](#back-from-p15), or follow the [recorded walkthrough](../../docs/demo/E9.md).
 
 | Module | Contents |
 | - | - |
