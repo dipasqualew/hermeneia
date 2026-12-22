@@ -2,7 +2,7 @@
 id: E5
 title: "LLM translation packet and handoff"
 type: epic
-priority: 9
+priority: 8
 requirements: [R3]
 depends_on: [E2, E3, E8]
 ---
@@ -55,3 +55,12 @@ A person runs `hermeneia packet --hermeneutic orpheus`. They paste the result an
 ## Open questions
 
 - How should a reviewer compare two plausible reconstructions? Proposed principles live in separate opt-in modules.
+
+## Issues
+
+| ID | Title |
+| - | - |
+| E5-01 | [Compare readings of Plato, Job and Nietzsche](E5-01-reference-passages.md) |
+| E5-02 | [Generate a translation packet](E5-02-translation-packet.md) |
+| E5-03 | [Review the translation against the passage](E5-03-fidelity-review.md) |
+| E5-04 | [Replay a real model handoff](E5-04-model-handoff.md) |

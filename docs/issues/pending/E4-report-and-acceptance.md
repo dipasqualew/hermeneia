@@ -2,7 +2,7 @@
 id: E4
 title: "Report contract and acceptance suite"
 type: epic
-priority: 8
+priority: 11
 requirements: [R2, R4]
 depends_on: [E2, E3, E10]
 ---
@@ -11,7 +11,7 @@ depends_on: [E2, E3, E10]
 
 ## User outcome
 
-A reader, or a downstream tool such as a later HTML view, can rely on a documented and versioned JSON report. Every compiler case in the brief's acceptance table has a checked-in fixture and a passing test. The reader can trust that every classification is traceable and can be reproduced.
+A reader or downstream tool can rely on a documented and versioned JSON report. Every compiler case in the brief's acceptance table has a checked-in fixture and a passing test. The reader can trust that every classification is traceable and can be reproduced.
 
 ## Requirements covered
 
@@ -54,7 +54,7 @@ A reader, or a downstream tool such as a later HTML view, can rely on a document
 
 ## Exclusions
 
-- The HTML report (deferred, although the schema is designed so that a renderer can consume it).
+- Building the viewer belongs to E11. Check the contract against its needs and the results of E12.
 - Performance tuning beyond eliminating eager enumeration of unassessed pairs.
 
 ## Open questions

@@ -42,7 +42,7 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-Delivery follows priority, independent of the ID. E1, E2, E3, E7, E8 and E9 are complete. [E10](pending/E10-library.md#issues) is in progress, and [E10-04](pending/E10-04-parthood.md) is next. [Decision 001](../decisions/001-reconstructions.md) put E8 ahead of it.
+Delivery follows priority, independent of the ID. E1, E2, E3, E7, E8 and E9 are complete. [E10](pending/E10-library.md#issues) is in progress, and [E10-05](pending/E10-05-reuse.md) is next. [Decision 001](../decisions/001-reconstructions.md) put E8 ahead of it.
 
 | ID | Epic | Requirements |
 | - | - | - |
@@ -53,6 +53,10 @@ Delivery follows priority, independent of the ID. E1, E2, E3, E7, E8 and E9 are 
 | E3 | [Hermeneutic model: vocabulary, rules and versions](completed/E3-hermeneutic-model.md) | R1, R2 |
 | E9 | [Trace Ethics I, Propositions I–XV](completed/E9-ethics.md) | R1, R2, R4 |
 | E10 | [Grow the library across traditions](pending/E10-library.md) | R1, R2, R4 |
-| E4 | [Report contract and acceptance suite](pending/E4-report-and-acceptance.md) | R2, R4 |
 | E5 | [LLM translation packet and handoff](pending/E5-llm-translation.md) | R3 |
+| E11 | [Explore a reading offline](pending/E11-reader.md) | R4 |
+| E12 | [Test the limits of narration](pending/E12-narration-review.md) | R1, R2, R4 |
+| E4 | [Report contract and acceptance suite](pending/E4-report-and-acceptance.md) | R2, R4 |
 | E6 | [Reproducible workflow and MVP review](pending/E6-mvp-closeout.md) | R1–R4 |
+
+Finish the ship work in E10 first. Then test the translation handoff and let readers explore the results before deciding which narrative inferences to add and finalising the report contract.

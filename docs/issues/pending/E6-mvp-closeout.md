@@ -2,7 +2,7 @@
 id: E6
 title: "Reproducible workflow and MVP review"
 type: epic
-priority: 10
+priority: 12
 requirements: [R1, R2, R3, R4]
 depends_on: [E4, E5]
 ---
@@ -41,7 +41,7 @@ R1–R4 (verification and documentation).
 
 ## Exclusions
 
-- A hosted service, an HTML viewer and a visual editor.
+- A hosted service and a visual editor. E11 covers offline inspection.
 
 ## Open questions
 
