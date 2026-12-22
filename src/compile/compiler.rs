@@ -1,0 +1,135 @@
+//! Compiles a parsed narration under a hermeneutic.
+
+use super::assess::{Relationship, assess};
+use super::scope::{Move, ScopePolicy};
+use crate::hermeneutic::Hermeneutic;
+use crate::syntax::{Atom, Program, Span};
+
+/// The outcome of compiling a program. It borrows the program's atoms, which never change.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CompileResult<'a> {
+    pub atoms: &'a [Atom],
+    /// One relationship for each assessed move.
+    pub relationships: Vec<Relationship>,
+    /// The moves outside the scope. These are not leaps.
+    pub unassessed: Vec<Move<'a>>,
+    /// The name of the scope policy.
+    pub scope: &'static str,
+    /// Observations about the program. Nothing produces these yet.
+    pub diagnostics: Vec<Diagnostic>,
+}
+
+/// An observation about a program that did not stop it from compiling.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Diagnostic {
+    pub code: String,
+    pub severity: Severity,
+    pub message: String,
+    pub span: Span,
+}
+
+/// How serious a [`Diagnostic`] is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Severity {
+    Error,
+    Warning,
+}
+
+/// Compiles `program` under `hermeneutic`, assessing the moves that `scope` selects.
+///
+/// Every valid program compiles, even when every move is a leap. The hermeneutic is expected to
+/// pass [`Hermeneutic::validate`].
+#[must_use]
+pub fn compile<'a>(
+    program: &'a Program,
+    hermeneutic: &Hermeneutic,
+    scope: &dyn ScopePolicy,
+) -> CompileResult<'a> {
+    let atoms = program.atoms.as_slice();
+    CompileResult {
+        atoms,
+        relationships: scope
+            .moves(atoms)
+            .into_iter()
+            .map(|mv| assess(mv, hermeneutic))
+            .collect(),
+        unassessed: scope.unassessed(atoms),
+        scope: scope.name(),
+        diagnostics: vec![],
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::compile::AdjacentForward;
+    use crate::hermeneutic::builtin::orpheus::orpheus_v1;
+    use crate::syntax::parse;
+
+    const REFERENCE: &str = include_str!("../../fixtures/backward-glance/program.hn");
+
+    /// Each relationship as `(from, to, kind)`.
+    fn kinds<'r>(result: &'r CompileResult) -> Vec<(&'r str, &'r str, &'r str)> {
+        result
+            .relationships
+            .iter()
+            .map(|r| (r.from.as_str(), r.to.as_str(), r.kind.as_str()))
+            .collect()
+    }
+
+    #[test]
+    fn the_reference_has_one_consequence_and_one_leap() {
+        let program = parse(REFERENCE).unwrap();
+        let result = compile(&program, &orpheus_v1(), &AdjacentForward);
+
+        assert_eq!(result.atoms, program.atoms);
+        assert_eq!(result.scope, "adjacent_forward");
+        assert_eq!(result.diagnostics, []);
+        assert_eq!(
+            kinds(&result),
+            [
+                ("A1", "A2", "narrative_consequence"),
+                ("A2", "A3", "hermeneutical_leap"),
+            ]
+        );
+        assert_eq!(
+            result.unassessed,
+            [Move {
+                from: &program.atoms[0],
+                to: &program.atoms[2],
+            }]
+        );
+    }
+
+    #[test]
+    fn without_the_return_rule_both_moves_are_leaps() {
+        let program = parse(REFERENCE).unwrap();
+        let reference = compile(&program, &orpheus_v1(), &AdjacentForward);
+        let control = compile(
+            &program,
+            &orpheus_v1().without_rule("return_condition"),
+            &AdjacentForward,
+        );
+
+        assert_eq!(
+            kinds(&control),
+            [
+                ("A1", "A2", "hermeneutical_leap"),
+                ("A2", "A3", "hermeneutical_leap"),
+            ]
+        );
+        assert_eq!(control.atoms, reference.atoms);
+        assert_eq!(control.unassessed, reference.unassessed);
+    }
+
+    #[test]
+    fn programs_without_moves_compile() {
+        for text in ["", "A1 loses_again(Orpheus, Eurydice)"] {
+            let program = parse(text).unwrap();
+            let result = compile(&program, &orpheus_v1(), &AdjacentForward);
+            assert_eq!(result.atoms, program.atoms);
+            assert_eq!(result.relationships, []);
+            assert_eq!(result.unassessed, []);
+        }
+    }
+}

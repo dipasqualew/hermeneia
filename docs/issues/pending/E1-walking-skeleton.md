@@ -57,7 +57,7 @@ None. This is the first epic.
 | E1-02 | [Reference fixture: passage, program and expected report](../completed/E1-02-reference-fixture.md) |
 | E1-03 | [Minimal narration grammar and parser](../completed/E1-03-minimal-parser.md) |
 | E1-04 | [Hermeneutic model and hardcoded `orpheus` v1](../completed/E1-04-orpheus-hermeneutic.md) |
-| E1-05 | [Scope policy and rule assessment](E1-05-scope-and-assessment.md) |
+| E1-05 | [Scope policy and rule assessment](../completed/E1-05-scope-and-assessment.md) |
 | E1-06 | [JSON report emitter](E1-06-json-report.md) |
 | E1-07 | [`hermeneia compile` CLI](E1-07-cli.md) |
 | E1-08 | [Golden tests, control experiment and recorded demo](E1-08-golden-tests-and-demo.md) |
