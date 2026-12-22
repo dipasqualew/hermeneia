@@ -4,7 +4,7 @@ A language and compiler for computational hermeneutics. See [`brief.md`](brief.m
 
 ## Setup
 
-Requires a stable Rust toolchain (1.85 or newer), installed with [rustup](https://rustup.rs/).
+Requires a stable Rust toolchain (1.100 or newer), installed with [rustup](https://rustup.rs/).
 
 ```sh
 cargo build

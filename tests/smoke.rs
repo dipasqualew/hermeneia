@@ -15,7 +15,7 @@ fn run_with(args: &[&str]) -> (u8, String, String) {
 
 #[test]
 fn version_is_set() {
-    assert!(!hermeneia::VERSION.is_empty());
+    assert_ne!(hermeneia::VERSION, "");
 }
 
 #[test]

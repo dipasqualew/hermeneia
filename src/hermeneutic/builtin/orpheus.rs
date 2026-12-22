@@ -97,7 +97,7 @@ mod tests {
     #[test]
     fn without_return_condition_leaves_the_original_unchanged() {
         let orpheus = orpheus_v1();
-        assert!(orpheus.without_rule("return_condition").rules.is_empty());
+        assert_eq!(orpheus.without_rule("return_condition").rules, []);
         assert_eq!(orpheus, orpheus_v1());
     }
 }
