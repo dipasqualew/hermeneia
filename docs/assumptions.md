@@ -6,7 +6,7 @@ This file records assumptions made while planning and building the MVP. Reversib
 
 | ID | Assumption | Reversible? | Where it applies |
 | - | - | - | - |
-| AS-1 | The implementation language is Python 3.12+, managed with `uv` and tested with `pytest`. The parser is hand-written, which keeps location diagnostics under our control and avoids a parser-generator dependency. | Yes, while the codebase is small | E1-01 |
+| AS-1 | **Decided (E1-01).** The implementation language is Python 3.12+, managed with `uv` (hatchling build backend, `uv.lock` committed), tested with `pytest` and linted with `ruff`. The parser is hand-written, which keeps location diagnostics under our control and avoids a parser-generator dependency. | Yes, while the codebase is small | E1-01 |
 | AS-2 | Narration program files use the `.hn` extension. | Yes | E1-02 |
 | AS-3 | The hermeneutic is chosen on the command line (`--hermeneutic orpheus`). E2 may add an optional header to the program, which must agree with the flag. | Yes | E1-07, E2 |
 | AS-4 | The MVP has a single scope policy, `adjacent_forward`. It is a separate component from rule assessment, and the report names it. Pairs outside the scope are listed as unassessed and are never reported as leaps. | Yes | E1-05 |
