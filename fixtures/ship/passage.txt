@@ -1,0 +1,11 @@
+[S1] Theseus came home from Crete in a ship called the Dolphin.
+[S2] On the day he landed, the bow plank was part of the hull, and the hull was part of the ship.
+[S3] Over the years the shipwrights took out every old plank and put a new one in its place.
+[S4] Now every plank of the ship in the harbour was new.
+[S5] The harbour roll had one entry for this ship and the one Theseus sailed.
+[S6] It had carried on that ship's yearly voyage to Delos without missing a season.
+[S7] It bore the same name.
+[S8] The old planks had gone to a shed above the beach.
+[S9] A carpenter built a ship from them, setting each plank where it had been in the ship Theseus sailed.
+[S10] The same name was painted on its bow.
+[S11] Which of the two was the ship Theseus sailed?

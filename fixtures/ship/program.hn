@@ -1,0 +1,38 @@
+# The ship of Theseus: a hand-authored narration.
+# Original, Repaired and Reassembled are three descriptions. They may or may not be three ships.
+A1 sails_home_in(Theseus, Original)
+   source "Theseus came home from Crete in a ship" at 5..43
+A2 bears_name(Original, "Dolphin")
+   source "called the Dolphin." at 44..63
+A3 part_at_landing(BowPlank, Hull)
+   source "On the day he landed, the bow plank was part of the hull," at 69..126
+A4 part_at_landing(Hull, Original)
+   source "and the hull was part of the ship." at 127..161
+A5 taken_from(OldPlanks, Original)
+   source "Over the years the shipwrights took out every old plank" at 167..222
+   uncertain reference "the planks are named as a group, and the bow plank is taken to be one of them"
+A6 takes_place_of(NewPlanks, OldPlanks)
+   source "and put a new one in its place." at 223..254
+   uncertain segmentation "taking out and putting in could be one act of repair"
+A7 planked_with(Repaired, NewPlanks)
+   source "Now every plank of the ship in the harbour was new." at 260..311
+   uncertain reference "the ship in the harbour has its own identifier here, and whether it is the ship Theseus sailed is left open"
+A8 shares_entry(Repaired, Original)
+   source "The harbour roll had one entry for this ship and the one Theseus sailed." at 317..389
+A9 continues_service(Repaired, Original)
+   source "It had carried on that ship's yearly voyage to Delos without missing a season." at 395..473
+   uncertain meaning "carrying on a voyage could imply being the same ship, and is taken to mean only doing the same work"
+A10 shares_name(Repaired, Original)
+   source "It bore the same name." at 479..501
+A11 stored_in(OldPlanks, Shed)
+   source "The old planks had gone to a shed above the beach." at 507..557
+A12 built_from(Reassembled, OldPlanks)
+   source "A carpenter built a ship from them," at 563..598
+   uncertain meaning "the ship is taken to have all of the old planks and no others"
+A13 restores_positions(Reassembled, Original)
+   source "setting each plank where it had been in the ship Theseus sailed." at 599..663
+   uncertain segmentation "building and setting the planks could be one atom"
+A14 shares_name(Reassembled, Original)
+   source "The same name was painted on its bow." at 670..707
+A15 opaque("Which of the two was the ship Theseus sailed?")
+   source "Which of the two was the ship Theseus sailed?" at 714..759

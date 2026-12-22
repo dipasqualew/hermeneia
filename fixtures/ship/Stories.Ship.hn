@@ -1,0 +1,22 @@
+module Stories.Ship
+
+primitive sails_home_in(sailor, ship)
+primitive bears_name(ship, name)
+primitive part_at_landing(part, whole)
+  note "The part belongs to the whole on the day Theseus lands. Says nothing about any later day."
+primitive taken_from(planks, ship)
+  note "The planks were part of the ship and were removed from it."
+primitive takes_place_of(new, old)
+  note "The new planks fill the positions that the old ones had."
+primitive planked_with(ship, planks)
+  note "The planks are all the planks the ship has."
+primitive shares_entry(ship, earlier)
+  note "The harbour roll has one entry for both. It records what the clerks did, not whether they were right."
+primitive continues_service(ship, earlier)
+  note "The ship does the work of the earlier one with no break. A replacement could do the same."
+primitive shares_name(ship, earlier)
+  note "Both bear the same name. Two ships can."
+primitive stored_in(things, place)
+primitive built_from(ship, planks)
+primitive restores_positions(ship, earlier)
+  note "Each plank of the ship is where it was in the earlier one. A copy in new timber would not qualify, because its planks were never there."
