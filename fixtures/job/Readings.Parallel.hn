@@ -1,0 +1,8 @@
+module Readings.Parallel
+import Job
+
+reading parallel 1
+  note "Read giving and taking as a balanced pair. The blessing stands on its own."
+rule poetic_parallelism same_agent(j, g): credits_gift(j, g) => credits_loss(j, g)
+  note "The second clause repeats the subject and reverses the action."
+enable same_agent

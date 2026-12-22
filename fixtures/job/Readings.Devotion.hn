@@ -1,0 +1,13 @@
+module Readings.Devotion
+import Job
+import Readings.Parallel
+
+reading devotion 1
+  note "Read praise as a response to loss and ask what grounds it."
+rule devotional_response praise_in_loss(j, g): credits_loss(j, g) => blesses_name(j, g)
+  note "The blessing answers the loss. This link cannot tell whether an earlier gift was acknowledged."
+assumption TrustInGiver(j, g): credits_gift(j, g) and credits_loss(j, g) => HasGroundToBless(j, g)
+  note "Recognising the same giver through both changes supplies a reason to bless. This is a proposed principle of trust."
+enable same_agent
+enable praise_in_loss
+enable TrustInGiver

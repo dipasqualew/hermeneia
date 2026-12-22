@@ -1,0 +1,17 @@
+module Genealogy
+
+primitive denies_underlying_being(activity)
+primitive calls_doer_appendage(activity)
+primitive calls_action_everything(activity)
+primitive ExplainsWithoutDoer(activity)
+primitive ExhaustsReality(activity)
+
+claim Sufficiency(a): calls_doer_appendage(a) => ExplainsWithoutDoer(a)
+  source "Genealogy I §13, A2–A3"
+  note "Can an account of the action dispense with an independent agent?"
+  apply * from calls_doer_appendage(a)
+
+claim Totality(a): ExplainsWithoutDoer(a) => ExhaustsReality(a)
+  source "Genealogy I §13, A3"
+  note "Control. Does explanatory sufficiency here settle what exists everywhere?"
+  apply * from ExplainsWithoutDoer(a)

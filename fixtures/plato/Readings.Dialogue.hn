@@ -1,0 +1,8 @@
+module Readings.Dialogue
+import Euthyphro
+
+reading dialogue 1
+  note "Follow the speakers. The second half of the question adds a separate condition."
+rule conversational_reply reply_to_question(s, r, x): asks_to_exclude_reverse(s, r, x) => answers_yes(r)
+  note "The addressee replies to the question. This link identifies the turn, without predicting an affirmative answer."
+enable reply_to_question

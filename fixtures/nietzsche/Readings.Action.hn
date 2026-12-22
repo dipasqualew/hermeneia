@@ -1,0 +1,13 @@
+module Readings.Action
+import Genealogy
+import Readings.Grammar
+
+reading action 1
+  note "Read everything as everything needed to account for the deed."
+rule explanation action_suffices(a): calls_doer_appendage(a) => calls_action_everything(a)
+  note "The closing sentence draws an explanatory consequence from treating the agent as an addition."
+assumption DispensableAgent(a): calls_doer_appendage(a) => ExplainsWithoutDoer(a)
+  note "What is added to the description of the deed does no independent explanatory work."
+enable added_subject
+enable action_suffices
+enable DispensableAgent

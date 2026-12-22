@@ -1,0 +1,20 @@
+module Job
+
+primitive credits_gift(speaker, giver)
+primitive credits_loss(speaker, taker)
+primitive blesses_name(speaker, recipient)
+primitive HasGroundToBless(speaker, recipient)
+
+claim GiftAndLoss(j, g): credits_gift(j, g) and credits_loss(j, g) => HasGroundToBless(j, g)
+  source "Job 1:21, A1–A3"
+  note "Does attributing both changes to the same giver supply a reason for the blessing?"
+  apply * from credits_gift(j, g) and credits_loss(j, g)
+
+claim LossAlone(j, g): credits_loss(j, g) => HasGroundToBless(j, g)
+  source "Job 1:21, A2–A3"
+  note "Control. Remove the gift while keeping the two adjacent clauses."
+  apply * from credits_loss(j, g)
+
+claim DifferentGiver(j, g, t): credits_gift(j, g) and credits_loss(j, t) => HasGroundToBless(j, t)
+  note "Control. The giver and taker are no longer required to coincide."
+  apply * from credits_gift(j, g) and credits_loss(j, t)

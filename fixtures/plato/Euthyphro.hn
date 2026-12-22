@@ -1,0 +1,19 @@
+module Euthyphro
+
+primitive asks_if_holiness_explains_love(speaker, listener, subject)
+primitive asks_to_exclude_reverse(speaker, listener, subject)
+primitive answers_yes(listener)
+
+# Test the proposed explanation as a hypothesis, without granting it on the strength of an answer.
+primitive HolinessExplainsLove(subject)
+primitive LoveExplainsHoliness(subject)
+
+claim ExcludeReverse(x): HolinessExplainsLove(x) => not LoveExplainsHoliness(x)
+  source "Euthyphro 10d, A1–A2"
+  note "If we grant the first direction, must we reject the converse?"
+  apply * from HolinessExplainsLove(x)
+
+claim AssentProvesIt(s, r, x): asks_if_holiness_explains_love(s, r, x) and asks_to_exclude_reverse(s, r, x) and answers_yes(r) => HolinessExplainsLove(x)
+  source "Euthyphro 10d, A1–A3"
+  note "Control. Even agreement on the whole question would leave its truth to be established."
+  apply * from asks_if_holiness_explains_love(s, r, x) and asks_to_exclude_reverse(s, r, x) and answers_yes(r)

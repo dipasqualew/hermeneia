@@ -12,6 +12,8 @@ cargo build
 
 ## Usage
 
+Try [three short passages under six readings](docs/demo/reference-passages.md) to compare an exchange in Plato, a blessing in Job and an argument about agency in Nietzsche.
+
 ```sh
 cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus
 ```

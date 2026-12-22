@@ -60,7 +60,7 @@ A person runs `hermeneia packet --hermeneutic orpheus`. They paste the result an
 
 | ID | Title |
 | - | - |
-| E5-01 | [Compare readings of Plato, Job and Nietzsche](E5-01-reference-passages.md) |
+| E5-01 | [Compare readings of Plato, Job and Nietzsche](../completed/E5-01-reference-passages.md) |
 | E5-02 | [Generate a translation packet](E5-02-translation-packet.md) |
 | E5-03 | [Review the translation against the passage](E5-03-fidelity-review.md) |
 | E5-04 | [Replay a real model handoff](E5-04-model-handoff.md) |

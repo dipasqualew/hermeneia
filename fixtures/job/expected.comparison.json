@@ -1,0 +1,72 @@
+{
+  "status": "compared",
+  "before": {
+    "entry": "Readings.Parallel",
+    "enabled_assumptions": []
+  },
+  "after": {
+    "entry": "Readings.Devotion",
+    "enabled_assumptions": [
+      "Readings.Devotion.TrustInGiver"
+    ]
+  },
+  "commitments": {
+    "lost": [],
+    "added": [
+      "Readings.Devotion.TrustInGiver"
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Job.GiftAndLoss",
+      "source": "Job 1:21, A1–A3",
+      "outcome": {
+        "before": "hermeneutical_leap",
+        "after": "verified"
+      },
+      "because": [
+        "Readings.Devotion.TrustInGiver"
+      ],
+      "changes": [
+        {
+          "change": "added",
+          "result": "Job.HasGroundToBless(j, g)",
+          "via": "assumption",
+          "declaration": "Readings.Devotion.TrustInGiver",
+          "bindings": {
+            "g": "g",
+            "j": "j"
+          },
+          "requires": [
+            "Job.credits_gift(j, g)",
+            "Job.credits_loss(j, g)"
+          ],
+          "because": [
+            "Readings.Devotion.TrustInGiver"
+          ],
+          "before": null,
+          "after": {
+            "fact": 2,
+            "line": 11,
+            "inputs": [
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ],
+            "verified": true,
+            "rests_on": {
+              "assumptions": [
+                "Readings.Devotion.TrustInGiver"
+              ],
+              "unresolved": []
+            }
+          }
+        }
+      ],
+      "unchanged_warrants": []
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "status": "compared",
+  "before": {
+    "entry": "Readings.Grammar",
+    "enabled_assumptions": []
+  },
+  "after": {
+    "entry": "Readings.Action",
+    "enabled_assumptions": [
+      "Readings.Action.DispensableAgent"
+    ]
+  },
+  "commitments": {
+    "lost": [],
+    "added": [
+      "Readings.Action.DispensableAgent"
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Genealogy.Sufficiency",
+      "source": "Genealogy I §13, A2–A3",
+      "outcome": {
+        "before": "hermeneutical_leap",
+        "after": "verified"
+      },
+      "because": [
+        "Readings.Action.DispensableAgent"
+      ],
+      "changes": [
+        {
+          "change": "added",
+          "result": "Genealogy.ExplainsWithoutDoer(a)",
+          "via": "assumption",
+          "declaration": "Readings.Action.DispensableAgent",
+          "bindings": {
+            "a": "a"
+          },
+          "requires": [
+            "Genealogy.calls_doer_appendage(a)"
+          ],
+          "because": [
+            "Readings.Action.DispensableAgent"
+          ],
+          "before": null,
+          "after": {
+            "fact": 1,
+            "line": 12,
+            "inputs": [
+              [
+                0
+              ]
+            ],
+            "verified": true,
+            "rests_on": {
+              "assumptions": [
+                "Readings.Action.DispensableAgent"
+              ],
+              "unresolved": []
+            }
+          }
+        }
+      ],
+      "unchanged_warrants": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+module Readings.Grammar
+import Genealogy
+
+reading grammar 1
+  note "Read the doer as something language adds when it makes a verb take a subject."
+rule linguistic_critique added_subject(a): denies_underlying_being(a) => calls_doer_appendage(a)
+  note "Once the underlying being is denied, the subject can be read as a grammatical addition."
+enable added_subject

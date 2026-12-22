@@ -1,0 +1,67 @@
+{
+  "status": "compared",
+  "before": {
+    "entry": "Readings.Dialogue",
+    "enabled_assumptions": []
+  },
+  "after": {
+    "entry": "Readings.Asymmetry",
+    "enabled_assumptions": [
+      "Readings.Asymmetry.OneWay"
+    ]
+  },
+  "commitments": {
+    "lost": [],
+    "added": [
+      "Readings.Asymmetry.OneWay"
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Euthyphro.ExcludeReverse",
+      "source": "Euthyphro 10d, A1–A2",
+      "outcome": {
+        "before": "hermeneutical_leap",
+        "after": "verified"
+      },
+      "because": [
+        "Readings.Asymmetry.OneWay"
+      ],
+      "changes": [
+        {
+          "change": "added",
+          "result": "not Euthyphro.LoveExplainsHoliness(x)",
+          "via": "assumption",
+          "declaration": "Readings.Asymmetry.OneWay",
+          "bindings": {
+            "x": "x"
+          },
+          "requires": [
+            "Euthyphro.HolinessExplainsLove(x)"
+          ],
+          "because": [
+            "Readings.Asymmetry.OneWay"
+          ],
+          "before": null,
+          "after": {
+            "fact": 1,
+            "line": 14,
+            "inputs": [
+              [
+                0
+              ]
+            ],
+            "verified": true,
+            "rests_on": {
+              "assumptions": [
+                "Readings.Asymmetry.OneWay"
+              ],
+              "unresolved": []
+            }
+          }
+        }
+      ],
+      "unchanged_warrants": []
+    }
+  ]
+}

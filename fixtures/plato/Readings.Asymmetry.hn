@@ -1,0 +1,13 @@
+module Readings.Asymmetry
+import Euthyphro
+import Readings.Dialogue
+
+reading asymmetry 1
+  note "Take the second half as spelling out a consequence of the first."
+rule clarification exclude_converse(s, r, x): asks_if_holiness_explains_love(s, r, x) => asks_to_exclude_reverse(s, r, x)
+  note "The speaker makes the direction of explanation explicit by ruling out its reverse."
+assumption OneWay(x): HolinessExplainsLove(x) => not LoveExplainsHoliness(x)
+  note "These two properties cannot explain each other in the same respect. This is an editorial assumption."
+enable reply_to_question
+enable exclude_converse
+enable OneWay
