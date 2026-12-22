@@ -6,7 +6,9 @@
 use std::collections::HashMap;
 use std::fmt;
 
-use super::ast::{Arg, Atom, Expression, Predication, Program, Span};
+use super::ast::{
+    Arg, Atom, Expression, Predication, Program, SourceSpan, Span, UncertainAspect, Uncertainty,
+};
 
 /// How many wrappers, such as `not(…)`, can be inside one another.
 ///
@@ -33,6 +35,8 @@ pub enum DiagnosticCode {
     MixedAtomIds,
     /// `E008`: more than [`MAX_WRAPPERS`] wrappers inside one another.
     NestedTooDeeply,
+    /// `E009`: a source span that ends before it starts, or an offset too large to record.
+    InvalidSourceSpan,
 }
 
 impl DiagnosticCode {
@@ -48,6 +52,7 @@ impl DiagnosticCode {
             Self::DuplicateAtomId => "E006",
             Self::MixedAtomIds => "E007",
             Self::NestedTooDeeply => "E008",
+            Self::InvalidSourceSpan => "E009",
         }
     }
 }
@@ -117,12 +122,15 @@ pub fn parse(text: &str) -> Result<Program, SyntaxDiagnostic> {
                 }
                 Annotation::Source => {
                     atom.source = Some(parse_annotation_string(&mut cur, keyword)?);
+                    atom.source_span = parse_source_span(&mut cur)?;
                 }
                 Annotation::Marker => {
                     atom.markers
                         .push(parse_annotation_string(&mut cur, keyword)?);
                 }
+                Annotation::Uncertain => atom.uncertainties.push(parse_uncertainty(&mut cur)?),
             }
+            finish_annotation(&mut cur, keyword)?;
             atom.span.end_line = cur.line;
             atom.span.end_column = cur.column();
         } else {
@@ -133,7 +141,9 @@ pub fn parse(text: &str) -> Result<Program, SyntaxDiagnostic> {
                 id,
                 expression: line.expression,
                 source: None,
+                source_span: None,
                 markers: vec![],
+                uncertainties: vec![],
                 span: line.span,
             });
         }
@@ -401,6 +411,7 @@ fn parse_argument(cur: &mut Cursor) -> Result<Arg, SyntaxDiagnostic> {
 enum Annotation {
     Source,
     Marker,
+    Uncertain,
 }
 
 impl Annotation {
@@ -408,6 +419,7 @@ impl Annotation {
         match self {
             Self::Source => "source",
             Self::Marker => "marker",
+            Self::Uncertain => "uncertain",
         }
     }
 }
@@ -419,29 +431,113 @@ fn parse_annotation_keyword(cur: &mut Cursor) -> Result<Annotation, SyntaxDiagno
     match word.as_str() {
         "source" => Ok(Annotation::Source),
         "marker" => Ok(Annotation::Marker),
+        "uncertain" => Ok(Annotation::Uncertain),
         _ => {
             cur.pos = start;
-            Err(cur.unexpected("`source` or `marker` on an indented line"))
+            Err(cur.unexpected("`source`, `marker` or `uncertain` on an indented line"))
         }
     }
 }
 
-/// `ws string` after an annotation's keyword. Leaves the cursor just after the closing quote.
-fn parse_annotation_string(cur: &mut Cursor, keyword: &str) -> Result<String, SyntaxDiagnostic> {
+/// `ws string` after `after`, the word before the string. Leaves the cursor just after the
+/// closing quote.
+fn parse_annotation_string(cur: &mut Cursor, after: &str) -> Result<String, SyntaxDiagnostic> {
     if cur.skip_ws() == 0 {
-        return Err(cur.unexpected(&format!("whitespace after `{keyword}`")));
+        return Err(cur.unexpected(&format!("whitespace after `{after}`")));
     }
     if cur.peek() != Some('"') {
-        return Err(cur.unexpected(&format!("a quoted string after `{keyword}`")));
+        return Err(cur.unexpected(&format!("a quoted string after `{after}`")));
     }
-    let value = parse_string(cur)?;
+    parse_string(cur)
+}
+
+/// `[ ws "at" ws offset ".." offset ]`, with the cursor just after the `source` string.
+fn parse_source_span(cur: &mut Cursor) -> Result<Option<SourceSpan>, SyntaxDiagnostic> {
+    let string_end = cur.pos;
+    let gap = cur.skip_ws();
+    if cur.at_end() {
+        cur.pos = string_end;
+        return Ok(None);
+    }
+    let word_start = cur.pos;
+    if gap == 0 || cur.take_while(|c| c.is_ascii_alphanumeric() || c == '_') != "at" {
+        cur.pos = word_start;
+        return Err(
+            cur.unexpected("` at START..END` or the end of the line after the source string")
+        );
+    }
+    if cur.skip_ws() == 0 {
+        return Err(cur.unexpected("whitespace after `at`"));
+    }
+    let span_start = cur.pos;
+    let start = parse_offset(cur)?;
+    for _ in 0..2 {
+        if cur.peek() != Some('.') {
+            return Err(cur.unexpected("`..` between the offsets"));
+        }
+        cur.bump();
+    }
+    let end = parse_offset(cur)?;
+    if end < start {
+        return Err(cur.error_at(
+            DiagnosticCode::InvalidSourceSpan,
+            format!("source span ends at {end}, before it starts at {start}"),
+            span_start,
+            cur.pos,
+        ));
+    }
+    Ok(Some(SourceSpan { start, end }))
+}
+
+/// `digit { digit }`.
+fn parse_offset(cur: &mut Cursor) -> Result<u32, SyntaxDiagnostic> {
+    let start = cur.pos;
+    let digits = cur.take_while(|c| c.is_ascii_digit());
+    if digits.is_empty() {
+        return Err(cur.unexpected("a character offset such as `0`"));
+    }
+    // Only digits, so the one way to fail is to be too large.
+    digits.parse().map_err(|_| {
+        cur.error_at(
+            DiagnosticCode::InvalidSourceSpan,
+            format!("source offset is larger than {}", u32::MAX),
+            start,
+            cur.pos,
+        )
+    })
+}
+
+/// `ws aspect ws string`, with the cursor just after `uncertain`.
+fn parse_uncertainty(cur: &mut Cursor) -> Result<Uncertainty, SyntaxDiagnostic> {
+    if cur.skip_ws() == 0 {
+        return Err(cur.unexpected("whitespace after `uncertain`"));
+    }
+    let start = cur.pos;
+    let word = cur.take_while(|c| c.is_ascii_alphanumeric() || c == '_');
+    let about = match word.as_str() {
+        "segmentation" => UncertainAspect::Segmentation,
+        "reference" => UncertainAspect::Reference,
+        "meaning" => UncertainAspect::Meaning,
+        _ => {
+            cur.pos = start;
+            return Err(
+                cur.unexpected("`segmentation`, `reference` or `meaning` after `uncertain`")
+            );
+        }
+    };
+    let note = parse_annotation_string(cur, &word)?;
+    Ok(Uncertainty { about, note })
+}
+
+/// Checks that only whitespace is left on an annotation line, and leaves the cursor before it.
+fn finish_annotation(cur: &mut Cursor, keyword: &str) -> Result<(), SyntaxDiagnostic> {
     let end = cur.pos;
     cur.skip_ws();
     if !cur.at_end() {
-        return Err(cur.unexpected(&format!("the end of the line after the {keyword} string")));
+        return Err(cur.unexpected(&format!("the end of the `{keyword}` line")));
     }
     cur.pos = end;
-    Ok(value)
+    Ok(())
 }
 
 /// A double-quoted string on one line. `\"` and `\\` are the only escapes.
@@ -644,7 +740,9 @@ mod tests {
                     vec![constant("Orpheus"), constant("Eurydice")]
                 ),
                 source: None,
+                source_span: None,
                 markers: vec![],
+                uncertainties: vec![],
                 span: span(1, 1, 1, 34),
             }]
         );
@@ -674,6 +772,79 @@ mod tests {
         let program = parse("A1 p(X)\n  marker \"Therefore\"").unwrap();
         assert_eq!(program.atoms[0].source, None);
         assert_eq!(program.atoms[0].markers, ["Therefore"]);
+    }
+
+    #[test]
+    fn a_source_line_can_say_where_the_quotation_is() {
+        let program = parse("A1 p(X)\n  source \"x\"\t at  3..12  ").unwrap();
+        let atom = &program.atoms[0];
+        assert_eq!(atom.source.as_deref(), Some("x"));
+        assert_eq!(atom.source_span, Some(SourceSpan { start: 3, end: 12 }));
+        assert_eq!(atom.span, span(1, 1, 2, 24));
+
+        for (offsets, start, end) in [("4..4", 4, 4), ("0..4294967295", 0, u32::MAX)] {
+            let program = parse(&format!("A1 p(X)\n  source \"x\" at {offsets}")).unwrap();
+            assert_eq!(
+                program.atoms[0].source_span,
+                Some(SourceSpan { start, end })
+            );
+        }
+    }
+
+    #[test]
+    fn uncertainties_repeat_and_keep_their_order() {
+        let text = "A1 p(X)\n  uncertain meaning \"a \\\"b\\\"\"\n  source \"x\"\n  \
+                    uncertain segmentation \"c\"\n  uncertain reference \"d\"\n  \
+                    uncertain meaning \"e\"";
+        let program = parse(text).unwrap();
+        let atom = &program.atoms[0];
+        let found: Vec<_> = atom
+            .uncertainties
+            .iter()
+            .map(|u| (u.about, u.note.as_str()))
+            .collect();
+        assert_eq!(
+            found,
+            [
+                (UncertainAspect::Meaning, "a \"b\""),
+                (UncertainAspect::Segmentation, "c"),
+                (UncertainAspect::Reference, "d"),
+                (UncertainAspect::Meaning, "e"),
+            ]
+        );
+        assert_eq!(atom.span, span(1, 1, 6, 24));
+    }
+
+    #[test]
+    fn malformed_source_spans_and_uncertainties_are_located() {
+        use DiagnosticCode::{InvalidSourceSpan, UnexpectedToken, UnterminatedString};
+        let cases = [
+            ("source \"x\" at 12..3", InvalidSourceSpan, 17, 22), // ends before it starts
+            ("source \"x\" at 0..4294967296", InvalidSourceSpan, 20, 30), // too large
+            ("source \"x\"at 0..3", UnexpectedToken, 13, 14),     // no whitespace before `at`
+            ("source \"x\" to 0..3", UnexpectedToken, 14, 15),    // not `at`
+            ("source \"x\" at", UnexpectedToken, 16, 16),         // no span
+            ("source \"x\" at -1..3", UnexpectedToken, 17, 18),   // not a digit
+            ("source \"x\" at 0.3", UnexpectedToken, 19, 20),     // one dot
+            ("source \"x\" at 0 ..3", UnexpectedToken, 18, 19),   // a space inside the span
+            ("source \"x\" at 0..", UnexpectedToken, 20, 20),     // no end
+            ("source \"x\" at 0..3 4", UnexpectedToken, 22, 23),  // trailing text
+            ("marker \"x\" at 0..3", UnexpectedToken, 14, 15),    // only `source` has a span
+            ("uncertain \"x\"", UnexpectedToken, 13, 14),         // no aspect
+            ("uncertain tone \"x\"", UnexpectedToken, 13, 14),    // unknown aspect
+            ("uncertain meaning", UnexpectedToken, 20, 20),       // no note
+            ("uncertain meaning x", UnexpectedToken, 21, 22),     // not a string
+            ("uncertain meaning \"x", UnterminatedString, 21, 23),
+        ];
+        for (line, code, column, end_column) in cases {
+            let diagnostic = error(&format!("A1 p(X)\n  {line}"));
+            assert_eq!(diagnostic.code, code, "{line:?}: {diagnostic}");
+            assert_eq!(
+                diagnostic.span,
+                span(2, column, 2, end_column),
+                "{line:?}: {diagnostic}"
+            );
+        }
     }
 
     #[test]

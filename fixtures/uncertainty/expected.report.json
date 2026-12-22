@@ -1,0 +1,147 @@
+{
+  "status": "compiled",
+  "hermeneutic": {
+    "id": "orpheus",
+    "version": "1"
+  },
+  "scope": "adjacent_forward",
+  "atoms": [
+    {
+      "id": "A1",
+      "source": "Orpheus looked back at Eurydice before they reached daylight.",
+      "source_span": {
+        "start": 0,
+        "end": 61
+      },
+      "uncertainties": [
+        {
+          "about": "segmentation",
+          "note": "looking back and not yet reaching daylight could be two atoms"
+        }
+      ],
+      "expression": {
+        "predicate": "looks_back_before_daylight",
+        "args": [
+          {
+            "constant": "Orpheus"
+          },
+          {
+            "constant": "Eurydice"
+          }
+        ]
+      },
+      "span": {
+        "line": 2,
+        "column": 1,
+        "end_line": 4,
+        "end_column": 90
+      }
+    },
+    {
+      "id": "A2",
+      "source": "He lost her again.",
+      "source_span": {
+        "start": 62,
+        "end": 80
+      },
+      "uncertainties": [
+        {
+          "about": "reference",
+          "note": "\"her\" is taken to be Eurydice"
+        },
+        {
+          "about": "meaning",
+          "note": "\"again\" is taken to recall her first death"
+        }
+      ],
+      "expression": {
+        "predicate": "loses_again",
+        "args": [
+          {
+            "constant": "Orpheus"
+          },
+          {
+            "constant": "Eurydice"
+          }
+        ]
+      },
+      "span": {
+        "line": 5,
+        "column": 1,
+        "end_line": 8,
+        "end_column": 68
+      }
+    },
+    {
+      "id": "A3",
+      "source": "She said she could never forgive him.",
+      "source_span": {
+        "start": 81,
+        "end": 118
+      },
+      "uncertainties": [
+        {
+          "about": "reference",
+          "note": "\"him\" is taken to be Orpheus"
+        }
+      ],
+      "expression": {
+        "says": {
+          "speaker": {
+            "constant": "Eurydice"
+          },
+          "content": {
+            "not": {
+              "possibly": {
+                "predicate": "forgives",
+                "args": [
+                  {
+                    "constant": "Eurydice"
+                  },
+                  {
+                    "constant": "Orpheus"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "span": {
+        "line": 9,
+        "column": 1,
+        "end_line": 11,
+        "end_column": 56
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "A1",
+      "to": "A2",
+      "kind": "narrative_consequence",
+      "rule": "return_condition",
+      "bindings": {
+        "x": "Orpheus",
+        "y": "Eurydice"
+      },
+      "supporting_atoms": [
+        "A1"
+      ]
+    },
+    {
+      "from": "A2",
+      "to": "A3",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in orpheus v1"
+    }
+  ],
+  "unassessed": [
+    {
+      "from": "A1",
+      "to": "A3"
+    }
+  ],
+  "diagnostics": []
+}

@@ -19,8 +19,58 @@ A2 universal_claim("love always destroys what it loves")
 | - | - | - |
 | `source "…"` | The words of the passage that the atom stands for. | At most one |
 | `marker "…"` | A word or phrase that presents the atom as an inference, such as "Therefore". | Any number |
+| `uncertain … "…"` | What the translator is unsure of, with a note. See [Uncertainty](#uncertainty). | Any number |
 
 An annotation is evidence. It never licenses a move or changes how one is classified: a marker shows that the narrator presents a conclusion, not that the conclusion follows. The compiler does not check that a marker occurs in the `source` quotation.
+
+## Source spans
+
+A `source` line can end with `at START..END`, which says where the quotation is in the passage file:
+
+```text
+A1 looks_back_before_daylight(Orpheus, Eurydice)
+   source "Orpheus looked back at Eurydice before they reached daylight." at 0..61
+```
+
+Offsets count the characters of the whole file from 0, and `END` is exclusive, so `END - START` is the length of the quotation. They are not the 1-based lines and columns that locate a place in the program. `END` cannot be less than `START`. The report gives the span as `source_span`:
+
+```json
+"source_span": {
+  "start": 0,
+  "end": 61
+}
+```
+
+The compiler does not read the passage. It does not check that the quotation or its span is right.
+
+## Uncertainty
+
+An `uncertain` line names what the translator is unsure of and explains it in a note:
+
+| Line | Unsure of |
+| - | - |
+| `uncertain segmentation "…"` | Where one atom ends and the next begins. |
+| `uncertain reference "…"` | Who or what a word stands for. |
+| `uncertain meaning "…"` | What the words say. |
+
+```text
+A2 says(Eurydice, not(possibly(forgives(Eurydice, Orpheus))))
+   source "She said she could never forgive him."
+   uncertain reference "\"him\" is taken to be Orpheus"
+```
+
+The report lists them in the order written:
+
+```json
+"uncertainties": [
+  {
+    "about": "reference",
+    "note": "\"him\" is taken to be Orpheus"
+  }
+]
+```
+
+The expression is still assessed as written. If the words cannot be formalised at all, use [`opaque`](#opaque-text). The [uncertainty fixture](../fixtures/uncertainty/README.md) has a full report.
 
 ## Atom IDs
 
@@ -89,7 +139,11 @@ When both ends are opaque, there is still one result, and `opaque_atoms` lists b
 ```ebnf
 program     = { blank | comment | atom } ;
 atom        = [ atom_id ws ] expression newline { annotation } ;
-annotation  = indent ( "source" | "marker" ) ws string newline ;
+annotation  = indent ( source | marker | uncertain ) newline ;
+source      = "source" ws string [ ws "at" ws offset ".." offset ] ;
+marker      = "marker" ws string ;
+uncertain   = "uncertain" ws ( "segmentation" | "reference" | "meaning" ) ws string ;
+offset      = digit { digit } ;
 atom_id     = "A" digit { digit } ;
 expression  = plain | wrapped | opaque ;
 plain       = predicate "(" [ argument { "," argument } ] ")" ;
@@ -105,7 +159,8 @@ comment     = "#" { any } newline ;
 
 Details the grammar leaves open:
 
-- `ws` and `indent` are one or more spaces or tabs. Spaces and tabs are also allowed around arguments, wrapped expressions and opaque text, after `(`, before `)` and around commas. None are allowed between a predicate, wrapper or `opaque` and its `(`. Trailing whitespace on a line is ignored.
+- `ws` and `indent` are one or more spaces or tabs. Spaces and tabs are also allowed around arguments, wrapped expressions and opaque text, after `(`, before `)` and around commas. None are allowed between a predicate, wrapper or `opaque` and its `(`. None are allowed inside `START..END`. Trailing whitespace on a line is ignored.
+- An offset is at most 4294967295.
 - At most 32 wrappers can be inside one another.
 - Letters and digits are ASCII. Strings may contain any character except a newline.
 - In a string, `\"` stands for `"` and `\\` stands for `\`. Any other backslash sequence is an error.
@@ -117,7 +172,7 @@ Details the grammar leaves open:
 
 ## Positions
 
-Lines and columns are 1-based. A column counts Unicode characters (scalar values), not bytes. `end_column` is exclusive (AS-9). An atom's span runs from column 1 of its first line to just past the last non-whitespace character of its last line, which is the closing quote of its last annotation line when it has any.
+Lines and columns are 1-based. A column counts Unicode characters (scalar values), not bytes. `end_column` is exclusive (AS-9). An atom's span runs from column 1 of its first line to just past the last non-whitespace character of its last line, which is the end of its last annotation line when it has any.
 
 ## Syntax diagnostics
 
@@ -133,6 +188,7 @@ The parser stops at the first error and never returns a partial program.
 | `E006` | Duplicate atom ID. The message names the line of the first one. | The second ID. |
 | `E007` | Mixed atom IDs: an atom without an ID in a program whose first atom has one, or the other way round. | The ID, or the first word of the expression when there is no ID. |
 | `E008` | More than 32 wrappers inside one another. | The name of the first wrapper past the limit. |
+| `E009` | A source span that ends before it starts, or an offset that is too large. | The whole `START..END`, or the offset that is too large. |
 
 For example, `A1 looks_back(Orpheus, Eurydice` (31 characters) gives:
 
@@ -150,35 +206,19 @@ What changes the meaning of an atom is part of its **expression**. What describe
 hermeneutic orpheus 1
 
 A1 looks_back_before_daylight(Orpheus, Eurydice)
-   source "Orpheus looked back at Eurydice before they reached daylight." at 0..61
-A2 says(Eurydice, not(possibly(forgives(Eurydice, Orpheus))))
-   source "She said she could never forgive him."
-   uncertain reference "\"him\" is taken to be Orpheus"
-A3 opaque("the dark closed like water")
-   source "The dark closed like water."
-   uncertain meaning "an image, with no claim that can be stated plainly"
+   source "Orpheus looked back at Eurydice before they reached daylight."
 ```
 
 ```ebnf
 program     = { blank | comment } [ header ] { blank | comment | atom } ;
 header      = "hermeneutic" ws hermeneutic_id ws version newline ;
-atom        = [ atom_id ws ] expression newline { annotation } ;
-annotation  = indent ( source | marker | uncertain ) newline ;
-source      = "source" ws string [ ws "at" ws offset ".." offset ] ;
-marker      = "marker" ws string ;
-uncertain   = "uncertain" ws ( "segmentation" | "reference" | "meaning" ) ws string ;
 
 hermeneutic_id = lower { lower | digit | "_" } ;
 version     = digit { digit } ;
-offset      = digit { digit } ;
 ```
 
 | Construct | Rules | Issue |
 | - | - | - |
-| `uncertain` | What the translator is unsure of, with a note. An atom can have several. | E2-05 |
-| `at START..END` | Where the quotation is in the passage file. Offsets count characters from 0, and `END` is exclusive. | E2-05 |
 | Header | At most one, before the first atom. It must agree with `--hermeneutic`. | E2-06 |
-
-An uncertainty note leaves the expression available for assessment. See [move outcomes](assumptions.md#how-to-read-a-move).
 
 Links between atoms that are not neighbours, and moves with several premises, are outside the MVP. The grammar leaves room for them: they can be a new keyword at the start of a line, as the header is.

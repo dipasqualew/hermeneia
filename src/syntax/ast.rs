@@ -29,11 +29,45 @@ pub struct Atom {
     pub expression: Expression,
     /// The quotation from the passage on the atom's `source` line, unescaped.
     pub source: Option<String>,
+    /// Where the quotation is in the passage, when the `source` line says so. The compiler does
+    /// not read the passage, so this is the translator's claim, not a checked fact.
+    pub source_span: Option<SourceSpan>,
     /// The words that present the atom as an inference, such as `Therefore`, in textual order.
     /// They are evidence of what the narrator claims, never a warrant for it (FL-3).
     pub markers: Vec<String>,
+    /// What the translator is unsure of, in textual order. The expression can still be assessed.
+    pub uncertainties: Vec<Uncertainty>,
     /// From the start of the atom's first line to the end of the atom's last line (AS-9).
     pub span: Span,
+}
+
+/// A range of characters in the passage file, such as `at 0..61`.
+///
+/// Unlike a [`Span`], it counts Unicode scalar values from 0, across the whole file. `end` is
+/// exclusive, and never less than `start`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct SourceSpan {
+    pub start: u32,
+    pub end: u32,
+}
+
+/// Something the translator is unsure of, such as `uncertain reference "…"`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Uncertainty {
+    pub about: UncertainAspect,
+    /// The translator's explanation, unescaped.
+    pub note: String,
+}
+
+/// The part of the translation that an [`Uncertainty`] is about.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum UncertainAspect {
+    /// Where one atom ends and the next begins.
+    Segmentation,
+    /// Who or what a word stands for.
+    Reference,
+    /// What the words say.
+    Meaning,
 }
 
 /// What an atom says: a plain statement, opaque text, or either of these wrapped in negation,

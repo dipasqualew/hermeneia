@@ -27,6 +27,7 @@ This file records assumptions made while planning and building the MVP. Reversib
 | AS-19 | **Decided (E8-03).** A narration names predicates without their module. A reading's vocabulary is what its entry module declares or imports directly, and two predicates with the same name there are an error. A selected rule needs one plain premise and only variables. Anything else is an error when the reading loads, so that a rule that cannot match never shows up as a leap. | Yes | E8-03, E7, E3 |
 | AS-20 | A fault in a reading gives `compile` the status `hermeneutic_error` and exit code `1`, with the module's name in the diagnostic. A reading file that cannot be read is a usage error (`2`), as for a program (AS-8). | Yes | E8-03, E4 |
 | AS-21 | In the report, opaque text is `{"opaque": "…"}`. An `indeterminate` relationship has `rule: null`, a `reason` and `opaque_atoms`, the one or two endpoints with opaque content. It has no `bindings` or `supporting_atoms`, and no other kind has `opaque_atoms`. E4 may revisit this when it writes the formal schema. | Yes | E2-04, E4 |
+| AS-22 | On an atom in the report, `source_span` is `{"start": …, "end": …}`, and `uncertainties` is a list of `{"about": …, "note": …}`, where `about` is `segmentation`, `reference` or `meaning`. Offsets count Unicode scalar values of the passage file from 0, `end` is exclusive, and an offset fits in 32 bits, so every JSON reader holds it exactly. Both fields follow AS-14. E4 may revisit this when it writes the formal schema. | Yes | E2-05, E4, E5 |
 
 ## Product decisions
 

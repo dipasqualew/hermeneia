@@ -56,11 +56,31 @@ pub struct Atom<'a> {
     pub id: &'a str,
     /// `null` when the atom has no `source` line.
     pub source: Option<&'a str>,
+    /// Where the `source` line says the quotation is. Left out when it does not say.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_span: Option<SourceSpan>,
     /// The atom's inference markers. Left out when it has none.
     #[serde(skip_serializing_if = "<[_]>::is_empty")]
     pub markers: &'a [String],
+    /// What the translator is unsure of. Left out when there is nothing.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub uncertainties: Vec<Uncertainty<'a>>,
     pub expression: Expression<'a>,
     pub span: Span,
+}
+
+/// Characters of the passage file, counted from 0. `end` is exclusive.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub struct SourceSpan {
+    pub start: u32,
+    pub end: u32,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Uncertainty<'a> {
+    /// `segmentation`, `reference` or `meaning`.
+    pub about: &'static str,
+    pub note: &'a str,
 }
 
 /// A wrapper is an object with its name as the only key, such as `{"not": …}`. A plain expression
@@ -248,9 +268,33 @@ impl<'a> From<&'a syntax::Atom> for Atom<'a> {
         Self {
             id: &atom.id,
             source: atom.source.as_deref(),
+            source_span: atom.source_span.map(Into::into),
             markers: &atom.markers,
+            uncertainties: atom.uncertainties.iter().map(Into::into).collect(),
             expression: (&atom.expression).into(),
             span: atom.span.into(),
+        }
+    }
+}
+
+impl From<syntax::SourceSpan> for SourceSpan {
+    fn from(span: syntax::SourceSpan) -> Self {
+        Self {
+            start: span.start,
+            end: span.end,
+        }
+    }
+}
+
+impl<'a> From<&'a syntax::Uncertainty> for Uncertainty<'a> {
+    fn from(uncertainty: &'a syntax::Uncertainty) -> Self {
+        Self {
+            about: match uncertainty.about {
+                syntax::UncertainAspect::Segmentation => "segmentation",
+                syntax::UncertainAspect::Reference => "reference",
+                syntax::UncertainAspect::Meaning => "meaning",
+            },
+            note: &uncertainty.note,
         }
     }
 }
