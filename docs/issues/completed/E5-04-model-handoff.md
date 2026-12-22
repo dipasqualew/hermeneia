@@ -29,7 +29,7 @@ Show what a real model returns for the reference passage, what a person has to c
 
 ## Notes
 
-The packet already teaches the backward glance. This run checks the handoff procedure. [E5-05](../pending/E5-05-unseen-prose.md) tests transfer to new prose. Use [decision 001](../../decisions/001-reconstructions.md) to distinguish an editorial principle from the source claim.
+The packet already teaches the backward glance. This run checks the handoff procedure. [E5-05](E5-05-unseen-prose.md) tests transfer to new prose. Use [decision 001](../../decisions/001-reconstructions.md) to distinguish an editorial principle from the source claim.
 
 - [The exchange](../../../fixtures/translations/backward-glance/edits.md) was run on 22 December 2026 with `claude -p` in an empty directory, with no tools or customizations, instead of a chat window. [`model.txt`](../../../fixtures/translations/backward-glance/model.txt) records the settings.
 - The narration compiled on the first attempt and needed no edits. It differs from E1 only by the marker and line numbers.

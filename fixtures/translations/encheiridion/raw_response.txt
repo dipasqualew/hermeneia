@@ -1,0 +1,33 @@
+## program.hn
+
+```hn
+hermeneutic orpheus 1
+
+# What disturbs men, with death as the example
+A1 not(disturbed_by(Men, "the things which happen"))
+   source "Men are disturbed not by the things which happen,"
+   uncertain segmentation "The denial and the contrasting claim in A2 form one sentence and could be read as a single contrast."
+A2 disturbed_by(Men, "the opinions about the things")
+   source "but by the opinions about the things;"
+A3 not(terrible(Death))
+   source "for example, death is nothing terrible,"
+   uncertain meaning "\"nothing terrible\" is taken as a denial that death is terrible. \"for example\" offers this as an illustration, which the expression does not show."
+A4 would_have_seemed_terrible_if_it_were(Death, Socrates)
+   source "for if it were it would have seemed so to Socrates;"
+   marker "for"
+   uncertain reference "\"it\" is taken to be death and \"so\" to be terrible."
+A5 is_the_terrible_thing("the opinion about death that it is terrible")
+   source "for the opinion about death that it is terrible, is the terrible thing."
+   marker "for"
+   uncertain meaning "\"for\" could give a ground for the denial in A3, or could return to the general claim in A1 and A2."
+```
+
+## Notes
+
+- **General claim (A1, A2):** The passage speaks of "Men" in general but does not explicitly say that the claim holds in every case. I therefore used `disturbed_by` instead of `universal_claim`, which also keeps the denial visible.
+- **"For example" (A3):** I did not record this as a marker because it introduces an illustration, not an inference. The phrase remains in the `source`.
+- **Conditional (A4):** The language has no conditional form, so one new predicate holds the whole counterfactual. The atom does not say that death is terrible, or that it seemed terrible to Socrates.
+- **"The terrible thing" (A5):** The definite article suggests that the opinion, and not death, is what is terrible. I used `is_the_terrible_thing` instead of `terrible` to keep that emphasis.
+- **Direction of support (A4, A5):** "For" introduces a reason for something said earlier, so the grounds follow what they support. I kept the order of the passage.
+- **Unstated premises:** The passage does not say that death did not seem terrible to Socrates, which the argument in A4 needs. It also does not say why Socrates' view would be a reliable test, or how the case of death extends to everything that disturbs men. I added no atoms for these.
+- **Vocabulary:** No predicate in the `orpheus` reading fits this passage, so every predicate is new and should give an unfamiliarity warning.

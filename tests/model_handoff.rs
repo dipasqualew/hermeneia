@@ -1,4 +1,4 @@
-//! Replays the saved model translation of the backward glance, without a model (E5-04).
+//! Replays the saved model translations without a model (E5-04, E5-05).
 
 use std::fs;
 use std::path::Path;
@@ -161,4 +161,42 @@ fn neither_a_citation_nor_an_import_closes_the_gap() {
         let report = check(directory.join(entry).to_str().unwrap());
         assert_eq!(outcomes(&report), [LEAP; 2], "{entry}");
     }
+}
+
+/// The passage outside Orpheus, which the packet does not have (E5-05).
+#[test]
+fn the_unseen_passage_replays_with_its_leaps() {
+    let dir = "fixtures/translations/encheiridion";
+    let (program, passage) = (format!("{dir}/program.hn"), format!("{dir}/passage.txt"));
+    let text = read(&program);
+    assert!(
+        read(&format!("{dir}/raw_response.txt"))
+            .contains(&format!("## program.hn\n\n```hn\n{text}```\n"))
+    );
+    assert!(!read(&format!("{dir}/packet.md")).contains("Men are disturbed"));
+
+    // The vocabulary warnings go to stderr, so this does not use `run`.
+    let output = Command::new(env!("CARGO_BIN_EXE_hermeneia"))
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
+        .args(["compile", &program, "--hermeneutic", "orpheus"])
+        .output()
+        .unwrap();
+    assert!(output.status.success());
+    let report = String::from_utf8(output.stdout).unwrap();
+    assert_eq!(report, read(&format!("{dir}/report.json")));
+    let report = parse(&report);
+    let relationships = report["relationships"].as_array().unwrap();
+    assert_eq!(relationships.len(), 4);
+    assert!(relationships.iter().all(|found| found["kind"] == LEAP));
+    let warnings = report["diagnostics"].as_array().unwrap();
+    assert_eq!(warnings.len(), 5);
+    assert!(warnings.iter().all(|warning| warning["code"] == "W001"));
+
+    let result = parse(&run(&[
+        "check-translation",
+        &program,
+        "--passage",
+        &passage,
+    ]));
+    assert_eq!(result["status"], "passed");
 }

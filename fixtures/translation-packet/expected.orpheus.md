@@ -369,4 +369,4 @@ Before you reply, check that:
 - no atom says something that the passage does not
 - every string is closed and every quotation mark inside it is escaped
 
-The person can then save the block as `program.hn` and run `hermeneia compile program.hn --hermeneutic READING`, with the reading and options used to make this packet. A reconstruction is checked separately with `hermeneia check FILE.hn`.
+The person can then save the block as `program.hn` and run `hermeneia compile program.hn --hermeneutic READING`, with the reading and options used to make this packet. A reconstruction is checked separately with `hermeneia check FILE.hn`. If it imports modules that are not saved beside it, such as those of the selected reading, add `-I LIBRARY` with the directory that has them.

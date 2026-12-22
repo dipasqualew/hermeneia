@@ -1,0 +1,323 @@
+{
+  "status": "compiled",
+  "hermeneutic": {
+    "id": "orpheus",
+    "version": "1",
+    "description": "Reads the story of Orpheus and Eurydice by the myth's internal rules.",
+    "module": "Readings.Orpheus",
+    "imports": [
+      "Stories.BackwardGlance"
+    ],
+    "vocabulary": [
+      {
+        "name": "looks_back_before_daylight",
+        "module": "Stories.BackwardGlance",
+        "arity": 2,
+        "roles": [
+          "rescuer",
+          "rescued"
+        ],
+        "gloss": "The rescuer looks back at the person being rescued before reaching daylight."
+      },
+      {
+        "name": "loses_again",
+        "module": "Stories.BackwardGlance",
+        "arity": 2,
+        "roles": [
+          "rescuer",
+          "rescued"
+        ],
+        "gloss": "The rescuer loses the person being rescued again."
+      },
+      {
+        "name": "universal_claim",
+        "module": "Stories.BackwardGlance",
+        "arity": 1,
+        "roles": [
+          "text"
+        ],
+        "gloss": "A claim, given as text, that is said to hold in every case."
+      }
+    ],
+    "rules": [
+      {
+        "name": "return_condition",
+        "module": "Stories.BackwardGlance",
+        "active": true,
+        "kind": "narrative_consequence",
+        "premise": {
+          "predicate": "looks_back_before_daylight",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "conclusion": {
+          "predicate": "loses_again",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "gloss": "Looking back at the person being rescued before reaching daylight causes the rescuer to lose that person again."
+      }
+    ]
+  },
+  "scope": "adjacent_forward",
+  "atoms": [
+    {
+      "id": "A1",
+      "source": "Men are disturbed not by the things which happen,",
+      "uncertainties": [
+        {
+          "about": "segmentation",
+          "note": "The denial and the contrasting claim in A2 form one sentence and could be read as a single contrast."
+        }
+      ],
+      "expression": {
+        "not": {
+          "predicate": "disturbed_by",
+          "args": [
+            {
+              "constant": "Men"
+            },
+            {
+              "string": "the things which happen"
+            }
+          ]
+        }
+      },
+      "span": {
+        "line": 4,
+        "column": 1,
+        "end_line": 6,
+        "end_column": 129
+      }
+    },
+    {
+      "id": "A2",
+      "source": "but by the opinions about the things;",
+      "expression": {
+        "predicate": "disturbed_by",
+        "args": [
+          {
+            "constant": "Men"
+          },
+          {
+            "string": "the opinions about the things"
+          }
+        ]
+      },
+      "span": {
+        "line": 7,
+        "column": 1,
+        "end_line": 8,
+        "end_column": 50
+      }
+    },
+    {
+      "id": "A3",
+      "source": "for example, death is nothing terrible,",
+      "uncertainties": [
+        {
+          "about": "meaning",
+          "note": "\"nothing terrible\" is taken as a denial that death is terrible. \"for example\" offers this as an illustration, which the expression does not show."
+        }
+      ],
+      "expression": {
+        "not": {
+          "predicate": "terrible",
+          "args": [
+            {
+              "constant": "Death"
+            }
+          ]
+        }
+      },
+      "span": {
+        "line": 9,
+        "column": 1,
+        "end_line": 11,
+        "end_column": 173
+      }
+    },
+    {
+      "id": "A4",
+      "source": "for if it were it would have seemed so to Socrates;",
+      "markers": [
+        "for"
+      ],
+      "uncertainties": [
+        {
+          "about": "reference",
+          "note": "\"it\" is taken to be death and \"so\" to be terrible."
+        }
+      ],
+      "expression": {
+        "predicate": "would_have_seemed_terrible_if_it_were",
+        "args": [
+          {
+            "constant": "Death"
+          },
+          {
+            "constant": "Socrates"
+          }
+        ]
+      },
+      "span": {
+        "line": 12,
+        "column": 1,
+        "end_line": 15,
+        "end_column": 80
+      }
+    },
+    {
+      "id": "A5",
+      "source": "for the opinion about death that it is terrible, is the terrible thing.",
+      "markers": [
+        "for"
+      ],
+      "uncertainties": [
+        {
+          "about": "meaning",
+          "note": "\"for\" could give a ground for the denial in A3, or could return to the general claim in A1 and A2."
+        }
+      ],
+      "expression": {
+        "predicate": "is_the_terrible_thing",
+        "args": [
+          {
+            "string": "the opinion about death that it is terrible"
+          }
+        ]
+      },
+      "span": {
+        "line": 16,
+        "column": 1,
+        "end_line": 19,
+        "end_column": 124
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "A1",
+      "to": "A2",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in orpheus v1"
+    },
+    {
+      "from": "A2",
+      "to": "A3",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in orpheus v1"
+    },
+    {
+      "from": "A3",
+      "to": "A4",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in orpheus v1"
+    },
+    {
+      "from": "A4",
+      "to": "A5",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in orpheus v1"
+    }
+  ],
+  "unassessed": [
+    {
+      "from": "A1",
+      "to": "A3"
+    },
+    {
+      "from": "A1",
+      "to": "A4"
+    },
+    {
+      "from": "A1",
+      "to": "A5"
+    },
+    {
+      "from": "A2",
+      "to": "A4"
+    },
+    {
+      "from": "A2",
+      "to": "A5"
+    },
+    {
+      "from": "A3",
+      "to": "A5"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "W001",
+      "severity": "warning",
+      "message": "predicate `disturbed_by` is not in the vocabulary of orpheus v1",
+      "span": {
+        "line": 4,
+        "column": 1,
+        "end_line": 6,
+        "end_column": 129
+      }
+    },
+    {
+      "code": "W001",
+      "severity": "warning",
+      "message": "predicate `disturbed_by` is not in the vocabulary of orpheus v1",
+      "span": {
+        "line": 7,
+        "column": 1,
+        "end_line": 8,
+        "end_column": 50
+      }
+    },
+    {
+      "code": "W001",
+      "severity": "warning",
+      "message": "predicate `terrible` is not in the vocabulary of orpheus v1",
+      "span": {
+        "line": 9,
+        "column": 1,
+        "end_line": 11,
+        "end_column": 173
+      }
+    },
+    {
+      "code": "W001",
+      "severity": "warning",
+      "message": "predicate `would_have_seemed_terrible_if_it_were` is not in the vocabulary of orpheus v1",
+      "span": {
+        "line": 12,
+        "column": 1,
+        "end_line": 15,
+        "end_column": 80
+      }
+    },
+    {
+      "code": "W001",
+      "severity": "warning",
+      "message": "predicate `is_the_terrible_thing` is not in the vocabulary of orpheus v1",
+      "span": {
+        "line": 16,
+        "column": 1,
+        "end_line": 19,
+        "end_column": 124
+      }
+    }
+  ]
+}
