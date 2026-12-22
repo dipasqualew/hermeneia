@@ -2,7 +2,7 @@
 
 The first part of this page describes what the parser accepts today. [Planned grammar](#planned-grammar) gives the agreed syntax for the rest of E2, which is **not built yet**. Each E2 issue moves its construct from the second part to the first.
 
-A narration program is a `.hn` file (AS-2). Each atom is one line, an ID followed by an expression. Indented **annotation lines** may follow it directly. They say how the atom relates to the passage:
+A narration program is a `.hn` file (AS-2). Each atom is one line: an optional ID, then an expression. Indented **annotation lines** may follow it directly. They say how the atom relates to the passage:
 
 ```text
 # The backward glance
@@ -20,11 +20,22 @@ A2 universal_claim("love always destroys what it loves")
 
 An annotation is evidence. It never licenses a move or changes how one is classified: a marker shows that the narrator presents a conclusion, not that the conclusion follows. The compiler does not check that a marker occurs in the `source` quotation.
 
+## Atom IDs
+
+Either every atom has an ID or none has. When none has, the compiler assigns `A1`, `A2` and so on by position. The report does not say whether an ID was written or assigned:
+
+```text
+looks_back_before_daylight(Orpheus, Eurydice)
+loses_again(Orpheus, Eurydice)
+```
+
+Written IDs must be unique. They can be in any order: the order of the atoms is the order of their lines.
+
 ## Grammar
 
 ```ebnf
 program     = { blank | comment | atom } ;
-atom        = atom_id ws expression newline { annotation } ;
+atom        = [ atom_id ws ] expression newline { annotation } ;
 annotation  = indent ( "source" | "marker" ) ws string newline ;
 atom_id     = "A" digit { digit } ;
 expression  = predicate "(" [ argument { "," argument } ] ")" ;
@@ -43,12 +54,12 @@ Details the grammar leaves open:
 - A comment line may be indented. A comment ends at the end of its line. There are no comments after an expression on the same line.
 - Annotation lines must come **directly** after their atom line, or after another of its annotation lines. A blank line or comment ends the atom.
 - Annotation lines can come in any order. An atom can have only one `source` line.
-- Atom IDs must be unique.
+- Atom IDs are all written or all left out, and are unique ([Atom IDs](#atom-ids)).
 - Lines end in `\n` or `\r\n`.
 
 ## Positions
 
-Lines and columns are 1-based. A column counts Unicode characters (scalar values), not bytes. `end_column` is exclusive (AS-9). An atom's span runs from column 1 of its ID line to just past the last non-whitespace character of its last line, which is the closing quote of its last annotation line when it has any.
+Lines and columns are 1-based. A column counts Unicode characters (scalar values), not bytes. `end_column` is exclusive (AS-9). An atom's span runs from column 1 of its first line to just past the last non-whitespace character of its last line, which is the closing quote of its last annotation line when it has any.
 
 ## Syntax diagnostics
 
@@ -56,11 +67,13 @@ The parser stops at the first error and never returns a partial program.
 
 | Code | Meaning | Where the span points |
 | - | - | - |
-| `E001` | Unexpected token: a character, or the end of a line, that the grammar does not allow there. Also used for a duplicate atom ID. | The offending character, or zero width at the end of the line. For a duplicate, the second ID. |
+| `E001` | Unexpected token: a character, or the end of a line, that the grammar does not allow there. | The offending character, or zero width at the end of the line. |
 | `E002` | Unterminated string: no closing `"` on the line. | From the opening `"` to the end of the line. |
 | `E003` | Missing closing parenthesis: the argument list reaches the end of the line. | Zero width at the end of the line, where the `)` should be. |
 | `E004` | An annotation line that does not belong to an atom. | The keyword, such as `source`. |
 | `E005` | A second `source` line on the same atom. | The second `source` keyword. |
+| `E006` | Duplicate atom ID. The message names the line of the first one. | The second ID. |
+| `E007` | Mixed atom IDs: an atom without an ID in a program whose first atom has one, or the other way round. | The ID, or the predicate name when there is no ID. |
 
 For example, `A1 looks_back(Orpheus, Eurydice` (31 characters) gives:
 
@@ -109,7 +122,6 @@ offset      = digit { digit } ;
 
 | Construct | Rules | Issue |
 | - | - | - |
-| Atom IDs left out | Either every atom has an ID or none has. When none has, the compiler assigns `A1`, `A2` and so on by position. | E2-02 |
 | `not`, `possibly`, `must` | Negation and modality. The order of nesting is kept: `not(possibly(…))` and `possibly(not(…))` differ. A modality that neither word fits is `opaque`. | E2-03 |
 | `says(speaker, …)` | The speaker is a constant, or a string when the passage does not name them. What they say is an expression, never a bare string. Use `opaque` for words that cannot be formalised. | E2-03 |
 | `opaque("…")` | Content that cannot be formalised faithfully. | E2-04 |

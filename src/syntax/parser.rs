@@ -21,6 +21,10 @@ pub enum DiagnosticCode {
     AnnotationWithoutAtom,
     /// `E005`: a second annotation of a kind that an atom can have only once.
     RepeatedAnnotation,
+    /// `E006`: an atom ID that an earlier atom already has.
+    DuplicateAtomId,
+    /// `E007`: an atom without an ID in a program that writes them, or the other way round.
+    MixedAtomIds,
 }
 
 impl DiagnosticCode {
@@ -33,6 +37,8 @@ impl DiagnosticCode {
             Self::MissingClosingParen => "E003",
             Self::AnnotationWithoutAtom => "E004",
             Self::RepeatedAnnotation => "E005",
+            Self::DuplicateAtomId => "E006",
+            Self::MixedAtomIds => "E007",
         }
     }
 }
@@ -72,8 +78,7 @@ pub fn parse(text: &str) -> Result<Program, SyntaxDiagnostic> {
     let mut atoms = Vec::new();
     // The last atom, kept back while annotation lines may still follow it.
     let mut pending: Option<Atom> = None;
-    // Atom ID -> the line it was first defined on.
-    let mut seen: HashMap<String, usize> = HashMap::new();
+    let mut ids = AtomIds::default();
 
     for (index, raw) in text.split('\n').enumerate() {
         let raw = raw.strip_suffix('\r').unwrap_or(raw);
@@ -113,51 +118,98 @@ pub fn parse(text: &str) -> Result<Program, SyntaxDiagnostic> {
             atom.span.end_column = cur.column();
         } else {
             atoms.extend(pending.take());
-            let atom = parse_atom_line(&mut cur)?;
-            if let Some(first) = seen.get(&atom.id) {
-                return Err(cur.error_at(
-                    DiagnosticCode::UnexpectedToken,
-                    format!(
-                        "duplicate atom ID `{}` (first defined on line {first})",
-                        atom.id
-                    ),
-                    0,
-                    atom.id.chars().count(),
-                ));
-            }
-            seen.insert(atom.id.clone(), cur.line);
-            pending = Some(atom);
+            let line = parse_atom_line(&mut cur)?;
+            let id = ids.resolve(&cur, &line, atoms.len() + 1)?;
+            pending = Some(Atom {
+                id,
+                expression: line.expression,
+                source: None,
+                markers: vec![],
+                span: line.span,
+            });
         }
     }
     atoms.extend(pending);
     Ok(Program { atoms })
 }
 
-/// `atom_id ws expression`, with the cursor at the start of the line.
-fn parse_atom_line(cur: &mut Cursor) -> Result<Atom, SyntaxDiagnostic> {
-    if cur.peek() != Some('A') {
-        return Err(cur.unexpected("an atom ID such as `A1`"));
+/// An atom line as written, before its ID is settled.
+struct AtomLine {
+    /// `None` when the line starts with its expression.
+    id: Option<String>,
+    expression: Expression,
+    span: Span,
+}
+
+/// Settles atom IDs: either every atom has a written one, or the compiler assigns them all.
+#[derive(Default)]
+struct AtomIds {
+    /// Whether the first atom has a written ID, and its line. Every other atom must agree.
+    style: Option<(bool, usize)>,
+    /// Written atom ID -> the line it was first defined on.
+    seen: HashMap<String, usize>,
+}
+
+impl AtomIds {
+    /// The ID of the atom on `line`, the atom at the 1-based `position` in the program.
+    fn resolve(
+        &mut self,
+        cur: &Cursor,
+        line: &AtomLine,
+        position: usize,
+    ) -> Result<String, SyntaxDiagnostic> {
+        let (written, first) = *self.style.get_or_insert((line.id.is_some(), cur.line));
+        match &line.id {
+            Some(id) if !written => Err(cur.error_at(
+                DiagnosticCode::MixedAtomIds,
+                format!(
+                    "atom has the ID `{id}`, but the atom on line {first} has none; \
+                     give every atom an ID, or none"
+                ),
+                0,
+                id.len(),
+            )),
+            Some(id) => {
+                if let Some(first) = self.seen.insert(id.clone(), cur.line) {
+                    return Err(cur.error_at(
+                        DiagnosticCode::DuplicateAtomId,
+                        format!("duplicate atom ID `{id}` (first defined on line {first})"),
+                        0,
+                        id.len(),
+                    ));
+                }
+                Ok(id.clone())
+            }
+            None if written => Err(cur.error_at(
+                DiagnosticCode::MixedAtomIds,
+                format!(
+                    "atom has no ID, but the atom on line {first} has one; \
+                     give every atom an ID, or none"
+                ),
+                0,
+                line.expression.predicate.len(),
+            )),
+            None => Ok(format!("A{position}")),
+        }
     }
-    cur.bump();
-    let digits = cur.take_while(|c| c.is_ascii_digit());
-    if digits.is_empty() {
-        return Err(cur.unexpected("a digit in the atom ID"));
-    }
-    let id = format!("A{digits}");
-    if cur.skip_ws() == 0 {
-        return Err(cur.unexpected("whitespace after the atom ID"));
-    }
+}
+
+/// `[ atom_id ws ] expression`, with the cursor at the start of the line.
+fn parse_atom_line(cur: &mut Cursor) -> Result<AtomLine, SyntaxDiagnostic> {
+    let id = match cur.peek() {
+        Some('A') => Some(parse_atom_id(cur)?),
+        Some(c) if c.is_ascii_lowercase() => None,
+        _ => return Err(cur.unexpected("an atom ID such as `A1`, or a predicate name")),
+    };
     let expression = parse_expression(cur)?;
     let end_column = cur.column();
     cur.skip_ws();
     if !cur.at_end() {
         return Err(cur.unexpected("the end of the line after the expression"));
     }
-    Ok(Atom {
+    Ok(AtomLine {
         id,
         expression,
-        source: None,
-        markers: vec![],
         span: Span {
             line: cur.line,
             column: 1,
@@ -165,6 +217,19 @@ fn parse_atom_line(cur: &mut Cursor) -> Result<Atom, SyntaxDiagnostic> {
             end_column,
         },
     })
+}
+
+/// `atom_id ws`, with the cursor on the `A`.
+fn parse_atom_id(cur: &mut Cursor) -> Result<String, SyntaxDiagnostic> {
+    cur.bump();
+    let digits = cur.take_while(|c| c.is_ascii_digit());
+    if digits.is_empty() {
+        return Err(cur.unexpected("a digit in the atom ID"));
+    }
+    if cur.skip_ws() == 0 {
+        return Err(cur.unexpected("whitespace after the atom ID"));
+    }
+    Ok(format!("A{digits}"))
 }
 
 /// `predicate "(" [ argument { "," argument } ] ")"`, allowing whitespace around arguments.
@@ -526,6 +591,7 @@ mod tests {
     fn e001_unexpected_token() {
         let cases = [
             ("B1 p(X)", 1, 2),                 // not an atom ID
+            ("a1 p(X)", 3, 4),                 // lowercase, so read as a predicate
             ("A p(X)", 2, 3),                  // no digits
             ("A1p(X)", 3, 4),                  // no whitespace after the ID
             ("A1 P(X)", 4, 5),                 // uppercase predicate
@@ -549,14 +615,6 @@ mod tests {
                 "{text:?}: {diagnostic}"
             );
         }
-    }
-
-    #[test]
-    fn e001_duplicate_atom_id() {
-        let diagnostic = error("A1 p(X)\nA1 q(Y)");
-        assert_eq!(diagnostic.code, DiagnosticCode::UnexpectedToken);
-        assert_eq!(diagnostic.span, span(2, 1, 2, 3));
-        assert!(diagnostic.message.contains("line 1"), "{diagnostic}");
     }
 
     #[test]
@@ -619,6 +677,46 @@ mod tests {
             assert_eq!(diagnostic.code, DiagnosticCode::RepeatedAnnotation);
             assert_eq!(diagnostic.span, span(line, 3, line, 9), "{text:?}");
         }
+    }
+
+    #[test]
+    fn e006_duplicate_atom_id() {
+        let diagnostic = error("# c\nA1 p(X)\nA10 r(Z)\nA10 q(Y)");
+        assert_eq!(diagnostic.code, DiagnosticCode::DuplicateAtomId);
+        assert_eq!(diagnostic.span, span(4, 1, 4, 4));
+        assert!(diagnostic.message.contains("line 3"), "{diagnostic}");
+    }
+
+    #[test]
+    fn e007_mixed_atom_ids() {
+        let cases = [
+            ("A1 p(X)\nA2 q(Y)\nloses(Z)", span(3, 1, 3, 6)), // the predicate
+            ("p(X)\nq(Y)\nA3 r(Z)", span(3, 1, 3, 3)),        // the ID
+            ("p(X)\nA1 q(Y)", span(2, 1, 2, 3)),              // not a duplicate of an assigned ID
+        ];
+        for (text, expected) in cases {
+            let diagnostic = error(text);
+            assert_eq!(diagnostic.code, DiagnosticCode::MixedAtomIds, "{text:?}");
+            assert_eq!(diagnostic.span, expected, "{text:?}");
+            assert!(diagnostic.message.contains("line 1"), "{diagnostic}");
+        }
+    }
+
+    #[test]
+    fn omitted_ids_are_assigned_by_position() {
+        let text = "# c\np(X)\n  source \"x\"\n\nq(Y)\nr(Z)";
+        let program = parse(text).unwrap();
+        let ids: Vec<_> = program.atoms.iter().map(|a| a.id.as_str()).collect();
+        assert_eq!(ids, ["A1", "A2", "A3"]);
+        assert_eq!(program.atoms[0].span, span(2, 1, 3, 13));
+        assert_eq!(program.atoms[1].span, span(5, 1, 5, 5));
+    }
+
+    #[test]
+    fn written_ids_need_not_follow_position() {
+        let program = parse("A7 p(X)\nA2 q(Y)").unwrap();
+        let ids: Vec<_> = program.atoms.iter().map(|a| a.id.as_str()).collect();
+        assert_eq!(ids, ["A7", "A2"]);
     }
 
     #[test]
