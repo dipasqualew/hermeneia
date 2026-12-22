@@ -1,0 +1,469 @@
+{
+  "edition": {
+    "work": "Ethics, Part I",
+    "author": "Benedictus de Spinoza",
+    "translator": "R. H. M. Elwes",
+    "url": "https://en.wikisource.org/wiki/Ethics_(Spinoza)/Part_1",
+    "revision": 12611360,
+    "revision_date": "2022-09-24",
+    "compared_with": {
+      "what": "Latin text, printed in Appuhn's edition of 1913",
+      "url": "https://la.wikisource.org/wiki/Ethica/Pars_prima_-_De_Deo",
+      "revision": 248479,
+      "revision_date": "2025-12-06"
+    }
+  },
+  "passages": [
+    {
+      "locator": "I D1",
+      "kind": "definition",
+      "citations": []
+    },
+    {
+      "locator": "I D2",
+      "kind": "definition",
+      "citations": []
+    },
+    {
+      "locator": "I D3",
+      "kind": "definition",
+      "citations": []
+    },
+    {
+      "locator": "I D4",
+      "kind": "definition",
+      "citations": []
+    },
+    {
+      "locator": "I D5",
+      "kind": "definition",
+      "citations": []
+    },
+    {
+      "locator": "I D6",
+      "kind": "definition",
+      "citations": []
+    },
+    {
+      "locator": "I D6 exp",
+      "kind": "explanation",
+      "of": "I D6",
+      "citations": []
+    },
+    {
+      "locator": "I D7",
+      "kind": "definition",
+      "citations": []
+    },
+    {
+      "locator": "I D8",
+      "kind": "definition",
+      "citations": []
+    },
+    {
+      "locator": "I D8 exp",
+      "kind": "explanation",
+      "of": "I D8",
+      "citations": []
+    },
+    {
+      "locator": "I A1",
+      "kind": "axiom",
+      "citations": []
+    },
+    {
+      "locator": "I A2",
+      "kind": "axiom",
+      "citations": []
+    },
+    {
+      "locator": "I A3",
+      "kind": "axiom",
+      "citations": []
+    },
+    {
+      "locator": "I A4",
+      "kind": "axiom",
+      "citations": []
+    },
+    {
+      "locator": "I A5",
+      "kind": "axiom",
+      "citations": []
+    },
+    {
+      "locator": "I A6",
+      "kind": "axiom",
+      "citations": []
+    },
+    {
+      "locator": "I A7",
+      "kind": "axiom",
+      "citations": []
+    },
+    {
+      "locator": "I P1",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P1 dem",
+      "kind": "demonstration",
+      "of": "I P1",
+      "citations": [
+        {"printed": "Deff. iii. and v.", "to": ["I D3", "I D5"]}
+      ]
+    },
+    {
+      "locator": "I P2",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P2 dem",
+      "kind": "demonstration",
+      "of": "I P2",
+      "citations": [
+        {"printed": "Def. iii.", "to": ["I D3"]}
+      ]
+    },
+    {
+      "locator": "I P3",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P3 dem",
+      "kind": "demonstration",
+      "of": "I P3",
+      "citations": [
+        {"printed": "Ax. v.", "to": ["I A5"]},
+        {"printed": "Ax. iv.", "to": ["I A4"]}
+      ]
+    },
+    {
+      "locator": "I P4",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P4 dem",
+      "kind": "demonstration",
+      "of": "I P4",
+      "citations": [
+        {"printed": "Ax. i.", "to": ["I A1"]},
+        {"printed": "Deff. iii. and v.", "to": ["I D3", "I D5"]},
+        {"printed": "Ax. iv.", "to": ["I A4"]}
+      ],
+      "flags": [
+        {"kind": "correction", "printed": "Ax. iv.", "suggested": ["I D4"], "note": "The Latin has Definition IV here. Axiom IV is about causes and says nothing of attributes."}
+      ]
+    },
+    {
+      "locator": "I P5",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P5 dem",
+      "kind": "demonstration",
+      "of": "I P5",
+      "citations": [
+        {"printed": "Prop. iv.", "to": ["I P4"]},
+        {"printed": "Prop. i.", "to": ["I P1"]},
+        {"printed": "Deff. iii. and vi.", "to": ["I D3", "I D6"]},
+        {"printed": "Prop. iv.", "to": ["I P4"]}
+      ],
+      "flags": [
+        {"kind": "correction", "printed": "Deff. iii. and vi.", "suggested": ["I D3", "I A6"], "note": "The Latin has Definition III and Axiom VI. Definition VI is about God. Axiom VI, about true ideas, fits the words before it: \"considering substance in itself, that is truly\"."}
+      ]
+    },
+    {
+      "locator": "I P6",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P6 dem",
+      "kind": "demonstration",
+      "of": "I P6",
+      "citations": [
+        {"printed": "Prop. ii.", "to": ["I P2"]},
+        {"printed": "Prop. iii.", "to": ["I P3"]}
+      ],
+      "flags": [
+        {"kind": "omission", "suggested": ["I P5"], "note": "The Latin also cites the preceding proposition, for the claim that no two substances have an identical attribute."}
+      ]
+    },
+    {
+      "locator": "I P6 C",
+      "kind": "corollary",
+      "of": "I P6",
+      "citations": []
+    },
+    {
+      "locator": "I P6 C dem 1",
+      "kind": "demonstration",
+      "of": "I P6 C",
+      "citations": [
+        {"printed": "Ax. i. and Deff. iii. and v.", "to": ["I A1", "I D3", "I D5"]},
+        {"printed": "last Prop.", "to": ["I P6"]}
+      ]
+    },
+    {
+      "locator": "I P6 C dem 2",
+      "kind": "demonstration",
+      "of": "I P6 C",
+      "citations": [
+        {"printed": "Ax. iv.", "to": ["I A4"]},
+        {"printed": "Def. iii.", "to": ["I D3"]}
+      ]
+    },
+    {
+      "locator": "I P7",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P7 dem",
+      "kind": "demonstration",
+      "of": "I P7",
+      "citations": [
+        {"printed": "Corollary, Prop vi.", "to": ["I P6 C"]}
+      ],
+      "flags": [
+        {"kind": "omission", "suggested": ["I D1"], "note": "The Latin also cites Definition I, for the step from being its own cause to an essence that involves existence."}
+      ]
+    },
+    {
+      "locator": "I P8",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P8 dem",
+      "kind": "demonstration",
+      "of": "I P8",
+      "citations": [
+        {"printed": "Prop. vii.", "to": ["I P7"]},
+        {"printed": "Def. ii.", "to": ["I D2"]},
+        {"printed": "Prop. vii.", "to": ["I P7"]},
+        {"printed": "Prop. v.", "to": ["I P5"]}
+      ],
+      "flags": [
+        {"kind": "omission", "suggested": ["I P5"], "note": "The Latin also cites Proposition V for the opening claim. This edition cites it only at the end."}
+      ]
+    },
+    {
+      "locator": "I P8 n1",
+      "kind": "note",
+      "of": "I P8",
+      "citations": [
+        {"printed": "Prop. vii.", "to": ["I P7"]}
+      ]
+    },
+    {
+      "locator": "I P8 n2",
+      "kind": "note",
+      "of": "I P8",
+      "citations": [
+        {"printed": "Prop. vii.", "to": ["I P7"]},
+        {"printed": "Prop. vii.", "to": ["I P7"]},
+        {"printed": "notes ii., iii.", "to": ["I P8 n2"]}
+      ],
+      "flags": [
+        {"kind": "uncertain", "printed": "notes ii., iii.", "suggested": ["I P8 n2"], "note": "The edition links this to the note itself. It seems to mean the second and third of the four numbered points inside the note, which the Latin also calls notes. They have no locators of their own."},
+        {"kind": "omission", "suggested": ["I P8 n2"], "note": "The Latin refers to the numbered points in three more places, all in the example of the twenty men."}
+      ]
+    },
+    {
+      "locator": "I P9",
+      "kind": "proposition",
+      "no_demonstration": "This edition prints no proof. It puts the citation in the statement. The Latin has a separate proof, which cites Definition IV and nothing else.",
+      "citations": [
+        {"printed": "Def. iv.", "to": ["I D4"]}
+      ]
+    },
+    {
+      "locator": "I P10",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P10 dem",
+      "kind": "demonstration",
+      "of": "I P10",
+      "citations": [
+        {"printed": "Def. iv.", "to": ["I D4"]},
+        {"printed": "Def. iii.", "to": ["I D3"]}
+      ]
+    },
+    {
+      "locator": "I P10 n",
+      "kind": "note",
+      "of": "I P10",
+      "citations": [],
+      "flags": [
+        {"kind": "omission", "suggested": ["I D6"], "note": "The Latin cites Definition VI for the definition of an absolutely infinite being."}
+      ]
+    },
+    {
+      "locator": "I P11",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P11 dem 1",
+      "kind": "demonstration",
+      "of": "I P11",
+      "citations": [
+        {"printed": "Prop. vii.", "to": ["I P7"]}
+      ],
+      "flags": [
+        {"kind": "omission", "suggested": ["I A7"], "note": "The Latin also cites Axiom VII, for the step from God's not existing to an essence that does not involve existence."}
+      ]
+    },
+    {
+      "locator": "I P11 dem 2",
+      "kind": "demonstration",
+      "of": "I P11",
+      "citations": [
+        {"printed": "Prop. vii.", "to": ["I P7"]},
+        {"printed": "Prop. ii.", "to": ["I P2"]}
+      ]
+    },
+    {
+      "locator": "I P11 dem 3",
+      "kind": "demonstration",
+      "of": "I P11",
+      "citations": [
+        {"printed": "Axiom. i. and Prop. vii.", "to": ["I A1", "I P7"]},
+        {"printed": "Def. vi.", "to": ["I D6"]}
+      ]
+    },
+    {
+      "locator": "I P11 n",
+      "kind": "note",
+      "of": "I P11",
+      "citations": [
+        {"printed": "Prop. vi.", "to": ["I P6"]}
+      ]
+    },
+    {
+      "locator": "I P12",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P12 dem",
+      "kind": "demonstration",
+      "of": "I P12",
+      "citations": [
+        {"printed": "Prop. viii.", "to": ["I P8"]},
+        {"printed": "Prop. vi.", "to": ["I P6"]},
+        {"printed": "Prop. v.", "to": ["I P5"]},
+        {"printed": "Prop. vi.", "to": ["I P6"]},
+        {"printed": "Prop. ii.", "to": ["I P2"]},
+        {"printed": "Def. iv. and Prop. x.", "to": ["I D4", "I P10"]},
+        {"printed": "Prop. vii.", "to": ["I P7"]}
+      ],
+      "flags": [
+        {"kind": "uncertain", "printed": "Prop. vi.", "suggested": ["I P6 C", "I P7"], "note": "This is the first of the two references to Proposition VI. The Latin has it too. Proposition VI does not mention self-causation. The proof of Proposition VII reaches it from the corollary of Proposition VI."}
+      ]
+    },
+    {
+      "locator": "I P13",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P13 dem",
+      "kind": "demonstration",
+      "of": "I P13",
+      "citations": [
+        {"printed": "Prop. v.", "to": ["I P5"]},
+        {"printed": "Prop. vii.", "to": ["I P7"]},
+        {"printed": "Prop. xi.", "to": ["I P11"]}
+      ],
+      "flags": [
+        {"kind": "addition", "printed": "Prop. vii.", "suggested": ["I P12 dem"], "note": "The Latin has \"ut supra\" (as above) in place of this reference. It points back to the proof of Proposition XII, which cites Proposition VII."}
+      ]
+    },
+    {
+      "locator": "I P13 C",
+      "kind": "corollary",
+      "of": "I P13",
+      "citations": []
+    },
+    {
+      "locator": "I P13 n",
+      "kind": "note",
+      "of": "I P13",
+      "citations": [
+        {"printed": "Prop. viii", "to": ["I P8"]}
+      ]
+    },
+    {
+      "locator": "I P14",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P14 dem",
+      "kind": "demonstration",
+      "of": "I P14",
+      "citations": [
+        {"printed": "Def. vi.", "to": ["I D6"]},
+        {"printed": "Prop. xi.", "to": ["I P11"]},
+        {"printed": "Prop. v.", "to": ["I P5"]},
+        {"printed": "the first part of this proof", "to": ["I P14 dem"]}
+      ]
+    },
+    {
+      "locator": "I P14 C1",
+      "kind": "corollary",
+      "of": "I P14",
+      "citations": [
+        {"printed": "Def. vi.", "to": ["I D6"]},
+        {"printed": "note to Prop. x.", "to": ["I P10 n"]}
+      ]
+    },
+    {
+      "locator": "I P14 C2",
+      "kind": "corollary",
+      "of": "I P14",
+      "citations": [
+        {"printed": "Ax. i.", "to": ["I A1"]}
+      ]
+    },
+    {
+      "locator": "I P15",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P15 dem",
+      "kind": "demonstration",
+      "of": "I P15",
+      "citations": [
+        {"printed": "Prop. xiv.", "to": ["I P14"]},
+        {"printed": "Def. iii.", "to": ["I D3"]},
+        {"printed": "Def. v.", "to": ["I D5"]},
+        {"printed": "Ax. i.", "to": ["I A1"]}
+      ]
+    },
+    {
+      "locator": "I P15 n",
+      "kind": "note",
+      "of": "I P15",
+      "citations": [
+        {"printed": "Coroll. Prop. vi., and note 2, Prop. viii.", "to": ["I P6 C", "I P8 n2"]},
+        {"printed": "Prop. xiv.", "to": ["I P14"]},
+        {"printed": "Prop. xii., and Coroll. Prop. xiii.", "to": ["I P12", "I P13 C"]},
+        {"printed": "Prop. xii.", "to": ["I P12"]},
+        {"printed": "Props. viii., v., xii.", "to": ["I P8", "I P5", "I P12"]},
+        {"printed": "Prop. xiv.", "to": ["I P14"]}
+      ]
+    }
+  ]
+}
