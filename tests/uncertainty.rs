@@ -38,7 +38,13 @@ fn the_report_has_every_uncertainty_and_source_span() {
     );
     assert_eq!(
         run_compile(program),
-        (EXIT_OK, EXPECTED.to_owned(), String::new())
+        (
+            EXIT_OK,
+            EXPECTED.to_owned(),
+            format!(
+                "{program}:9:1: W001: predicate `forgives` is not in the vocabulary of orpheus v1\n"
+            )
+        )
     );
 
     let report: Value = serde_json::from_str(EXPECTED).unwrap();
@@ -83,7 +89,12 @@ fn neither_annotation_changes_a_classification() {
     let (bare, annotated) = (report(&bare), report(PROGRAM));
     assert_eq!(annotated["relationships"], bare["relationships"]);
     assert_eq!(annotated["unassessed"], bare["unassessed"]);
-    assert_eq!(annotated["diagnostics"], json!([]));
+    for report in [&annotated, &bare] {
+        let [warning] = report["diagnostics"].as_array().unwrap().as_slice() else {
+            panic!("only A3 is outside the vocabulary: {report}");
+        };
+        assert_eq!(warning["code"], "W001");
+    }
     assert_eq!(
         annotated["relationships"][0]["kind"],
         "narrative_consequence"

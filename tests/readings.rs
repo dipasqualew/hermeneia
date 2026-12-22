@@ -319,7 +319,9 @@ fn enabled_rules_from_two_modules_cannot_share_a_name() {
     assert_rule_fault(&path, "Second", 3, "ambiguous_name", message);
 
     // The names clash only when both rules are enabled.
-    compile(GLANCE, &module(directory, "One", source), &[]);
+    let path = module(directory, "One", source);
+    let (code, out, _) = run(&["compile", GLANCE, "--hermeneutic", &path]);
+    assert_eq!((code, &json(&out)["status"]), (0, &json!("compiled")));
 }
 
 #[test]

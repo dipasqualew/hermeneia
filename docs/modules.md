@@ -97,6 +97,7 @@ ident       = letter { letter | digit | "_" } ;
 ## Readings and narrations
 
 - A narration names predicates without their module. It can use those that the entry module declares or imports directly. Two of them with the same name are an error.
+- An atom with any other predicate, or with the wrong number of arguments, gives a [warning](language.md#vocabulary-warnings). It still compiles, but no rule can match it. The same mistake in a rule is an [error](#errors).
 - A predicate in a narration starts with a lowercase letter and is not a reserved word such as `not`. Others can be declared, but an enabled rule cannot use them.
 - An enabled rule has exactly one premise, and neither side can be negated. The scope compares neighbouring atoms only.
 - Relationships from several rules are listed in declaration order, whatever the order of the `enable` lines. The order gives no priority (AS-17).
@@ -108,7 +109,6 @@ ident       = letter { letter | digit | "_" } ;
 - A rule cannot name a particular person, or conclude something about someone its premise does not mention. [`demo/E7.md`](demo/E7.md) works through this and other limits.
 - Rules with several premises work in claims only.
 - The checker follows the steps as written. It does not search for a proof, and it has no built-in laws of equality.
-- An atom whose predicate the reading does not know gives a leap with no warning until E3.
 
 ## Errors
 

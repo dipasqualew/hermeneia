@@ -8,7 +8,7 @@ use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::Path;
 
 use crate::VERSION;
-use crate::compile::{AdjacentForward, check_header, compile};
+use crate::compile::{self, AdjacentForward, check_header, compile};
 use crate::hermeneutic::{Hermeneutic, registry};
 use crate::modules::{Diagnostic, Library};
 use crate::report::{
@@ -221,14 +221,10 @@ fn compile_file(args: &CompileArgs) -> Result<Outcome, String> {
     Ok(match parse(&text) {
         Ok(program) => {
             if let Err(error) = check_header(&program, &hermeneutic) {
-                let at = error.span;
                 return Ok(Outcome {
                     code: EXIT_SYNTAX,
                     report: to_json(&mismatch_report(&error, &hermeneutic)),
-                    message: Some(format!(
-                        "{}:{}:{}: {}: {}",
-                        args.program, at.line, at.column, error.code, error.message
-                    )),
+                    message: Some(program_message(&args.program, &error)),
                 });
             }
             let result = compile(&program, &hermeneutic, &AdjacentForward);
@@ -237,10 +233,15 @@ fn compile_file(args: &CompileArgs) -> Result<Outcome, String> {
                 env::var_os(FAULT_VARIABLE).is_none_or(|fault| fault != FAULT_AFTER_ASSESSMENT),
                 "fault injected by {FAULT_VARIABLE}"
             );
+            let warnings: Vec<_> = result
+                .diagnostics
+                .iter()
+                .map(|warning| program_message(&args.program, warning))
+                .collect();
             Outcome {
                 code: EXIT_OK,
                 report: to_json(&to_report(&result, &hermeneutic)),
-                message: None,
+                message: (!warnings.is_empty()).then(|| warnings.join("\n")),
             }
         }
         Err(errors) => {
@@ -290,6 +291,14 @@ fn check_file(args: &CompileArgs) -> Outcome {
             }
         }
     }
+}
+
+fn program_message(program: &str, diagnostic: &compile::Diagnostic) -> String {
+    let at = diagnostic.span;
+    format!(
+        "{program}:{}:{}: {}: {}",
+        at.line, at.column, diagnostic.code, diagnostic.message
+    )
 }
 
 fn module_message(error: &Diagnostic) -> String {

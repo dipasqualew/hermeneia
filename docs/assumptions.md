@@ -33,6 +33,7 @@ This file records assumptions made while planning and building the MVP. Reversib
 | AS-25 | The environment variable `HERMENEIA_TEST_FAULT` with the exact value `panic-after-assessment` makes `compile` panic once the moves are classified. Any other value does nothing. It is in every build, so that the tests exercise the binary that users get, and it is for tests only. | Yes | E2-08 |
 | AS-26 | A successful narration report carries the selected reading once under `hermeneutic`. Use the same description for `hermeneutics show --json` and as input to the translation packet. Preserve the ID, version and disabled names that existing consumers use. | Yes | E3-03, E3-05, E4, E5 |
 | AS-27 | The local catalogue lists embedded readings by default. `hermeneutics list -I DIR` also lists reading files in that directory. Select an embedded reading by ID and a local file by path, even when they declare the same ID and version. | Yes | E3-04, E3-05, E5 |
+| AS-28 | **Decided (E3-02).** An atom outside the reading's vocabulary gives a warning in `diagnostics`, with the span of the atom: `W001` for an undeclared predicate, `W002` for the wrong number of arguments. The counts are in the message, not in fields of their own. Warnings also go to stderr, as errors do, and the exit code stays `0`. E4 may revisit the fields when it writes the formal schema. | Yes | E3-02, E4, E5 |
 
 ## Product decisions
 

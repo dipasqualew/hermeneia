@@ -159,7 +159,7 @@ A move in scope that touches opaque text at either end, even inside a wrapper, i
 
 When both ends are opaque, there is still one result, and `opaque_atoms` lists both. The [opaque fixture](../fixtures/opaque/README.md) has a full report.
 
-`opaque` is about the words, not the reading. When the words can be formalised but the reading has no rule or predicate for them, write the plain expression. The move is then a leap, which is the right result. See [move outcomes](assumptions.md#how-to-read-a-move).
+`opaque` is about the words, not the reading. When the words can be formalised but the reading has no rule or predicate for them, write the plain expression. The move is then a leap, which is the right result, and a predicate that the reading does not declare also gives a [warning](#vocabulary-warnings). See [move outcomes](assumptions.md#how-to-read-a-move).
 
 ## Grammar
 
@@ -236,6 +236,35 @@ One mistake should not be reported again on later lines:
 An error can therefore stay hidden until the line before it is corrected. A string or an argument list that is split over several lines gives an error on each of them, because each construct must fit on its line.
 
 `H001` is not in the table because it is not a syntax error. See [Header](#header).
+
+## Vocabulary warnings
+
+The reading declares the predicates it knows and how many arguments each one takes. An atom outside that vocabulary is still valid. It compiles, and the exit code stays `0`, but the report has a warning in `diagnostics`:
+
+| Code | Meaning |
+| - | - |
+| `W001` | The reading does not declare the predicate. |
+| `W002` | The reading declares the predicate with another number of arguments. |
+
+```hn
+A1 says(Eurydice, not(leaves(Orpheus)))
+   source "He has not left, she said."
+A2 loses_again(Orpheus)
+   source "He lost her again."
+```
+
+The same warnings go to stderr:
+
+```text
+program.hn:1:1: W001: predicate `leaves` is not in the vocabulary of orpheus v1
+program.hn:3:1: W002: predicate `loses_again` is given 1 argument, but orpheus v1 expects 2
+```
+
+- Each atom is checked once, in order, whatever moves are in scope. The warning has the span of the atom.
+- The predicate inside `not`, `possibly`, `must` and `says` is checked. The speaker and opaque text are not.
+- A warning never changes how a move is classified. Here A1 → A2 is a leap, because no rule matches it.
+- `--disable-rule` does not change the vocabulary, so it does not change the warnings.
+- A program with a syntax error or a header mismatch is not compiled, so it gets no warnings.
 
 ## Limits
 

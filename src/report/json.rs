@@ -518,19 +518,13 @@ mod tests {
     fn compile_diagnostics_are_reported() {
         let hermeneutic = registry::get("orpheus").unwrap();
         let program = parse("A1 p(X)").unwrap();
-        let mut result = compile(&program, &hermeneutic, &AdjacentForward);
-        result.diagnostics.push(compile::Diagnostic {
-            code: "W001".to_owned(),
-            severity: Severity::Warning,
-            message: "odd".to_owned(),
-            span: program.atoms[0].span,
-        });
+        let result = compile(&program, &hermeneutic, &AdjacentForward);
         assert_eq!(
             value(&to_json(&to_report(&result, &hermeneutic)))["diagnostics"],
             json!([{
                 "code": "W001",
                 "severity": "warning",
-                "message": "odd",
+                "message": "predicate `p` is not in the vocabulary of orpheus v1",
                 "span": { "line": 1, "column": 1, "end_line": 1, "end_column": 8 },
             }])
         );

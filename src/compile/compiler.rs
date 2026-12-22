@@ -2,6 +2,7 @@
 
 use super::assess::{Relationship, assess};
 use super::scope::{Move, ScopePolicy};
+use super::vocabulary::check_vocabulary;
 use crate::hermeneutic::Hermeneutic;
 use crate::syntax::{Atom, Program, Span};
 
@@ -17,7 +18,7 @@ pub struct CompileResult<'a> {
     pub unassessed: Vec<Move<'a>>,
     /// The name of the scope policy.
     pub scope: &'static str,
-    /// Observations about the program. Nothing produces these yet.
+    /// Warnings about atoms outside the vocabulary, in narrative order.
     pub diagnostics: Vec<Diagnostic>,
 }
 
@@ -65,7 +66,8 @@ pub fn check_header(program: &Program, hermeneutic: &Hermeneutic) -> Result<(), 
 
 /// Compiles `program` under `hermeneutic`, assessing the moves that `scope` selects.
 ///
-/// Every valid program compiles, even when every move is a leap or indeterminate. The hermeneutic is
+/// Every valid program compiles, even when every move is a leap or indeterminate, or its predicates
+/// are outside the vocabulary. The hermeneutic is
 /// expected to pass [`Hermeneutic::validate`], and the program to pass [`check_header`].
 #[must_use]
 pub fn compile<'a>(
@@ -83,7 +85,7 @@ pub fn compile<'a>(
             .collect(),
         unassessed: scope.unassessed(atoms),
         scope: scope.name(),
-        diagnostics: vec![],
+        diagnostics: check_vocabulary(atoms, hermeneutic),
     }
 }
 

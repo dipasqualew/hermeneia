@@ -115,6 +115,18 @@ impl Expression {
         }
     }
 
+    /// The statement inside every wrapper, or nothing when the content is opaque. The speaker in
+    /// `says` is an argument of the wrapper, not part of the statement.
+    #[must_use]
+    pub fn predication(&self) -> Option<&Predication> {
+        match self {
+            Self::Plain(predication) => Some(predication),
+            Self::Opaque(_) => None,
+            Self::Not(inner) | Self::Possibly(inner) | Self::Must(inner) => inner.predication(),
+            Self::Says { content, .. } => content.predication(),
+        }
+    }
+
     /// Whether any part of the expression is opaque, however many wrappers are around it.
     #[must_use]
     pub fn has_opaque_content(&self) -> bool {

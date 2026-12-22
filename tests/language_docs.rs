@@ -52,7 +52,9 @@ fn every_example_compiles_and_gives_the_report_shown() {
             "hn" => {
                 programs += 1;
                 let (code, out, err) = compile(&format!("language-{programs}.hn"), text);
-                assert_eq!((code, err.as_str()), (EXIT_OK, ""), "{text}");
+                assert_eq!(code, EXIT_OK, "{text}");
+                // Some examples use predicates outside the vocabulary, which gives warnings.
+                assert!(err.lines().all(|line| line.contains(": W00")), "{err}");
                 report = Some(unindented(&out));
             }
             "json" => {
@@ -86,6 +88,14 @@ fn every_diagnostic_shown_is_the_one_printed() {
     let (code, _, unclosed) = compile("language-broken.hn", broken);
     assert_eq!(code, EXIT_SYNTAX);
 
+    let unfamiliar = blocks()
+        .into_iter()
+        .find(|(language, text)| *language == "hn" && text.contains("not(leaves(Orpheus))"))
+        .unwrap()
+        .1;
+    let (code, _, warnings) = compile("program.hn", unfamiliar);
+    assert_eq!(code, EXIT_OK);
+
     // All the `text` blocks, so that a program cannot be shown in one without being compiled.
     let shown: Vec<_> = blocks()
         .into_iter()
@@ -97,6 +107,7 @@ fn every_diagnostic_shown_is_the_one_printed() {
         [
             mismatch.as_str(),
             unclosed.strip_prefix("language-broken.hn:").unwrap(),
+            warnings.as_str(),
         ]
     );
 }

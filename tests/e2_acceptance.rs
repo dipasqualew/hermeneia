@@ -42,8 +42,12 @@ fn compile(name: &str, text: &str) -> Run {
 
 fn compiled(name: &str, text: &str) -> Value {
     let run = compile(name, text);
-    assert_eq!((run.code, run.stderr.as_str()), (0, ""));
+    assert_eq!(run.code, 0);
     assert_eq!(run.report["status"], "compiled");
+    // Some of the programs use predicates outside the vocabulary, which gives warnings (E3-02).
+    let warnings = run.report["diagnostics"].as_array().unwrap();
+    assert!(warnings.iter().all(|w| w["severity"] == "warning"));
+    assert_eq!(run.stderr.lines().count(), warnings.len());
     run.report
 }
 

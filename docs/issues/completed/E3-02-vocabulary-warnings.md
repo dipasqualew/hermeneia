@@ -16,9 +16,9 @@ Tell a writer where a grammatical expression falls outside the selected vocabula
 
 ## Tasks
 
-- [ ] Check each atom once in narrative order, independently of scope and matching. Inspect the predicate inside `not`, `possibly`, `must` and `says`. Skip opaque content and the speaker argument.
-- [ ] Emit distinct stable warning codes through `CompileResult.diagnostics`. Include the predicate, a program span and, for wrong arity, the expected and actual counts.
-- [ ] Exercise the JSON output through the binary. Update [the language reference](../../language.md) and replace the temporary limit in [Modules](../../modules.md#limits).
+- [x] Check each atom once in narrative order, independently of scope and matching. Inspect the predicate inside `not`, `possibly`, `must` and `says`. Skip opaque content and the speaker argument.
+- [x] Emit distinct stable warning codes through `CompileResult.diagnostics`. Include the predicate, a program span and, for wrong arity, the expected and actual counts.
+- [x] Exercise the JSON output through the binary. Update [the language reference](../../language.md) and replace the temporary limit in [Modules](../../modules.md#limits).
 
 ## Acceptance criteria
 
@@ -30,3 +30,8 @@ Tell a writer where a grammatical expression falls outside the selected vocabula
 ## Notes
 
 The same arity mistake in a rule is a reading error (E3-01). An atom's unfamiliar vocabulary alone never prevents assessment. See [move outcomes](../../assumptions.md#how-to-read-a-move).
+
+- Decided: `W001` is an undeclared predicate and `W002` is the wrong number of arguments. The counts are in the message. The span is the atom's, so a warning can be matched to its atom in the report (AS-28).
+- Decided: warnings also go to stderr, in the same form as other diagnostics, so that a writer who uses `-o` sees them.
+- The [uncertainty fixture](../../../fixtures/uncertainty/README.md) uses `forgives`, which `orpheus` does not declare, so its golden report now has a warning. No other golden report changed.
+- The tests are in `tests/vocabulary_warnings.rs`.

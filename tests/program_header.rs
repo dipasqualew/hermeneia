@@ -57,8 +57,10 @@ fn an_agreeing_header_changes_nothing() {
 #[test]
 fn a_header_names_the_id_of_a_reading_not_its_file() {
     let text = with_header("hermeneutic excess 1");
-    let (_, code, _, err) = compile("header-reading.hn", &text, &["--hermeneutic", EXCESS]);
-    assert_eq!((code, err.as_str()), (EXIT_OK, ""));
+    let (_, code, out, _) = compile("header-reading.hn", &text, &["--hermeneutic", EXCESS]);
+    assert_eq!(code, EXIT_OK);
+    let report: Value = serde_json::from_str(&out).unwrap();
+    assert_eq!(report["status"], "compiled");
 }
 
 #[test]
