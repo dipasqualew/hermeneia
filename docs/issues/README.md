@@ -42,13 +42,13 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-Delivery follows priority, independent of the ID. E1 and E8 are complete, and so are E2-01 through E2-03 and E7-01. E7-02 is next. [Decision 001](../decisions/001-reconstructions.md) put E8 ahead of it.
+Delivery follows priority, independent of the ID. E1, E7 and E8 are complete, and so are E2-01 through E2-03. E2-04 is next. [Decision 001](../decisions/001-reconstructions.md) put E8 ahead of it.
 
 | ID | Epic | Requirements |
 | - | - | - |
 | E1 | [Walking skeleton: the backward glance end to end](completed/E1-walking-skeleton.md) | R1 (min), R2, R4 |
 | E8 | [Check the first move in the Ethics](completed/E8-reconstructions.md) | R1, R2, R4 |
-| E7 | [One narration, three readings](pending/E7-three-readings.md) | R1, R2, R4 |
+| E7 | [One narration, three readings](completed/E7-three-readings.md) | R1, R2, R4 |
 | E2 | [Narration language: grammar, evidence and diagnostics](pending/E2-narration-language.md) | R2, R3 |
 | E3 | [Hermeneutic model: vocabulary, rules and versions](pending/E3-hermeneutic-model.md) | R1, R2 |
 | E9 | [Trace Ethics I, Propositions I–XV](pending/E9-ethics.md) | R1, R2, R4 |

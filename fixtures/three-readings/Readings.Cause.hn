@@ -1,0 +1,9 @@
+module Readings.Cause
+import Stories.Climb
+
+reading cause 1
+  note "Asks what brings each event about in the world of the story."
+
+rule narrative_consequence rescue_undone(x, y): looks_back_before_daylight(x, y) => loses_again(x, y)
+  note "Looking back before daylight undoes the rescue."
+enable rescue_undone

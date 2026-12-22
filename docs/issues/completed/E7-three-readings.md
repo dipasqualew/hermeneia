@@ -39,12 +39,12 @@ E8 supplies file-based readings. E2-03 is complete. Run this experiment with the
 
 ## Open questions
 
-- Which differences can rules express beyond giving the same pattern a different name?
-- When does an interpretation need several supporting atoms, a wider scope or an expression the translator cannot faithfully encode?
+- Which differences can rules express beyond giving the same pattern a different name? **Answered in E7-02:** only which pairs of predicates are connected. See [the review](../../demo/E7.md#real-differences-and-new-names).
+- When does an interpretation need several supporting atoms, a wider scope or an expression the translator cannot faithfully encode? **Answered in E7-02:** see [what the model cannot represent](../../demo/E7.md#what-the-model-cannot-represent).
 
 ## Issues
 
 | ID | Title |
 | - | - |
-| E7-01 | [Keep every warrant for a move](../completed/E7-01-all-warrants.md) |
+| E7-01 | [Keep every warrant for a move](E7-01-all-warrants.md) |
 | E7-02 | [Compare three readings of one passage](E7-02-compare-readings.md) |

@@ -1,0 +1,15 @@
+module Readings.Motive
+import Stories.Climb
+
+reading motive 1
+  note "Asks why a person acts. Says nothing about what is done to them."
+
+rule psychological_motive fear_of_loss(x, y): stops_hearing(x, y) => looks_back_before_daylight(x, y)
+  note "The silence makes him afraid that she is gone."
+rule psychological_motive need_to_see(x, y): stops_hearing(x, y) => looks_back_before_daylight(x, y)
+  note "Without her steps he has only a promise, and he needs to see for himself."
+rule psychological_motive grief(x, y): loses_again(x, y) => loves_no_other(x)
+  note "Grief for her closes him to anyone else."
+enable fear_of_loss
+enable need_to_see
+enable grief

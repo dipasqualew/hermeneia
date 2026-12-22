@@ -105,7 +105,7 @@ ident       = letter { letter | digit | "_" } ;
 
 ## Limits
 
-- A rule cannot name a particular person, or conclude something about someone its premise does not mention.
+- A rule cannot name a particular person, or conclude something about someone its premise does not mention. [`demo/E7.md`](demo/E7.md) works through this and other limits.
 - Rules with several premises work in claims only.
 - The checker follows the steps as written. It does not search for a proof, and it has no built-in laws of equality.
 - An atom whose predicate the reading does not know gives a leap with no warning until E3.

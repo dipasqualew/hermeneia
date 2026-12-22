@@ -1,0 +1,8 @@
+module Limits.NewParticipant
+import Stories.Climb
+
+reading trial 1
+  note "The god tries the one who loves. The premise does not mention a god, so this does not load."
+
+rule religious_symbol trial_of_love(g, x, y): loves(x, y) => forbids_looking_back(g, x, y)
+enable trial_of_love

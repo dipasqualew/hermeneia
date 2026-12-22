@@ -1,0 +1,16 @@
+module Limits.JointPremises
+import Stories.Climb
+
+reading joint 1
+  note "The broken command with both of its grounds. As a claim it can be checked. As a reading it does not load."
+
+rule religious_symbol broken_command(g, x, y): forbids_looking_back(g, x, y) and looks_back_before_daylight(x, y) => loses_again(x, y)
+enable broken_command
+
+assumption BrokenCommand(g, x, y): forbids_looking_back(g, x, y) and looks_back_before_daylight(x, y) => loses_again(x, y)
+enable BrokenCommand
+
+claim Forfeit(g, x, y): forbids_looking_back(g, x, y) and looks_back_before_daylight(x, y) => loses_again(x, y)
+  apply BrokenCommand from forbids_looking_back(g, x, y) and looks_back_before_daylight(x, y)
+claim ForfeitWithoutTheCommand(x, y): looks_back_before_daylight(x, y) => loses_again(x, y)
+  apply * from looks_back_before_daylight(x, y)

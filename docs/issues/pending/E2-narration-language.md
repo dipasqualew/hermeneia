@@ -21,7 +21,7 @@ A person or a model can write a narration program from a short documented gramma
 ## Dependencies
 
 - E1, which supplies the parser skeleton, the AST and the report pipeline.
-- After E2-03, [E7](E7-three-readings.md) tests the current grammar against three readings. E2-04 resumes grammar work with those findings.
+- After E2-03, [E7](../completed/E7-three-readings.md) tested the current grammar against three readings. [Its review](../../demo/E7.md#recommendations) recommends no change to the grammar plan. E2-04 resumes grammar work.
 
 ## Scope
 

@@ -52,4 +52,7 @@ A hermeneutic is a single object that can be inspected. It has an ID, a version,
 
 ## Open questions
 
-- Which limitations from E7 warrant changes to the model after the MVP?
+- Which limitations from E7 warrant changes to the model after the MVP? [The E7 review](../../demo/E7.md#recommendations) recommends:
+  - Keep one premise per narrative rule and no priority between rules.
+  - Have `show` list each rule's pattern and note, and point out enabled rules with the same condition.
+  - Defer joint premises, new participants in a conclusion, and a relation for what an atom stands for.

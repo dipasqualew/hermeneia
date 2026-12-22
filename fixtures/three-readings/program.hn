@@ -1,0 +1,14 @@
+# The climb from the dead: a hand-authored narration.
+A1 loves(Orpheus, Eurydice)
+   source "Orpheus loved Eurydice."
+A2 forbids_looking_back("the god of the dead", Orpheus, Eurydice)
+   source "The god of the dead forbade him to look back at her before daylight."
+A3 stops_hearing(Orpheus, Eurydice)
+   source "On the way up he could no longer hear her steps."
+A4 looks_back_before_daylight(Orpheus, Eurydice)
+   source "He looked back at her before they reached daylight."
+A5 loses_again(Orpheus, Eurydice)
+   source "He lost her again."
+A6 loves_no_other(Orpheus)
+   source "Therefore he loved no one else."
+   marker "Therefore"

@@ -1,0 +1,11 @@
+module Stories.Climb
+
+primitive loves(lover, beloved)
+primitive forbids_looking_back(authority, rescuer, rescued)
+  note "The authority forbids the rescuer to look back at the rescued before daylight."
+primitive stops_hearing(listener, other)
+  note "The listener no longer hears the steps of the other, who walks behind."
+primitive looks_back_before_daylight(rescuer, rescued)
+primitive loses_again(rescuer, rescued)
+primitive loves_no_other(lover)
+  note "The lover takes no new love."

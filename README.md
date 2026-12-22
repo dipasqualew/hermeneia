@@ -38,7 +38,7 @@ cargo run -- check fixtures/ethics/WithPriority.hn -I library
 cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus --disable-rule return_condition
 ```
 
-[`docs/demo/E1.md`](docs/demo/E1.md) shows the two `orpheus` commands with their output and explains how to read it. [`docs/demo/E8.md`](docs/demo/E8.md) does the same for readings and reconstructions.
+[`docs/demo/E1.md`](docs/demo/E1.md) shows the two `orpheus` commands with their output and explains how to read it. [`docs/demo/E8.md`](docs/demo/E8.md) does the same for readings and reconstructions, and [`docs/demo/E7.md`](docs/demo/E7.md) compares three readings of one passage.
 
 | Exit code | Meaning |
 | - | - |

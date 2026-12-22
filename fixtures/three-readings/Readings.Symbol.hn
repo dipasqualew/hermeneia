@@ -1,0 +1,15 @@
+module Readings.Symbol
+import Stories.Climb
+
+reading symbol 1
+  note "Reads the climb as a trial of faith between a mortal and a god."
+
+rule religious_symbol trial_by_silence(g, x, y): forbids_looking_back(g, x, y) => stops_hearing(x, y)
+  note "The silence is the trial that the command sets: to go on without a sign."
+rule religious_symbol failure_of_trust(x, y): stops_hearing(x, y) => looks_back_before_daylight(x, y)
+  note "To turn for a sign is to stop trusting the promise."
+rule religious_symbol broken_command(x, y): looks_back_before_daylight(x, y) => loses_again(x, y)
+  note "Whoever breaks the god's command forfeits the gift. The command itself is not a premise here."
+enable trial_by_silence
+enable failure_of_trust
+enable broken_command

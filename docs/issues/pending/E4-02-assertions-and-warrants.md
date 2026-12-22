@@ -29,3 +29,4 @@ Let readers compare the inference a narrator presents with the grounds a reading
 ## Notes
 
 - FL-3 keeps assertion evidence on the source side of the comparison. Use atom IDs to join evidence and outcomes without duplicating markers for every warrant.
+- From [E7-02](../../demo/E7.md#recommendations): two warrants for a move can be one condition under two names, and the report does not carry the notes that tell them apart. Consider reporting each rule's note, here or in E4-03.

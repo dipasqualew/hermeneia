@@ -1,0 +1,240 @@
+{
+  "status": "compiled",
+  "hermeneutic": {
+    "id": "symbol",
+    "version": "1"
+  },
+  "scope": "adjacent_forward",
+  "atoms": [
+    {
+      "id": "A1",
+      "source": "Orpheus loved Eurydice.",
+      "expression": {
+        "predicate": "loves",
+        "args": [
+          {
+            "constant": "Orpheus"
+          },
+          {
+            "constant": "Eurydice"
+          }
+        ]
+      },
+      "span": {
+        "line": 2,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 36
+      }
+    },
+    {
+      "id": "A2",
+      "source": "The god of the dead forbade him to look back at her before daylight.",
+      "expression": {
+        "predicate": "forbids_looking_back",
+        "args": [
+          {
+            "string": "the god of the dead"
+          },
+          {
+            "constant": "Orpheus"
+          },
+          {
+            "constant": "Eurydice"
+          }
+        ]
+      },
+      "span": {
+        "line": 4,
+        "column": 1,
+        "end_line": 5,
+        "end_column": 81
+      }
+    },
+    {
+      "id": "A3",
+      "source": "On the way up he could no longer hear her steps.",
+      "expression": {
+        "predicate": "stops_hearing",
+        "args": [
+          {
+            "constant": "Orpheus"
+          },
+          {
+            "constant": "Eurydice"
+          }
+        ]
+      },
+      "span": {
+        "line": 6,
+        "column": 1,
+        "end_line": 7,
+        "end_column": 61
+      }
+    },
+    {
+      "id": "A4",
+      "source": "He looked back at her before they reached daylight.",
+      "expression": {
+        "predicate": "looks_back_before_daylight",
+        "args": [
+          {
+            "constant": "Orpheus"
+          },
+          {
+            "constant": "Eurydice"
+          }
+        ]
+      },
+      "span": {
+        "line": 8,
+        "column": 1,
+        "end_line": 9,
+        "end_column": 64
+      }
+    },
+    {
+      "id": "A5",
+      "source": "He lost her again.",
+      "expression": {
+        "predicate": "loses_again",
+        "args": [
+          {
+            "constant": "Orpheus"
+          },
+          {
+            "constant": "Eurydice"
+          }
+        ]
+      },
+      "span": {
+        "line": 10,
+        "column": 1,
+        "end_line": 11,
+        "end_column": 31
+      }
+    },
+    {
+      "id": "A6",
+      "source": "Therefore he loved no one else.",
+      "markers": [
+        "Therefore"
+      ],
+      "expression": {
+        "predicate": "loves_no_other",
+        "args": [
+          {
+            "constant": "Orpheus"
+          }
+        ]
+      },
+      "span": {
+        "line": 12,
+        "column": 1,
+        "end_line": 14,
+        "end_column": 22
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "A1",
+      "to": "A2",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in symbol v1"
+    },
+    {
+      "from": "A2",
+      "to": "A3",
+      "kind": "religious_symbol",
+      "rule": "trial_by_silence",
+      "bindings": {
+        "g": {
+          "string": "the god of the dead"
+        },
+        "x": "Orpheus",
+        "y": "Eurydice"
+      },
+      "supporting_atoms": [
+        "A2"
+      ]
+    },
+    {
+      "from": "A3",
+      "to": "A4",
+      "kind": "religious_symbol",
+      "rule": "failure_of_trust",
+      "bindings": {
+        "x": "Orpheus",
+        "y": "Eurydice"
+      },
+      "supporting_atoms": [
+        "A3"
+      ]
+    },
+    {
+      "from": "A4",
+      "to": "A5",
+      "kind": "religious_symbol",
+      "rule": "broken_command",
+      "bindings": {
+        "x": "Orpheus",
+        "y": "Eurydice"
+      },
+      "supporting_atoms": [
+        "A4"
+      ]
+    },
+    {
+      "from": "A5",
+      "to": "A6",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in symbol v1"
+    }
+  ],
+  "unassessed": [
+    {
+      "from": "A1",
+      "to": "A3"
+    },
+    {
+      "from": "A1",
+      "to": "A4"
+    },
+    {
+      "from": "A1",
+      "to": "A5"
+    },
+    {
+      "from": "A1",
+      "to": "A6"
+    },
+    {
+      "from": "A2",
+      "to": "A4"
+    },
+    {
+      "from": "A2",
+      "to": "A5"
+    },
+    {
+      "from": "A2",
+      "to": "A6"
+    },
+    {
+      "from": "A3",
+      "to": "A5"
+    },
+    {
+      "from": "A3",
+      "to": "A6"
+    },
+    {
+      "from": "A4",
+      "to": "A6"
+    }
+  ],
+  "diagnostics": []
+}

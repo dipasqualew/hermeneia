@@ -30,3 +30,4 @@ Let a translator preserve a passage it cannot formalise and show where that limi
 ## Notes
 
 - FL-1 is resolved. Opacity is explicit in the expression. A wrapper, an uncertainty note or an unknown predicate alone does not prevent assessment.
+- From [E7-02](../../demo/E7.md#recommendations): `opaque` is for words that cannot be formalised. A ground that a reading cannot express stays a leap, and the narration should not be made opaque to signal it.
