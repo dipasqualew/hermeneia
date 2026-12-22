@@ -1,6 +1,7 @@
 //! Hermeneia: a language and compiler for computational hermeneutics.
 
 pub mod cli;
+pub mod hermeneutic;
 pub mod syntax;
 
 /// The crate version, as declared in `Cargo.toml`.
