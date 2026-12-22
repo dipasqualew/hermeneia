@@ -51,6 +51,8 @@ rule narrative_consequence melting(x): flies_close_to_sun(x) => loses_wings(x)
 | `rule KIND NAME(x): P(x) => Q(x)` | A narrative rule. It licenses a relationship of that kind. |
 | `assumption NAME(x): P(x) and Q(x) => R(x)` | A formal principle, which claims can apply when it is enabled. |
 | `claim NAME(x): P(x) => Q(x)` | A formal claim, with its steps on the lines below. |
+| `claim NAME` | A claim whose statement could not be translated. It needs an `opaque` or `unsupported` line that says why. |
+| `proposition NAME` | A statement of the work, to which its [demonstrations](#propositions-and-their-demonstrations) are linked. It has no formula and proves nothing. |
 
 Indented lines belong to the declaration above them:
 
@@ -59,6 +61,7 @@ Indented lines belong to the declaration above them:
 | `note "…"` | Any declaration, `reading` | An explanation. |
 | `source "…"` | Any declaration | The words of the work. |
 | `cited_grounds D3, D5` | Any declaration | What the text itself appeals to. It is recorded, and grants no step. |
+| `demonstrates P1` | Claim | The proposition that this claim is a demonstration of. It grants no step. |
 | `unfold P(x)` | Claim | Replaces a definition with its parts. |
 | `apply NAME from P(x) and Q(x)` | Claim | Applies an enabled assumption or an earlier claim. `apply *` tries every enabled assumption. |
 | `opaque "…"`, `unsupported "…"` | Claim | A step that could not be translated, or a method the checker does not have. |
@@ -73,14 +76,16 @@ line        = blank | comment | import | enable | reading | declaration ;
 import      = "import" ws name newline ;
 enable      = "enable" ws name newline ;
 reading     = "reading" ws ident ws digit { digit } newline [ indent "note" ws string newline ] ;
-declaration = ( primitive | define | rule | assumption | claim ) newline { indent annotation newline } ;
+declaration = ( primitive | define | rule | assumption | claim | proposition ) newline { indent annotation newline } ;
 primitive   = "primitive" ws signature ;
 define      = "define" ws [ ident ws ] signature ":=" literals ;
 rule        = "rule" ws ident ws signature ":" literals "=>" literal ;
 assumption  = "assumption" ws signature ":" literals "=>" literal ;
-claim       = "claim" ws signature ":" literals "=>" literal ;
+claim       = "claim" ws ( signature ":" literals "=>" literal | ident ) ;
+proposition = "proposition" ws ident ;
 annotation  = ( "note" | "source" | "opaque" | "unsupported" ) ws string
             | "cited_grounds" ws name { "," name }
+            | "demonstrates" ws name
             | "unfold" ws literal
             | "apply" ws ( name | "*" ) " from " literals ;
 literals    = literal { " and " literal } ;
@@ -95,6 +100,37 @@ ident       = letter { letter | digit | "_" } ;
 - A name is looked up in this module and its direct imports. When several match, qualify it: `Stories.Icarus.melting`.
 - Arguments are always variables, and each must be a parameter of the declaration. In a rule, assumption or claim, every parameter must occur in a premise.
 - Imports, definitions and claims cannot be circular.
+
+## Propositions and their demonstrations
+
+A work may argue for one proposition in several ways. Declare the statement once as a `proposition`, and write a `claim` for each demonstration:
+
+```text
+proposition P2
+  source "P2 — Whatever burns can be seen."
+claim P2_dem1(x): Burns(x) and HasFlame(x) => CanBeSeen(x)
+  demonstrates P2
+  source "P2 dem 1 — For it has a flame"
+  cited_grounds A3
+  note "The flame is a hypothesis here, because no axiom gives one to whatever burns."
+  apply A3 from HasFlame(x)
+claim P2_dem2(x): Burns(x) => CanBeSeen(x)
+  demonstrates P2
+  ...
+```
+
+This is from [`fixtures/demonstrations/`](../fixtures/demonstrations/README.md), which has every case below.
+
+- **Names.** Name a claim after its locator: `P11_dem2` for `I P11 dem 2`, `P6_C_dem1` for `I P6 C dem 1`. Start `source` with the locator itself, then ` — ` and the words quoted.
+- **Citations.** `cited_grounds` can name a proposition, as the text does when it does not say which demonstration it means.
+- **Separate results.** Each claim has its own hypotheses, steps and outcome. Two incomplete demonstrations never complete each other. The checker does not compare their formulas, so differences in their hypotheses stay visible.
+- **Reuse.** `apply` names a claim, never a proposition. The application needs the premises of that claim, and is conditional if that claim is not verified, even when another demonstration is.
+- **What cannot be expressed.** If only the method is missing, write the formula and an `unsupported` step. If the statement has no faithful formula, write `claim NAME` alone with its `source` and an `opaque` line. Do not invent a hypothesis or a target for it. Its outcome is `indeterminate`, and no claim can apply it.
+- **One claim is enough** when a proposition has one demonstration and nothing needs to refer to the statement on its own.
+
+Several steps can also reach the same result within one claim. They are alternatives inside one demonstration, and `warrants` lists each of them.
+
+In the `check` report, `propositions` lists each proposition with the names of its `demonstrations`, or an empty list. It is left out when no module declares one. It gives no outcome for the proposition as a whole. Look up each name in `claims` for its `facts`, `warrants`, `diagnostics` and `outcome`, and in the `declarations` of its module for its `source`, `note`, `cited_grounds`, `steps` and `demonstrates`. In a claim with no formula, `target` and `conclusion` are `null`.
 
 ## Readings and narrations
 
@@ -233,4 +269,6 @@ The first error stops the run. The diagnostic names the module and the place in 
 | `invalid_selection`, `duplicate_selection` | `enable` names something other than a rule or assumption, or names it twice. |
 | `expected_predicate`, `arity` | Something else is used as a predicate, or it has the wrong number of arguments. |
 | `unbound_variable`, `duplicate_variable`, `unbound_premise_variable` | A variable is not a parameter, is one twice, or occurs in no premise. |
-| `circular_justification`, `forward_reference`, `unsupported_inference` | A definition or claim relies on itself or on a later claim, or a step uses something that cannot support it, such as a narrative rule. |
+| `expected_proposition` | `demonstrates` names something other than a proposition. |
+| `missing_reason` | A claim with no formula has no `opaque` or `unsupported` line. |
+| `circular_justification`, `forward_reference`, `unsupported_inference` | A definition or claim relies on itself or on a later claim, or a step uses something that cannot support it, such as a narrative rule, a proposition or a claim with no formula. |

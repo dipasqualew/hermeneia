@@ -68,12 +68,21 @@ struct Fact<'a> {
 pub struct Assessment<'a> {
     claim: &'a str,
     outcome: &'static str,
-    target: &'a Literal,
+    /// `None` when the statement was not translated.
+    target: Option<&'a Literal>,
     warrants: Vec<usize>,
     facts: Vec<Fact<'a>>,
     diagnostics: Vec<Diagnostic>,
     #[serde(skip_serializing_if = "Option::is_none")]
     reason: Option<String>,
+}
+
+/// The claims that demonstrate one proposition. Each keeps its own assessment, and there is no
+/// outcome for the proposition as a whole.
+#[derive(Debug, Serialize)]
+struct Demonstrations<'a> {
+    proposition: &'a str,
+    demonstrations: Vec<&'a str>,
 }
 
 #[derive(Debug, Serialize)]
@@ -82,6 +91,8 @@ pub struct Report<'a> {
     scope: &'static str,
     library: &'a Library,
     enabled_assumptions: Vec<&'a str>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    propositions: Vec<Demonstrations<'a>>,
     claims: Vec<Assessment<'a>>,
 }
 
@@ -123,7 +134,7 @@ impl<'a> Context<'a> {
                 }
                 Role::Claim {
                     premises,
-                    conclusion,
+                    conclusion: Some(conclusion),
                     ..
                 } => (
                     premises,
@@ -231,7 +242,12 @@ impl Assessment<'_> {
     }
 
     fn finish(&mut self) {
-        self.warrants = self.matching(self.target);
+        let Some(target) = self.target else {
+            self.outcome = "indeterminate";
+            self.reason = Some("The statement is not translated. See the step diagnostics.".into());
+            return;
+        };
+        self.warrants = self.matching(target);
         self.outcome = if self.warrants.iter().any(|&id| self.facts[id].verified) {
             "verified"
         } else if !self.warrants.is_empty() {
@@ -242,8 +258,7 @@ impl Assessment<'_> {
             "indeterminate"
         } else {
             self.reason = Some(format!(
-                "No supplied step yields {} from the available facts under this reading.",
-                self.target
+                "No supplied step yields {target} from the available facts under this reading."
             ));
             "hermeneutical_leap"
         };
@@ -251,6 +266,28 @@ impl Assessment<'_> {
 }
 
 impl Library {
+    /// Every proposition with its demonstrations, both in dependency order.
+    fn propositions(&self) -> Vec<Demonstrations<'_>> {
+        let declarations = || self.modules.iter().flat_map(|m| &m.declarations);
+        let mut found: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
+        for d in declarations() {
+            if let Role::Claim {
+                demonstrates: Some(proposition),
+                ..
+            } = &d.role
+            {
+                found.entry(proposition).or_default().push(&d.name);
+            }
+        }
+        declarations()
+            .filter(|d| matches!(d.role, Role::Proposition))
+            .map(|d| Demonstrations {
+                proposition: &d.name,
+                demonstrations: found.remove(d.name.as_str()).unwrap_or_default(),
+            })
+            .collect()
+    }
+
     /// Checks only the written steps. Imported modules' own selections never
     /// change the reading chosen by the entry file.
     #[must_use]
@@ -275,6 +312,7 @@ impl Library {
                 premises,
                 conclusion,
                 steps,
+                ..
             } = &d.role
             else {
                 continue;
@@ -296,7 +334,7 @@ impl Library {
             let mut proof = Assessment {
                 claim: &d.name,
                 outcome: "unassessed",
-                target: conclusion,
+                target: conclusion.as_ref(),
                 warrants: vec![],
                 facts,
                 diagnostics: vec![],
@@ -316,6 +354,7 @@ impl Library {
             scope: "explicit_steps",
             library: self,
             enabled_assumptions: context.enabled,
+            propositions: self.propositions(),
             claims,
         }
     }

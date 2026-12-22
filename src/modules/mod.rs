@@ -65,6 +65,8 @@ pub struct Step {
 #[serde(tag = "role", rename_all = "snake_case")]
 pub enum Role {
     Primitive,
+    /// A statement of the work, which claims can demonstrate. It has no formula and proves nothing.
+    Proposition,
     Definition {
         expansion: Vec<Literal>,
     },
@@ -79,7 +81,11 @@ pub enum Role {
     },
     Claim {
         premises: Vec<Literal>,
-        conclusion: Literal,
+        /// `None` when the statement could not be translated. There are then no premises either.
+        conclusion: Option<Literal>,
+        /// The proposition that this claim is a demonstration of. It grants no step.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        demonstrates: Option<String>,
         steps: Vec<Step>,
     },
 }
@@ -238,6 +244,31 @@ mod tests {
                 "unbound_premise_variable",
             ),
             ("import ../Outside", "syntax_error"),
+            (
+                "import A\nproposition S\nclaim C(x): P(x) => Q(x)\n  apply S from P(x)",
+                "unsupported_inference",
+            ),
+            (
+                "import A\nclaim S\n  opaque \"image\"\nclaim C(x): P(x) => Q(x)\n  apply S from P(x)",
+                "unsupported_inference",
+            ),
+            (
+                "import A\nclaim C(x): P(x) => Q(x)\n  demonstrates D",
+                "expected_proposition",
+            ),
+            (
+                "import A\nclaim C(x): P(x) => Q(x)\n  demonstrates Missing",
+                "unbound_name",
+            ),
+            (
+                "proposition S\nclaim C\n  demonstrates S\n  demonstrates S",
+                "syntax_error",
+            ),
+            ("proposition S\nclaim C\n  demonstrates S", "missing_reason"),
+            ("proposition S\nproposition S", "duplicate_name"),
+            ("proposition S(x)", "syntax_error"),
+            ("proposition S\n  opaque \"image\"", "syntax_error"),
+            ("import A\nclaim C\n  apply R from P(x)", "syntax_error"),
         ] {
             let error = load(&format!("module Work\n{source}")).unwrap_err();
             assert_eq!(error.code, code, "{source}");

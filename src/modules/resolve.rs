@@ -39,8 +39,11 @@ fn order(graph: &Graph, code: &'static str) -> Result<Vec<String>, Diagnostic> {
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Kind {
     Primitive,
+    Proposition,
     Definition,
     Claim,
+    /// A claim with no formula, so there is nothing to apply.
+    Untranslated,
     Assumption,
     Rule,
 }
@@ -60,9 +63,13 @@ fn symbols(modules: &mut BTreeMap<String, Module>) -> Result<Symbols, Diagnostic
         for d in &mut m.declarations {
             let kind = match d.role {
                 Role::Primitive => Kind::Primitive,
+                Role::Proposition => Kind::Proposition,
                 Role::Definition { .. } => Kind::Definition,
                 Role::Assumption { .. } => Kind::Assumption,
                 Role::Rule { .. } => Kind::Rule,
+                Role::Claim {
+                    conclusion: None, ..
+                } => Kind::Untranslated,
                 Role::Claim { .. } => Kind::Claim,
             };
             let local = d.name.clone();
@@ -145,8 +152,29 @@ impl Scope<'_> {
         for citation in &mut d.cited_grounds {
             self.resolve(citation, at)?;
         }
+        if let Role::Claim {
+            demonstrates: Some(target),
+            ..
+        } = &mut d.role
+            && self.resolve(target, at)?.kind != Kind::Proposition
+        {
+            return Err(at.error("expected_proposition", target.as_str()));
+        }
         match &mut d.role {
-            Role::Primitive => return Ok(()),
+            Role::Primitive | Role::Proposition => return Ok(()),
+            Role::Claim {
+                conclusion: None,
+                steps,
+                ..
+            } => {
+                if steps.is_empty() {
+                    return Err(at.error(
+                        "missing_reason",
+                        "a claim with no formula needs an opaque or unsupported step",
+                    ));
+                }
+                return Ok(());
+            }
             Role::Definition { expansion } => {
                 for term in expansion {
                     if self.literal(term, vars, at)? == Kind::Definition {
@@ -166,7 +194,7 @@ impl Scope<'_> {
             }
             | Role::Claim {
                 premises,
-                conclusion,
+                conclusion: Some(conclusion),
                 ..
             } => {
                 for term in &mut *premises {
@@ -186,35 +214,47 @@ impl Scope<'_> {
                     module: at.module.clone(),
                     span: step.span,
                 };
-                match &mut step.operation {
-                    Operation::Unfold { input } => {
-                        if self.literal(input, vars, &at)? != Kind::Definition || input.negative {
-                            return Err(at.error(
-                                "unsupported_inference",
-                                "only a positive definition can unfold",
-                            ));
-                        }
-                    }
-                    Operation::Apply { rule, inputs } => {
-                        for term in inputs {
-                            self.literal(term, vars, &at)?;
-                        }
-                        if rule != "*" {
-                            match self.resolve(rule, &at)?.kind {
-                                Kind::Claim => edges.push((rule.clone(), at)),
-                                Kind::Assumption => (),
-                                _ => {
-                                    return Err(at.error(
-                                        "unsupported_inference",
-                                        "expected an assumption or claim",
-                                    ));
-                                }
-                            }
-                        }
-                    }
-                    Operation::Opaque { .. } | Operation::Unsupported { .. } => (),
+                self.step(&mut step.operation, vars, at, edges)?;
+            }
+        }
+        Ok(())
+    }
+
+    fn step(
+        &self,
+        operation: &mut Operation,
+        vars: &[String],
+        at: Location,
+        edges: &mut Vec<(String, Location)>,
+    ) -> Result<(), Diagnostic> {
+        let unsupported = |message: String| Err(at.error("unsupported_inference", message));
+        match operation {
+            Operation::Unfold { input } => {
+                if self.literal(input, vars, &at)? != Kind::Definition || input.negative {
+                    return unsupported("only a positive definition can unfold".into());
                 }
             }
+            Operation::Apply { rule, inputs } => {
+                for term in inputs {
+                    self.literal(term, vars, &at)?;
+                }
+                if rule != "*" {
+                    match self.resolve(rule, &at)?.kind {
+                        Kind::Claim => edges.push((rule.clone(), at)),
+                        Kind::Assumption => (),
+                        Kind::Proposition => {
+                            return unsupported(format!(
+                                "{rule} is a proposition. Apply a claim that demonstrates it"
+                            ));
+                        }
+                        Kind::Untranslated => {
+                            return unsupported(format!("{rule} has no formula to apply"));
+                        }
+                        _ => return unsupported("expected an assumption or claim".into()),
+                    }
+                }
+            }
+            Operation::Opaque { .. } | Operation::Unsupported { .. } => (),
         }
         Ok(())
     }

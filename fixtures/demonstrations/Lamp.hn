@@ -1,0 +1,90 @@
+module Lamp
+enable A1
+enable A2
+enable A3
+enable A4
+enable A5
+
+primitive Burns(thing)
+primitive Hot(thing)
+primitive HasFlame(thing)
+primitive GivesLight(thing)
+primitive CanBeSeen(thing)
+primitive CanBeFound(thing)
+primitive UsedUp(thing)
+
+assumption A1(x): Burns(x) => Hot(x)
+  source "A1 — What burns is hot."
+assumption A2(x): Hot(x) => GivesLight(x)
+  source "A2 — What is hot gives light."
+assumption A3(x): HasFlame(x) => CanBeSeen(x)
+  source "A3 — A flame can be seen."
+assumption A4(x): GivesLight(x) => CanBeSeen(x)
+  source "A4 — What gives light can be seen."
+assumption A5(x): CanBeSeen(x) => CanBeFound(x)
+  source "A5 — What can be seen can be found."
+
+# Each demonstration of P1 has half of the argument. Together they would reach the target.
+proposition P1
+  source "P1 — Whatever burns gives light."
+claim P1_dem1(x): Burns(x) => GivesLight(x)
+  demonstrates P1
+  source "P1 dem 1 — For it is hot"
+  cited_grounds A1
+  note "The text stops at heat."
+  apply A1 from Burns(x)
+claim P1_dem2(x): Burns(x) => GivesLight(x)
+  demonstrates P1
+  source "P1 dem 2 — being hot, it gives light"
+  cited_grounds A2
+  note "The text takes the heat for granted."
+  apply A2 from Hot(x)
+
+# The first demonstration adds a hypothesis, and the second relies on a gap in P1.
+proposition P2
+  source "P2 — Whatever burns can be seen."
+claim P2_dem1(x): Burns(x) and HasFlame(x) => CanBeSeen(x)
+  demonstrates P2
+  source "P2 dem 1 — For it has a flame"
+  cited_grounds A3
+  note "The flame is a hypothesis here, because no axiom gives one to whatever burns."
+  apply A3 from HasFlame(x)
+claim P2_dem2(x): Burns(x) => CanBeSeen(x)
+  demonstrates P2
+  source "P2 dem 2 — it gives light (P1), and what gives light can be seen"
+  cited_grounds P1, A4
+  note "Relies on the first demonstration of P1. The text does not say which one it means."
+  apply P1_dem1 from Burns(x)
+  apply A4 from GivesLight(x)
+
+# The text cites P2 only. These are two proposals for the demonstration it relies on.
+proposition P2_C
+  source "P2 C — Hence whatever burns can be found"
+  cited_grounds P2, A5
+claim P2_C_by_dem1(x): Burns(x) and HasFlame(x) => CanBeFound(x)
+  demonstrates P2_C
+  apply P2_dem1 from Burns(x) and HasFlame(x)
+  apply A5 from CanBeSeen(x)
+claim P2_C_by_dem2(x): Burns(x) => CanBeFound(x)
+  demonstrates P2_C
+  apply P2_dem2 from Burns(x)
+  apply A5 from CanBeSeen(x)
+
+proposition P3
+  source "P3 — Whatever burns is used up."
+claim P3_dem(x): Burns(x) => UsedUp(x)
+  demonstrates P3
+  source "P3 dem — Suppose that it is not."
+  unsupported "Reductio: the checker cannot discharge a supposition."
+
+proposition P4
+  source "P4 — A lamp is the patience of the dark."
+  note "No formula is proposed for this image."
+claim P4_dem
+  demonstrates P4
+  source "P4 dem — For the dark waits, and the lamp is how it waits."
+  opaque "The dark waiting, and the lamp as its way of waiting."
+
+proposition P5
+  source "P5 — Whatever is found was lost."
+  note "The text gives no demonstration."

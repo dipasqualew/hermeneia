@@ -49,7 +49,7 @@ Which uses of sameness, causation and existence need distinct formal accounts? R
 | ID | Title |
 | - | - |
 | E9-01 | [Record the text and cited grounds of P1–P15](../completed/E9-01-source-record.md) |
-| E9-02 | [Keep demonstrations of one proposition separate](E9-02-demonstrations.md) |
+| E9-02 | [Keep demonstrations of one proposition separate](../completed/E9-02-demonstrations.md) |
 | E9-03 | [Check P1–P6 and the corollary to P6](E9-03-substance-and-causation.md) |
 | E9-04 | [Check P7–P11 and preserve the three proofs of P11](E9-04-existence.md) |
 | E9-05 | [Trace P12–P15 back to earlier results](E9-05-indivisibility-and-unity.md) |

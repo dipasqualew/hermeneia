@@ -1,0 +1,22 @@
+[A1] What burns is hot.
+[A2] What is hot gives light.
+[A3] A flame can be seen.
+[A4] What gives light can be seen.
+[A5] What can be seen can be found.
+
+[P1] Whatever burns gives light.
+[P1 dem 1] For it is hot (A1).
+[P1 dem 2] Or thus: being hot, it gives light (A2).
+
+[P2] Whatever burns can be seen.
+[P2 dem 1] For it has a flame (A3).
+[P2 dem 2] Or thus: it gives light (P1), and what gives light can be seen (A4).
+[P2 C] Hence whatever burns can be found (P2, A5).
+
+[P3] Whatever burns is used up.
+[P3 dem] Suppose that it is not. Then it would burn for ever, which is absurd.
+
+[P4] A lamp is the patience of the dark.
+[P4 dem] For the dark waits, and the lamp is how it waits.
+
+[P5] Whatever is found was lost. This needs no proof.

@@ -77,6 +77,21 @@ fn word(text: &str) -> (&str, &str) {
 }
 
 fn declaration(keyword: &str, rest: &str, at: &Location) -> Result<Declaration, &'static str> {
+    // Neither has a formula: a proposition records a statement, and a claim that is only a name has
+    // one that could not be translated.
+    let role = match keyword {
+        "proposition" => Some(Role::Proposition),
+        "claim" if ident(rest).is_ok() => Some(Role::Claim {
+            premises: vec![],
+            conclusion: None,
+            demonstrates: None,
+            steps: vec![],
+        }),
+        _ => None,
+    };
+    if let Some(role) = role {
+        return Ok(new(ident(rest)?, vec![], None, at, role));
+    }
     let (kind, rest) = if keyword == "rule" {
         word(rest)
     } else {
@@ -110,7 +125,8 @@ fn declaration(keyword: &str, rest: &str, at: &Location) -> Result<Declaration, 
             match keyword {
                 "claim" => Role::Claim {
                     premises,
-                    conclusion,
+                    conclusion: Some(conclusion),
+                    demonstrates: None,
                     steps: vec![],
                 },
                 "assumption" => Role::Assumption {
@@ -126,16 +142,27 @@ fn declaration(keyword: &str, rest: &str, at: &Location) -> Result<Declaration, 
             }
         }
     };
-    Ok(Declaration {
-        name: ident(&sig.predicate)?,
-        parameters: sig.args,
+    Ok(new(ident(&sig.predicate)?, sig.args, label, at, role))
+}
+
+/// A declaration with no annotations yet.
+fn new(
+    name: String,
+    parameters: Vec<String>,
+    label: Option<String>,
+    at: &Location,
+    role: Role,
+) -> Declaration {
+    Declaration {
+        name,
+        parameters,
         label,
         source: None,
         note: None,
         cited_grounds: vec![],
         location: at.clone(),
         role,
-    })
+    }
 }
 
 fn quoted(text: &str) -> Result<String, &'static str> {
@@ -152,11 +179,23 @@ fn annotate(d: &mut Declaration, key: &str, value: &str, span: Span) -> Result<(
                 .map(|n| qualified(n.trim()))
                 .collect::<Result<_, _>>()?;
         }
+        "demonstrates" => match &mut d.role {
+            Role::Claim { demonstrates, .. } if demonstrates.is_none() => {
+                *demonstrates = Some(qualified(value)?);
+            }
+            _ => return Err("only a claim demonstrates a proposition, and only one"),
+        },
         _ => {
-            let Role::Claim { steps, .. } = &mut d.role else {
+            let Role::Claim {
+                steps, conclusion, ..
+            } = &mut d.role
+            else {
                 return Err("unexpected annotation");
             };
             let operation = match key {
+                "unfold" | "apply" if conclusion.is_none() => {
+                    return Err("a claim with no formula takes only opaque or unsupported steps");
+                }
                 "unfold" => Operation::Unfold {
                     input: literal(value)?,
                 },
