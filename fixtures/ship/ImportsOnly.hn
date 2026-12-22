@@ -1,0 +1,7 @@
+module ImportsOnly
+import Stories.Ship
+import Readings.Service
+import Readings.Material
+
+reading imports_only 1
+  note "A control. It imports both accounts with their rules and enables none of them."

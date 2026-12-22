@@ -1,0 +1,1047 @@
+{
+  "status": "compiled",
+  "hermeneutic": {
+    "id": "material",
+    "version": "1",
+    "description": "A ship is its timber in its arrangement. Asks where the planks are, and whether they are in their places.",
+    "module": "Readings.Material",
+    "imports": [
+      "Stories.Ship"
+    ],
+    "vocabulary": [
+      {
+        "name": "sails_home_in",
+        "module": "Stories.Ship",
+        "arity": 2,
+        "roles": [
+          "sailor",
+          "ship"
+        ],
+        "gloss": null
+      },
+      {
+        "name": "bears_name",
+        "module": "Stories.Ship",
+        "arity": 2,
+        "roles": [
+          "ship",
+          "name"
+        ],
+        "gloss": null
+      },
+      {
+        "name": "part_at_landing",
+        "module": "Stories.Ship",
+        "arity": 2,
+        "roles": [
+          "part",
+          "whole"
+        ],
+        "gloss": "The part belongs to the whole on the day Theseus lands. Says nothing about any later day."
+      },
+      {
+        "name": "taken_from",
+        "module": "Stories.Ship",
+        "arity": 2,
+        "roles": [
+          "planks",
+          "ship"
+        ],
+        "gloss": "The planks were part of the ship and were removed from it."
+      },
+      {
+        "name": "takes_place_of",
+        "module": "Stories.Ship",
+        "arity": 2,
+        "roles": [
+          "new",
+          "old"
+        ],
+        "gloss": "The new planks fill the positions that the old ones had."
+      },
+      {
+        "name": "planked_with",
+        "module": "Stories.Ship",
+        "arity": 2,
+        "roles": [
+          "ship",
+          "planks"
+        ],
+        "gloss": "The planks are all the planks the ship has."
+      },
+      {
+        "name": "shares_entry",
+        "module": "Stories.Ship",
+        "arity": 2,
+        "roles": [
+          "ship",
+          "earlier"
+        ],
+        "gloss": "The harbour roll has one entry for both. It records what the clerks did, not whether they were right."
+      },
+      {
+        "name": "continues_service",
+        "module": "Stories.Ship",
+        "arity": 2,
+        "roles": [
+          "ship",
+          "earlier"
+        ],
+        "gloss": "The ship does the work of the earlier one with no break. A replacement could do the same."
+      },
+      {
+        "name": "shares_name",
+        "module": "Stories.Ship",
+        "arity": 2,
+        "roles": [
+          "ship",
+          "earlier"
+        ],
+        "gloss": "Both bear the same name. Two ships can."
+      },
+      {
+        "name": "stored_in",
+        "module": "Stories.Ship",
+        "arity": 2,
+        "roles": [
+          "things",
+          "place"
+        ],
+        "gloss": null
+      },
+      {
+        "name": "built_from",
+        "module": "Stories.Ship",
+        "arity": 2,
+        "roles": [
+          "ship",
+          "planks"
+        ],
+        "gloss": null
+      },
+      {
+        "name": "restores_positions",
+        "module": "Stories.Ship",
+        "arity": 2,
+        "roles": [
+          "ship",
+          "earlier"
+        ],
+        "gloss": "Each plank of the ship is where it was in the earlier one. A copy in new timber would not qualify, because its planks were never there."
+      }
+    ],
+    "rules": [
+      {
+        "name": "name_goes_with_timber",
+        "module": "Readings.Material",
+        "active": true,
+        "kind": "continuity_of_material",
+        "premise": {
+          "predicate": "restores_positions",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "conclusion": {
+          "predicate": "shares_name",
+          "args": [
+            {
+              "variable": "x"
+            },
+            {
+              "variable": "y"
+            }
+          ]
+        },
+        "gloss": "The ground is the timber in its arrangement. Where the same planks are back in their places, there is what the name was given to."
+      }
+    ]
+  },
+  "scope": "adjacent_forward",
+  "atoms": [
+    {
+      "id": "A1",
+      "source": "Theseus came home from Crete in a ship",
+      "source_span": {
+        "start": 5,
+        "end": 43
+      },
+      "expression": {
+        "predicate": "sails_home_in",
+        "args": [
+          {
+            "constant": "Theseus"
+          },
+          {
+            "constant": "Original"
+          }
+        ]
+      },
+      "span": {
+        "line": 3,
+        "column": 1,
+        "end_line": 4,
+        "end_column": 60
+      }
+    },
+    {
+      "id": "A2",
+      "source": "called the Dolphin.",
+      "source_span": {
+        "start": 44,
+        "end": 63
+      },
+      "expression": {
+        "predicate": "bears_name",
+        "args": [
+          {
+            "constant": "Original"
+          },
+          {
+            "string": "Dolphin"
+          }
+        ]
+      },
+      "span": {
+        "line": 5,
+        "column": 1,
+        "end_line": 6,
+        "end_column": 42
+      }
+    },
+    {
+      "id": "A3",
+      "source": "On the day he landed, the bow plank was part of the hull,",
+      "source_span": {
+        "start": 69,
+        "end": 126
+      },
+      "expression": {
+        "predicate": "part_at_landing",
+        "args": [
+          {
+            "constant": "BowPlank"
+          },
+          {
+            "constant": "Hull"
+          }
+        ]
+      },
+      "span": {
+        "line": 7,
+        "column": 1,
+        "end_line": 8,
+        "end_column": 81
+      }
+    },
+    {
+      "id": "A4",
+      "source": "and the hull was part of the ship.",
+      "source_span": {
+        "start": 127,
+        "end": 161
+      },
+      "expression": {
+        "predicate": "part_at_landing",
+        "args": [
+          {
+            "constant": "Hull"
+          },
+          {
+            "constant": "Original"
+          }
+        ]
+      },
+      "span": {
+        "line": 9,
+        "column": 1,
+        "end_line": 10,
+        "end_column": 59
+      }
+    },
+    {
+      "id": "A5",
+      "source": "Over the years the shipwrights took out every old plank",
+      "source_span": {
+        "start": 167,
+        "end": 222
+      },
+      "uncertainties": [
+        {
+          "about": "reference",
+          "note": "the planks are named as a group, and the bow plank is taken to be one of them"
+        }
+      ],
+      "expression": {
+        "predicate": "taken_from",
+        "args": [
+          {
+            "constant": "OldPlanks"
+          },
+          {
+            "constant": "Original"
+          }
+        ]
+      },
+      "span": {
+        "line": 11,
+        "column": 1,
+        "end_line": 13,
+        "end_column": 103
+      }
+    },
+    {
+      "id": "A6",
+      "source": "and put a new one in its place.",
+      "source_span": {
+        "start": 223,
+        "end": 254
+      },
+      "uncertainties": [
+        {
+          "about": "segmentation",
+          "note": "taking out and putting in could be one act of repair"
+        }
+      ],
+      "expression": {
+        "predicate": "takes_place_of",
+        "args": [
+          {
+            "constant": "NewPlanks"
+          },
+          {
+            "constant": "OldPlanks"
+          }
+        ]
+      },
+      "span": {
+        "line": 14,
+        "column": 1,
+        "end_line": 16,
+        "end_column": 81
+      }
+    },
+    {
+      "id": "A7",
+      "source": "Now every plank of the ship in the harbour was new.",
+      "source_span": {
+        "start": 260,
+        "end": 311
+      },
+      "uncertainties": [
+        {
+          "about": "reference",
+          "note": "the ship in the harbour has its own identifier here, and whether it is the ship Theseus sailed is left open"
+        }
+      ],
+      "expression": {
+        "predicate": "planked_with",
+        "args": [
+          {
+            "constant": "Repaired"
+          },
+          {
+            "constant": "NewPlanks"
+          }
+        ]
+      },
+      "span": {
+        "line": 17,
+        "column": 1,
+        "end_line": 19,
+        "end_column": 133
+      }
+    },
+    {
+      "id": "A8",
+      "source": "The harbour roll had one entry for this ship and the one Theseus sailed.",
+      "source_span": {
+        "start": 317,
+        "end": 389
+      },
+      "expression": {
+        "predicate": "shares_entry",
+        "args": [
+          {
+            "constant": "Repaired"
+          },
+          {
+            "constant": "Original"
+          }
+        ]
+      },
+      "span": {
+        "line": 20,
+        "column": 1,
+        "end_line": 21,
+        "end_column": 97
+      }
+    },
+    {
+      "id": "A9",
+      "source": "It had carried on that ship's yearly voyage to Delos without missing a season.",
+      "source_span": {
+        "start": 395,
+        "end": 473
+      },
+      "uncertainties": [
+        {
+          "about": "meaning",
+          "note": "carrying on a voyage could imply being the same ship, and is taken to mean only doing the same work"
+        }
+      ],
+      "expression": {
+        "predicate": "continues_service",
+        "args": [
+          {
+            "constant": "Repaired"
+          },
+          {
+            "constant": "Original"
+          }
+        ]
+      },
+      "span": {
+        "line": 22,
+        "column": 1,
+        "end_line": 24,
+        "end_column": 123
+      }
+    },
+    {
+      "id": "A10",
+      "source": "It bore the same name.",
+      "source_span": {
+        "start": 479,
+        "end": 501
+      },
+      "expression": {
+        "predicate": "shares_name",
+        "args": [
+          {
+            "constant": "Repaired"
+          },
+          {
+            "constant": "Original"
+          }
+        ]
+      },
+      "span": {
+        "line": 25,
+        "column": 1,
+        "end_line": 26,
+        "end_column": 47
+      }
+    },
+    {
+      "id": "A11",
+      "source": "The old planks had gone to a shed above the beach.",
+      "source_span": {
+        "start": 507,
+        "end": 557
+      },
+      "expression": {
+        "predicate": "stored_in",
+        "args": [
+          {
+            "constant": "OldPlanks"
+          },
+          {
+            "constant": "Shed"
+          }
+        ]
+      },
+      "span": {
+        "line": 27,
+        "column": 1,
+        "end_line": 28,
+        "end_column": 75
+      }
+    },
+    {
+      "id": "A12",
+      "source": "A carpenter built a ship from them,",
+      "source_span": {
+        "start": 563,
+        "end": 598
+      },
+      "uncertainties": [
+        {
+          "about": "meaning",
+          "note": "the ship is taken to have all of the old planks and no others"
+        }
+      ],
+      "expression": {
+        "predicate": "built_from",
+        "args": [
+          {
+            "constant": "Reassembled"
+          },
+          {
+            "constant": "OldPlanks"
+          }
+        ]
+      },
+      "span": {
+        "line": 29,
+        "column": 1,
+        "end_line": 31,
+        "end_column": 85
+      }
+    },
+    {
+      "id": "A13",
+      "source": "setting each plank where it had been in the ship Theseus sailed.",
+      "source_span": {
+        "start": 599,
+        "end": 663
+      },
+      "uncertainties": [
+        {
+          "about": "segmentation",
+          "note": "building and setting the planks could be one atom"
+        }
+      ],
+      "expression": {
+        "predicate": "restores_positions",
+        "args": [
+          {
+            "constant": "Reassembled"
+          },
+          {
+            "constant": "Original"
+          }
+        ]
+      },
+      "span": {
+        "line": 32,
+        "column": 1,
+        "end_line": 34,
+        "end_column": 78
+      }
+    },
+    {
+      "id": "A14",
+      "source": "The same name was painted on its bow.",
+      "source_span": {
+        "start": 670,
+        "end": 707
+      },
+      "expression": {
+        "predicate": "shares_name",
+        "args": [
+          {
+            "constant": "Reassembled"
+          },
+          {
+            "constant": "Original"
+          }
+        ]
+      },
+      "span": {
+        "line": 35,
+        "column": 1,
+        "end_line": 36,
+        "end_column": 62
+      }
+    },
+    {
+      "id": "A15",
+      "source": "Which of the two was the ship Theseus sailed?",
+      "source_span": {
+        "start": 714,
+        "end": 759
+      },
+      "expression": {
+        "opaque": "Which of the two was the ship Theseus sailed?"
+      },
+      "span": {
+        "line": 37,
+        "column": 1,
+        "end_line": 38,
+        "end_column": 70
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "A1",
+      "to": "A2",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in material v1"
+    },
+    {
+      "from": "A2",
+      "to": "A3",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in material v1"
+    },
+    {
+      "from": "A3",
+      "to": "A4",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in material v1"
+    },
+    {
+      "from": "A4",
+      "to": "A5",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in material v1"
+    },
+    {
+      "from": "A5",
+      "to": "A6",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in material v1"
+    },
+    {
+      "from": "A6",
+      "to": "A7",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in material v1"
+    },
+    {
+      "from": "A7",
+      "to": "A8",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in material v1"
+    },
+    {
+      "from": "A8",
+      "to": "A9",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in material v1"
+    },
+    {
+      "from": "A9",
+      "to": "A10",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in material v1"
+    },
+    {
+      "from": "A10",
+      "to": "A11",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in material v1"
+    },
+    {
+      "from": "A11",
+      "to": "A12",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in material v1"
+    },
+    {
+      "from": "A12",
+      "to": "A13",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in material v1"
+    },
+    {
+      "from": "A13",
+      "to": "A14",
+      "kind": "continuity_of_material",
+      "rule": "name_goes_with_timber",
+      "bindings": {
+        "x": "Reassembled",
+        "y": "Original"
+      },
+      "supporting_atoms": [
+        "A13"
+      ]
+    },
+    {
+      "from": "A14",
+      "to": "A15",
+      "kind": "indeterminate",
+      "rule": null,
+      "opaque_atoms": [
+        "A15"
+      ],
+      "reason": "Cannot be assessed: A15 contains opaque text"
+    }
+  ],
+  "unassessed": [
+    {
+      "from": "A1",
+      "to": "A3"
+    },
+    {
+      "from": "A1",
+      "to": "A4"
+    },
+    {
+      "from": "A1",
+      "to": "A5"
+    },
+    {
+      "from": "A1",
+      "to": "A6"
+    },
+    {
+      "from": "A1",
+      "to": "A7"
+    },
+    {
+      "from": "A1",
+      "to": "A8"
+    },
+    {
+      "from": "A1",
+      "to": "A9"
+    },
+    {
+      "from": "A1",
+      "to": "A10"
+    },
+    {
+      "from": "A1",
+      "to": "A11"
+    },
+    {
+      "from": "A1",
+      "to": "A12"
+    },
+    {
+      "from": "A1",
+      "to": "A13"
+    },
+    {
+      "from": "A1",
+      "to": "A14"
+    },
+    {
+      "from": "A1",
+      "to": "A15"
+    },
+    {
+      "from": "A2",
+      "to": "A4"
+    },
+    {
+      "from": "A2",
+      "to": "A5"
+    },
+    {
+      "from": "A2",
+      "to": "A6"
+    },
+    {
+      "from": "A2",
+      "to": "A7"
+    },
+    {
+      "from": "A2",
+      "to": "A8"
+    },
+    {
+      "from": "A2",
+      "to": "A9"
+    },
+    {
+      "from": "A2",
+      "to": "A10"
+    },
+    {
+      "from": "A2",
+      "to": "A11"
+    },
+    {
+      "from": "A2",
+      "to": "A12"
+    },
+    {
+      "from": "A2",
+      "to": "A13"
+    },
+    {
+      "from": "A2",
+      "to": "A14"
+    },
+    {
+      "from": "A2",
+      "to": "A15"
+    },
+    {
+      "from": "A3",
+      "to": "A5"
+    },
+    {
+      "from": "A3",
+      "to": "A6"
+    },
+    {
+      "from": "A3",
+      "to": "A7"
+    },
+    {
+      "from": "A3",
+      "to": "A8"
+    },
+    {
+      "from": "A3",
+      "to": "A9"
+    },
+    {
+      "from": "A3",
+      "to": "A10"
+    },
+    {
+      "from": "A3",
+      "to": "A11"
+    },
+    {
+      "from": "A3",
+      "to": "A12"
+    },
+    {
+      "from": "A3",
+      "to": "A13"
+    },
+    {
+      "from": "A3",
+      "to": "A14"
+    },
+    {
+      "from": "A3",
+      "to": "A15"
+    },
+    {
+      "from": "A4",
+      "to": "A6"
+    },
+    {
+      "from": "A4",
+      "to": "A7"
+    },
+    {
+      "from": "A4",
+      "to": "A8"
+    },
+    {
+      "from": "A4",
+      "to": "A9"
+    },
+    {
+      "from": "A4",
+      "to": "A10"
+    },
+    {
+      "from": "A4",
+      "to": "A11"
+    },
+    {
+      "from": "A4",
+      "to": "A12"
+    },
+    {
+      "from": "A4",
+      "to": "A13"
+    },
+    {
+      "from": "A4",
+      "to": "A14"
+    },
+    {
+      "from": "A4",
+      "to": "A15"
+    },
+    {
+      "from": "A5",
+      "to": "A7"
+    },
+    {
+      "from": "A5",
+      "to": "A8"
+    },
+    {
+      "from": "A5",
+      "to": "A9"
+    },
+    {
+      "from": "A5",
+      "to": "A10"
+    },
+    {
+      "from": "A5",
+      "to": "A11"
+    },
+    {
+      "from": "A5",
+      "to": "A12"
+    },
+    {
+      "from": "A5",
+      "to": "A13"
+    },
+    {
+      "from": "A5",
+      "to": "A14"
+    },
+    {
+      "from": "A5",
+      "to": "A15"
+    },
+    {
+      "from": "A6",
+      "to": "A8"
+    },
+    {
+      "from": "A6",
+      "to": "A9"
+    },
+    {
+      "from": "A6",
+      "to": "A10"
+    },
+    {
+      "from": "A6",
+      "to": "A11"
+    },
+    {
+      "from": "A6",
+      "to": "A12"
+    },
+    {
+      "from": "A6",
+      "to": "A13"
+    },
+    {
+      "from": "A6",
+      "to": "A14"
+    },
+    {
+      "from": "A6",
+      "to": "A15"
+    },
+    {
+      "from": "A7",
+      "to": "A9"
+    },
+    {
+      "from": "A7",
+      "to": "A10"
+    },
+    {
+      "from": "A7",
+      "to": "A11"
+    },
+    {
+      "from": "A7",
+      "to": "A12"
+    },
+    {
+      "from": "A7",
+      "to": "A13"
+    },
+    {
+      "from": "A7",
+      "to": "A14"
+    },
+    {
+      "from": "A7",
+      "to": "A15"
+    },
+    {
+      "from": "A8",
+      "to": "A10"
+    },
+    {
+      "from": "A8",
+      "to": "A11"
+    },
+    {
+      "from": "A8",
+      "to": "A12"
+    },
+    {
+      "from": "A8",
+      "to": "A13"
+    },
+    {
+      "from": "A8",
+      "to": "A14"
+    },
+    {
+      "from": "A8",
+      "to": "A15"
+    },
+    {
+      "from": "A9",
+      "to": "A11"
+    },
+    {
+      "from": "A9",
+      "to": "A12"
+    },
+    {
+      "from": "A9",
+      "to": "A13"
+    },
+    {
+      "from": "A9",
+      "to": "A14"
+    },
+    {
+      "from": "A9",
+      "to": "A15"
+    },
+    {
+      "from": "A10",
+      "to": "A12"
+    },
+    {
+      "from": "A10",
+      "to": "A13"
+    },
+    {
+      "from": "A10",
+      "to": "A14"
+    },
+    {
+      "from": "A10",
+      "to": "A15"
+    },
+    {
+      "from": "A11",
+      "to": "A13"
+    },
+    {
+      "from": "A11",
+      "to": "A14"
+    },
+    {
+      "from": "A11",
+      "to": "A15"
+    },
+    {
+      "from": "A12",
+      "to": "A14"
+    },
+    {
+      "from": "A12",
+      "to": "A15"
+    },
+    {
+      "from": "A13",
+      "to": "A15"
+    }
+  ],
+  "diagnostics": []
+}

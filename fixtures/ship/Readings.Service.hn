@@ -1,0 +1,12 @@
+module Readings.Service
+import Stories.Ship
+
+reading service 1
+  note "A ship is what it does. Asks which ship went on doing the work without a break."
+
+rule continuity_of_service name_goes_with_work(x, y): continues_service(x, y) => shares_name(x, y)
+  note "The ground is the work. People call a ship by what it does for them, so the ship that takes up the work without a break is called by the same name."
+rule continuity_of_record entry_is_kept(x, y): continues_service(x, y) => shares_name(x, y)
+  note "The ground is what the clerks do. A ship that never stops sailing gives them no occasion to open a new entry, so the old one stays, and the name with it. The premise does not mention the entry."
+enable name_goes_with_work
+enable entry_is_kept

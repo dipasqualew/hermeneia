@@ -8,8 +8,13 @@ A short retelling written for this project. It is not a translation or a quotati
 | `program.hn` | A hand-authored narration, A1 to A15. It has no header, so any reading can be used. |
 | `Stories.Ship.hn` | The vocabulary. It has no rules and no principles. |
 | `intended.md` | What each account should support, written before the readings. |
+| `Readings.Service.hn` | `service` v1: the ship is the one that goes on doing the work. Two of its rules explain one move. |
+| `Readings.Material.hn` | `material` v1: the ship is its timber in its arrangement. |
+| `ImportsOnly.hn` | `imports_only` v1, a control. It imports both accounts and enables nothing. |
+| `expected.*.report.json` | The report under each of the three. |
+| `observed.md` | The results beside the predictions, and what the readings cannot express. |
 
-To find an atom in the passage, use the span after its quotation. It counts the characters of `passage.txt` from 0, locators included. The quotations, read in order, give the whole passage. Later modules cite a sentence by its locator, as in `S6`. `tests/ship.rs` checks all of this.
+To find an atom in the passage, use the span after its quotation. It counts the characters of `passage.txt` from 0, locators included. The quotations, read in order, give the whole passage. Later modules cite a sentence by its locator, as in `S6`. `tests/ship.rs` checks all of this, and `tests/ship_readings.rs` checks the readings.
 
 ## Who and what
 

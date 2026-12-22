@@ -1,0 +1,9 @@
+module Readings.Material
+import Stories.Ship
+
+reading material 1
+  note "A ship is its timber in its arrangement. Asks where the planks are, and whether they are in their places."
+
+rule continuity_of_material name_goes_with_timber(x, y): restores_positions(x, y) => shares_name(x, y)
+  note "The ground is the timber in its arrangement. Where the same planks are back in their places, there is what the name was given to."
+enable name_goes_with_timber

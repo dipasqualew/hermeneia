@@ -1,13 +1,6 @@
 //! Checks the ship narrative, where its atoms are in the passage, and the predictions (E10-01).
 
-use std::path::Path;
-use std::{env, fs, process};
-
-use hermeneia::compile::{AdjacentForward, compile};
-use hermeneia::modules::Library;
-use hermeneia::report::{to_json, to_report};
 use hermeneia::syntax::{Arg, Program, parse};
-use serde_json::Value;
 
 const PASSAGE: &str = include_str!("../fixtures/ship/passage.txt");
 const PROGRAM: &str = include_str!("../fixtures/ship/program.hn");
@@ -157,44 +150,11 @@ fn a_faulty_record_is_detected() {
 }
 
 #[test]
-fn the_narration_fits_the_vocabulary_and_no_reading_is_built_in() {
+fn no_reading_is_built_into_the_narration_or_the_vocabulary() {
     assert!(narration().header.is_none());
     for line in VOCABULARY.lines().filter(|l| !l.is_empty()) {
         let word = line.split_whitespace().next().unwrap();
         assert!(["module", "primitive", "note"].contains(&word), "{line}");
-    }
-
-    // A reading that enables nothing, to load the vocabulary.
-    let dir = env::temp_dir().join(format!("hermeneia-ship-{}", process::id()));
-    fs::create_dir_all(&dir).unwrap();
-    let entry = dir.join("Empty.hn");
-    fs::write(
-        &entry,
-        "module Empty\nimport Stories.Ship\nreading empty 1\n",
-    )
-    .unwrap();
-    let ship = Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures/ship");
-    let library = Library::load(&entry, Some(&ship));
-    fs::remove_dir_all(&dir).unwrap();
-
-    let reading = library.unwrap_or_else(|e| panic!("{}", e[0].message));
-    let reading = reading.reading().unwrap();
-    let program = narration();
-    let result = compile(&program, &reading, &AdjacentForward);
-    let report: Value = serde_json::from_str(&to_json(&to_report(&result, &reading))).unwrap();
-    assert_eq!(report["diagnostics"], serde_json::json!([]));
-    for (i, relationship) in report["relationships"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .enumerate()
-    {
-        let kind = if i == 13 {
-            "indeterminate"
-        } else {
-            "hermeneutical_leap"
-        };
-        assert_eq!(relationship["kind"], kind, "{relationship}");
     }
 }
 

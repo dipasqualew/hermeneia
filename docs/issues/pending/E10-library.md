@@ -53,7 +53,7 @@ Which recurrent structures justify inclusion in `Std`? [E10-06](E10-06-shared-li
 | ID | Title |
 | - | - |
 | E10-01 | [Record the ship narrative and the rival predictions](../completed/E10-01-ship-narrative.md) |
-| E10-02 | [Read one narration by service and by material](E10-02-rival-readings.md) |
+| E10-02 | [Read one narration by service and by material](../completed/E10-02-rival-readings.md) |
 | E10-03 | [Keep names, identity and substitution separate](E10-03-identity.md) |
 | E10-04 | [Check inverse and transitive uses of parthood](E10-04-parthood.md) |
 | E10-05 | [Trace which grounds each account can reuse](E10-05-reuse.md) |
