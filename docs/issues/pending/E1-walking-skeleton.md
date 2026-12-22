@@ -53,9 +53,9 @@ None. This is the first epic.
 
 | ID | Title |
 | - | - |
-| E1-01 | [Project scaffold and tooling](E1-01-project-scaffold.md) |
-| E1-02 | [Reference fixture: passage, program and expected report](E1-02-reference-fixture.md) |
-| E1-03 | [Minimal narration grammar and parser](E1-03-minimal-parser.md) |
+| E1-01 | [Project scaffold and tooling](../completed/E1-01-project-scaffold.md) |
+| E1-02 | [Reference fixture: passage, program and expected report](../completed/E1-02-reference-fixture.md) |
+| E1-03 | [Minimal narration grammar and parser](../completed/E1-03-minimal-parser.md) |
 | E1-04 | [Hermeneutic model and hardcoded `orpheus` v1](E1-04-orpheus-hermeneutic.md) |
 | E1-05 | [Scope policy and rule assessment](E1-05-scope-and-assessment.md) |
 | E1-06 | [JSON report emitter](E1-06-json-report.md) |

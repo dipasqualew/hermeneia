@@ -14,7 +14,7 @@ This file records assumptions made while planning and building the MVP. Reversib
 | AS-6 | Hermeneutics are written in Rust for the MVP. There is no public configuration language (as the brief allows). Test fixtures can switch individual rules off. | Yes | E1-04, E3 |
 | AS-7 | The JSON report is deterministic: keys and lists are in a stable order, and it contains no timestamps or absolute paths. Golden-file tests compare reports byte for byte. | Yes | E1-06 |
 | AS-8 | Exit codes: `0` when compilation succeeds (including all-leap narrations), `1` for a syntax error, `2` for a usage error, `70` for an internal error. | Yes | E1-07 |
-| AS-9 | Spans in the report use 1-based lines and columns. `end_column` is exclusive (one past the last character). An atom's span runs from the start of its ID to the end of its last line (its `source` line, when it has one). | Yes | E1-02, E1-03, E1-06 |
+| AS-9 | Spans in the report use 1-based lines and columns. `end_column` is exclusive (one past the last character). An atom's span runs from the start of its ID to the end of its last line (its `source` line, when it has one). Columns count Unicode scalar values, not bytes (E1-03). | Yes | E1-02, E1-03, E1-06 |
 
 ## Flagged — needs a decision
 
