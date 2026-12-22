@@ -24,6 +24,8 @@ This prints a JSON report to stdout. Use `-o REPORT.json` to write it to a file 
 cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus --disable-rule return_condition
 ```
 
+[`docs/demo/E1.md`](docs/demo/E1.md) shows both commands with their output and explains how to read it.
+
 | Exit code | Meaning |
 | - | - |
 | `0` | The program compiled, even if every move is a leap. |

@@ -17,6 +17,7 @@ This file records assumptions made while planning and building the MVP. Reversib
 | AS-9 | Spans in the report use 1-based lines and columns. `end_column` is exclusive (one past the last character). An atom's span runs from the start of its ID to the end of its last line (its `source` line, when it has one). Columns count Unicode scalar values, not bytes (E1-03). | Yes | E1-02, E1-03, E1-06 |
 | AS-10 | In the report's `bindings`, a constant is a bare string (`"x": "Orpheus"`), as in the brief. A quoted string is an object (`"x": {"string": "Orpheus"}`), so the two stay distinct. E4 may revisit this when it writes the formal schema. | Yes | E1-06, E4 |
 | AS-11 | `hermeneutic.disabled_rules` appears in the report only when a rule was switched off, sorted by name. An `internal_error` report has no `hermeneutic`, because loading it may be what failed, and its diagnostic has `span: null`. E4 may revisit both when it writes the formal schema. | Yes | E1-07, E4 |
+| AS-12 | `docs/demo/E1.md` is kept current, not frozen at the end of E1. A test fails if the output it shows differs from what the binary prints, so an issue that changes the report must also re-record the demo. | Yes | E1-08, E4 |
 
 ## Flagged — needs a decision
 
