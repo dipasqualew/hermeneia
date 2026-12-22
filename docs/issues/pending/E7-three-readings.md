@@ -46,5 +46,5 @@ E2-03 is complete. Run this experiment with the grammar already available, befor
 
 | ID | Title |
 | - | - |
-| E7-01 | [Keep every warrant for a move](E7-01-all-warrants.md) |
+| E7-01 | [Keep every warrant for a move](../completed/E7-01-all-warrants.md) |
 | E7-02 | [Compare three readings of one passage](E7-02-compare-readings.md) |

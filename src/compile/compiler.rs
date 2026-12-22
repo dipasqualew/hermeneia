@@ -9,7 +9,9 @@ use crate::syntax::{Atom, Program, Span};
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CompileResult<'a> {
     pub atoms: &'a [Atom],
-    /// One relationship for each assessed move.
+    /// Every relationship of each assessed move: one per licensing rule, or a single leap. Moves
+    /// are in scope order, and the rules of one move are in declaration order (AS-17), so the same
+    /// pair of atoms can appear several times.
     pub relationships: Vec<Relationship>,
     /// The moves outside the scope. These are not leaps.
     pub unassessed: Vec<Move<'a>>,
@@ -51,7 +53,7 @@ pub fn compile<'a>(
         relationships: scope
             .moves(atoms)
             .into_iter()
-            .map(|mv| assess(mv, hermeneutic))
+            .flat_map(|mv| assess(mv, hermeneutic))
             .collect(),
         unassessed: scope.unassessed(atoms),
         scope: scope.name(),

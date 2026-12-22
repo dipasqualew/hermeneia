@@ -23,7 +23,7 @@ This file records assumptions made while planning and building the MVP. Reversib
 | AS-15 | In the report, a wrapped expression is an object with the wrapper's name as its only key: `{"not": …}`, `{"possibly": …}`, `{"must": …}` or `{"says": {"speaker": …, "content": …}}`. A plain expression keeps `predicate` and `args`. E4 may revisit this when it writes the formal schema. | Yes | E2-03, E4 |
 | AS-16 | At most 32 wrappers can be inside one another (`E008`). The limit is part of the grammar, so a program that exceeds it is not syntactically valid. It keeps a hostile line from overflowing the stack, which would end the process with no report. | Yes | E2-03 |
 
-| AS-17 | E1 stops at the first match. E7 will give each matching rule its own directed relationship, including rules of the same kind. Preserve narrative order, then rule declaration order for display. Rule order confers no priority. | Yes | E7-01, E3, E4 |
+| AS-17 | **Decided (E7-01).** Each matching rule gives its own directed relationship, including rules of the same kind. Preserve narrative order, then rule declaration order for display. Rule order confers no priority. | Yes | E7-01, E3, E4 |
 
 ## Product decisions
 

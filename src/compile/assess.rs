@@ -1,13 +1,15 @@
-//! Rule assessment: classifies one move under a hermeneutic.
+//! Rule assessment: finds every warrant a hermeneutic has for one move.
 
 use super::matching::{Bindings, match_pattern, match_with};
 use super::scope::Move;
-use crate::hermeneutic::Hermeneutic;
+use crate::hermeneutic::{Hermeneutic, Rule};
 
 /// The kind of a relationship that no rule licenses.
 pub const HERMENEUTICAL_LEAP: &str = "hermeneutical_leap";
 
-/// An assessed move and the grounds for its classification.
+/// One classification of an assessed move, and its grounds.
+///
+/// A move has one relationship for each rule that licenses it, or a single leap.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Relationship {
     /// The ID of the atom the move starts from.
@@ -26,34 +28,47 @@ pub struct Relationship {
     pub reason: Option<String>,
 }
 
-/// Classifies `mv` by the first rule, in declaration order, that licenses it.
+/// Classifies `mv` under every rule of `hermeneutic`.
+///
+/// Each rule that matches licenses its own relationship, in declaration order, with bindings that
+/// owe nothing to the other rules. The order is only for display: no rule takes priority (AS-17).
+/// When no rule matches, the result is exactly one leap, so it is never empty.
 ///
 /// Only the two expressions count. Textual order and words such as "Therefore", in the source or
 /// as a marker, are not a warrant (FL-3).
 #[must_use]
-pub fn assess(mv: Move<'_>, hermeneutic: &Hermeneutic) -> Relationship {
-    let from = mv.from.id.clone();
-    let to = mv.to.id.clone();
-
-    for rule in &hermeneutic.rules {
-        let bindings = match_pattern(&rule.premise, &mv.from.expression)
-            .and_then(|bindings| match_with(&rule.conclusion, &mv.to.expression, bindings));
-        if let Some(bindings) = bindings {
-            return Relationship {
-                supporting_atoms: vec![from.clone()],
-                from,
-                to,
-                kind: rule.kind.clone(),
-                rule: Some(rule.name.clone()),
-                bindings,
-                reason: None,
-            };
-        }
+pub fn assess(mv: Move<'_>, hermeneutic: &Hermeneutic) -> Vec<Relationship> {
+    let warrants: Vec<_> = hermeneutic
+        .rules
+        .iter()
+        .filter_map(|rule| license(mv, rule))
+        .collect();
+    if warrants.is_empty() {
+        vec![leap(mv, hermeneutic)]
+    } else {
+        warrants
     }
+}
 
+/// The relationship that `rule` licenses for `mv`, if it matches.
+fn license(mv: Move<'_>, rule: &Rule) -> Option<Relationship> {
+    let bindings = match_pattern(&rule.premise, &mv.from.expression)?;
+    let bindings = match_with(&rule.conclusion, &mv.to.expression, bindings)?;
+    Some(Relationship {
+        from: mv.from.id.clone(),
+        to: mv.to.id.clone(),
+        kind: rule.kind.clone(),
+        rule: Some(rule.name.clone()),
+        bindings,
+        supporting_atoms: vec![mv.from.id.clone()],
+        reason: None,
+    })
+}
+
+fn leap(mv: Move<'_>, hermeneutic: &Hermeneutic) -> Relationship {
     Relationship {
-        from,
-        to,
+        from: mv.from.id.clone(),
+        to: mv.to.id.clone(),
         kind: HERMENEUTICAL_LEAP.to_owned(),
         rule: None,
         bindings: Bindings::new(),
@@ -68,11 +83,12 @@ pub fn assess(mv: Move<'_>, hermeneutic: &Hermeneutic) -> Relationship {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::hermeneutic::PatternArg;
     use crate::hermeneutic::builtin::orpheus::orpheus_v1;
     use crate::syntax::{Arg, parse};
 
     /// Assesses the move between the two atoms of `text`.
-    fn assess_pair(text: &str, hermeneutic: &Hermeneutic) -> Relationship {
+    fn assess_pair(text: &str, hermeneutic: &Hermeneutic) -> Vec<Relationship> {
         let program = parse(text).unwrap();
         let [from, to] = program.atoms.as_slice() else {
             panic!("expected exactly two atoms");
@@ -80,10 +96,10 @@ mod tests {
         assess(Move { from, to }, hermeneutic)
     }
 
-    fn assert_leap(relationship: &Relationship) {
+    fn assert_leap(relationships: &[Relationship]) {
         assert_eq!(
-            *relationship,
-            Relationship {
+            relationships,
+            [Relationship {
                 from: "A1".to_owned(),
                 to: "A2".to_owned(),
                 kind: "hermeneutical_leap".to_owned(),
@@ -91,19 +107,19 @@ mod tests {
                 bindings: Bindings::new(),
                 supporting_atoms: vec![],
                 reason: Some("No matching rule in orpheus v1".to_owned()),
-            }
+            }]
         );
     }
 
     #[test]
     fn a_matching_rule_licenses_the_move() {
-        let relationship = assess_pair(
+        let relationships = assess_pair(
             "A1 looks_back_before_daylight(Orpheus, Eurydice)\nA2 loses_again(Orpheus, Eurydice)",
             &orpheus_v1(),
         );
         assert_eq!(
-            relationship,
-            Relationship {
+            relationships,
+            [Relationship {
                 from: "A1".to_owned(),
                 to: "A2".to_owned(),
                 kind: "narrative_consequence".to_owned(),
@@ -114,7 +130,7 @@ mod tests {
                 ]),
                 supporting_atoms: vec!["A1".to_owned()],
                 reason: None,
-            }
+            }]
         );
     }
 
@@ -147,17 +163,43 @@ mod tests {
     }
 
     #[test]
-    fn the_first_matching_rule_wins() {
+    fn every_matching_rule_licenses_the_move_with_its_own_bindings() {
+        let var = |name: &str| PatternArg::Var(name.to_owned());
         let mut hermeneutic = orpheus_v1();
-        let mut second = hermeneutic.rules[0].clone();
-        second.name = "second".to_owned();
-        hermeneutic.rules.push(second);
-        let text =
-            "A1 looks_back_before_daylight(Orpheus, Eurydice)\nA2 loses_again(Orpheus, Eurydice)";
+        // Uses the same variable names for the opposite roles, so shared bindings would clash.
+        let mut swapped = hermeneutic.rules[0].clone();
+        swapped.name = "swapped".to_owned();
+        swapped.premise.args = vec![var("y"), var("x")];
+        swapped.conclusion.args = vec![var("y"), var("x")];
+        // Matches the premise and then fails, so it must leave nothing behind.
+        let mut failing = hermeneutic.rules[0].clone();
+        failing.name = "failing".to_owned();
+        failing.conclusion.args = vec![var("y"), var("x")];
+        hermeneutic.rules.extend([failing, swapped]);
 
-        let rule = |h: &Hermeneutic| assess_pair(text, h).rule;
-        assert_eq!(rule(&hermeneutic).as_deref(), Some("return_condition"));
-        hermeneutic.rules.reverse();
-        assert_eq!(rule(&hermeneutic).as_deref(), Some("second"));
+        let relationships = assess_pair(
+            "A1 looks_back_before_daylight(Orpheus, Eurydice)\nA2 loses_again(Orpheus, Eurydice)",
+            &hermeneutic,
+        );
+        let bindings = |x: &str, y: &str| {
+            Bindings::from([
+                ("x".to_owned(), Arg::Constant(x.to_owned())),
+                ("y".to_owned(), Arg::Constant(y.to_owned())),
+            ])
+        };
+        let found: Vec<_> = relationships
+            .into_iter()
+            .map(|r| (r.rule.unwrap(), r.bindings))
+            .collect();
+        assert_eq!(
+            found,
+            [
+                (
+                    "return_condition".to_owned(),
+                    bindings("Orpheus", "Eurydice")
+                ),
+                ("swapped".to_owned(), bindings("Eurydice", "Orpheus")),
+            ]
+        );
     }
 }
