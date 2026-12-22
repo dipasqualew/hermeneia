@@ -1,6 +1,6 @@
 //! Each claim has its own append-only proof. References point backwards, so two
 //! independent derivations of a premise can be preserved without copying proofs.
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use serde::Serialize;
 
@@ -51,6 +51,34 @@ fn instantiate(pattern: &Literal, bindings: &Bindings) -> Literal {
     }
 }
 
+/// Everything at the far end of the routes behind a fact or a claim, through any number of earlier
+/// claims. Alternatives are pooled, so a verified fact can have unresolved grounds. The `inputs` of
+/// each fact keep the alternatives apart.
+#[derive(Debug, Clone, Default, Serialize)]
+struct Grounds<'a> {
+    assumptions: BTreeSet<&'a str>,
+    /// The claims without any warrant at which a route ends.
+    unresolved: BTreeSet<&'a str>,
+}
+
+impl<'a> Grounds<'a> {
+    fn extend(&mut self, other: &Self) {
+        self.assumptions.extend(&other.assumptions);
+        self.unresolved.extend(&other.unresolved);
+    }
+
+    fn of<'f>(facts: impl IntoIterator<Item = &'f Fact<'a>>) -> Self
+    where
+        'a: 'f,
+    {
+        let mut grounds = Self::default();
+        for fact in facts {
+            grounds.extend(&fact.rests_on);
+        }
+        grounds
+    }
+}
+
 #[derive(Debug, Serialize)]
 struct Fact<'a> {
     id: usize,
@@ -62,6 +90,7 @@ struct Fact<'a> {
     /// One group per required premise. Any one ID within a group suffices.
     inputs: Vec<Vec<usize>>,
     verified: bool,
+    rests_on: Grounds<'a>,
 }
 
 #[derive(Debug, Serialize)]
@@ -96,10 +125,16 @@ pub struct Report<'a> {
     claims: Vec<Assessment<'a>>,
 }
 
+/// What an application of an assessed claim adds to a proof.
+struct Assessed<'a> {
+    verified: bool,
+    grounds: Grounds<'a>,
+}
+
 struct Context<'a> {
     index: BTreeMap<&'a str, &'a Declaration>,
     enabled: Vec<&'a str>,
-    verified: BTreeMap<&'a str, bool>,
+    assessed: BTreeMap<&'a str, Assessed<'a>>,
 }
 
 impl<'a> Context<'a> {
@@ -119,6 +154,7 @@ impl<'a> Context<'a> {
         };
         for name in candidates {
             let d = self.index[name];
+            let mut rests_on = proof.grounds(supports);
             let (premises, conclusion, via, checked) = match &d.role {
                 Role::Assumption {
                     premises,
@@ -130,18 +166,18 @@ impl<'a> Context<'a> {
                             .push(at.error("inactive_assumption", *name));
                         continue;
                     }
+                    rests_on.assumptions.insert(&d.name);
                     (premises, conclusion, "assumption", true)
                 }
                 Role::Claim {
                     premises,
                     conclusion: Some(conclusion),
                     ..
-                } => (
-                    premises,
-                    conclusion,
-                    "claim",
-                    self.verified[&d.name.as_str()],
-                ),
+                } => {
+                    let earlier = &self.assessed[d.name.as_str()];
+                    rests_on.extend(&earlier.grounds);
+                    (premises, conclusion, "claim", earlier.verified)
+                }
                 _ => unreachable!("resolution restricts formal applications"),
             };
             if let Some(bindings) = bind(premises, inputs) {
@@ -154,6 +190,7 @@ impl<'a> Context<'a> {
                     bindings,
                     inputs: supports.to_vec(),
                     verified: checked && proof.supported(supports),
+                    rests_on,
                 });
             } else if !all {
                 proof.diagnostics.push(at.error(
@@ -199,6 +236,7 @@ impl<'a> Context<'a> {
                         declaration: Some(&d.name),
                         bindings: bindings.clone(),
                         verified: proof.supported(&inputs),
+                        rests_on: proof.grounds(&inputs),
                         inputs: inputs.clone(),
                     });
                 }
@@ -212,7 +250,7 @@ impl<'a> Context<'a> {
     }
 }
 
-impl Assessment<'_> {
+impl<'a> Assessment<'a> {
     fn matching(&self, input: &Literal) -> Vec<usize> {
         self.facts
             .iter()
@@ -239,6 +277,23 @@ impl Assessment<'_> {
         groups
             .iter()
             .all(|group| group.iter().any(|&id| self.facts[id].verified))
+    }
+
+    fn grounds(&self, groups: &[Vec<usize>]) -> Grounds<'a> {
+        Grounds::of(groups.iter().flatten().map(|&id| &self.facts[id]))
+    }
+
+    /// What a later application of this claim rests on. A claim without a warrant has nothing
+    /// further back to follow, so it is itself the unresolved ground.
+    fn assessed(&self) -> Assessed<'a> {
+        let mut grounds = Grounds::of(self.warrants.iter().map(|&id| &self.facts[id]));
+        if self.warrants.is_empty() {
+            grounds.unresolved.insert(self.claim);
+        }
+        Assessed {
+            verified: self.outcome == "verified",
+            grounds,
+        }
     }
 
     fn finish(&mut self) {
@@ -304,7 +359,7 @@ impl Library {
         let mut context = Context {
             index,
             enabled,
-            verified: BTreeMap::new(),
+            assessed: BTreeMap::new(),
         };
         let mut claims = vec![];
         for d in self.modules.iter().flat_map(|m| &m.declarations) {
@@ -329,6 +384,7 @@ impl Library {
                     bindings: Bindings::new(),
                     inputs: vec![],
                     verified: true,
+                    rests_on: Grounds::default(),
                 })
                 .collect();
             let mut proof = Assessment {
@@ -344,9 +400,7 @@ impl Library {
                 context.step(&mut proof, &d.location.module, step);
             }
             proof.finish();
-            context
-                .verified
-                .insert(&d.name, proof.outcome == "verified");
+            context.assessed.insert(&d.name, proof.assessed());
             claims.push(proof);
         }
         Report {

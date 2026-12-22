@@ -134,7 +134,46 @@ This is from [`fixtures/demonstrations/`](../fixtures/demonstrations/README.md),
 
 Several steps can also reach the same result within one claim. They are alternatives inside one demonstration, and `warrants` lists each of them.
 
-In the `check` report, `propositions` lists each proposition with the names of its `demonstrations`, or an empty list. It is left out when no module declares one. It gives no outcome for the proposition as a whole. Look up each name in `claims` for its `facts`, `warrants`, `diagnostics` and `outcome`, and in the `declarations` of its module for its `source`, `note`, `cited_grounds`, `steps` and `demonstrates`. In a claim with no formula, `target` and `conclusion` are `null`.
+In the `check` report, `propositions` lists each proposition with the names of its `demonstrations`, or an empty list. It is left out when no module declares one. It gives no outcome for the proposition as a whole. Look up each name in `claims` for its `facts`, `warrants`, `diagnostics` and `outcome`, and in the `declarations` of its module for its `source`, `note`, `cited_grounds`, `steps` and `demonstrates`. In a claim with no formula, `target` and `conclusion` are `null`. The next section explains how to read `facts` and `warrants`.
+
+## Following a proof path
+
+Each claim in the `check` report has a list of `facts`: its hypotheses, then what each step yields, in order. The `warrants` are the IDs of the facts that equal the `target`. An ID is the position in the `facts` of the same claim, so it means nothing in another claim.
+
+| Field of a fact | Meaning |
+| - | - |
+| `id`, `result` | Its number in this claim, and the formula it gives. |
+| `line` | The line of the step, in the module that declares the claim. It is the `span.line` of one of the `steps` of the claim's declaration. For a hypothesis, it is the line of the claim. |
+| `via` | `hypothesis`, `definition`, `assumption` or `claim`. |
+| `declaration` | The full name of the definition, assumption or claim that was used, or `null` for a hypothesis. |
+| `bindings` | What each parameter of that declaration stands for here. |
+| `inputs` | One group of fact IDs for each required premise, in the order of the premises. The IDs in a group are alternatives. |
+| `verified` | Whether every group has a verified fact and, in an application of a claim, that claim is verified. |
+| `rests_on` | What the routes behind this fact lead to, through any number of earlier claims. `assumptions` lists the enabled assumptions they use. `unresolved` lists the claims without any warrant where a route ends. |
+
+To follow a path:
+
+1. Start from an ID in `warrants` and look it up in the `facts` of the same claim.
+2. Every group in `inputs` is needed. Choose one ID from each, and repeat until you reach hypotheses.
+3. When `via` is `claim`, find `declaration` in `claims` and start again from its `warrants`. Group *i* of `inputs` supports hypothesis *i* there, counting from 0, and `bindings` translates its variables into yours.
+4. If that claim has no `warrants`, the route ends there. Its `reason` and `diagnostics` say why.
+
+For example, in [`fixtures/proof-paths/`](../fixtures/proof-paths/README.md) the warrant of `Joint` is fact 6. Its `inputs` are `[[2, 3], [4, 5]]`:
+
+| Fact | `declaration` | `verified` | `rests_on.assumptions` | `rests_on.unresolved` |
+| - | - | - | - | - |
+| 2 | `Grows` | `true` | `Grows` | |
+| 3 | `Gap` | `false` | | `Gap` |
+| 4 | `Tall` | `true` | `Grows`, `Rises` | `Gap` |
+| 5 | `Pending` | `false` | `Rises` | `Gap` |
+
+Facts 2 and 4 are enough to verify `Joint`. Fact 4 shows that a verified result can also have a route that is not: `Tall` applies `Shared`, which has one support in `Grows` and another in `Gap`.
+
+- `rests_on` pools the alternatives behind a fact. To tell them apart, compare the `rests_on` of the facts in each group.
+- A conditional claim is not listed in `unresolved`. The claims that it waits for are.
+- A step can only use facts from earlier steps, so a support written later is not among its `inputs`.
+- Imports, citations, enabled assumptions that no step uses and steps that do not lead to the target are not on any path from `warrants`. The facts of an unused step still appear in `facts`.
+- Each claim appears once in `claims`, however many routes lead to it.
 
 ## Readings and narrations
 

@@ -44,7 +44,7 @@ cargo run -- check fixtures/ethics/WithPriority.hn -I library
 
 [`fixtures/ethics/README.md`](fixtures/ethics/README.md) shows how far P1–P15 are supported under different selections. [`fixtures/ethics/source/`](fixtures/ethics/source/README.md) has the text of the *Ethics* that these modules reconstruct, with the references it prints.
 
-[`docs/modules.md`](docs/modules.md) describes how to write modules, and [`docs/language.md`](docs/language.md) how to write narrations.
+[Following a proof path](docs/modules.md#following-a-proof-path) explains how to trace a result in the report back to its grounds. [`docs/modules.md`](docs/modules.md) describes how to write modules, and [`docs/language.md`](docs/language.md) how to write narrations.
 
 `--disable-rule NAME` switches off one of the hermeneutic's rules, and can be repeated. It exists for control experiments and tests: it shows which moves depend on a rule. The report lists the rule under `hermeneutic.disabled_rules`. [`docs/modules.md`](docs/modules.md#the-reading-in-a-report) explains the rest of `hermeneutic`, which describes the reading that was used.
 

@@ -1,0 +1,22 @@
+module Paths
+import Paths.Earlier
+
+primitive Grafted(scion, stock)
+
+assumption Graft(p, q): Root(p) and Stem(q) => Grafted(q, p)
+
+enable Grows
+enable Rises
+enable Unused
+enable Graft
+
+claim Joint(p, q): Seed(p) and Seed(q) => Grafted(q, p)
+  note "Root(p) has two supports and Stem(q) has two. Both groups are required."
+  apply Grows from Seed(p)
+  apply Gap from Seed(p)
+  apply Tall from Seed(q)
+  apply Pending from Seed(q)
+  apply Graft from Root(p) and Stem(q)
+claim Reuse(a, b): Seed(a) and Seed(b) => Grafted(a, b)
+  note "Applies Joint with its variables exchanged."
+  apply Joint from Seed(b) and Seed(a)

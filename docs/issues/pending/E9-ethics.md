@@ -53,7 +53,7 @@ Which uses of sameness, causation and existence need distinct formal accounts? R
 | E9-03 | [Check P1–P6 and the corollary to P6](../completed/E9-03-substance-and-causation.md) |
 | E9-04 | [Check P7–P11 and preserve the three proofs of P11](../completed/E9-04-existence.md) |
 | E9-05 | [Trace P12–P15 back to earlier results](../completed/E9-05-indivisibility-and-unity.md) |
-| E9-06 | [Trace the grounds of each proof path](E9-06-proof-paths.md) |
+| E9-06 | [Trace the grounds of each proof path](../completed/E9-06-proof-paths.md) |
 | E9-07 | [Compare proof paths under two readings](E9-07-reading-comparison.md) |
 | E9-08 | [Reject circular evidence and retain independent results](E9-08-circular-evidence.md) |
 | E9-09 | [Exercise a chain of hundreds of modules](E9-09-long-chain.md) |

@@ -1,0 +1,28 @@
+module Paths.Earlier
+
+primitive Seed(x)
+primitive Root(x)
+primitive Stem(x)
+primitive Leaf(x)
+
+assumption Grows(a): Seed(a) => Root(a)
+assumption Rises(a): Root(a) => Stem(a)
+assumption Unused(a): Seed(a) => Leaf(a)
+  note "Enabled by the entry module, but its only application leads nowhere."
+
+claim Gap(a): Seed(a) => Root(a)
+  note "No step supports this."
+claim Shared(a): Seed(a) => Root(a)
+  note "One route is verified and one ends at Gap."
+  apply Grows from Seed(a)
+  apply Gap from Seed(a)
+claim Tall(a): Seed(a) => Stem(a)
+  note "Verified, with the conditional route of Shared behind it."
+  cited_grounds Unused
+  apply Unused from Seed(a)
+  apply Shared from Seed(a)
+  apply Rises from Root(a)
+claim Pending(a): Seed(a) => Stem(a)
+  note "Conditional only. It has no gap of its own."
+  apply Gap from Seed(a)
+  apply Rises from Root(a)

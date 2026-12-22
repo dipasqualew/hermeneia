@@ -184,6 +184,8 @@ In the report, `cited_grounds` in the declaration of `P15_dem` refers to P14. An
 
 Under `UnityWithoutNecessity` the outcomes of the first two are the same, but the route through P11 ends as well: `P11_dem1_directly` is a `hermeneutical_leap`, and its last supported step is that God's essence involves existence.
 
+The `rests_on` field of a warrant gives the ends of all its routes at once. For `P15_dem_mode_being` under `WithUnity`, `unresolved` lists `P4_dem`, `P11_dem1` and `P11_dem2`. The last two are the alternatives to `P11_dem1_directly`, and a verified claim lists them too: `P13_dem_lost_nature` is `verified` through `P11_dem1_directly` alone.
+
 ## Controls
 
 | Entry module | What it shows |
