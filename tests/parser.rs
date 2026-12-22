@@ -22,7 +22,7 @@ fn reference_program_has_three_atoms() {
     let predicates: Vec<_> = program
         .atoms
         .iter()
-        .map(|a| a.expression.predicate.as_str())
+        .map(|a| a.expression.first_word())
         .collect();
     assert_eq!(
         predicates,
@@ -48,8 +48,8 @@ fn reference_program_matches_expected_atoms() {
         .atoms
         .iter()
         .map(|atom| {
-            let args: Vec<Value> = atom
-                .expression
+            let expression = atom.expression.as_plain().unwrap();
+            let args: Vec<Value> = expression
                 .args
                 .iter()
                 .map(|arg| match arg {
@@ -60,7 +60,7 @@ fn reference_program_matches_expected_atoms() {
             json!({
                 "id": atom.id,
                 "source": atom.source,
-                "expression": { "predicate": atom.expression.predicate, "args": args },
+                "expression": { "predicate": expression.predicate, "args": args },
                 "span": {
                     "line": atom.span.line,
                     "column": atom.span.column,

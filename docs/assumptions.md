@@ -20,6 +20,8 @@ This file records assumptions made while planning and building the MVP. Reversib
 | AS-12 | `docs/demo/E1.md` is kept current, not frozen at the end of E1. A test fails if the output it shows differs from what the binary prints, so an issue that changes the report must also re-record the demo. | Yes | E1-08, E4 |
 | AS-13 | **Decided (E2-01).** What changes the meaning of an atom is part of its expression: negation, modality, speaker attribution and opaque text are wrappers or expression forms. What describes how the atom relates to the passage is an annotation line: quotation, inference marker, uncertainty. A rule matches expressions only, so it cannot license a move from a denied, possible or reported event as if it were a plain one. | Yes, until E5 teaches the grammar | E2, E3, E5 |
 | AS-14 | A field for an optional annotation, such as `markers`, appears on an atom in the report only when the atom has that annotation. Reports of programs that do not use it stay unchanged. E4 may revisit this when it writes the formal schema. | Yes | E2, E4 |
+| AS-15 | In the report, a wrapped expression is an object with the wrapper's name as its only key: `{"not": …}`, `{"possibly": …}`, `{"must": …}` or `{"says": {"speaker": …, "content": …}}`. A plain expression keeps `predicate` and `args`. E4 may revisit this when it writes the formal schema. | Yes | E2-03, E4 |
+| AS-16 | At most 32 wrappers can be inside one another (`E008`). The limit is part of the grammar, so a program that exceeds it is not syntactically valid. It keeps a hostile line from overflowing the stack, which would end the process with no report. | Yes | E2-03 |
 
 ## Flagged — needs a decision
 

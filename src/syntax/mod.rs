@@ -3,5 +3,5 @@
 pub mod ast;
 pub mod parser;
 
-pub use ast::{Arg, Atom, Expression, Program, Span};
+pub use ast::{Arg, Atom, Expression, Predication, Program, Span};
 pub use parser::{DiagnosticCode, SyntaxDiagnostic, parse};

@@ -36,14 +36,57 @@ pub struct Atom {
     pub span: Span,
 }
 
+/// What an atom says: a plain statement, or one wrapped in negation, modality or attribution.
+///
+/// A wrapped statement is not the plain one, so a rule for the plain one never applies to it
+/// (AS-13). Wrappers nest, and their order is kept: `not(possibly(…))` is not `possibly(not(…))`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Expression {
+    Plain(Predication),
+    /// `not(…)`: it did not happen, or is not so.
+    Not(Box<Expression>),
+    /// `possibly(…)`: it may be so.
+    Possibly(Box<Expression>),
+    /// `must(…)`: it has to be so.
+    Must(Box<Expression>),
+    /// `says(speaker, …)`: someone says it is so.
+    Says {
+        speaker: Arg,
+        content: Box<Expression>,
+    },
+}
+
+impl Expression {
+    /// The statement itself when nothing wraps it.
+    #[must_use]
+    pub fn as_plain(&self) -> Option<&Predication> {
+        match self {
+            Self::Plain(predication) => Some(predication),
+            _ => None,
+        }
+    }
+
+    /// The word the expression starts with: its predicate, or its outermost wrapper.
+    #[must_use]
+    pub fn first_word(&self) -> &str {
+        match self {
+            Self::Plain(predication) => &predication.predicate,
+            Self::Not(_) => "not",
+            Self::Possibly(_) => "possibly",
+            Self::Must(_) => "must",
+            Self::Says { .. } => "says",
+        }
+    }
+}
+
 /// A predicate applied to ground arguments, such as `loses_again(Orpheus, Eurydice)`.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Expression {
+pub struct Predication {
     pub predicate: String,
     pub args: Vec<Arg>,
 }
 
-/// A ground argument of an expression.
+/// A ground argument of a predicate, or the speaker in `says`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Arg {
     /// A named entity, such as `Orpheus`.

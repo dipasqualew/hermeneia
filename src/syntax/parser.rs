@@ -6,7 +6,13 @@
 use std::collections::HashMap;
 use std::fmt;
 
-use super::ast::{Arg, Atom, Expression, Program, Span};
+use super::ast::{Arg, Atom, Expression, Predication, Program, Span};
+
+/// How many wrappers, such as `not(…)`, can be inside one another.
+///
+/// Far more than prose needs. Without a limit, a hostile line could overflow the stack, which
+/// would end the process with no report.
+pub const MAX_WRAPPERS: usize = 32;
 
 /// The kind of syntax error.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -25,6 +31,8 @@ pub enum DiagnosticCode {
     DuplicateAtomId,
     /// `E007`: an atom without an ID in a program that writes them, or the other way round.
     MixedAtomIds,
+    /// `E008`: more than [`MAX_WRAPPERS`] wrappers inside one another.
+    NestedTooDeeply,
 }
 
 impl DiagnosticCode {
@@ -39,6 +47,7 @@ impl DiagnosticCode {
             Self::RepeatedAnnotation => "E005",
             Self::DuplicateAtomId => "E006",
             Self::MixedAtomIds => "E007",
+            Self::NestedTooDeeply => "E008",
         }
     }
 }
@@ -187,7 +196,7 @@ impl AtomIds {
                      give every atom an ID, or none"
                 ),
                 0,
-                line.expression.predicate.len(),
+                line.expression.first_word().len(),
             )),
             None => Ok(format!("A{position}")),
         }
@@ -201,7 +210,7 @@ fn parse_atom_line(cur: &mut Cursor) -> Result<AtomLine, SyntaxDiagnostic> {
         Some(c) if c.is_ascii_lowercase() => None,
         _ => return Err(cur.unexpected("an atom ID such as `A1`, or a predicate name")),
     };
-    let expression = parse_expression(cur)?;
+    let expression = parse_expression(cur, 0)?;
     let end_column = cur.column();
     cur.skip_ws();
     if !cur.at_end() {
@@ -232,23 +241,109 @@ fn parse_atom_id(cur: &mut Cursor) -> Result<String, SyntaxDiagnostic> {
     Ok(format!("A{digits}"))
 }
 
-/// `predicate "(" [ argument { "," argument } ] ")"`, allowing whitespace around arguments.
-fn parse_expression(cur: &mut Cursor) -> Result<Expression, SyntaxDiagnostic> {
+/// `plain | wrapped`, with the cursor at its first word.
+///
+/// `depth` is the number of wrappers already open around this expression.
+fn parse_expression(cur: &mut Cursor, depth: usize) -> Result<Expression, SyntaxDiagnostic> {
     if !cur.peek().is_some_and(|c| c.is_ascii_lowercase()) {
-        return Err(cur.unexpected("a predicate name starting with a lowercase letter"));
+        return Err(cur.unexpected(if depth == 0 {
+            "a predicate name starting with a lowercase letter"
+        } else {
+            "an expression such as `leaves(Orpheus)`"
+        }));
     }
-    let predicate = cur.take_while(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_');
+    let start = cur.pos;
+    let word = cur.take_while(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_');
     if cur.peek() != Some('(') {
-        return Err(cur.unexpected("`(` after the predicate name"));
+        return Err(cur.unexpected(&format!("`(` after `{word}`")));
     }
     let open_column = cur.column();
     cur.bump();
 
+    let wrapper: fn(Box<Expression>) -> Expression = match word.as_str() {
+        "not" => Expression::Not,
+        "possibly" => Expression::Possibly,
+        "must" => Expression::Must,
+        "says" => {
+            check_depth(cur, depth, start)?;
+            let speaker = parse_speaker(cur, open_column)?;
+            let content = Box::new(parse_wrapped_expression(cur, depth, open_column)?);
+            return Ok(Expression::Says { speaker, content });
+        }
+        _ => {
+            return Ok(Expression::Plain(Predication {
+                predicate: word,
+                args: parse_arguments(cur, open_column)?,
+            }));
+        }
+    };
+    check_depth(cur, depth, start)?;
+    parse_wrapped_expression(cur, depth, open_column)
+        .map(Box::new)
+        .map(wrapper)
+}
+
+/// Rejects a wrapper that has `MAX_WRAPPERS` around it already. Its name starts at `start`, and
+/// the cursor is just after its `(`.
+fn check_depth(cur: &Cursor, depth: usize, start: usize) -> Result<(), SyntaxDiagnostic> {
+    if depth < MAX_WRAPPERS {
+        return Ok(());
+    }
+    Err(cur.error_at(
+        DiagnosticCode::NestedTooDeeply,
+        format!("expression has more than {MAX_WRAPPERS} wrappers inside one another"),
+        start,
+        cur.pos - 1,
+    ))
+}
+
+/// `argument ","`, with the cursor just after the `(` of `says`.
+fn parse_speaker(cur: &mut Cursor, open_column: usize) -> Result<Arg, SyntaxDiagnostic> {
+    cur.skip_ws();
+    if cur.at_end() {
+        return Err(cur.missing_paren(open_column));
+    }
+    let speaker = parse_argument(cur)?;
+    cur.skip_ws();
+    match cur.peek() {
+        Some(',') => {
+            cur.bump();
+            Ok(speaker)
+        }
+        None => Err(cur.missing_paren(open_column)),
+        Some(_) => Err(cur.unexpected("`,` and what the speaker says")),
+    }
+}
+
+/// `expression ")"`, the last part of a wrapper that has `depth` others around it.
+fn parse_wrapped_expression(
+    cur: &mut Cursor,
+    depth: usize,
+    open_column: usize,
+) -> Result<Expression, SyntaxDiagnostic> {
+    cur.skip_ws();
+    if cur.at_end() {
+        return Err(cur.missing_paren(open_column));
+    }
+    let expression = parse_expression(cur, depth + 1)?;
+    cur.skip_ws();
+    match cur.peek() {
+        Some(')') => {
+            cur.bump();
+            Ok(expression)
+        }
+        None => Err(cur.missing_paren(open_column)),
+        Some(_) => Err(cur.unexpected("`)` after the wrapped expression")),
+    }
+}
+
+/// `[ argument { "," argument } ] ")"`, allowing whitespace around arguments.
+fn parse_arguments(cur: &mut Cursor, open_column: usize) -> Result<Vec<Arg>, SyntaxDiagnostic> {
     let mut args = Vec::new();
     cur.skip_ws();
     if cur.peek() == Some(')') {
         cur.bump();
-        return Ok(Expression { predicate, args });
+        return Ok(args);
     }
     loop {
         cur.skip_ws();
@@ -261,7 +356,7 @@ fn parse_expression(cur: &mut Cursor) -> Result<Expression, SyntaxDiagnostic> {
             Some(',') => cur.bump(),
             Some(')') => {
                 cur.bump();
-                return Ok(Expression { predicate, args });
+                return Ok(args);
             }
             None => return Err(cur.missing_paren(open_column)),
             Some(_) => return Err(cur.unexpected("`,` or `)`")),
@@ -477,6 +572,26 @@ mod tests {
         Arg::String(value.to_owned())
     }
 
+    fn plain(predicate: &str, args: Vec<Arg>) -> Expression {
+        Expression::Plain(Predication {
+            predicate: predicate.to_owned(),
+            args,
+        })
+    }
+
+    fn args(atom: &Atom) -> &[Arg] {
+        &atom.expression.as_plain().unwrap().args
+    }
+
+    /// The expression of the one-atom program `A1 <text>`.
+    fn expression(text: &str) -> Expression {
+        parse(&format!("A1 {text}"))
+            .unwrap()
+            .atoms
+            .remove(0)
+            .expression
+    }
+
     fn span(line: usize, column: usize, end_line: usize, end_column: usize) -> Span {
         Span {
             line,
@@ -503,10 +618,10 @@ mod tests {
             program.atoms,
             [Atom {
                 id: "A1".to_owned(),
-                expression: Expression {
-                    predicate: "loses_again".to_owned(),
-                    args: vec![constant("Orpheus"), constant("Eurydice")],
-                },
+                expression: plain(
+                    "loses_again",
+                    vec![constant("Orpheus"), constant("Eurydice")]
+                ),
                 source: None,
                 markers: vec![],
                 span: span(1, 1, 1, 34),
@@ -543,19 +658,16 @@ mod tests {
     #[test]
     fn empty_argument_list_and_whitespace_around_arguments() {
         let program = parse("A1 p()\nA2 q( X ,Y )\nA3 r( )").unwrap();
-        assert_eq!(program.atoms[0].expression.args, []);
-        assert_eq!(
-            program.atoms[1].expression.args,
-            [constant("X"), constant("Y")]
-        );
-        assert_eq!(program.atoms[2].expression.args, []);
+        assert_eq!(args(&program.atoms[0]), []);
+        assert_eq!(args(&program.atoms[1]), [constant("X"), constant("Y")]);
+        assert_eq!(args(&program.atoms[2]), []);
     }
 
     #[test]
     fn string_arguments_unescape_quotes_and_backslashes() {
-        let program = parse(r#"A1 says(Orpheus, "she said \"wait\" \\ twice")"#).unwrap();
+        let program = parse(r#"A1 p(Orpheus, "she said \"wait\" \\ twice")"#).unwrap();
         assert_eq!(
-            program.atoms[0].expression.args,
+            args(&program.atoms[0]),
             [constant("Orpheus"), string(r#"she said "wait" \ twice"#)]
         );
     }
@@ -699,6 +811,85 @@ mod tests {
             assert_eq!(diagnostic.code, DiagnosticCode::MixedAtomIds, "{text:?}");
             assert_eq!(diagnostic.span, expected, "{text:?}");
             assert!(diagnostic.message.contains("line 1"), "{diagnostic}");
+        }
+    }
+
+    #[test]
+    fn wrappers_nest_in_the_order_written() {
+        let p = || Box::new(plain("p", vec![constant("X")]));
+        assert_eq!(expression("not(p(X))"), Expression::Not(p()));
+        assert_eq!(expression("possibly( p(X) )"), Expression::Possibly(p()));
+        assert_eq!(expression("must(p(X))"), Expression::Must(p()));
+        assert_eq!(
+            expression("says(\"a voice\" , p(X))"),
+            Expression::Says {
+                speaker: string("a voice"),
+                content: p(),
+            }
+        );
+        assert_eq!(
+            expression("says(Y, not(possibly(p(X))))"),
+            Expression::Says {
+                speaker: constant("Y"),
+                content: Box::new(Expression::Not(Box::new(Expression::Possibly(p())))),
+            }
+        );
+        assert_ne!(
+            expression("not(possibly(p(X)))"),
+            expression("possibly(not(p(X)))")
+        );
+    }
+
+    #[test]
+    fn only_the_whole_word_is_reserved() {
+        assert_eq!(expression("not_yet()"), plain("not_yet", vec![]));
+        assert_eq!(expression("must2()"), plain("must2", vec![]));
+    }
+
+    #[test]
+    fn an_atom_without_an_id_can_start_with_a_wrapper() {
+        let program = parse("not(p(X))\nq(Y)").unwrap();
+        assert_eq!(program.atoms[0].id, "A1");
+        let diagnostic = error("A1 p(X)\nnot(q(Y))");
+        assert_eq!(diagnostic.code, DiagnosticCode::MixedAtomIds);
+        assert_eq!(diagnostic.span, span(2, 1, 2, 4));
+    }
+
+    #[test]
+    fn malformed_wrappers_are_located() {
+        use DiagnosticCode::{MissingClosingParen, UnexpectedToken};
+        let cases = [
+            ("not()", UnexpectedToken, 5),                // nothing inside
+            ("not(X)", UnexpectedToken, 5),               // an argument, not an expression
+            ("not(p(X), q(Y))", UnexpectedToken, 9),      // one expression only
+            ("says(Y)", UnexpectedToken, 7),              // nothing said
+            ("says(p(X))", UnexpectedToken, 6),           // no speaker
+            ("says(Y, \"words\")", UnexpectedToken, 9),   // a bare string
+            ("says(Y, p(X), q(X))", UnexpectedToken, 13), // two things said
+            ("p(not(q(X)))", UnexpectedToken, 3),         // a wrapper is not an argument
+            ("not(", MissingClosingParen, 5),
+            ("not(p(X)", MissingClosingParen, 9),
+            ("says(", MissingClosingParen, 6),
+            ("says(Y", MissingClosingParen, 7),
+            ("says(Y,", MissingClosingParen, 8),
+        ];
+        for (text, code, column) in cases {
+            let diagnostic = error(text);
+            assert_eq!(diagnostic.code, code, "{text:?}: {diagnostic}");
+            assert_eq!(diagnostic.span.column, column, "{text:?}: {diagnostic}");
+        }
+    }
+
+    #[test]
+    fn e008_too_many_wrappers() {
+        let nested = |n: usize| format!("{}p(X){}", "not(".repeat(n), ")".repeat(n));
+        assert!(parse(&nested(MAX_WRAPPERS)).is_ok());
+
+        let column = MAX_WRAPPERS * 4 + 1;
+        for n in [MAX_WRAPPERS + 1, 100_000] {
+            let diagnostic = error(&nested(n));
+            assert_eq!(diagnostic.code, DiagnosticCode::NestedTooDeeply);
+            assert_eq!(diagnostic.span, span(1, column, 1, column + 3));
         }
     }
 

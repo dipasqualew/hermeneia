@@ -63,10 +63,23 @@ pub struct Atom<'a> {
     pub span: Span,
 }
 
+/// A wrapper is an object with its name as the only key, such as `{"not": …}`. A plain expression
+/// has no such key, only `predicate` and `args` (AS-15).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-pub struct Expression<'a> {
-    pub predicate: &'a str,
-    pub args: Vec<Arg<'a>>,
+#[serde(rename_all = "snake_case")]
+pub enum Expression<'a> {
+    Not(Box<Expression<'a>>),
+    Possibly(Box<Expression<'a>>),
+    Must(Box<Expression<'a>>),
+    Says {
+        speaker: Arg<'a>,
+        content: Box<Expression<'a>>,
+    },
+    #[serde(untagged)]
+    Plain {
+        predicate: &'a str,
+        args: Vec<Arg<'a>>,
+    },
 }
 
 /// An argument with its type, such as `{"constant": "Orpheus"}`.
@@ -225,11 +238,27 @@ impl<'a> From<&'a syntax::Atom> for Atom<'a> {
             id: &atom.id,
             source: atom.source.as_deref(),
             markers: &atom.markers,
-            expression: Expression {
-                predicate: &atom.expression.predicate,
-                args: atom.expression.args.iter().map(Into::into).collect(),
-            },
+            expression: (&atom.expression).into(),
             span: atom.span.into(),
+        }
+    }
+}
+
+impl<'a> From<&'a syntax::Expression> for Expression<'a> {
+    fn from(expression: &'a syntax::Expression) -> Self {
+        let boxed = |inner: &'a syntax::Expression| Box::new(inner.into());
+        match expression {
+            syntax::Expression::Plain(predication) => Self::Plain {
+                predicate: &predication.predicate,
+                args: predication.args.iter().map(Into::into).collect(),
+            },
+            syntax::Expression::Not(inner) => Self::Not(boxed(inner)),
+            syntax::Expression::Possibly(inner) => Self::Possibly(boxed(inner)),
+            syntax::Expression::Must(inner) => Self::Must(boxed(inner)),
+            syntax::Expression::Says { speaker, content } => Self::Says {
+                speaker: speaker.into(),
+                content: boxed(content),
+            },
         }
     }
 }

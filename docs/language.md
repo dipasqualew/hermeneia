@@ -31,6 +31,28 @@ loses_again(Orpheus, Eurydice)
 
 Written IDs must be unique. They can be in any order: the order of the atoms is the order of their lines.
 
+## Negation, modality and attribution
+
+A **wrapper** around an expression says that it is denied, possible, necessary or reported:
+
+| Wrapper | Meaning |
+| - | - |
+| `not(…)` | It did not happen, or is not so. |
+| `possibly(…)` | It may be so. |
+| `must(…)` | It has to be so. |
+| `says(speaker, …)` | Someone says it is so. The speaker is a constant, or a string when the passage does not name them. |
+
+```text
+A1 says(Eurydice, not(possibly(forgives(Eurydice, Orpheus))))
+   source "She said she could never forgive him."
+```
+
+A wrapper holds one expression, which can be another wrapper. The order is kept: `not(possibly(…))` and `possibly(not(…))` differ. What a speaker says is an expression, never a bare string.
+
+A rule for a plain expression does not match a wrapped one. If Eurydice only *says* that Orpheus looked back, `return_condition` does not apply (AS-13).
+
+`not`, `possibly`, `must` and `says` are reserved and cannot be ordinary predicates.
+
 ## Grammar
 
 ```ebnf
@@ -38,7 +60,10 @@ program     = { blank | comment | atom } ;
 atom        = [ atom_id ws ] expression newline { annotation } ;
 annotation  = indent ( "source" | "marker" ) ws string newline ;
 atom_id     = "A" digit { digit } ;
-expression  = predicate "(" [ argument { "," argument } ] ")" ;
+expression  = plain | wrapped ;
+plain       = predicate "(" [ argument { "," argument } ] ")" ;
+wrapped     = ( "not" | "possibly" | "must" ) "(" expression ")"
+            | "says" "(" argument "," expression ")" ;
 predicate   = lower { lower | digit | "_" } ;
 argument    = constant | string ;
 constant    = upper { letter | digit | "_" } ;
@@ -48,7 +73,8 @@ comment     = "#" { any } newline ;
 
 Details the grammar leaves open:
 
-- `ws` and `indent` are one or more spaces or tabs. Spaces and tabs are also allowed around arguments, after `(`, before `)` and around commas. None are allowed between the predicate and `(`. Trailing whitespace on a line is ignored.
+- `ws` and `indent` are one or more spaces or tabs. Spaces and tabs are also allowed around arguments and wrapped expressions, after `(`, before `)` and around commas. None are allowed between a predicate or wrapper and its `(`. Trailing whitespace on a line is ignored.
+- At most 32 wrappers can be inside one another.
 - Letters and digits are ASCII. Strings may contain any character except a newline.
 - In a string, `\"` stands for `"` and `\\` stands for `\`. Any other backslash sequence is an error.
 - A comment line may be indented. A comment ends at the end of its line. There are no comments after an expression on the same line.
@@ -73,7 +99,8 @@ The parser stops at the first error and never returns a partial program.
 | `E004` | An annotation line that does not belong to an atom. | The keyword, such as `source`. |
 | `E005` | A second `source` line on the same atom. | The second `source` keyword. |
 | `E006` | Duplicate atom ID. The message names the line of the first one. | The second ID. |
-| `E007` | Mixed atom IDs: an atom without an ID in a program whose first atom has one, or the other way round. | The ID, or the predicate name when there is no ID. |
+| `E007` | Mixed atom IDs: an atom without an ID in a program whose first atom has one, or the other way round. | The ID, or the first word of the expression when there is no ID. |
+| `E008` | More than 32 wrappers inside one another. | The name of the first wrapper past the limit. |
 
 For example, `A1 looks_back(Orpheus, Eurydice` (31 characters) gives:
 
@@ -110,9 +137,6 @@ marker      = "marker" ws string ;
 uncertain   = "uncertain" ws ( "segmentation" | "reference" | "meaning" ) ws string ;
 
 expression  = plain | wrapped | opaque ;
-plain       = predicate "(" [ argument { "," argument } ] ")" ;
-wrapped     = ( "not" | "possibly" | "must" ) "(" expression ")"
-            | "says" "(" argument "," expression ")" ;
 opaque      = "opaque" "(" string ")" ;
 
 hermeneutic_id = lower { lower | digit | "_" } ;
@@ -122,15 +146,11 @@ offset      = digit { digit } ;
 
 | Construct | Rules | Issue |
 | - | - | - |
-| `not`, `possibly`, `must` | Negation and modality. The order of nesting is kept: `not(possibly(…))` and `possibly(not(…))` differ. A modality that neither word fits is `opaque`. | E2-03 |
-| `says(speaker, …)` | The speaker is a constant, or a string when the passage does not name them. What they say is an expression, never a bare string. Use `opaque` for words that cannot be formalised. | E2-03 |
-| `opaque("…")` | Content that cannot be formalised faithfully. | E2-04 |
+| `opaque("…")` | Content that cannot be formalised faithfully, alone or inside a wrapper. This includes reported words, and a modality that neither `possibly` nor `must` fits. | E2-04 |
 | `uncertain` | What the translator is unsure of, with a note. An atom can have several. | E2-05 |
 | `at START..END` | Where the quotation is in the passage file. Offsets count characters from 0, and `END` is exclusive. | E2-05 |
 | Header | At most one, before the first atom. It must agree with `--hermeneutic`. | E2-06 |
 
-`not`, `possibly`, `must`, `says` and `opaque` become reserved and can no longer be ordinary predicates.
-
-A plain rule pattern does not match a wrapped expression. If Eurydice only *says* that Orpheus looked back, `return_condition` does not apply.
+`opaque` becomes reserved and can no longer be an ordinary predicate.
 
 Links between atoms that are not neighbours, and moves with several premises, are outside the MVP. The grammar leaves room for them: they can be a new keyword at the start of a line, as the header is.

@@ -17,16 +17,18 @@ pub fn match_pattern(pattern: &Pattern, expression: &Expression) -> Option<Bindi
 /// Matches `pattern` against `expression`, extending `bindings`.
 ///
 /// A variable that is already bound matches only an equal argument. A pattern constant matches
-/// only a constant: the string `"Orpheus"` is not the entity `Orpheus`.
+/// only a constant: the string `"Orpheus"` is not the entity `Orpheus`. A pattern is always plain,
+/// so it never matches a wrapped expression such as `not(…)` (AS-13).
 pub(super) fn match_with(
     pattern: &Pattern,
     expression: &Expression,
     mut bindings: Bindings,
 ) -> Option<Bindings> {
-    if pattern.predicate != expression.predicate || pattern.args.len() != expression.args.len() {
+    let predication = expression.as_plain()?;
+    if pattern.predicate != predication.predicate || pattern.args.len() != predication.args.len() {
         return None;
     }
-    for (pattern_arg, arg) in pattern.args.iter().zip(&expression.args) {
+    for (pattern_arg, arg) in pattern.args.iter().zip(&predication.args) {
         let matches = match pattern_arg {
             PatternArg::Constant(name) => matches!(arg, Arg::Constant(value) if value == name),
             PatternArg::Var(name) => {
@@ -43,6 +45,7 @@ pub(super) fn match_with(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::syntax::Predication;
 
     fn var(name: &str) -> PatternArg {
         PatternArg::Var(name.to_owned())
@@ -66,10 +69,10 @@ mod tests {
             predicate: "p".to_owned(),
             args: pattern,
         };
-        let expression = Expression {
+        let expression = Expression::Plain(Predication {
             predicate: "p".to_owned(),
             args,
-        };
+        });
         match_pattern(&pattern, &expression)
     }
 
@@ -114,10 +117,10 @@ mod tests {
             predicate: "p".to_owned(),
             args: vec![],
         };
-        let expression = Expression {
+        let expression = Expression::Plain(Predication {
             predicate: "q".to_owned(),
             args: vec![],
-        };
+        });
         assert_eq!(match_pattern(&pattern, &expression), None);
     }
 }
