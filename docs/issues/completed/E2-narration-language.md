@@ -21,7 +21,7 @@ A person or a model can write a narration program from a short documented gramma
 ## Dependencies
 
 - E1, which supplies the parser skeleton, the AST and the report pipeline.
-- After E2-03, [E7](../completed/E7-three-readings.md) tested the current grammar against three readings. [Its review](../../demo/E7.md#recommendations) recommends no change to the grammar plan. E2-04 resumes grammar work.
+- After E2-03, [E7](E7-three-readings.md) tested the current grammar against three readings. [Its review](../../demo/E7.md#recommendations) recommends no change to the grammar plan. E2-04 resumes grammar work.
 
 ## Scope
 
@@ -62,11 +62,11 @@ A person or a model can write a narration program from a short documented gramma
 
 | ID | Title |
 | - | - |
-| E2-01 | [Grammar design and inference markers](../completed/E2-01-grammar-design-and-markers.md) |
-| E2-02 | [Assigned and duplicate atom IDs](../completed/E2-02-atom-ids.md) |
-| E2-03 | [Negation, modality and speaker attribution](../completed/E2-03-negation-modality-attribution.md) |
-| E2-04 | [Opaque expressions](../completed/E2-04-opaque-expressions.md) |
-| E2-05 | [Uncertainty annotations and source spans](../completed/E2-05-uncertainty-and-source-spans.md) |
-| E2-06 | [Program header](../completed/E2-06-program-header.md) |
-| E2-07 | [Error recovery and multiple diagnostics](../completed/E2-07-error-recovery.md) |
+| E2-01 | [Grammar design and inference markers](E2-01-grammar-design-and-markers.md) |
+| E2-02 | [Assigned and duplicate atom IDs](E2-02-atom-ids.md) |
+| E2-03 | [Negation, modality and speaker attribution](E2-03-negation-modality-attribution.md) |
+| E2-04 | [Opaque expressions](E2-04-opaque-expressions.md) |
+| E2-05 | [Uncertainty annotations and source spans](E2-05-uncertainty-and-source-spans.md) |
+| E2-06 | [Program header](E2-06-program-header.md) |
+| E2-07 | [Error recovery and multiple diagnostics](E2-07-error-recovery.md) |
 | E2-08 | [Failure classes and E2 acceptance tests](E2-08-failure-classes-and-acceptance.md) |

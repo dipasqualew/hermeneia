@@ -1,12 +1,10 @@
 # Narration language
 
-This page covers narration programs. Readings, stories and formal reconstructions are [modules](modules.md), with their own grammar.
+This page describes how to write a narration program. Readings, stories and formal reconstructions are [modules](modules.md), with their own grammar.
 
-The first part of this page describes what the parser accepts today. [Planned grammar](#planned-grammar) says what is left for later.
+A narration program is a `.hn` file (AS-2) that breaks a passage into **atoms**, in the order of the narration. Each atom is one line: an optional ID, then an **expression** that says what the passage says. Indented **annotation lines** may follow it directly. They say how the atom relates to the passage:
 
-A narration program is a `.hn` file (AS-2). Each atom is one line: an optional ID, then an expression. Indented **annotation lines** may follow it directly. They say how the atom relates to the passage:
-
-```text
+```hn
 # The backward glance
 A1 looks_back_before_daylight(Orpheus, Eurydice)
    source "Orpheus looked back at Eurydice before they reached daylight."
@@ -14,6 +12,10 @@ A2 universal_claim("love always destroys what it loves")
    source "Therefore love always destroys what it loves."
    marker "Therefore"
 ```
+
+The simplest expression is a **predicate** with its arguments in parentheses. A predicate starts with a lowercase letter. An argument is a constant, which starts with an uppercase letter and names someone or something, or a string in double quotes. A line that starts with `#` is a comment.
+
+To compile a program under the built-in hermeneutic `orpheus`, run `hermeneia compile program.hn --hermeneutic orpheus`. Each move from one atom to the next is then classified. See [move outcomes](assumptions.md#how-to-read-a-move).
 
 | Annotation | Meaning | How many |
 | - | - | - |
@@ -27,7 +29,7 @@ An annotation is evidence. It never licenses a move or changes how one is classi
 
 A program can say which hermeneutic it was written for, and which version of it:
 
-```text
+```hn
 hermeneutic orpheus 1
 
 A1 looks_back_before_daylight(Orpheus, Eurydice)
@@ -36,7 +38,7 @@ A1 looks_back_before_daylight(Orpheus, Eurydice)
 
 The header is optional. There is at most one, and it comes before the first atom. `--hermeneutic` is still required, and the header must agree with what it loads. For a reading, that is the ID and version on the module's `reading` line, not its file name. Both are compared as text, so `01` is not `1`.
 
-When they agree, the program compiles as it would without the header. When they differ, it is not compiled. The exit code is `1`, and the report has `status: hermeneutic_mismatch`, the hermeneutic that was given and no relationships:
+When they agree, the program compiles as it would without the header. When they differ, it is not compiled. The exit code is `1`, and the report has `status: hermeneutic_mismatch`, the hermeneutic that was given and no relationships. With `hermeneutic orpheus 2` in the example, stderr has:
 
 ```text
 program.hn:1:1: H001: program is written for orpheus v2, but the hermeneutic given is orpheus v1
@@ -50,7 +52,7 @@ program.hn:1:1: H001: program is written for orpheus v2, but the hermeneutic giv
 
 A `source` line can end with `at START..END`, which says where the quotation is in the passage file:
 
-```text
+```hn
 A1 looks_back_before_daylight(Orpheus, Eurydice)
    source "Orpheus looked back at Eurydice before they reached daylight." at 0..61
 ```
@@ -76,8 +78,8 @@ An `uncertain` line names what the translator is unsure of and explains it in a 
 | `uncertain reference "…"` | Who or what a word stands for. |
 | `uncertain meaning "…"` | What the words say. |
 
-```text
-A2 says(Eurydice, not(possibly(forgives(Eurydice, Orpheus))))
+```hn
+A1 says(Eurydice, not(possibly(forgives(Eurydice, Orpheus))))
    source "She said she could never forgive him."
    uncertain reference "\"him\" is taken to be Orpheus"
 ```
@@ -99,7 +101,7 @@ The expression is still assessed as written. If the words cannot be formalised a
 
 Either every atom has an ID or none has. When none has, the compiler assigns `A1`, `A2` and so on by position. The report does not say whether an ID was written or assigned:
 
-```text
+```hn
 looks_back_before_daylight(Orpheus, Eurydice)
 loses_again(Orpheus, Eurydice)
 ```
@@ -117,7 +119,7 @@ A **wrapper** around an expression says that it is denied, possible, necessary o
 | `must(…)` | It has to be so. |
 | `says(speaker, …)` | Someone says it is so. The speaker is a constant, or a string when the passage does not name them. |
 
-```text
+```hn
 A1 says(Eurydice, not(possibly(forgives(Eurydice, Orpheus))))
    source "She said she could never forgive him."
 ```
@@ -132,13 +134,15 @@ A rule for a plain expression does not match a wrapped one. If Eurydice only *sa
 
 `opaque("…")` keeps words that cannot be formalised faithfully. It can stand alone or inside a wrapper. Use it for an image, for reported words, or for a modality that neither `possibly` nor `must` fits:
 
-```text
+```hn
+A1 looks_back_before_daylight(Orpheus, Eurydice)
+   source "Orpheus looked back at Eurydice before they reached daylight."
 A2 opaque("the dark closed like water")
    source "The dark closed like water."
 A3 says(Eurydice, opaque("words he could not make out"))
 ```
 
-A move in scope that touches opaque text at either end, even inside a wrapper, is `indeterminate` (FL-1). No rule is tried. The report names the opaque atoms:
+A move in scope that touches opaque text at either end, even inside a wrapper, is `indeterminate` (FL-1). No rule is tried. The report names the opaque atoms. This is the first move of the example:
 
 ```json
 {
@@ -179,7 +183,7 @@ argument    = constant | string ;
 constant    = upper { letter | digit | "_" } ;
 hermeneutic_id = letter { letter | digit | "_" } ;
 version     = digit { digit } ;
-string      = '"' { char | '\"' } '"' ;
+string      = '"' { char | '\"' | '\\' } '"' ;
 comment     = "#" { any } newline ;
 ```
 
@@ -194,7 +198,8 @@ Details the grammar leaves open:
 - Annotation lines must come **directly** after their atom line, or after another of its annotation lines. A blank line or comment ends the atom.
 - Annotation lines can come in any order. An atom can have only one `source` line.
 - Atom IDs are all written or all left out, and are unique ([Atom IDs](#atom-ids)).
-- Lines end in `\n` or `\r\n`.
+- Lines end in `\n` or `\r\n`. The last line may end without either.
+- A program with no atoms is valid.
 
 ## Positions
 
@@ -232,8 +237,6 @@ An error can therefore stay hidden until the line before it is corrected. A stri
 
 `H001` is not in the table because it is not a syntax error. See [Header](#header).
 
-## Planned grammar
+## Limits
 
-Every construct planned for E2 is built. What changes the meaning of an atom is part of its **expression**. What describes how the atom relates to the passage is an **annotation** (AS-13).
-
-Links between atoms that are not neighbours, and moves with several premises, are outside the MVP. The grammar leaves room for them: they can be a new keyword at the start of a line, as the header is.
+A narration has no links between atoms that are not neighbours, and no moves with several premises. Every atom is on its own line, and the order of the lines is the order of the narration.

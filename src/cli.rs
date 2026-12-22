@@ -1,6 +1,7 @@
 //! Command-line entry point for `hermeneia`.
 
 use std::any::Any;
+use std::env;
 use std::fs;
 use std::io::Write;
 use std::panic::{AssertUnwindSafe, catch_unwind};
@@ -25,6 +26,11 @@ pub const EXIT_SYNTAX: u8 = 1;
 pub const EXIT_USAGE: u8 = 2;
 /// The compiler itself failed.
 pub const EXIT_INTERNAL: u8 = 70;
+
+/// An environment variable that makes `compile` fail, so that a test can follow an internal error
+/// through the built binary (AS-25). Only the exact value [`FAULT_AFTER_ASSESSMENT`] has an effect.
+const FAULT_VARIABLE: &str = "HERMENEIA_TEST_FAULT";
+const FAULT_AFTER_ASSESSMENT: &str = "panic-after-assessment";
 
 const USAGE: &str = "\
 usage: hermeneia [-h] [--version]
@@ -226,6 +232,11 @@ fn compile_file(args: &CompileArgs) -> Result<Outcome, String> {
                 });
             }
             let result = compile(&program, &hermeneutic, &AdjacentForward);
+            // The moves are classified by now, so this shows that none of them reaches the report.
+            assert!(
+                env::var_os(FAULT_VARIABLE).is_none_or(|fault| fault != FAULT_AFTER_ASSESSMENT),
+                "fault injected by {FAULT_VARIABLE}"
+            );
             Outcome {
                 code: EXIT_OK,
                 report: to_json(&to_report(&result, &hermeneutic)),
