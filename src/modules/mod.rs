@@ -1,0 +1,239 @@
+//! File-based vocabulary, readings and explicit reconstructions.
+
+mod parse;
+mod resolve;
+
+use std::collections::BTreeMap;
+use std::path::Path;
+
+use serde::Serialize;
+
+use crate::report::json::Span;
+
+#[derive(Debug, Clone, Serialize)]
+pub struct Location {
+    pub module: String,
+    pub span: Span,
+}
+
+#[derive(Debug, Serialize)]
+pub struct Diagnostic {
+    pub code: &'static str,
+    pub message: String,
+    #[serde(flatten)]
+    pub location: Location,
+}
+
+impl Location {
+    fn error(&self, code: &'static str, message: impl Into<String>) -> Diagnostic {
+        Diagnostic {
+            code,
+            message: message.into(),
+            location: self.clone(),
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Literal {
+    pub predicate: String,
+    pub args: Vec<String>,
+    pub negative: bool,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(tag = "operation", rename_all = "snake_case")]
+pub enum Operation {
+    Unfold { input: Literal },
+    Apply { rule: String, inputs: Vec<Literal> },
+    Opaque { reason: String },
+    Unsupported { reason: String },
+}
+
+#[derive(Debug, Serialize)]
+pub struct Step {
+    pub span: Span,
+    #[serde(flatten)]
+    pub operation: Operation,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(tag = "role", rename_all = "snake_case")]
+pub enum Role {
+    Primitive,
+    Definition {
+        expansion: Vec<Literal>,
+    },
+    Assumption {
+        premises: Vec<Literal>,
+        conclusion: Literal,
+    },
+    Rule {
+        kind: String,
+        premises: Vec<Literal>,
+        conclusion: Literal,
+    },
+    Claim {
+        premises: Vec<Literal>,
+        conclusion: Literal,
+        steps: Vec<Step>,
+    },
+}
+
+#[derive(Debug, Serialize)]
+pub struct Declaration {
+    pub name: String,
+    pub parameters: Vec<String>,
+    pub label: Option<String>,
+    pub source: Option<String>,
+    pub note: Option<String>,
+    pub cited_grounds: Vec<String>,
+    #[serde(flatten)]
+    pub location: Location,
+    #[serde(flatten)]
+    pub role: Role,
+}
+
+#[derive(Debug, Serialize)]
+pub struct Reference {
+    pub name: String,
+    pub span: Span,
+}
+
+#[derive(Debug, Serialize)]
+pub struct Module {
+    pub name: String,
+    pub imports: Vec<Reference>,
+    pub enable: Vec<Reference>,
+    pub reading: Option<(String, String)>,
+    pub declarations: Vec<Declaration>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct Library {
+    pub entry: String,
+    /// In dependency order, with each shared module represented once.
+    pub modules: Vec<Module>,
+}
+
+impl Library {
+    #[must_use]
+    pub fn index(&self) -> BTreeMap<&str, &Declaration> {
+        self.modules
+            .iter()
+            .flat_map(|m| &m.declarations)
+            .map(|d| (d.name.as_str(), d))
+            .collect()
+    }
+
+    /// Loads a work from the entry file and optional additional library directory.
+    ///
+    /// # Errors
+    /// Returns a located diagnostic if parsing, imports or declaration checks fail.
+    pub fn load(path: &Path, library: Option<&Path>) -> Result<Self, Diagnostic> {
+        let root = path.parent().unwrap_or(Path::new("."));
+        let file = path.file_name().unwrap_or_default().to_string_lossy();
+        let source = std::fs::read_to_string(path)
+            .map_err(|e| parse::start(&file).error("read_error", e.to_string()))?;
+        Self::from_source(&file, &source, |name| {
+            let filename = format!("{name}.hn");
+            match std::fs::read_to_string(root.join(&filename)) {
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound && library.is_some() => {
+                    std::fs::read_to_string(library.unwrap_or(root).join(filename))
+                }
+                result => result,
+            }
+        })
+    }
+
+    pub(crate) fn from_source(
+        file: &str,
+        text: &str,
+        mut read: impl FnMut(&str) -> std::io::Result<String>,
+    ) -> Result<Self, Diagnostic> {
+        let first = parse::module(file, text)?;
+        let entry = first.name.clone();
+        let mut pending = vec![first];
+        let mut modules = BTreeMap::new();
+        let mut seen = std::collections::BTreeSet::from([entry.clone()]);
+        while let Some(module) = pending.pop() {
+            for import in &module.imports {
+                let name = &import.name;
+                if !seen.insert(name.clone()) {
+                    continue;
+                }
+                let at = Location {
+                    module: module.name.clone(),
+                    span: import.span,
+                };
+                let source = read(name).map_err(|e| {
+                    at.error("missing_import", format!("cannot read {name}.hn: {e}"))
+                })?;
+                let loaded = parse::module(name, &source)?;
+                if loaded.name != *name {
+                    return Err(at.error(
+                        "wrong_module",
+                        format!("expected {name}, found {}", loaded.name),
+                    ));
+                }
+                pending.push(loaded);
+            }
+            modules.insert(module.name.clone(), module);
+        }
+        resolve::library(entry, modules)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn load(text: &str) -> Result<Library, Diagnostic> {
+        Library::from_source("Work.hn", text, |name| match name {
+            "A" | "B" => Ok(format!(
+                "module {name}\nprimitive P(x)\ndefine D Q(x) := P(x)\nassumption R(x): P(x) => Q(x)\nenable R"
+            )),
+            "Loop" => Ok("module Loop\nimport Work".into()),
+            _ => Err(std::io::ErrorKind::NotFound.into()),
+        })
+    }
+
+    #[test]
+    fn citations_resolve_and_imports_do_not_activate_principles() {
+        let lib=load("module Work\nimport A\nimport B\nclaim Test(x): A.Q(x) => B.Q(x)\n  cited_grounds A.D, B.D").unwrap();
+        let index = lib.index();
+        assert_eq!(index["Work.Test"].cited_grounds, ["A.Q", "B.Q"]);
+        assert!(lib.modules.last().unwrap().enable.is_empty());
+        assert_eq!(index["Work.Test"].location.span.end_line, 5);
+    }
+
+    #[test]
+    fn invalid_libraries_have_located_diagnostics() {
+        for (source, code) in [
+            ("import Missing", "missing_import"),
+            ("import Loop", "circular_import"),
+            ("import A\nimport B\ndefine C(x) := P(x)", "ambiguous_name"),
+            ("define R(x) := A.P(x)", "unbound_name"),
+            ("import A\ndefine R(x) := P(y)", "unbound_variable"),
+            ("import A\ndefine R(x) := P(x,x)", "arity"),
+            ("primitive P(x)\nprimitive P(x)", "duplicate_name"),
+            (
+                "define P(x) := Q(x)\ndefine Q(x) := P(x)",
+                "circular_justification",
+            ),
+            (
+                "import A\nclaim C(x): P(x) => Q(x)\n  apply F from P(x)\nclaim F(x): P(x) => Q(x)\n  apply C from P(x)",
+                "circular_justification",
+            ),
+            (
+                "import A\nassumption S(x,y): P(x) => Q(y)",
+                "unbound_premise_variable",
+            ),
+            ("import ../Outside", "syntax_error"),
+        ] {
+            let error = load(&format!("module Work\n{source}")).unwrap_err();
+            assert_eq!(error.code, code, "{source}");
+            assert!(error.location.span.line >= 2);
+        }
+    }
+}

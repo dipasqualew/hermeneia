@@ -1,0 +1,248 @@
+//! Line grammar. Each instruction owns its line, including its source span.
+
+use super::{
+    Declaration, Diagnostic, Literal, Location, Module, Operation, Reference, Role, Span, Step,
+};
+
+pub(super) fn start(file: &str) -> Location {
+    location(file, 1, "")
+}
+
+fn location(module: &str, line: usize, raw: &str) -> Location {
+    Location {
+        module: module.to_owned(),
+        span: Span {
+            line,
+            column: raw.chars().take_while(|c| c.is_whitespace()).count() + 1,
+            end_line: line,
+            end_column: raw.trim_end().chars().count() + 1,
+        },
+    }
+}
+
+fn ident(name: &str) -> Result<String, &'static str> {
+    if name.starts_with(|c: char| c.is_ascii_alphabetic())
+        && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
+    {
+        Ok(name.to_owned())
+    } else {
+        Err("expected identifier")
+    }
+}
+
+fn qualified(name: &str) -> Result<String, &'static str> {
+    for part in name.split('.') {
+        ident(part)?;
+    }
+    Ok(name.to_owned())
+}
+
+fn literal(text: &str) -> Result<Literal, &'static str> {
+    let text = text.trim();
+    let (negative, call) = text
+        .strip_prefix("not ")
+        .map_or((false, text), |s| (true, s.trim()));
+    let (name, args) = call
+        .strip_suffix(')')
+        .and_then(|s| s.split_once('('))
+        .ok_or("expected a predicate with arguments")?;
+    let args = if args.trim().is_empty() {
+        vec![]
+    } else {
+        args.split(',')
+            .map(|v| ident(v.trim()))
+            .collect::<Result<_, _>>()?
+    };
+    Ok(Literal {
+        predicate: qualified(name)?,
+        args,
+        negative,
+    })
+}
+
+fn conjunction(text: &str) -> Result<Vec<Literal>, &'static str> {
+    text.split(" and ").map(literal).collect()
+}
+
+fn word(text: &str) -> (&str, &str) {
+    text.split_once(char::is_whitespace)
+        .map_or((text, ""), |(a, b)| (a, b.trim()))
+}
+
+fn declaration(keyword: &str, rest: &str, at: &Location) -> Result<Declaration, &'static str> {
+    let (kind, rest) = if keyword == "rule" {
+        word(rest)
+    } else {
+        ("", rest)
+    };
+    let (head, body) = match keyword {
+        "primitive" => (rest, ""),
+        "define" => rest.split_once(":=").ok_or("expected :=")?,
+        "claim" | "assumption" | "rule" => rest.split_once(':').ok_or("expected :")?,
+        _ => return Err("unknown declaration or unindented annotation"),
+    };
+    let (label, head) = if keyword == "define" && !word(head.trim()).0.contains('(') {
+        let (label, head) = word(head.trim());
+        (Some(ident(label)?), head)
+    } else {
+        (None, head)
+    };
+    let sig = literal(head)?;
+    if sig.negative {
+        return Err("a declaration needs a positive signature");
+    }
+    let role = match keyword {
+        "primitive" => Role::Primitive,
+        "define" => Role::Definition {
+            expansion: conjunction(body)?,
+        },
+        _ => {
+            let (left, right) = body.split_once("=>").ok_or("expected =>")?;
+            let premises = conjunction(left)?;
+            let conclusion = literal(right)?;
+            match keyword {
+                "claim" => Role::Claim {
+                    premises,
+                    conclusion,
+                    steps: vec![],
+                },
+                "assumption" => Role::Assumption {
+                    premises,
+                    conclusion,
+                },
+                _ => Role::Rule {
+                    kind: ident(kind)?,
+                    premises,
+                    conclusion,
+                },
+            }
+        }
+    };
+    Ok(Declaration {
+        name: ident(&sig.predicate)?,
+        parameters: sig.args,
+        label,
+        source: None,
+        note: None,
+        cited_grounds: vec![],
+        location: at.clone(),
+        role,
+    })
+}
+
+fn quoted(text: &str) -> Result<String, &'static str> {
+    serde_json::from_str(text).map_err(|_| "expected a quoted string")
+}
+
+fn annotate(d: &mut Declaration, key: &str, value: &str, span: Span) -> Result<(), &'static str> {
+    match key {
+        "source" if d.source.is_none() => d.source = Some(quoted(value)?),
+        "note" if d.note.is_none() => d.note = Some(quoted(value)?),
+        "cited_grounds" if d.cited_grounds.is_empty() => {
+            d.cited_grounds = value
+                .split(',')
+                .map(|n| qualified(n.trim()))
+                .collect::<Result<_, _>>()?;
+        }
+        _ => {
+            let Role::Claim { steps, .. } = &mut d.role else {
+                return Err("unexpected annotation");
+            };
+            let operation = match key {
+                "unfold" => Operation::Unfold {
+                    input: literal(value)?,
+                },
+                "apply" => {
+                    let (rule, inputs) = value
+                        .split_once(" from ")
+                        .ok_or("expected apply RULE from PREMISES")?;
+                    let rule = if rule == "*" {
+                        rule.to_owned()
+                    } else {
+                        qualified(rule)?
+                    };
+                    Operation::Apply {
+                        rule,
+                        inputs: conjunction(inputs)?,
+                    }
+                }
+                "opaque" => Operation::Opaque {
+                    reason: quoted(value)?,
+                },
+                "unsupported" => Operation::Unsupported {
+                    reason: quoted(value)?,
+                },
+                _ => return Err("unknown or repeated annotation"),
+            };
+            steps.push(Step { span, operation });
+        }
+    }
+    d.location.span.end_line = span.end_line;
+    d.location.span.end_column = span.end_column;
+    Ok(())
+}
+
+pub(super) fn module(file: &str, text: &str) -> Result<Module, Diagnostic> {
+    let mut lines = text
+        .lines()
+        .enumerate()
+        .filter(|(_, s)| !s.trim().is_empty() && !s.trim_start().starts_with('#'));
+    let (i, first) = lines
+        .next()
+        .ok_or_else(|| start(file).error("syntax_error", "expected module header"))?;
+    let header = location(file, i + 1, first);
+    let (key, value) = word(first.trim());
+    if key != "module" {
+        return Err(header.error("syntax_error", "expected module header"));
+    }
+    let name = qualified(value).map_err(|msg| header.error("syntax_error", msg))?;
+    let mut m = Module {
+        name,
+        imports: vec![],
+        enable: vec![],
+        reading: None,
+        declarations: vec![],
+    };
+    let mut can_annotate = false;
+    for (i, raw) in lines {
+        let at = location(&m.name, i + 1, raw);
+        let syntax = |msg: &str| at.error("syntax_error", msg);
+        let (key, value) = word(raw.trim());
+        if raw.starts_with(char::is_whitespace) {
+            let d = m
+                .declarations
+                .last_mut()
+                .filter(|_| can_annotate)
+                .ok_or_else(|| syntax("orphan annotation"))?;
+            annotate(d, key, value, at.span).map_err(syntax)?;
+            continue;
+        }
+        can_annotate = false;
+        match key {
+            "import" | "enable" => {
+                let dest = if key == "import" {
+                    &mut m.imports
+                } else {
+                    &mut m.enable
+                };
+                dest.push(Reference {
+                    name: qualified(value).map_err(syntax)?,
+                    span: at.span,
+                });
+            }
+            "reading" if m.reading.is_none() => {
+                let (id, version) = word(value);
+                if version.is_empty() || !version.bytes().all(|b| b.is_ascii_digit()) {
+                    return Err(syntax("expected numeric version"));
+                }
+                m.reading = Some((ident(id).map_err(syntax)?, version.to_owned()));
+            }
+            _ => {
+                m.declarations
+                    .push(declaration(key, value, &at).map_err(syntax)?);
+                can_annotate = true;
+            }
+        }
+    }
+    Ok(m)
+}
