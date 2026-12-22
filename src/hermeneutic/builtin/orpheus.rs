@@ -1,5 +1,7 @@
 //! `orpheus`: a reading of the backward glance by the myth's own rules.
 
+use std::collections::BTreeSet;
+
 use crate::hermeneutic::model::{Hermeneutic, Pattern, PatternArg, PredicateSig, Rule};
 
 /// Version 1 of the `orpheus` hermeneutic.
@@ -36,6 +38,7 @@ pub fn orpheus_v1() -> Hermeneutic {
                     rescuer to lose that person again."
                 .to_owned(),
         }],
+        disabled_rules: BTreeSet::new(),
     }
 }
 

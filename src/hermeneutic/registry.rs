@@ -5,6 +5,9 @@ use std::fmt;
 use super::builtin::orpheus::orpheus_v1;
 use super::model::Hermeneutic;
 
+/// The IDs of the built-in hermeneutics.
+pub const IDS: &[&str] = &["orpheus"];
+
 /// No built-in hermeneutic has the requested ID.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct UnknownHermeneutic {
@@ -13,7 +16,12 @@ pub struct UnknownHermeneutic {
 
 impl fmt::Display for UnknownHermeneutic {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "unknown hermeneutic `{}`", self.id)
+        write!(
+            f,
+            "unknown hermeneutic `{}` (known: {})",
+            self.id,
+            IDS.join(", ")
+        )
     }
 }
 
@@ -54,11 +62,21 @@ mod tests {
     }
 
     #[test]
+    fn every_listed_id_loads() {
+        for id in IDS {
+            assert_eq!(get(id).unwrap().id, *id);
+        }
+    }
+
+    #[test]
     fn any_other_id_is_unknown() {
         for id in ["", "Orpheus", "orpheus ", "freud"] {
             let error = get(id).unwrap_err();
             assert_eq!(error.id, id);
-            assert_eq!(error.to_string(), format!("unknown hermeneutic `{id}`"));
+            assert_eq!(
+                error.to_string(),
+                format!("unknown hermeneutic `{id}` (known: orpheus)")
+            );
         }
     }
 }

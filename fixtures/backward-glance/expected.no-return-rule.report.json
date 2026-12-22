@@ -2,7 +2,10 @@
   "status": "compiled",
   "hermeneutic": {
     "id": "orpheus",
-    "version": "1"
+    "version": "1",
+    "disabled_rules": [
+      "return_condition"
+    ]
   },
   "scope": "adjacent_forward",
   "atoms": [

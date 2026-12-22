@@ -1,45 +1,264 @@
 //! Command-line entry point for `hermeneia`.
 
+use std::any::Any;
+use std::fs;
 use std::io::Write;
+use std::panic::{AssertUnwindSafe, catch_unwind};
 
 use crate::VERSION;
+use crate::compile::{AdjacentForward, compile};
+use crate::hermeneutic::{Hermeneutic, registry};
+use crate::report::{internal_error_report, syntax_error_report, to_json, to_report};
+use crate::syntax::parse;
 
-/// Exit code for a usage error (AS-8).
+// Exit codes (AS-8).
+
+/// The program compiled, even if every move is a leap.
+pub const EXIT_OK: u8 = 0;
+/// The program has a syntax error.
+pub const EXIT_SYNTAX: u8 = 1;
+/// The command line is wrong, or a file it names cannot be read or written.
 pub const EXIT_USAGE: u8 = 2;
+/// The compiler itself failed.
+pub const EXIT_INTERNAL: u8 = 70;
 
-const USAGE: &str = "usage: hermeneia [-h] [--version]";
+const USAGE: &str = "\
+usage: hermeneia [-h] [--version]
+       hermeneia compile PROGRAM.hn --hermeneutic ID [--disable-rule NAME]... [-o REPORT.json]";
 
 const HELP: &str = "\
 Compile narration programs under a hermeneutic.
 
+commands:
+  compile              compile a narration program and print its JSON report
+
 options:
-  -h, --help  show this help message and exit
-  --version   show program's version number and exit";
+  -h, --help           show this help message and exit
+  --version            show program's version number and exit
+
+compile options:
+  --hermeneutic ID     the hermeneutic to compile under (required)
+  --disable-rule NAME  switch off one of its rules, for control experiments and tests;
+                       can be repeated, and the report records it
+  -o REPORT.json       write the report to a file instead of stdout";
 
 /// Runs the CLI with `args` (excluding the program name) and returns the exit code.
 ///
 /// Output goes to `out` and `err` rather than the process streams, so tests can call it directly.
 pub fn run(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
     match args.first().map(String::as_str) {
-        Some("-h" | "--help") => {
-            let _ = writeln!(out, "{USAGE}\n\n{HELP}");
-            0
-        }
+        Some("-h" | "--help") => print_help(out),
         Some("--version") => {
             let _ = writeln!(out, "hermeneia {VERSION}");
-            0
+            EXIT_OK
         }
-        Some(other) => {
-            let _ = writeln!(
-                err,
-                "{USAGE}\nhermeneia: error: unrecognized argument: {other}"
-            );
-            EXIT_USAGE
+        Some("compile") => {
+            let args = &args[1..];
+            if args.iter().any(|arg| arg == "-h" || arg == "--help") {
+                return print_help(out);
+            }
+            match CompileArgs::parse(args) {
+                Ok(args) => run_compile(&args, out, err),
+                Err(message) => usage_error(&message, err),
+            }
         }
-        // No subcommands exist yet (E1-07 adds `compile`), so print usage as a usage error.
+        Some(other) => usage_error(&format!("unrecognized argument: {other}"), err),
         None => {
             let _ = writeln!(err, "{USAGE}");
             EXIT_USAGE
+        }
+    }
+}
+
+fn print_help(out: &mut impl Write) -> u8 {
+    let _ = writeln!(out, "{USAGE}\n\n{HELP}");
+    EXIT_OK
+}
+
+fn usage_error(message: &str, err: &mut impl Write) -> u8 {
+    let _ = writeln!(err, "{USAGE}\nhermeneia: error: {message}");
+    EXIT_USAGE
+}
+
+/// The arguments of `hermeneia compile`.
+#[derive(Debug, PartialEq, Eq)]
+struct CompileArgs {
+    program: String,
+    hermeneutic: String,
+    disabled_rules: Vec<String>,
+    /// Where to write the report. `None` means stdout.
+    output: Option<String>,
+}
+
+impl CompileArgs {
+    fn parse(args: &[String]) -> Result<Self, String> {
+        let (mut program, mut hermeneutic, mut output) = (None, None, None);
+        let mut disabled_rules = Vec::new();
+
+        let mut args = args.iter();
+        while let Some(arg) = args.next() {
+            let mut value = || match args.next() {
+                Some(value) if !value.starts_with('-') => Ok(value.clone()),
+                _ => Err(format!("{arg} needs a value")),
+            };
+            match arg.as_str() {
+                "--hermeneutic" => set_once(&mut hermeneutic, value()?, arg)?,
+                "-o" => set_once(&mut output, value()?, arg)?,
+                "--disable-rule" => disabled_rules.push(value()?),
+                other if other.starts_with('-') => {
+                    return Err(format!("unrecognized argument: {other}"));
+                }
+                path => set_once(&mut program, path.to_owned(), "PROGRAM.hn")?,
+            }
+        }
+
+        Ok(Self {
+            program: program.ok_or("PROGRAM.hn is required")?,
+            hermeneutic: hermeneutic.ok_or("--hermeneutic is required")?,
+            disabled_rules,
+            output,
+        })
+    }
+}
+
+fn set_once(slot: &mut Option<String>, value: String, name: &str) -> Result<(), String> {
+    match slot.replace(value) {
+        None => Ok(()),
+        Some(_) => Err(format!("{name} given more than once")),
+    }
+}
+
+/// What a run of the pipeline produced.
+#[derive(Debug)]
+struct Outcome {
+    code: u8,
+    /// The JSON report.
+    report: String,
+    /// A message for people, if there is something to say beyond the report.
+    message: Option<String>,
+}
+
+fn run_compile(args: &CompileArgs, out: &mut impl Write, err: &mut impl Write) -> u8 {
+    let outcome = match catch_internal_errors(|| compile_file(args)) {
+        Ok(outcome) => outcome,
+        Err(message) => return usage_error(&message, err),
+    };
+    if let Some(message) = &outcome.message {
+        let _ = writeln!(err, "{message}");
+    }
+
+    let (target, written) = match &args.output {
+        Some(path) => (path.as_str(), fs::write(path, &outcome.report)),
+        None => (
+            "stdout",
+            out.write_all(outcome.report.as_bytes())
+                .and_then(|()| out.flush()),
+        ),
+    };
+    match written {
+        Ok(()) => outcome.code,
+        Err(error) => {
+            let _ = writeln!(err, "hermeneia: error: cannot write to {target}: {error}");
+            // An internal error stays one, even if its report is lost.
+            outcome.code.max(EXIT_USAGE)
+        }
+    }
+}
+
+/// Reads and compiles the program. The error is a usage error's message.
+fn compile_file(args: &CompileArgs) -> Result<Outcome, String> {
+    let hermeneutic = load_hermeneutic(&args.hermeneutic, &args.disabled_rules)?;
+    let text = fs::read_to_string(&args.program)
+        .map_err(|error| format!("cannot read {}: {error}", args.program))?;
+
+    Ok(match parse(&text) {
+        Ok(program) => {
+            let result = compile(&program, &hermeneutic, &AdjacentForward);
+            Outcome {
+                code: EXIT_OK,
+                report: to_json(&to_report(&result, &hermeneutic)),
+                message: None,
+            }
+        }
+        Err(error) => Outcome {
+            code: EXIT_SYNTAX,
+            report: to_json(&syntax_error_report(&error, &hermeneutic)),
+            message: Some(format!("{}:{error}", args.program)),
+        },
+    })
+}
+
+fn load_hermeneutic(id: &str, disabled_rules: &[String]) -> Result<Hermeneutic, String> {
+    let original = registry::get(id).map_err(|error| error.to_string())?;
+    let mut hermeneutic = original.clone();
+    for name in disabled_rules {
+        // Look in the original, so that naming the same rule twice is harmless.
+        if !original.rules.iter().any(|rule| rule.name == *name) {
+            let known: Vec<_> = original.rules.iter().map(|r| r.name.as_str()).collect();
+            return Err(format!(
+                "hermeneutic `{id}` has no rule `{name}` (rules: {})",
+                known.join(", ")
+            ));
+        }
+        hermeneutic = hermeneutic.without_rule(name);
+    }
+    Ok(hermeneutic)
+}
+
+/// Runs `pipeline`, turning a panic into an `internal_error` report.
+fn catch_internal_errors(
+    pipeline: impl FnOnce() -> Result<Outcome, String>,
+) -> Result<Outcome, String> {
+    // Nothing the pipeline touched is used after a panic, so it cannot be seen half-updated.
+    catch_unwind(AssertUnwindSafe(pipeline)).unwrap_or_else(|panic| {
+        let message = panic_message(panic.as_ref());
+        Ok(Outcome {
+            code: EXIT_INTERNAL,
+            report: to_json(&internal_error_report(message)),
+            message: Some(format!("hermeneia: internal error: {message}")),
+        })
+    })
+}
+
+fn panic_message(panic: &(dyn Any + Send)) -> &str {
+    if let Some(message) = panic.downcast_ref::<String>() {
+        message
+    } else if let Some(message) = panic.downcast_ref::<&str>() {
+        message
+    } else {
+        "unknown failure"
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use serde_json::{Value, json};
+
+    use super::*;
+
+    #[test]
+    fn a_panic_becomes_an_internal_error_report() {
+        let detail = "detail";
+        for outcome in [
+            catch_internal_errors(|| panic!("broken: detail")),
+            catch_internal_errors(|| panic!("broken: {detail}")),
+        ] {
+            let outcome = outcome.unwrap();
+            assert_eq!(outcome.code, EXIT_INTERNAL);
+            assert_eq!(
+                serde_json::from_str::<Value>(&outcome.report).unwrap(),
+                json!({
+                    "status": "internal_error",
+                    "atoms": [],
+                    "relationships": [],
+                    "diagnostics": [{
+                        "code": "I001",
+                        "severity": "error",
+                        "message": "broken: detail",
+                        "span": null,
+                    }],
+                })
+            );
         }
     }
 }

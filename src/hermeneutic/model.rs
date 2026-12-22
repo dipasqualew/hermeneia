@@ -3,6 +3,7 @@
 //! These are plain value types with no matching logic. Applying rules to atoms is the
 //! compiler's job.
 
+use std::collections::BTreeSet;
 use std::fmt;
 
 /// A named, versioned interpretive system.
@@ -15,6 +16,8 @@ pub struct Hermeneutic {
     pub predicates: Vec<PredicateSig>,
     /// The rules that license relationships, in declaration order.
     pub rules: Vec<Rule>,
+    /// The names of rules taken out by [`Hermeneutic::without_rule`]. Empty for a normal reading.
+    pub disabled_rules: BTreeSet<String>,
 }
 
 /// A predicate that a hermeneutic recognises.
@@ -77,11 +80,15 @@ impl std::error::Error for InvalidHermeneutic {}
 impl Hermeneutic {
     /// A copy of this hermeneutic without the rule called `name`.
     ///
-    /// The ID and version stay the same. If there is no such rule, the copy is identical.
+    /// The ID and version stay the same, and the name is added to `disabled_rules` so that the
+    /// variant can be told apart. If there is no such rule, the copy is identical.
     #[must_use]
     pub fn without_rule(&self, name: &str) -> Self {
         let mut variant = self.clone();
         variant.rules.retain(|rule| rule.name != name);
+        if variant.rules.len() < self.rules.len() {
+            variant.disabled_rules.insert(name.to_owned());
+        }
         variant
     }
 
@@ -143,6 +150,7 @@ mod tests {
             description: String::new(),
             predicates: vec![],
             rules,
+            disabled_rules: BTreeSet::new(),
         }
     }
 
@@ -152,7 +160,8 @@ mod tests {
         let before = original.clone();
 
         let variant = original.without_rule("a");
-        assert_eq!(variant, hermeneutic(vec![rule("b", vec![], vec![])]));
+        assert_eq!(variant.rules, [rule("b", vec![], vec![])]);
+        assert_eq!(variant.disabled_rules, BTreeSet::from(["a".to_owned()]));
         assert_eq!(original, before);
         assert_eq!(original.without_rule("missing"), original);
     }

@@ -4,7 +4,7 @@
 //! serialising them directly, so that a change inside the compiler cannot silently change the
 //! report. Struct field order is the key order in the output.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use serde::Serialize;
 
@@ -32,6 +32,13 @@ pub enum Report<'a> {
         relationships: [Relationship<'a>; 0],
         diagnostics: Vec<Diagnostic<'a>>,
     },
+    /// The compiler itself failed. This says nothing about the program, so nothing is reported
+    /// about it.
+    InternalError {
+        atoms: [Atom<'a>; 0],
+        relationships: [Relationship<'a>; 0],
+        diagnostics: Vec<Diagnostic<'a>>,
+    },
 }
 
 /// Which hermeneutic the program was compiled under.
@@ -39,6 +46,9 @@ pub enum Report<'a> {
 pub struct HermeneuticRef<'a> {
     pub id: &'a str,
     pub version: &'a str,
+    /// The rules switched off for a control run. Left out of a normal report.
+    #[serde(skip_serializing_if = "BTreeSet::is_empty")]
+    pub disabled_rules: &'a BTreeSet<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -117,7 +127,8 @@ pub struct Diagnostic<'a> {
     pub code: &'a str,
     pub severity: &'static str,
     pub message: &'a str,
-    pub span: Span,
+    /// `null` when the diagnostic is not about a place in the program.
+    pub span: Option<Span>,
 }
 
 /// The report for a program that compiled under `hermeneutic`.
@@ -154,7 +165,22 @@ pub fn syntax_error_report<'a>(
             code: error.code.as_str(),
             severity: severity_name(Severity::Error),
             message: &error.message,
-            span: error.span.into(),
+            span: Some(error.span.into()),
+        }],
+    }
+}
+
+/// The report for a failure inside the compiler. It has no relationships, so no leaps.
+#[must_use]
+pub fn internal_error_report(message: &str) -> Report<'_> {
+    Report::InternalError {
+        atoms: [],
+        relationships: [],
+        diagnostics: vec![Diagnostic {
+            code: "I001",
+            severity: severity_name(Severity::Error),
+            message,
+            span: None,
         }],
     }
 }
@@ -185,6 +211,7 @@ impl<'a> From<&'a Hermeneutic> for HermeneuticRef<'a> {
         Self {
             id: &hermeneutic.id,
             version: &hermeneutic.version,
+            disabled_rules: &hermeneutic.disabled_rules,
         }
     }
 }
@@ -272,7 +299,7 @@ impl<'a> From<&'a compile::Diagnostic> for Diagnostic<'a> {
             code: &diagnostic.code,
             severity: severity_name(diagnostic.severity),
             message: &diagnostic.message,
-            span: diagnostic.span.into(),
+            span: Some(diagnostic.span.into()),
         }
     }
 }
