@@ -1,0 +1,7 @@
+module NameByServiceAndEntry
+import Stories.Ship.Grounds
+import Readings.Grounds
+
+enable ServiceKeepsName
+enable EntryKeepsName
+enable SharedNameIsBorne

@@ -1,0 +1,69 @@
+module Stories.Ship.Grounds
+import Stories.Ship
+import Std.Identity
+
+# The argument for each later ship, and what is built on it. The hypotheses are atoms of the narration.
+# Every step that needs a principle is written with *, so the entry decides. Nothing is enabled.
+
+primitive has_timber_of(ship, earlier)
+  note "The ship is made of the timber of the earlier one. Says nothing about where each plank is."
+
+claim RepairedIsOriginal(later, earlier): continues_service(later, earlier) => Equal(later, earlier)
+  source "S6 — It had carried on that ship's yearly voyage to Delos without missing a season."
+  note "A9 as a hypothesis. Needs a principle that takes unbroken service as identity."
+  apply * from continues_service(later, earlier)
+claim RepairedIsNotOriginal(later, earlier): continues_service(later, earlier) => not Equal(later, earlier)
+  source "S6 — It had carried on that ship's yearly voyage to Delos without missing a season."
+  note "The denial, from the same hypothesis. An account that does not support the claim does not thereby support this."
+  apply * from continues_service(later, earlier)
+
+claim TimberOfOriginal(later, earlier, planks): taken_from(planks, earlier) and built_from(later, planks) => has_timber_of(later, earlier)
+  source "S9 — A carpenter built a ship from them"
+  note "A5 (S3) and A12 as hypotheses. Neither is enough alone."
+  apply * from taken_from(planks, earlier) and built_from(later, planks)
+claim ReassembledIsOriginal(later, earlier, planks): taken_from(planks, earlier) and built_from(later, planks) and restores_positions(later, earlier) => Equal(later, earlier)
+  source "S9 — A carpenter built a ship from them, setting each plank where it had been in the ship Theseus sailed."
+  note "A5 (S3), A12 and A13 as hypotheses. Needs a principle that takes the timber in its arrangement as identity."
+  apply TimberOfOriginal from taken_from(planks, earlier) and built_from(later, planks)
+  apply * from has_timber_of(later, earlier) and restores_positions(later, earlier)
+claim ReassembledIsNotOriginal(later, earlier, planks): taken_from(planks, earlier) and built_from(later, planks) and restores_positions(later, earlier) => not Equal(later, earlier)
+  source "S9 — A carpenter built a ship from them, setting each plank where it had been in the ship Theseus sailed."
+  note "The denial, from the same hypotheses."
+  apply TimberOfOriginal from taken_from(planks, earlier) and built_from(later, planks)
+  apply * from has_timber_of(later, earlier) and restores_positions(later, earlier)
+
+claim EntryAloneEqual(later, earlier): shares_entry(later, earlier) => Equal(later, earlier)
+  source "S5 — The harbour roll had one entry for this ship and the one Theseus sailed."
+  note "A8 as a hypothesis. The entry can explain the name. Neither account takes it as identity."
+  apply * from shares_entry(later, earlier)
+claim PositionsAloneEqual(later, earlier): restores_positions(later, earlier) => Equal(later, earlier)
+  source "S9 — setting each plank where it had been in the ship Theseus sailed."
+  note "A13 as the only hypothesis. It is enough for the narrative rule name_goes_with_timber, and not for identity."
+  apply * from restores_positions(later, earlier)
+claim RepairedIsReassembled(repaired, reassembled, earlier, planks): continues_service(repaired, earlier) and taken_from(planks, earlier) and built_from(reassembled, planks) and restores_positions(reassembled, earlier) => Equal(repaired, reassembled)
+  note "Hypothetical test. Both identity claims are used, and no principle leads from two equalities to a third."
+  apply RepairedIsOriginal from continues_service(repaired, earlier)
+  apply ReassembledIsOriginal from taken_from(planks, earlier) and built_from(reassembled, planks) and restores_positions(reassembled, earlier)
+  apply * from Equal(repaired, earlier) and Equal(reassembled, earlier)
+
+claim SailedInRepaired(sailor, later, earlier): sails_home_in(sailor, earlier) and continues_service(later, earlier) => sails_home_in(sailor, later)
+  source "S1 — Theseus came home from Crete in a ship"
+  note "A1 and A9 (S6) as hypotheses. A later use: if the ship in the harbour is that ship, Theseus came home in it."
+  apply RepairedIsOriginal from continues_service(later, earlier)
+  apply * from Equal(later, earlier) and sails_home_in(sailor, earlier)
+claim SailedInReassembled(sailor, later, earlier, planks): sails_home_in(sailor, earlier) and taken_from(planks, earlier) and built_from(later, planks) and restores_positions(later, earlier) => sails_home_in(sailor, later)
+  source "S1 — Theseus came home from Crete in a ship"
+  note "A1, A5 (S3), A12 and A13 (S9) as hypotheses. The same use of the rival claim."
+  apply ReassembledIsOriginal from taken_from(planks, earlier) and built_from(later, planks) and restores_positions(later, earlier)
+  apply * from Equal(later, earlier) and sails_home_in(sailor, earlier)
+
+claim RepairedKeepsName(later, earlier): continues_service(later, earlier) and shares_entry(later, earlier) => shares_name(later, earlier)
+  source "S7 — It bore the same name."
+  note "A8 (S5) and A9 (S6) as hypotheses, A10 as the target. Two routes, one from each hypothesis."
+  apply * from continues_service(later, earlier)
+  apply * from shares_entry(later, earlier)
+claim RepairedIsCalled(later, earlier, name): bears_name(earlier, name) and continues_service(later, earlier) and shares_entry(later, earlier) => bears_name(later, name)
+  source "S7 — It bore the same name."
+  note "A2 (S1), A8 (S5) and A9 (S6) as hypotheses. A later use of the name."
+  apply RepairedKeepsName from continues_service(later, earlier) and shares_entry(later, earlier)
+  apply * from shares_name(later, earlier) and bears_name(earlier, name)

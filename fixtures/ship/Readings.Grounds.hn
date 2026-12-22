@@ -1,0 +1,26 @@
+module Readings.Grounds
+import Stories.Ship
+import Stories.Ship.Grounds
+import Std.Identity
+
+# The formal principles of the two accounts. An entry selects each by name, apart from any narrative rule.
+
+# Service
+assumption UnbrokenServiceIsIdentity(later, earlier): continues_service(later, earlier) => Equal(later, earlier)
+  note "Editorial principle of the service account. A ship is what it does."
+assumption ServiceKeepsName(later, earlier): continues_service(later, earlier) => shares_name(later, earlier)
+  note "Editorial principle of the service account. The ground of name_goes_with_work."
+assumption EntryKeepsName(later, earlier): shares_entry(later, earlier) => shares_name(later, earlier)
+  note "Editorial principle of the service account. The ground of entry_is_kept, stated here with the entry itself as the premise. It says nothing about identity."
+
+# Material
+assumption TimberGoesWithPlanks(later, earlier, planks): taken_from(planks, earlier) and built_from(later, planks) => has_timber_of(later, earlier)
+  note "Editorial principle of the material account. Relies on the planks being all of the old ones."
+assumption TimberInPlaceIsIdentity(later, earlier): has_timber_of(later, earlier) and restores_positions(later, earlier) => Equal(later, earlier)
+  note "Editorial principle of the material account. A ship is its timber in its arrangement."
+
+# Both accounts: what follows from an identity or from a shared name
+assumption SameShipSameVoyage(later, earlier, sailor): Equal(later, earlier) and sails_home_in(sailor, earlier) => sails_home_in(sailor, later)
+  note "Editorial principle. One consequence of identity, for one predicate. It is not a general law of substitution."
+assumption SharedNameIsBorne(later, earlier, name): shares_name(later, earlier) and bears_name(earlier, name) => bears_name(later, name)
+  note "Editorial principle. What it is to share a name, in one direction."

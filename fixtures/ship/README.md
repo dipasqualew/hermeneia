@@ -18,8 +18,13 @@ A short retelling written for this project. It is not a translation or a quotati
 | `Stories.Ship.Parts.hn` | Controls for `check`: which uses of parthood need a principle of their own. |
 | `Readings.Parthood.hn` | The three principles: a conversion in each direction, and transitivity. It enables nothing. |
 | `PartsImportsOnly.hn`, `WithHasPart.hn`, `WithPartOf.hn`, `WithTransitivity.hn`, `WithTransitivityAndHasPart.hn`, `WithAllParthood.hn` | The same controls under [six selections](#parts-and-wholes) of those principles. |
+| `Stories.Ship.Grounds.hn` | The argument for each later ship as claims for `check`, and what is built on it. It enables nothing. |
+| `Readings.Grounds.hn` | The formal principles of both accounts. It enables nothing. |
+| `ServiceAccount.hn`, `MaterialAccount.hn` | Each account in full, with its narrative rules and its formal principles. |
+| `RulesOnly.hn`, `PrinciplesOnly.hn` | Controls that select [one kind without the other](#rules-and-principles). |
+| `NameByServiceAndEntry.hn`, `NameByService.hn` | A control with two grounds for the name, and the same with [one removed](#two-grounds-for-one-name). |
 
-To find an atom in the passage, use the span after its quotation. It counts the characters of `passage.txt` from 0, locators included. The quotations, read in order, give the whole passage. Later modules cite a sentence by its locator, as in `S6`. `tests/ship.rs` checks all of this, `tests/ship_readings.rs` checks the readings, and `tests/ship_identity.rs` and `tests/ship_parthood.rs` check the controls below.
+To find an atom in the passage, use the span after its quotation. It counts the characters of `passage.txt` from 0, locators included. The quotations, read in order, give the whole passage. Later modules cite a sentence by its locator, as in `S6`. `tests/ship.rs` checks all of this, `tests/ship_readings.rs` checks the readings, and `tests/ship_identity.rs`, `tests/ship_parthood.rs` and `tests/ship_reuse.rs` check the claims below.
 
 ## Who and what
 
@@ -117,3 +122,74 @@ These are leaps under all six:
 | `HasPartChain` | Transitivity of `PartOf` says nothing about `HasPart`. `HasPartChainConverted` gets there with all three principles. |
 
 All of this concerns one stage of the story. Nothing here says what is part of the ship after the repairs.
+
+## What each account can build on
+
+```sh
+cargo run --quiet -- check fixtures/ship/ServiceAccount.hn -I library
+cargo run --quiet -- check fixtures/ship/MaterialAccount.hn -I library
+```
+
+Both entries check the same claims with the same steps. Only the principles they select from `Readings.Grounds` differ:
+
+| Principle | From | To | Selected by |
+| - | - | - | - |
+| `UnbrokenServiceIsIdentity` | `continues_service` | `Equal` | Service |
+| `ServiceKeepsName` | `continues_service` | `shares_name` | Service |
+| `EntryKeepsName` | `shares_entry` | `shares_name` | Service |
+| `TimberGoesWithPlanks` | `taken_from` and `built_from` | `has_timber_of` | Material |
+| `TimberInPlaceIsIdentity` | `has_timber_of` and `restores_positions` | `Equal` | Material |
+| `SameShipSameVoyage` | `Equal` and `sails_home_in` | `sails_home_in` | Both |
+| `SharedNameIsBorne` | `shares_name` and `bears_name` | `bears_name` | Both |
+
+| Claim | `ServiceAccount` | `MaterialAccount` | `PrinciplesOnly` | `RulesOnly` |
+| - | - | - | - | - |
+| `RepairedIsOriginal` | verified | leap | verified | leap |
+| `RepairedIsNotOriginal` | leap | leap | leap | leap |
+| `TimberOfOriginal` | leap | verified | verified | leap |
+| `ReassembledIsOriginal` | leap | verified | verified | leap |
+| `ReassembledIsNotOriginal` | leap | leap | leap | leap |
+| `EntryAloneEqual` | leap | leap | leap | leap |
+| `PositionsAloneEqual` | leap | leap | leap | leap |
+| `RepairedIsReassembled` | leap | leap | leap | leap |
+| `SailedInRepaired` | verified | conditional | verified | leap |
+| `SailedInReassembled` | conditional | verified | verified | leap |
+| `RepairedKeepsName` | verified | leap | verified | leap |
+| `RepairedIsCalled` | verified | conditional | verified | leap |
+
+- **Each account supports its own ship.** The rival claim is a leap, and so is its denial. Having no grounds for an identity is not a ground against it.
+- **A later use keeps the difference.** If the ship in the harbour is the one Theseus sailed, then he came home in it (`SailedInRepaired`). Both accounts accept that step. For `service` it is verified, and `rests_on.assumptions` lists `UnbrokenServiceIsIdentity` and `SameShipSameVoyage`. For `material` it is conditional, and `rests_on.unresolved` lists `RepairedIsOriginal`. `SailedInReassembled` is the reverse.
+- **Accepting both accounts is no contradiction.** `PrinciplesOnly` verifies both identity claims. The two later ships are still not shown to be one, because no principle leads from two equalities to a third.
+
+### Two grounds for one name
+
+`RepairedKeepsName` has two warrants for the service account, one from the service (S6) and one from the entry in the roll (S5). Only the first can be used again for identity:
+
+| Ground | The name | Identity |
+| - | - | - |
+| `continues_service` | `ServiceKeepsName` | `UnbrokenServiceIsIdentity`, in `RepairedIsOriginal` |
+| `shares_entry` | `EntryKeepsName` | No principle. `EntryAloneEqual` is a leap. |
+
+Two smaller entries select only the principles about names, and the second leaves out `EntryKeepsName`:
+
+```sh
+cargo run --quiet -- check fixtures/ship/NameByServiceAndEntry.hn -I library -o before.json
+cargo run --quiet -- check fixtures/ship/NameByService.hn -I library -o after.json
+cargo run --quiet -- compare before.json after.json
+```
+
+`RepairedKeepsName` stays verified. Its support by `EntryKeepsName` is `lost`, and the one by `ServiceKeepsName` is in `unchanged_warrants`. `RepairedIsCalled`, which uses the name to say that the ship is called the Dolphin, is verified in both and listed as `changed`, because one of the routes behind it has gone.
+
+### Rules and principles
+
+A narrative rule describes a move in the telling. It is never a ground for a claim. This is what each kind of relationship leaves to be shown:
+
+| Kind of relationship | Its condition | Later claims from that ground, for `service` | For `material` |
+| - | - | - | - |
+| `continuity_of_service` | `continues_service` | The name, identity and the voyage are verified. | The name and identity are leaps. The voyage is conditional. |
+| `continuity_of_record` | `continues_service` | The entry is not in the condition. Taken as a premise of its own, it supports the name and not identity. | The entry supports neither. |
+| `continuity_of_material` | `restores_positions` | Identity is a leap. | Positions alone are not enough for identity. With where the planks came from (S3) and what was built from them (S9), identity and the voyage are verified. |
+
+The first two kinds have the same condition, so their labels cannot show which of them counts towards identity. The claims can, because `shares_entry` is a premise there.
+
+The selections are independent. `RulesOnly` licenses all three moves in `compile` and verifies nothing in `check`. `PrinciplesOnly` verifies the claims and licenses no move. Changing the rules of an entry changes no fact, warrant or outcome of a claim.

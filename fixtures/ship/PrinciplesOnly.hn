@@ -1,0 +1,16 @@
+module PrinciplesOnly
+import Stories.Ship
+import Stories.Ship.Grounds
+import Readings.Service
+import Readings.Material
+import Readings.Grounds
+
+reading principles_only 1
+  note "A control. The formal principles of both accounts and none of their narrative rules."
+enable UnbrokenServiceIsIdentity
+enable ServiceKeepsName
+enable EntryKeepsName
+enable TimberGoesWithPlanks
+enable TimberInPlaceIsIdentity
+enable SameShipSameVoyage
+enable SharedNameIsBorne

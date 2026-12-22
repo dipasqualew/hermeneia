@@ -1,0 +1,12 @@
+module RulesOnly
+import Stories.Ship
+import Stories.Ship.Grounds
+import Readings.Service
+import Readings.Material
+import Readings.Grounds
+
+reading rules_only 1
+  note "A control. The narrative rules of both accounts and none of their formal principles."
+enable name_goes_with_work
+enable entry_is_kept
+enable name_goes_with_timber

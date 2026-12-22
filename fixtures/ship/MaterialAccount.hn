@@ -1,0 +1,14 @@
+module MaterialAccount
+import Stories.Ship
+import Stories.Ship.Grounds
+import Readings.Service
+import Readings.Material
+import Readings.Grounds
+
+reading material_account 1
+  note "The material account in full: its narrative rule and its formal principles."
+enable name_goes_with_timber
+enable TimberGoesWithPlanks
+enable TimberInPlaceIsIdentity
+enable SameShipSameVoyage
+enable SharedNameIsBorne
