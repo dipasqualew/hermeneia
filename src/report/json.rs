@@ -19,7 +19,7 @@ use crate::syntax::{self, SyntaxDiagnostic};
 pub enum Report<'a> {
     /// The program compiled, whatever its relationships turned out to be.
     Compiled {
-        hermeneutic: Reading<'a>,
+        hermeneutic: Box<Reading<'a>>,
         scope: &'a str,
         atoms: Vec<Atom<'a>>,
         relationships: Vec<Relationship<'a>>,
@@ -192,7 +192,7 @@ pub struct Diagnostic<'a> {
 #[must_use]
 pub fn to_report<'a>(result: &'a CompileResult<'a>, hermeneutic: &'a Hermeneutic) -> Report<'a> {
     Report::Compiled {
-        hermeneutic: hermeneutic.into(),
+        hermeneutic: Box::new(hermeneutic.into()),
         scope: result.scope,
         atoms: result.atoms.iter().map(Into::into).collect(),
         relationships: result.relationships.iter().map(Into::into).collect(),
@@ -260,7 +260,8 @@ pub fn internal_error_report(message: &str) -> Report<'_> {
     }
 }
 
-/// Writes `report` as JSON with 2-space indentation and a trailing newline.
+/// Writes `report`, or a part of one such as a [`Reading`], as JSON with 2-space indentation and a
+/// trailing newline.
 ///
 /// The same report always gives the same text (AS-7).
 ///
@@ -268,7 +269,7 @@ pub fn internal_error_report(message: &str) -> Report<'_> {
 ///
 /// Never in practice: a report has only string keys and plain values, which always serialise.
 #[must_use]
-pub fn to_json(report: &Report<'_>) -> String {
+pub fn to_json(report: &impl Serialize) -> String {
     let mut json = serde_json::to_string_pretty(report).expect("a report always serialises");
     json.push('\n');
     json

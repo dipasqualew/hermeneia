@@ -359,7 +359,7 @@ fn unusable_arguments_are_usage_errors() {
         ),
         (
             vec!["--hermeneutic", "orpheus", "-I", "library"],
-            "-I needs --hermeneutic READING.hn",
+            "-I needs a reading given as READING.hn",
         ),
         (
             vec![

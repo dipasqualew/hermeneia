@@ -12,7 +12,8 @@ use crate::compile::{self, AdjacentForward, check_header, compile};
 use crate::hermeneutic::{Hermeneutic, registry};
 use crate::modules::{Diagnostic, Library, catalogue};
 use crate::report::{
-    internal_error_report, mismatch_report, syntax_error_report, to_json, to_report,
+    Reading, internal_error_report, mismatch_report, one_line, syntax_error_report, to_json,
+    to_report,
 };
 use crate::syntax::parse;
 
@@ -37,7 +38,9 @@ usage: hermeneia [-h] [--version]
        hermeneia compile PROGRAM.hn --hermeneutic ID|READING.hn [-I LIBRARY]
                          [--disable-rule NAME]... [-o REPORT.json]
        hermeneia check ENTRY.hn [-I LIBRARY] [-o REPORT.json]
-       hermeneia hermeneutics list [-I DIR]";
+       hermeneia hermeneutics list [-I DIR]
+       hermeneia hermeneutics show ID|READING.hn [-I LIBRARY]
+                         [--disable-rule NAME]... [--json]";
 
 const HELP: &str = "\
 Compile narration programs under a hermeneutic.
@@ -46,6 +49,7 @@ commands:
   check                check the claims imported by an entry module
   compile              compile a narration program and print its JSON report
   hermeneutics list    list the readings that --hermeneutic can select
+  hermeneutics show    show the vocabulary and rules of one reading
 
 options:
   -h, --help           show this help message and exit
@@ -63,7 +67,16 @@ options of compile and check:
   -o REPORT.json       write the report to a file instead of stdout
 
 hermeneutics list options:
-  -I DIR               also list the readings among the .hn files in this directory";
+  -I DIR               also list the readings among the .hn files in this directory
+
+hermeneutics show options:
+  -I LIBRARY, --disable-rule NAME
+                       as for compile, to show the reading that it would use
+  --json               print JSON instead of text: the `hermeneutic` object of the report
+
+examples:
+  hermeneia hermeneutics show orpheus
+  hermeneia hermeneutics show READING.hn --disable-rule NAME --json";
 
 /// Runs the CLI with `args` (excluding the program name) and returns the exit code.
 ///
@@ -168,7 +181,7 @@ fn set_once(slot: &mut Option<String>, value: String, name: &str) -> Result<(), 
 #[derive(Debug)]
 struct Outcome {
     code: u8,
-    /// The JSON report, or the text of the catalogue.
+    /// The JSON report, or what a `hermeneutics` command prints.
     report: String,
     /// A message for people, if there is something to say beyond the report.
     message: Option<String>,
@@ -215,17 +228,19 @@ fn run_hermeneutics(args: &[String], out: &mut impl Write, err: &mut impl Write)
     if args.iter().any(|arg| arg == "-h" || arg == "--help") {
         return print_help(out);
     }
-    let directory = match args.split_first() {
-        Some((command, args)) if command == "list" => parse_list(args),
+    let result = match args.split_first() {
+        Some((command, args)) if command == "list" => parse_list(args)
+            .and_then(|directory| catch_internal_errors(|| list_readings(directory.as_deref()))),
+        Some((command, args)) if command == "show" => {
+            ShowArgs::parse(args).and_then(|args| catch_internal_errors(|| show_reading(&args)))
+        }
         Some((other, _)) => Err(format!("unrecognized argument: {other}")),
-        None => Err("hermeneutics needs a command: list".to_owned()),
+        None => Err("hermeneutics needs a command: list or show".to_owned()),
     };
-    let listed = directory
-        .and_then(|directory| catch_internal_errors(|| list_readings(directory.as_deref())));
-    match listed {
+    match result {
         Ok(mut outcome) => {
             if outcome.code == EXIT_INTERNAL {
-                // The list is text, so a JSON report has no place in it.
+                // These commands print readings, so a report has no place in their output.
                 outcome.report.clear();
             }
             deliver(&outcome, None, out, err)
@@ -245,6 +260,68 @@ fn parse_list(args: &[String]) -> Result<Option<String>, String> {
         }
     }
     Ok(directory)
+}
+
+/// The arguments of `hermeneia hermeneutics show`.
+#[derive(Debug, PartialEq, Eq)]
+struct ShowArgs {
+    reading: String,
+    library: Option<String>,
+    disabled_rules: Vec<String>,
+    json: bool,
+}
+
+impl ShowArgs {
+    fn parse(args: &[String]) -> Result<Self, String> {
+        let (mut reading, mut library) = (None, None);
+        let mut disabled_rules = Vec::new();
+        let mut json = false;
+
+        let mut args = args.iter();
+        while let Some(arg) = args.next() {
+            match arg.as_str() {
+                "-I" => set_once(&mut library, option_value(arg, args.next())?, arg)?,
+                "--disable-rule" => disabled_rules.push(option_value(arg, args.next())?),
+                "--json" => json = true,
+                other if other.starts_with('-') => {
+                    return Err(format!("unrecognized argument: {other}"));
+                }
+                id => set_once(&mut reading, id.to_owned(), "ID|READING.hn")?,
+            }
+        }
+
+        Ok(Self {
+            reading: reading.ok_or("ID|READING.hn is required")?,
+            library,
+            disabled_rules,
+            json,
+        })
+    }
+}
+
+/// Describes one reading as `compile` would use it. The error is a usage error's message.
+fn show_reading(args: &ShowArgs) -> Result<Outcome, String> {
+    let original = match load_hermeneutic(&args.reading, args.library.as_deref())? {
+        Ok(hermeneutic) => hermeneutic,
+        Err(error) => {
+            return Ok(Outcome {
+                code: EXIT_SYNTAX,
+                report: String::new(),
+                message: Some(module_message(&error)),
+            });
+        }
+    };
+    let hermeneutic = disable_rules(&original, &args.disabled_rules)?;
+    let reading = Reading::from(&hermeneutic);
+    Ok(Outcome {
+        code: EXIT_OK,
+        report: if args.json {
+            to_json(&reading)
+        } else {
+            reading.to_string()
+        },
+        message: None,
+    })
 }
 
 /// Lists the built-in readings, then those in `directory`. The error is a usage error's message.
@@ -284,14 +361,9 @@ fn list_readings(directory: Option<&str>) -> Result<Outcome, String> {
 /// A reading as the catalogue shows it. `selector` is what `--hermeneutic` takes.
 fn catalogue_entry(reading: &Hermeneutic, selector: &str) -> String {
     let mut text = format!("{} {}\n", reading.id, reading.version);
-    // A note can contain line breaks, which would look like more of the catalogue.
-    let description: Vec<_> = reading
-        .description
-        .split(|c: char| c.is_whitespace() || c.is_control())
-        .filter(|word| !word.is_empty())
-        .collect();
+    let description = one_line(&reading.description);
     if !description.is_empty() {
-        text = format!("{text}  {}\n", description.join(" "));
+        text = format!("{text}  {description}\n");
     }
     text + &format!("  --hermeneutic {}\n", shell_word(selector))
 }
@@ -434,7 +506,7 @@ fn load_hermeneutic(
     let path = Path::new(id);
     if !catalogue::is_source(path) {
         if library.is_some() {
-            return Err("-I needs --hermeneutic READING.hn".to_owned());
+            return Err("-I needs a reading given as READING.hn".to_owned());
         }
         return registry::get(id).map(Ok).map_err(|error| error.to_string());
     }

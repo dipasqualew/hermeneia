@@ -1,9 +1,10 @@
-//! The JSON description of a reading: what it recognises, and what it can license.
+//! The description of a reading, as JSON and as text: what it recognises, and what it can license.
 //!
 //! There is one description for every place that shows a reading, so that they cannot disagree
 //! (AS-26). As in [`super::json`], struct field order is the key order in the output.
 
 use std::collections::BTreeSet;
+use std::fmt;
 
 use serde::Serialize;
 
@@ -26,6 +27,10 @@ pub struct Reading<'a> {
     /// The rules the reading selects, in the same order as the vocabulary. Rules that are only
     /// imported are not here.
     pub rules: Vec<Rule<'a>>,
+    /// The names of the active rules that license exactly the same moves, in groups of two or more.
+    /// They are different explanations, not independent evidence. Left out when there are none.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub shared_conditions: Vec<Vec<&'a str>>,
     /// The names of the rules that are not active, sorted. Left out when all of them are.
     #[serde(skip_serializing_if = "BTreeSet::is_empty")]
     pub disabled_rules: &'a BTreeSet<String>,
@@ -72,6 +77,91 @@ pub enum PatternArg<'a> {
     Constant(&'a str),
 }
 
+impl fmt::Display for Pattern<'_> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let args: Vec<_> = self
+            .args
+            .iter()
+            .map(|arg| match arg {
+                PatternArg::Variable(name) | PatternArg::Constant(name) => *name,
+            })
+            .collect();
+        write!(f, "{}({})", self.predicate, args.join(", "))
+    }
+}
+
+/// The description as text for people. It has everything that the JSON has.
+impl fmt::Display for Reading<'_> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        writeln!(f, "{} {}", self.id, self.version)?;
+        write_note(f, "  ", self.description)?;
+        writeln!(f, "  module: {}", self.module)?;
+        writeln!(f, "  imports: {}", list_or_none(self.imports))?;
+        if !self.disabled_rules.is_empty() {
+            let names: Vec<_> = self.disabled_rules.iter().map(String::as_str).collect();
+            writeln!(f, "  disabled rules: {}", names.join(", "))?;
+        }
+
+        writeln!(f, "\nvocabulary:")?;
+        if self.vocabulary.is_empty() {
+            writeln!(f, "  none")?;
+        }
+        for predicate in &self.vocabulary {
+            let roles = predicate.roles.join(", ");
+            writeln!(f, "  {}({roles})", predicate.name)?;
+            write_note(f, "    ", predicate.gloss)?;
+            writeln!(f, "    from {}", predicate.module)?;
+        }
+
+        writeln!(f, "\nselected rules:")?;
+        if self.rules.is_empty() {
+            writeln!(f, "  none")?;
+        }
+        for rule in &self.rules {
+            let state = if rule.active { "" } else { " (disabled)" };
+            writeln!(f, "  {}{state}", rule.name)?;
+            writeln!(f, "    {} => {}", rule.premise, rule.conclusion)?;
+            writeln!(f, "    kind: {}", rule.kind)?;
+            write_note(f, "    ", rule.gloss)?;
+            writeln!(f, "    from {}", rule.module)?;
+        }
+
+        if !self.shared_conditions.is_empty() {
+            writeln!(f, "\nrules with the same condition:")?;
+            for names in &self.shared_conditions {
+                writeln!(f, "  {}", names.join(", "))?;
+            }
+        }
+        Ok(())
+    }
+}
+
+fn list_or_none(names: &[String]) -> String {
+    if names.is_empty() {
+        "none".to_owned()
+    } else {
+        names.join(", ")
+    }
+}
+
+fn write_note(f: &mut fmt::Formatter<'_>, indent: &str, note: Option<&str>) -> fmt::Result {
+    match note.map(one_line) {
+        Some(note) if !note.is_empty() => writeln!(f, "{indent}{note}"),
+        _ => Ok(()),
+    }
+}
+
+/// A note on one line. It can contain line breaks, which would look like more of the output, and
+/// control characters, which a terminal would obey.
+#[must_use]
+pub fn one_line(note: &str) -> String {
+    let words: Vec<_> = note
+        .split(|c: char| c.is_whitespace() || c.is_control())
+        .filter(|word| !word.is_empty())
+        .collect();
+    words.join(" ")
+}
+
 /// The model writes a missing note as an empty string.
 fn note(text: &str) -> Option<&str> {
     (!text.is_empty()).then_some(text)
@@ -98,6 +188,11 @@ impl<'a> From<&'a Hermeneutic> for Reading<'a> {
                     conclusion: (&rule.conclusion).into(),
                     gloss: note(&rule.gloss),
                 })
+                .collect(),
+            shared_conditions: hermeneutic
+                .shared_conditions()
+                .into_iter()
+                .map(|rules| rules.into_iter().map(|rule| rule.name.as_str()).collect())
                 .collect(),
             disabled_rules: &hermeneutic.disabled_rules,
         }

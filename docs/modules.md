@@ -7,7 +7,7 @@ A module is a `.hn` file that declares vocabulary, principles, narrative rules o
 | `hermeneia compile PROGRAM.hn --hermeneutic ENTRY.hn` | Uses it as a **reading**: its enabled rules assess the narration. |
 | `hermeneia check ENTRY.hn` | Checks the **claims** in it and in everything it imports, under its enabled assumptions. |
 
-`hermeneia hermeneutics list` [finds readings](#finding-a-reading) to compile with.
+`hermeneia hermeneutics list` [finds readings](#finding-a-reading) to compile with, and `hermeneia hermeneutics show` [describes one](#inspecting-a-reading).
 
 [`demo/E8.md`](demo/E8.md) shows both with their results.
 
@@ -118,6 +118,7 @@ A successful report from `compile` describes the reading it used under `hermeneu
 | `imports` | The modules that the entry imports directly, in the order written. |
 | `vocabulary` | The predicates that a narration can use. Each has its `name`, the `module` that declares it, its `arity`, its `roles` in argument order, and its note as `gloss`, or `null`. |
 | `rules` | The narrative rules that the entry enables. A rule that is only imported is not listed, and neither is an assumption. |
+| `shared_conditions` | Groups of active rules with the [same condition](#rules-with-the-same-condition), as lists of rule names. Left out when there are none. |
 | `disabled_rules` | The names of the rules switched off with `--disable-rule`, sorted. Left out when there are none. |
 
 `vocabulary` and `rules` follow dependency order: a module comes after those it imports. Within a module they are in declaration order.
@@ -157,6 +158,60 @@ Each entry has the ID and version, the note under the `reading` line if there is
 - **Imports.** A listed reading must find its imports in `DIR`. One that needs a second directory is reported with `missing_import`, but `compile` can still use it with its own `-I`.
 - **Same ID.** Readings that share an ID, or an ID and version, are all listed. The path tells them apart. `--hermeneutic orpheus` is always the built-in reading, whatever `DIR` contains.
 - **Faults.** A reading with an [error](#errors) is not listed. Its path and diagnostic go to stderr, the valid ones are still printed, and the exit code is `1`. A `.hn` file that cannot be read might be a reading, so it is reported in the same way with exit code `2`. If `DIR` itself cannot be read, nothing is listed and the exit code is `2`.
+
+## Inspecting a reading
+
+`hermeneia hermeneutics show ID|READING.hn` describes a reading before you compile with it. It takes the same ID or path as `--hermeneutic`, and `-I` and `--disable-rule` work as they do in `compile`:
+
+```text
+$ hermeneia hermeneutics show orpheus --disable-rule return_condition
+orpheus 1
+  Reads the story of Orpheus and Eurydice by the myth's internal rules.
+  module: Readings.Orpheus
+  imports: Stories.BackwardGlance
+  disabled rules: return_condition
+
+vocabulary:
+  looks_back_before_daylight(rescuer, rescued)
+    The rescuer looks back at the person being rescued before reaching daylight.
+    from Stories.BackwardGlance
+  loses_again(rescuer, rescued)
+    The rescuer loses the person being rescued again.
+    from Stories.BackwardGlance
+  universal_claim(text)
+    A claim, given as text, that is said to hold in every case.
+    from Stories.BackwardGlance
+
+selected rules:
+  return_condition (disabled)
+    looks_back_before_daylight(x, y) => loses_again(x, y)
+    kind: narrative_consequence
+    Looking back at the person being rescued before reaching daylight causes the rescuer to lose that person again.
+    from Stories.BackwardGlance
+```
+
+A predicate is shown with its roles in order. Under each predicate or rule are its note, if it has one, and the module that declares it. Line breaks in a note are printed as spaces.
+
+`--json` prints the same description as JSON. It equals the `hermeneutic` object that `compile` [reports](#the-reading-in-a-report) with the same options:
+
+```sh
+hermeneia hermeneutics show fixtures/three-readings/Readings.Motive.hn --json
+```
+
+If the reading has an [error](#errors), its diagnostic goes to stderr and the exit code is `1`. An unknown ID or rule name, or an entry file that cannot be read, gives `2`. Nothing goes to stdout in either case, even with `--json`.
+
+### Rules with the same condition
+
+Two rules have the same condition when their premises and conclusions are identical apart from the names of the variables. They license exactly the same moves. `p(x, y) => q(x)` and `p(a, b) => q(a)` are the same condition. `p(x, y) => q(y)` and `p(x, x) => q(x)` are two others.
+
+`show` lists such rules together at the end. For `Readings.Motive`:
+
+```text
+rules with the same condition:
+  fear_of_loss, need_to_see
+```
+
+They are two explanations of one condition, not two pieces of evidence. The kinds and notes can differ, and each rule still gives its own relationship. Disabled rules are not grouped.
 
 ## Limits
 

@@ -66,6 +66,39 @@ pub struct Rule {
     pub gloss: String,
 }
 
+/// A rule's premise and conclusion, without the names of its variables.
+type Condition<'a> = [(&'a str, Vec<Slot<'a>>); 2];
+
+/// An argument of a [`Condition`].
+#[derive(Debug, PartialEq, Eq)]
+enum Slot<'a> {
+    /// A variable, numbered by its first appearance in the rule.
+    Var(usize),
+    Constant(&'a str),
+}
+
+impl Rule {
+    /// What the rule matches. Two rules license the same moves exactly when these are equal.
+    fn condition(&self) -> Condition<'_> {
+        let mut variables: Vec<&str> = vec![];
+        [&self.premise, &self.conclusion].map(|pattern| {
+            let slots = pattern.args.iter().map(|arg| match arg {
+                PatternArg::Constant(name) => Slot::Constant(name),
+                PatternArg::Var(name) => Slot::Var(
+                    variables
+                        .iter()
+                        .position(|seen| seen == name)
+                        .unwrap_or_else(|| {
+                            variables.push(name);
+                            variables.len() - 1
+                        }),
+                ),
+            });
+            (pattern.predicate.as_str(), slots.collect())
+        })
+    }
+}
+
 /// A hermeneutic whose own definition is wrong.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum InvalidHermeneutic {
@@ -154,6 +187,29 @@ impl Hermeneutic {
             variant.disabled_rules.insert(name.to_owned());
         }
         variant
+    }
+
+    /// The groups of active rules that license exactly the same moves, because their patterns are
+    /// the same up to the names of the variables. Their kinds and notes may differ.
+    ///
+    /// Groups, and the rules in each, are in declaration order. A rule that shares its condition
+    /// with no other is left out. This is for inspection only: every rule still gives its own
+    /// relationship (AS-17).
+    #[must_use]
+    pub fn shared_conditions(&self) -> Vec<Vec<&Rule>> {
+        let mut groups: Vec<(Condition<'_>, Vec<&Rule>)> = vec![];
+        for rule in self.active_rules() {
+            let condition = rule.condition();
+            match groups.iter_mut().find(|(other, _)| *other == condition) {
+                Some((_, rules)) => rules.push(rule),
+                None => groups.push((condition, vec![rule])),
+            }
+        }
+        groups
+            .into_iter()
+            .map(|(_, rules)| rules)
+            .filter(|rules| rules.len() > 1)
+            .collect()
     }
 
     /// Checks that the definition is usable.
@@ -292,6 +348,47 @@ mod tests {
         assert_eq!(variant.disabled_rules, BTreeSet::from(["a".to_owned()]));
         assert_eq!(original, before);
         assert_eq!(original.without_rule("missing"), original);
+    }
+
+    /// The names in each group of rules with the same condition.
+    fn shared(hermeneutic: &Hermeneutic) -> Vec<Vec<&str>> {
+        let groups = hermeneutic.shared_conditions().into_iter();
+        groups
+            .map(|rules| rules.iter().map(|rule| rule.name.as_str()).collect())
+            .collect()
+    }
+
+    #[test]
+    fn a_condition_is_shared_when_only_names_and_kinds_differ() {
+        let mut renamed = rule("renamed", vec![var("a"), var("b")], vec![var("a")]);
+        renamed.kind = "motive".to_owned();
+        let all = hermeneutic(
+            2,
+            1,
+            vec![
+                rule("second", vec![var("x"), var("y")], vec![var("y")]),
+                rule("first", vec![var("x"), var("y")], vec![var("x")]),
+                rule("same", vec![var("x"), var("x")], vec![var("x")]),
+                renamed,
+                rule("swapped", vec![var("y"), var("x")], vec![var("x")]),
+                rule("named", vec![constant("x"), var("y")], vec![constant("x")]),
+                rule("other", vec![constant("z"), var("y")], vec![constant("z")]),
+            ],
+        );
+        assert_eq!(
+            shared(&all),
+            [vec!["second", "swapped"], vec!["first", "renamed"]]
+        );
+        assert_eq!(shared(&all.without_rule("first")), [["second", "swapped"]]);
+    }
+
+    #[test]
+    fn the_same_arguments_of_other_predicates_are_another_condition() {
+        let mut back = rule("back", vec![var("x")], vec![var("x")]);
+        std::mem::swap(&mut back.premise, &mut back.conclusion);
+        let there = rule("there", vec![var("x")], vec![var("x")]);
+        let both = hermeneutic(1, 1, vec![there, back]);
+        assert_eq!(shared(&both), Vec::<Vec<&str>>::new());
     }
 
     #[test]

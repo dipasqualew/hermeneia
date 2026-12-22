@@ -155,6 +155,12 @@
         },
         "gloss": "Grief for her closes him to anyone else."
       }
+    ],
+    "shared_conditions": [
+      [
+        "fear_of_loss",
+        "need_to_see"
+      ]
     ]
   },
   "scope": "adjacent_forward",

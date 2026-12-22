@@ -196,7 +196,10 @@ fn what_cannot_be_read_gives_exit_code_2() {
 fn arguments_are_checked() {
     let here = Path::new(".");
     for (args, expected) in [
-        (&["hermeneutics"][..], "hermeneutics needs a command: list"),
+        (
+            &["hermeneutics"][..],
+            "hermeneutics needs a command: list or show",
+        ),
         (&["hermeneutics", "lst"], "unrecognized argument: lst"),
         (&["hermeneutics", "list", "x"], "unrecognized argument: x"),
         (&["hermeneutics", "list", "-I"], "-I needs a value"),
