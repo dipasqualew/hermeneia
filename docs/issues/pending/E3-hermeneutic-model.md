@@ -63,7 +63,7 @@ A hermeneutic is a single object that can be inspected. It has an ID, a version,
 
 | ID | Title |
 | - | - |
-| E3-01 | [Validate reading vocabulary and rules](E3-01-reading-validation.md) |
+| E3-01 | [Validate reading vocabulary and rules](../completed/E3-01-reading-validation.md) |
 | E3-02 | [Warn about unfamiliar predicates and wrong arity](E3-02-vocabulary-warnings.md) |
 | E3-03 | [Describe the selected reading in JSON](E3-03-reading-json.md) |
 | E3-04 | [List available readings](E3-04-catalogue.md) |

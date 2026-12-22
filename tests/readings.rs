@@ -4,6 +4,8 @@ use std::fs;
 use std::path::Path;
 use std::process::Command;
 
+use hermeneia::hermeneutic::registry;
+use hermeneia::modules::Library;
 use serde_json::{Value, json};
 
 const ICARUS: &str = "fixtures/icarus/program.hn";
@@ -204,6 +206,146 @@ fn a_faulty_reading_is_an_error_and_never_a_leap() {
         assert_eq!(report["diagnostics"][0]["code"], code);
         assert_eq!(report["diagnostics"][0]["module"], name);
     }
+}
+
+/// Compiles under the reading at `path`, which must fail with one diagnostic at `module:line`.
+/// Disabling the rule `bad` must change nothing.
+fn assert_rule_fault(path: &str, module: &str, line: u32, code: &str, message: &str) {
+    let args = ["compile", GLANCE, "--hermeneutic", path];
+    let result = run(&args);
+    let (exit, out, err) = &result;
+    assert_eq!(*exit, 1, "{path}");
+    assert_eq!(
+        err.trim_end(),
+        format!("{module}:{line}:1: {code}: {message}")
+    );
+    let report = json(out);
+    assert_eq!(report["status"], "hermeneutic_error", "{path}");
+    assert_eq!(report["atoms"], json!([]), "{path}");
+    assert_eq!(report["relationships"], json!([]), "{path}");
+    let [diagnostic] = report["diagnostics"].as_array().unwrap().as_slice() else {
+        panic!("{path}: expected one diagnostic: {report}");
+    };
+    assert_eq!(diagnostic["code"], code, "{path}");
+    assert_eq!(diagnostic["message"], message, "{path}");
+    assert_eq!(diagnostic["module"], module, "{path}");
+    assert_eq!(diagnostic["span"]["line"], line, "{path}");
+
+    let disabled = run(&[&args[..], &["--disable-rule", "bad"]].concat());
+    assert_eq!(disabled, result, "{path}: disabling the rule");
+}
+
+#[test]
+fn a_faulty_rule_is_an_error_that_disabling_it_does_not_hide() {
+    for (name, rules, line, code, message) in [
+        (
+            "UndeclaredPremise",
+            "rule k bad(x): lands(x) => falls(x)\nenable bad",
+            5,
+            "unbound_name",
+            "lands",
+        ),
+        (
+            "UndeclaredConclusion",
+            "rule k bad(x): falls(x) => lands(x)\nenable bad",
+            5,
+            "unbound_name",
+            "lands",
+        ),
+        (
+            "NotEnabled",
+            "rule k bad(x): falls(x) => lands(x)",
+            5,
+            "unbound_name",
+            "lands",
+        ),
+        (
+            "PremiseArity",
+            "rule k bad(x): meets(x) => falls(x)\nenable bad",
+            5,
+            "arity",
+            "PremiseArity.meets expects 2 arguments",
+        ),
+        (
+            "ConclusionArity",
+            "rule k bad(x): falls(x) => meets(x)\nenable bad",
+            5,
+            "arity",
+            "ConclusionArity.meets expects 2 arguments",
+        ),
+        (
+            "ConclusionOnlyParameter",
+            "rule k bad(x, z): falls(x) => meets(x, z)\nenable bad",
+            5,
+            "unbound_premise_variable",
+            "z",
+        ),
+        (
+            "ConclusionOnlyVariable",
+            "rule k bad(x): falls(x) => meets(x, z)\nenable bad",
+            5,
+            "unbound_variable",
+            "z",
+        ),
+        (
+            "DuplicateRule",
+            "rule k bad(x): falls(x) => falls(x)\n\
+             rule k bad(x): meets(x, x) => falls(x)\nenable bad",
+            6,
+            "duplicate_name",
+            "DuplicateRule.bad",
+        ),
+    ] {
+        let vocabulary = "reading r 1\nprimitive falls(x)\nprimitive meets(x, y)";
+        let path = module("faulty-rules", name, &format!("{vocabulary}\n{rules}"));
+        assert_rule_fault(&path, name, line, code, message);
+    }
+}
+
+#[test]
+fn enabled_rules_from_two_modules_cannot_share_a_name() {
+    let directory = "same-local-name";
+    let rule = "rule k bad(x): falls(x) => lands(x)";
+    module(
+        directory,
+        "First",
+        &format!("primitive falls(x)\nprimitive lands(x)\n{rule}"),
+    );
+    module(directory, "Second", &format!("import First\n{rule}"));
+    let source = "import First\nimport Second\nreading r 1\nenable First.bad";
+
+    let path = module(directory, "Both", &format!("{source}\nenable Second.bad"));
+    let message = "two selected rules are called `bad`";
+    assert_rule_fault(&path, "Second", 3, "ambiguous_name", message);
+
+    // The names clash only when both rules are enabled.
+    compile(GLANCE, &module(directory, "One", source), &[]);
+}
+
+#[test]
+fn every_reading_in_the_repository_is_valid() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let load = |path: &str| {
+        let reading = Library::load(&root.join(path), None)
+            .and_then(|library| library.reading())
+            .unwrap_or_else(|error| panic!("{path}: {error:?}"));
+        assert_eq!(reading.validate(), Ok(()), "{path}");
+        reading
+    };
+    for path in [
+        "fixtures/icarus/Readings.Icarus.hn",
+        "fixtures/icarus/Readings.Excess.hn",
+        "fixtures/three-readings/Readings.Cause.hn",
+        "fixtures/three-readings/Readings.Motive.hn",
+        "fixtures/three-readings/Readings.Symbol.hn",
+    ] {
+        load(path);
+    }
+    assert_eq!(
+        load("library/Readings.Orpheus.hn"),
+        registry::get("orpheus").unwrap(),
+        "the file and the embedded copy are the same reading"
+    );
 }
 
 #[test]

@@ -3,7 +3,7 @@
 //! These are plain value types with no matching logic. Applying rules to atoms is the
 //! compiler's job.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 
 /// A named, versioned interpretive system.
@@ -60,6 +60,25 @@ pub struct Rule {
 /// A hermeneutic whose own definition is wrong.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum InvalidHermeneutic {
+    /// Two predicates have the same name, whatever their arities.
+    DuplicatePredicate { predicate: String },
+    /// A predicate's arity differs from the number of roles it names.
+    RoleCount {
+        predicate: String,
+        arity: usize,
+        roles: usize,
+    },
+    /// Two rules have the same name.
+    DuplicateRule { rule: String },
+    /// A rule uses a predicate that the vocabulary does not declare.
+    UndeclaredPredicate { rule: String, predicate: String },
+    /// A rule gives a predicate another number of arguments than the vocabulary declares.
+    WrongArity {
+        rule: String,
+        predicate: String,
+        expected: usize,
+        actual: usize,
+    },
     /// A rule's conclusion uses a variable that its premise does not bind.
     UnboundConclusionVariable { rule: String, variable: String },
 }
@@ -67,6 +86,32 @@ pub enum InvalidHermeneutic {
 impl fmt::Display for InvalidHermeneutic {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            Self::DuplicatePredicate { predicate } => {
+                write!(f, "predicate `{predicate}` is declared more than once")
+            }
+            Self::RoleCount {
+                predicate,
+                arity,
+                roles,
+            } => write!(
+                f,
+                "predicate `{predicate}`: the arity is {arity}, but the number of roles is {roles}"
+            ),
+            Self::DuplicateRule { rule } => {
+                write!(f, "rule `{rule}` is declared more than once")
+            }
+            Self::UndeclaredPredicate { rule, predicate } => {
+                write!(f, "rule `{rule}`: predicate `{predicate}` is not declared")
+            }
+            Self::WrongArity {
+                rule,
+                predicate,
+                expected,
+                actual,
+            } => write!(
+                f,
+                "rule `{rule}`: the arity of `{predicate}` is {expected}, but it is given {actual}"
+            ),
             Self::UnboundConclusionVariable { rule, variable } => write!(
                 f,
                 "rule `{rule}`: conclusion variable `{variable}` does not appear in the premise"
@@ -94,11 +139,54 @@ impl Hermeneutic {
 
     /// Checks that the definition is usable.
     ///
+    /// Predicate names and rule names must be unique, each predicate must have as many roles as
+    /// arguments, and each rule must use declared predicates with the right number of arguments and
+    /// bind every variable of its conclusion in its premise. Rules with different names may have
+    /// identical patterns.
+    ///
     /// # Errors
     ///
-    /// Returns the first rule whose conclusion has a variable that is missing from its premise.
+    /// Returns the first fault, looking at the vocabulary before the rules.
     pub fn validate(&self) -> Result<(), InvalidHermeneutic> {
+        let mut arities = BTreeMap::new();
+        for predicate in &self.predicates {
+            if arities.insert(&predicate.name, predicate.arity).is_some() {
+                return Err(InvalidHermeneutic::DuplicatePredicate {
+                    predicate: predicate.name.clone(),
+                });
+            }
+            if predicate.arity != predicate.roles.len() {
+                return Err(InvalidHermeneutic::RoleCount {
+                    predicate: predicate.name.clone(),
+                    arity: predicate.arity,
+                    roles: predicate.roles.len(),
+                });
+            }
+        }
+
+        let mut names = BTreeSet::new();
         for rule in &self.rules {
+            if !names.insert(&rule.name) {
+                return Err(InvalidHermeneutic::DuplicateRule {
+                    rule: rule.name.clone(),
+                });
+            }
+            for pattern in [&rule.premise, &rule.conclusion] {
+                let Some(&expected) = arities.get(&pattern.predicate) else {
+                    return Err(InvalidHermeneutic::UndeclaredPredicate {
+                        rule: rule.name.clone(),
+                        predicate: pattern.predicate.clone(),
+                    });
+                };
+                if expected != pattern.args.len() {
+                    return Err(InvalidHermeneutic::WrongArity {
+                        rule: rule.name.clone(),
+                        predicate: pattern.predicate.clone(),
+                        expected,
+                        actual: pattern.args.len(),
+                    });
+                }
+            }
             for arg in &rule.conclusion.args {
                 match arg {
                     PatternArg::Var(variable) if !rule.premise.args.contains(arg) => {
@@ -143,12 +231,22 @@ mod tests {
         }
     }
 
-    fn hermeneutic(rules: Vec<Rule>) -> Hermeneutic {
+    fn signature(name: &str, arity: usize) -> PredicateSig {
+        PredicateSig {
+            name: name.to_owned(),
+            arity,
+            roles: (1..=arity).map(|n| format!("role{n}")).collect(),
+            gloss: String::new(),
+        }
+    }
+
+    /// A hermeneutic that declares `p` and `q` with the given arities.
+    fn hermeneutic(p: usize, q: usize, rules: Vec<Rule>) -> Hermeneutic {
         Hermeneutic {
             id: "test".to_owned(),
             version: "1".to_owned(),
             description: String::new(),
-            predicates: vec![],
+            predicates: vec![signature("p", p), signature("q", q)],
             rules,
             disabled_rules: BTreeSet::new(),
         }
@@ -156,7 +254,11 @@ mod tests {
 
     #[test]
     fn without_rule_removes_only_the_named_rule() {
-        let original = hermeneutic(vec![rule("a", vec![], vec![]), rule("b", vec![], vec![])]);
+        let original = hermeneutic(
+            0,
+            0,
+            vec![rule("a", vec![], vec![]), rule("b", vec![], vec![])],
+        );
         let before = original.clone();
 
         let variant = original.without_rule("a");
@@ -168,10 +270,14 @@ mod tests {
 
     #[test]
     fn validate_rejects_an_unbound_conclusion_variable() {
-        let bad = hermeneutic(vec![
-            rule("good", vec![var("x")], vec![var("x")]),
-            rule("bad", vec![var("x")], vec![var("x"), var("z")]),
-        ]);
+        let bad = hermeneutic(
+            1,
+            2,
+            vec![
+                rule("good", vec![var("x")], vec![var("x"), var("x")]),
+                rule("bad", vec![var("x")], vec![var("x"), var("z")]),
+            ],
+        );
         let error = bad.validate().unwrap_err();
         assert_eq!(
             error,
@@ -188,17 +294,88 @@ mod tests {
 
     #[test]
     fn a_premise_constant_does_not_bind_a_variable_of_the_same_name() {
-        let bad = hermeneutic(vec![rule("r", vec![constant("X")], vec![var("X")])]);
-        assert!(bad.validate().is_err());
+        let bad = hermeneutic(1, 1, vec![rule("r", vec![constant("X")], vec![var("X")])]);
+        assert_eq!(
+            bad.validate(),
+            Err(InvalidHermeneutic::UnboundConclusionVariable {
+                rule: "r".to_owned(),
+                variable: "X".to_owned(),
+            })
+        );
     }
 
     #[test]
     fn validate_accepts_conclusion_constants_and_unused_premise_variables() {
-        let good = hermeneutic(vec![rule(
-            "r",
-            vec![var("x"), var("y")],
-            vec![constant("Hades"), var("x")],
-        )]);
+        let good = hermeneutic(
+            2,
+            2,
+            vec![rule(
+                "r",
+                vec![var("x"), var("y")],
+                vec![constant("Hades"), var("x")],
+            )],
+        );
         assert_eq!(good.validate(), Ok(()));
+    }
+
+    /// A valid hermeneutic, so that a test can break one thing at a time.
+    fn valid() -> Hermeneutic {
+        let pair = || vec![var("x"), var("y")];
+        let valid = hermeneutic(
+            2,
+            1,
+            vec![
+                rule("first", pair(), vec![var("x")]),
+                rule("second", pair(), vec![var("x")]),
+            ],
+        );
+        assert_eq!(valid.validate(), Ok(()), "identical patterns are allowed");
+        valid
+    }
+
+    #[test]
+    fn validate_names_each_fault_in_the_vocabulary() {
+        let mut duplicate = valid();
+        duplicate.predicates.push(signature("p", 3));
+        let mut roles = valid();
+        roles.predicates[0].roles.pop();
+        for (bad, message) in [
+            (duplicate, "predicate `p` is declared more than once"),
+            (
+                roles,
+                "predicate `p`: the arity is 2, but the number of roles is 1",
+            ),
+        ] {
+            assert_eq!(bad.validate().unwrap_err().to_string(), message);
+        }
+    }
+
+    #[test]
+    fn validate_names_each_fault_in_a_rule() {
+        let broken = |change: fn(&mut Rule)| {
+            let mut bad = valid();
+            change(&mut bad.rules[1]);
+            bad.validate().unwrap_err().to_string()
+        };
+        assert_eq!(
+            broken(|r| r.name = "first".to_owned()),
+            "rule `first` is declared more than once"
+        );
+        assert_eq!(
+            broken(|r| r.premise.predicate = "s".to_owned()),
+            "rule `second`: predicate `s` is not declared"
+        );
+        assert_eq!(
+            broken(|r| r.conclusion.predicate = "s".to_owned()),
+            "rule `second`: predicate `s` is not declared"
+        );
+        assert_eq!(
+            broken(|r| r.premise.args.truncate(1)),
+            "rule `second`: the arity of `p` is 2, but it is given 1"
+        );
+        assert_eq!(
+            broken(|r| r.conclusion.args.push(var("y"))),
+            "rule `second`: the arity of `q` is 1, but it is given 2"
+        );
     }
 }

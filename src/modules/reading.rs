@@ -97,7 +97,9 @@ impl Library {
     /// selected rules would share a name, or if a selected rule needs more than one plain premise.
     ///
     /// # Panics
-    /// Never in practice: a loaded library always contains its entry.
+    /// Never in practice: a loaded library always contains its entry, and the checks on modules
+    /// leave nothing for [`Hermeneutic::validate`] to find. A fault that only it finds is a bug in
+    /// the compiler, so it must not look like a fault in the reading.
     pub fn reading(&self) -> Result<Hermeneutic, Diagnostic> {
         let entry = self
             .modules
@@ -160,14 +162,18 @@ impl Library {
             rules.push(rule);
         }
 
-        Ok(Hermeneutic {
+        let hermeneutic = Hermeneutic {
             id: id.clone(),
             version: version.clone(),
             description: entry.description.clone().unwrap_or_default(),
             predicates,
             rules,
             disabled_rules: BTreeSet::new(),
-        })
+        };
+        if let Err(error) = hermeneutic.validate() {
+            panic!("the checks on {} missed a fault: {error}", entry.name);
+        }
+        Ok(hermeneutic)
     }
 }
 
