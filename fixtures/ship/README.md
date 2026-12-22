@@ -15,8 +15,11 @@ A short retelling written for this project. It is not a translation or a quotati
 | `observed.md` | The results beside the predictions, and what the readings cannot express. |
 | `Stories.Ship.Identity.hn` | Controls for `check`: what a shared name, an equality and a distinction each support. It enables nothing. |
 | `WithSubstitution.hn` | The same controls with one principle of substitution selected. |
+| `Stories.Ship.Parts.hn` | Controls for `check`: which uses of parthood need a principle of their own. |
+| `Readings.Parthood.hn` | The three principles: a conversion in each direction, and transitivity. It enables nothing. |
+| `PartsImportsOnly.hn`, `WithHasPart.hn`, `WithPartOf.hn`, `WithTransitivity.hn`, `WithTransitivityAndHasPart.hn`, `WithAllParthood.hn` | The same controls under [six selections](#parts-and-wholes) of those principles. |
 
-To find an atom in the passage, use the span after its quotation. It counts the characters of `passage.txt` from 0, locators included. The quotations, read in order, give the whole passage. Later modules cite a sentence by its locator, as in `S6`. `tests/ship.rs` checks all of this, `tests/ship_readings.rs` checks the readings, and `tests/ship_identity.rs` checks the controls below.
+To find an atom in the passage, use the span after its quotation. It counts the characters of `passage.txt` from 0, locators included. The quotations, read in order, give the whole passage. Later modules cite a sentence by its locator, as in `S6`. `tests/ship.rs` checks all of this, `tests/ship_readings.rs` checks the readings, and `tests/ship_identity.rs` and `tests/ship_parthood.rs` check the controls below.
 
 ## Who and what
 
@@ -73,3 +76,44 @@ cargo run --quiet -- check fixtures/ship/WithSubstitution.hn -I library
 `OneNameEqual` and `OneNamePlanks` have the same form as `Same` and `Exchanged` in the *Ethics* control [`SharedAttribute`](../ethics/SharedAttribute.hn), with a name in place of an attribute. All four are leaps.
 
 `EqualShipsSharePlanks` in `WithSubstitution` is there for contrast. It covers one predicate in one direction, and neither account of the ship uses it.
+
+## Parts and wholes
+
+```sh
+cargo run --quiet -- check fixtures/ship/PartsImportsOnly.hn -I library
+cargo run --quiet -- check fixtures/ship/WithTransitivityAndHasPart.hn -I library
+```
+
+On the day Theseus lands, the bow plank is part of the hull and the hull is part of the ship (S2). May a reader say that the hull *has* the plank, or that the plank is part of the *ship*? Each answer needs a principle that the entry selects from `Readings.Parthood`:
+
+| Principle | From | To |
+| - | - | - |
+| `PartOfToHasPart` | `PartOf(part, whole)` | `HasPart(whole, part)` |
+| `HasPartToPartOf` | `HasPart(whole, part)` | `PartOf(part, whole)` |
+| `PartOfTransitive` | `PartOf(part, middle)` and `PartOf(middle, whole)` | `PartOf(part, whole)` |
+
+The outcomes of these claims depend on the selection. The columns are the entries: `PartsImportsOnly` (none), `WithHasPart` (the first principle), `WithPartOf` (the second), `WithTransitivity` (the third), `WithTransitivityAndHasPart` (the first and third) and `WithAllParthood`.
+
+| Claim | None | HasPart | PartOf | Transitivity | Transitivity and HasPart | All |
+| - | - | - | - | - | - | - |
+| `PartToWhole` | leap | verified | leap | leap | verified | verified |
+| `WholeToPart` | leap | leap | verified | leap | leap | verified |
+| `PlankOfShip` | leap | leap | leap | verified | verified | verified |
+| `ShipHasPlank` | indeterminate | indeterminate | indeterminate | leap | verified | verified |
+| `SymmetryByReturn` | indeterminate | leap | indeterminate | indeterminate | leap | leap |
+| `HasPartChainConverted` | indeterminate | indeterminate | indeterminate | indeterminate | indeterminate | verified |
+
+A claim with several steps is `indeterminate` when a later step has lost its input, and the `missing_premise` diagnostic names it. It is a leap when every step had its inputs and none reached the target. So `ShipHasPlank` fails in two ways. Without transitivity, its second step lacks `PartOf(p, s)`. With transitivity alone, that premise is there and nothing converts it.
+
+These are leaps under all six:
+
+| Claim | What it shows |
+| - | - |
+| `Symmetry` | A part does not have its whole as a part. `SymmetryByReturn` converts there and back, and only reaches its hypothesis again. |
+| `SameOrder` | Conversion exchanges the arguments. It does not only rename the predicate. |
+| `PremisesExchanged` | The premises of a step are matched in the order written. |
+| `MiddleMismatch` | A chain needs the same middle term in both premises. |
+| `NarratedChain` | `part_at_landing`, the predicate of the narration, is not `PartOf`. |
+| `HasPartChain` | Transitivity of `PartOf` says nothing about `HasPart`. `HasPartChainConverted` gets there with all three principles. |
+
+All of this concerns one stage of the story. Nothing here says what is part of the ship after the repairs.

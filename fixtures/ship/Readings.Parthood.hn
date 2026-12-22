@@ -1,0 +1,11 @@
+module Readings.Parthood
+import Stories.Ship.Parts
+
+# Three separate principles about parts at one stage of the story. An entry selects each by name.
+
+assumption PartOfToHasPart(part, whole): PartOf(part, whole) => HasPart(whole, part)
+  note "Editorial principle. From the part to the whole only."
+assumption HasPartToPartOf(whole, part): HasPart(whole, part) => PartOf(part, whole)
+  note "Editorial principle. From the whole to the part only."
+assumption PartOfTransitive(part, middle, whole): PartOf(part, middle) and PartOf(middle, whole) => PartOf(part, whole)
+  note "Editorial principle. The middle term must be the same in both premises, and at the same stage: a plank taken out later is another matter."

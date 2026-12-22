@@ -1,0 +1,5 @@
+module WithPartOf
+import Stories.Ship.Parts
+import Readings.Parthood
+
+enable HasPartToPartOf

@@ -1,0 +1,55 @@
+module Stories.Ship.Parts
+import Stories.Ship
+
+# Controls. Everything is said of one stage of the story, the day Theseus lands (S2). Nothing is enabled.
+
+primitive PartOf(part, whole)
+  note "The part belongs to the whole at the stage in question. Nothing connects it with part_at_landing, which is for the narration."
+primitive HasPart(whole, part)
+  note "The same relation told from the whole. That it is the same is for the entry to say, one direction at a time."
+
+claim PartToWhole(p, h): PartOf(p, h) => HasPart(h, p)
+  source "S2 — On the day he landed, the bow plank was part of the hull"
+  note "A3 as a hypothesis, with PartOf. The arguments change places."
+  apply * from PartOf(p, h)
+claim WholeToPart(h, p): HasPart(h, p) => PartOf(p, h)
+  note "Hypothetical test. The other direction. The passage never starts from the whole."
+  apply * from HasPart(h, p)
+claim PlankOfShip(p, h, s): PartOf(p, h) and PartOf(h, s) => PartOf(p, s)
+  source "S2 — On the day he landed, the bow plank was part of the hull, and the hull was part of the ship."
+  note "A3 and A4 as hypotheses, with PartOf. The passage does not say that the plank was part of the ship."
+  apply * from PartOf(p, h) and PartOf(h, s)
+claim ShipHasPlank(p, h, s): PartOf(p, h) and PartOf(h, s) => HasPart(s, p)
+  source "S2 — On the day he landed, the bow plank was part of the hull, and the hull was part of the ship."
+  note "The same hypotheses. The second step needs what the first yields."
+  apply * from PartOf(p, h) and PartOf(h, s)
+  apply * from PartOf(p, s)
+
+claim Symmetry(p, h): PartOf(p, h) => PartOf(h, p)
+  note "Hypothetical test. If the plank is part of the hull, the hull is not thereby part of the plank."
+  apply * from PartOf(p, h)
+claim SymmetryByReturn(p, h): PartOf(p, h) => PartOf(h, p)
+  note "Hypothetical test. Converting there and back leads to the hypothesis again, not to its reverse."
+  apply * from PartOf(p, h)
+  apply * from HasPart(h, p)
+claim SameOrder(p, h): PartOf(p, h) => HasPart(p, h)
+  note "Hypothetical test. The wrong argument order: the predicate changes and the arguments stay."
+  apply * from PartOf(p, h)
+claim PremisesExchanged(p, h, s): PartOf(p, h) and PartOf(h, s) => PartOf(p, s)
+  note "Hypothetical test. The hypotheses of PlankOfShip, given to the step in the other order. Premises are matched in order."
+  apply * from PartOf(h, s) and PartOf(p, h)
+claim MiddleMismatch(p, h, k, s): PartOf(p, h) and PartOf(k, s) => PartOf(p, s)
+  note "Hypothetical test. The plank is part of one thing, and another thing is part of the ship."
+  apply * from PartOf(p, h) and PartOf(k, s)
+claim NarratedChain(p, h, s): part_at_landing(p, h) and part_at_landing(h, s) => PartOf(p, s)
+  note "Hypothetical test. A chain in the predicate of the narration. A similar meaning is not the same predicate."
+  apply * from part_at_landing(p, h) and part_at_landing(h, s)
+claim HasPartChain(s, h, p): HasPart(s, h) and HasPart(h, p) => HasPart(s, p)
+  note "Hypothetical test. A chain told from the whole. A principle about PartOf does not cover it."
+  apply * from HasPart(s, h) and HasPart(h, p)
+claim HasPartChainConverted(s, h, p): HasPart(s, h) and HasPart(h, p) => HasPart(s, p)
+  note "Hypothetical test. The same chain by way of PartOf. It needs both conversions and transitivity."
+  apply * from HasPart(s, h)
+  apply * from HasPart(h, p)
+  apply * from PartOf(p, h) and PartOf(h, s)
+  apply * from PartOf(p, s)

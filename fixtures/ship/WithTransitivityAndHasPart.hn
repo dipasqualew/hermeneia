@@ -1,0 +1,6 @@
+module WithTransitivityAndHasPart
+import Stories.Ship.Parts
+import Readings.Parthood
+
+enable PartOfToHasPart
+enable PartOfTransitive
