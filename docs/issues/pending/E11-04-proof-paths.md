@@ -1,0 +1,33 @@
+---
+id: E11-04
+title: "Follow required premises and alternative proofs"
+type: issue
+epic: E11
+priority: 4
+requirements: [R4]
+depends_on: [E11-03]
+---
+
+# E11-04 · Follow required premises and alternative proofs
+
+## Goal
+
+Let a reader trace a result to an unresolved claim, return to a branch and try another route without losing their place.
+
+## Tasks
+
+- [ ] Start at a warrant and show the fact's result, step location, declaration, bindings and verification. Resolve fact numbers within the selected claim.
+- [ ] Present each group of `inputs` as a required premise and the facts within it as alternatives. Show what each alternative rests on.
+- [ ] Follow applications into earlier claims and back. Show which definitions and selected assumptions a route uses and where it reaches a hypothesis or a claim without a warrant. Keep shared proofs accessible by reference.
+- [ ] Test the [walk back from P15](../../demo/E9.md#2-walk-back-from-p15) and the smaller [joint proof](../../../fixtures/proof-paths/README.md). Exercise a broken link in a temporary copy.
+
+## Acceptance criteria
+
+- Under `WithUnity`, follow `P15_dem_mode_being` through `P14_dem_granted` and `P5_dem` to `P4_dem`. Its diagnostic explains why this route stops.
+- Back at P14, one required premise has three alternatives. `P11_dem1_directly` is verified, while `P11_dem1` and `P11_dem2` are indeterminate. The verified alternative satisfies that premise. The separate dependency on P5 still leaves P14 conditional.
+- `Joint` shows two required premises with two supports apiece. The reader can follow a verified route and one ending at `Gap` without enumerating every combination. Unused steps and citations add no support.
+- A missing fact is identified in its claim. The reader never follows the same number in another claim by mistake.
+
+## Notes
+
+[`rests_on`](../../modules.md#following-a-proof-path) pools the grounds of all alternatives. Reading every unresolved name there as a necessary obstacle would misrepresent P11.

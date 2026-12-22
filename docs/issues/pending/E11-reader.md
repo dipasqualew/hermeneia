@@ -19,19 +19,28 @@ R4. Present the existing evidence in a small local viewer.
 
 ## Dependencies
 
-E5 supplies reviewed translations and E9 supplies alternative proof paths.
+- [E5](../../demo/E5.md) supplies two reviewed narrations and a separate reconstruction of the backward glance.
+- [E9](../../demo/E9.md) supplies the *Ethics* proof paths and the comparison of two readings of the same work.
 
-The reviewed translations are in `fixtures/translations/`, and [the E5 walkthrough](../../demo/E5.md) follows both:
+## Scope
 
-- [`backward-glance`](../../../fixtures/translations/backward-glance/review.md) has an asserted inference (“Therefore” on A3) beside a leap, and one argument checked with and without a proposed principle.
-- [`encheiridion`](../../../fixtures/translations/encheiridion/review.md) has uncertainty notes on four atoms, two markers and only leaps. Neither passage has opaque text, so use [`fixtures/opaque`](../../../fixtures/opaque/README.md) for that.
+Open saved `compile` and `check` reports locally. Let a reader choose a move or claim, follow the evidence and return to the starting point. Use the existing [comparison of two readings](../../modules.md#comparing-two-readings) for pairs of successful `check` reports.
+
+Keep the words, the translator's choices and the compiler's assessment distinguishable. Where the reports leave a question open, show what is missing and record the example for E4.
+
+- The [backward glance](../../../fixtures/translations/backward-glance/review.md) has an asserted inference (“Therefore” on A3) beside a leap, and one argument checked with and without two proposed principles.
+- The [*Encheiridion*](../../../fixtures/translations/encheiridion/review.md) has uncertainty notes on four atoms, two markers and only leaps. Neither passage has opaque text, so use [`fixtures/opaque`](../../../fixtures/opaque/README.md) for that.
 
 ## Acceptance tests
 
-- Open a saved narration, inspect the words and see an asserted inference alongside its independent assessment. Show uncertainties and opaque text.
-- Follow a P15 result back through P14 to an unresolved claim and an alternative at P11. Keep alternative paths distinct.
-- Switch between saved readings and find a changed justification with the same verdict. Link each difference to its evidence.
-- Reproduce the walkthrough offline. Record what was difficult to recover from the current reports for E4.
+| Case | Observable result | Issue |
+| - | - | - |
+| Open a report | Identify the reading, scope, results and diagnostics from a saved file alone. | E11-01 |
+| Inspect a move | See “Therefore” alongside a leap, the uncertainty about “for”, two warrants for one move and the opaque words that prevent assessment of another. | E11-02 |
+| Inspect a claim | Find the source, cited grounds, formal claim and outcome. See which added principles support the backward-glance reconstruction. | E11-03 |
+| Follow a proof | Walk back from a part of P15 through P14 to the unresolved P4 and return to explore the alternatives at P11. | E11-04 |
+| Switch readings | Find a changed justification with the same verdict. Follow each difference to the evidence in the relevant reading. | E11-05 |
+| Replay offline | Reproduce the walkthrough and identify what was difficult to recover from the reports for E4. | E11-06 |
 
 ## Exclusions
 
@@ -39,4 +48,15 @@ Hosting, a visual editor, a second inference engine and changes to the report co
 
 ## Open questions
 
-Which interactions are simpler in a terminal and which benefit from a local HTML view?
+Which interactions are simpler in a terminal and which benefit from a local HTML view? Use the acceptance cases to choose one approach in E11-01.
+
+## Issues
+
+| ID | Title |
+| - | - |
+| E11-01 | [Open a saved report offline](E11-01-open-report.md) |
+| E11-02 | [Inspect a move alongside the words](E11-02-inspect-move.md) |
+| E11-03 | [Read a claim alongside its source](E11-03-inspect-claim.md) |
+| E11-04 | [Follow required premises and alternative proofs](E11-04-proof-paths.md) |
+| E11-05 | [Switch readings and trace a changed justification](E11-05-compare-readings.md) |
+| E11-06 | [Reproduce the reader walkthrough offline](E11-06-acceptance.md) |
