@@ -1,0 +1,18 @@
+module Ethics.I.Definitions
+import Std.Identity
+
+primitive In(subject, ground)
+  note "Reading of I D3 and D5. Keep inherence distinct from conceptual dependence."
+primitive ConceivedThrough(subject, ground)
+  note "Reading of I D3 and D5. This second relation records what a conception requires."
+primitive PriorByNature(prior, posterior)
+  note "I P1. Leave the direction and grounds of natural priority open to the reading."
+
+define D3 Substance(s) := In(s, s) and ConceivedThrough(s, s)
+  source "I D3 — in itself, and is conceived through itself"
+  note "Editorial reconstruction. Self-arguments represent independence here. They do not imply that no other relations hold."
+define DependsOn(m, s) := Std.Identity.Distinct(m, s) and In(m, s) and ConceivedThrough(m, s)
+  note "Editorial abbreviation for the two relations to one other entity in I D5. Distinct excludes self-dependence in this abbreviation."
+define D5 ModeOf(m, s) := Substance(s) and DependsOn(m, s)
+  source "I D5 — something other than itself"
+  note "Editorial reconstruction. Take the other entity in D5 to be the very substance modified."

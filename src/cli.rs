@@ -8,6 +8,7 @@ use std::panic::{AssertUnwindSafe, catch_unwind};
 use crate::VERSION;
 use crate::compile::{AdjacentForward, compile};
 use crate::hermeneutic::{Hermeneutic, registry};
+use crate::modules::Library;
 use crate::report::{internal_error_report, syntax_error_report, to_json, to_report};
 use crate::syntax::parse;
 
@@ -24,12 +25,14 @@ pub const EXIT_INTERNAL: u8 = 70;
 
 const USAGE: &str = "\
 usage: hermeneia [-h] [--version]
-       hermeneia compile PROGRAM.hn --hermeneutic ID [--disable-rule NAME]... [-o REPORT.json]";
+       hermeneia compile PROGRAM.hn --hermeneutic ID [--disable-rule NAME]... [-o REPORT.json]
+       hermeneia check ENTRY.hn [-I LIBRARY] [-o REPORT.json]";
 
 const HELP: &str = "\
 Compile narration programs under a hermeneutic.
 
 commands:
+  check                check the claims imported by an entry module
   compile              compile a narration program and print its JSON report
 
 options:
@@ -52,12 +55,12 @@ pub fn run(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
             let _ = writeln!(out, "hermeneia {VERSION}");
             EXIT_OK
         }
-        Some("compile") => {
+        Some(command @ ("compile" | "check")) => {
             let args = &args[1..];
             if args.iter().any(|arg| arg == "-h" || arg == "--help") {
                 return print_help(out);
             }
-            match CompileArgs::parse(args) {
+            match CompileArgs::parse(args, command == "check") {
                 Ok(args) => run_compile(&args, out, err),
                 Err(message) => usage_error(&message, err),
             }
@@ -84,15 +87,17 @@ fn usage_error(message: &str, err: &mut impl Write) -> u8 {
 #[derive(Debug, PartialEq, Eq)]
 struct CompileArgs {
     program: String,
-    hermeneutic: String,
+    hermeneutic: Option<String>,
+    library: Option<String>,
     disabled_rules: Vec<String>,
     /// Where to write the report. `None` means stdout.
     output: Option<String>,
 }
 
 impl CompileArgs {
-    fn parse(args: &[String]) -> Result<Self, String> {
+    fn parse(args: &[String], check: bool) -> Result<Self, String> {
         let (mut program, mut hermeneutic, mut output) = (None, None, None);
+        let mut library = None;
         let mut disabled_rules = Vec::new();
 
         let mut args = args.iter();
@@ -102,9 +107,10 @@ impl CompileArgs {
                 _ => Err(format!("{arg} needs a value")),
             };
             match arg.as_str() {
-                "--hermeneutic" => set_once(&mut hermeneutic, value()?, arg)?,
+                "-I" if check => set_once(&mut library, value()?, arg)?,
+                "--hermeneutic" if !check => set_once(&mut hermeneutic, value()?, arg)?,
                 "-o" => set_once(&mut output, value()?, arg)?,
-                "--disable-rule" => disabled_rules.push(value()?),
+                "--disable-rule" if !check => disabled_rules.push(value()?),
                 other if other.starts_with('-') => {
                     return Err(format!("unrecognized argument: {other}"));
                 }
@@ -114,7 +120,12 @@ impl CompileArgs {
 
         Ok(Self {
             program: program.ok_or("PROGRAM.hn is required")?,
-            hermeneutic: hermeneutic.ok_or("--hermeneutic is required")?,
+            hermeneutic: if check {
+                None
+            } else {
+                Some(hermeneutic.ok_or("--hermeneutic is required")?)
+            },
+            library,
             disabled_rules,
             output,
         })
@@ -167,7 +178,10 @@ fn run_compile(args: &CompileArgs, out: &mut impl Write, err: &mut impl Write) -
 
 /// Reads and compiles the program. The error is a usage error's message.
 fn compile_file(args: &CompileArgs) -> Result<Outcome, String> {
-    let hermeneutic = load_hermeneutic(&args.hermeneutic, &args.disabled_rules)?;
+    let Some(id) = &args.hermeneutic else {
+        return Ok(check_file(args));
+    };
+    let hermeneutic = load_hermeneutic(id, &args.disabled_rules)?;
     let text = fs::read_to_string(&args.program)
         .map_err(|error| format!("cannot read {}: {error}", args.program))?;
 
@@ -186,6 +200,46 @@ fn compile_file(args: &CompileArgs) -> Result<Outcome, String> {
             message: Some(format!("{}:{error}", args.program)),
         },
     })
+}
+
+fn check_file(args: &CompileArgs) -> Outcome {
+    use std::path::Path;
+    match Library::load(
+        Path::new(&args.program),
+        args.library.as_deref().map(Path::new),
+    ) {
+        Ok(library) => Outcome {
+            code: EXIT_OK,
+            report: format!(
+                "{}\n",
+                serde_json::to_string_pretty(&library.check()).unwrap()
+            ),
+            message: None,
+        },
+        Err(error) => {
+            let status = match error.code {
+                "syntax_error" => "syntax_error",
+                "read_error" => "read_error",
+                _ => "declaration_error",
+            };
+            let at = &error.location;
+            Outcome {
+                code: if status == "read_error" {
+                    EXIT_USAGE
+                } else {
+                    EXIT_SYNTAX
+                },
+                report: format!(
+                    "{:#}\n",
+                    serde_json::json!({"status":status,"claims":[],"diagnostics":[error]})
+                ),
+                message: Some(format!(
+                    "{}:{}:{}: {}: {}",
+                    at.module, at.span.line, at.span.column, error.code, error.message
+                )),
+            }
+        }
+    }
 }
 
 fn load_hermeneutic(id: &str, disabled_rules: &[String]) -> Result<Hermeneutic, String> {

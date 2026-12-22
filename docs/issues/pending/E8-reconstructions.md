@@ -37,6 +37,6 @@ Should natural priority be primitive or defined in a rival reading?
 
 ## Issues
 
-- [E8-01 · Resolve declarations across files](E8-01-modules.md)
-- [E8-02 · Check explicit steps and report the Ethics example](E8-02-steps.md)
+- [E8-01 · Resolve declarations across files](../completed/E8-01-modules.md)
+- [E8-02 · Check explicit steps and report the Ethics example](../completed/E8-02-steps.md)
 - [E8-03 · Load narrative readings from modules](E8-03-narrative.md)

@@ -1,0 +1,322 @@
+//! Each claim has its own append-only proof. References point backwards, so two
+//! independent derivations of a premise can be preserved without copying proofs.
+use std::collections::BTreeMap;
+
+use serde::Serialize;
+
+use super::{Declaration, Diagnostic, Library, Literal, Location, Operation, Role, Step};
+
+type Bindings = BTreeMap<String, String>;
+
+impl std::fmt::Display for Literal {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let sign = if self.negative { "not " } else { "" };
+        write!(f, "{sign}{}({})", self.predicate, self.args.join(", "))
+    }
+}
+
+fn bind(patterns: &[Literal], inputs: &[Literal]) -> Option<Bindings> {
+    if patterns.len() != inputs.len() {
+        return None;
+    }
+    let mut bindings = Bindings::new();
+    for (pattern, input) in patterns.iter().zip(inputs) {
+        if pattern.predicate != input.predicate || pattern.negative != input.negative {
+            return None;
+        }
+        // Resolution guarantees equal arities. A variable has just one binding
+        // across the entire joint premise, including repeated arguments.
+        for (variable, value) in pattern.args.iter().zip(&input.args) {
+            if bindings
+                .entry(variable.clone())
+                .or_insert_with(|| value.clone())
+                != value
+            {
+                return None;
+            }
+        }
+    }
+    Some(bindings)
+}
+
+fn instantiate(pattern: &Literal, bindings: &Bindings) -> Literal {
+    Literal {
+        predicate: pattern.predicate.clone(),
+        negative: pattern.negative,
+        args: pattern
+            .args
+            .iter()
+            .map(|arg| bindings[arg].clone())
+            .collect(),
+    }
+}
+
+#[derive(Debug, Serialize)]
+struct Fact<'a> {
+    id: usize,
+    line: usize,
+    result: Literal,
+    via: &'static str,
+    declaration: Option<&'a str>,
+    bindings: Bindings,
+    /// One group per required premise. Any one ID within a group suffices.
+    inputs: Vec<Vec<usize>>,
+    verified: bool,
+}
+
+#[derive(Debug, Serialize)]
+pub struct Assessment<'a> {
+    claim: &'a str,
+    outcome: &'static str,
+    target: &'a Literal,
+    warrants: Vec<usize>,
+    facts: Vec<Fact<'a>>,
+    diagnostics: Vec<Diagnostic>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    reason: Option<String>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct Report<'a> {
+    status: &'static str,
+    scope: &'static str,
+    library: &'a Library,
+    enabled_assumptions: Vec<&'a str>,
+    claims: Vec<Assessment<'a>>,
+}
+
+struct Context<'a> {
+    index: BTreeMap<&'a str, &'a Declaration>,
+    enabled: Vec<&'a str>,
+    verified: BTreeMap<&'a str, bool>,
+}
+
+impl<'a> Context<'a> {
+    fn apply(
+        &self,
+        proof: &mut Assessment<'a>,
+        at: &Location,
+        rule: &str,
+        inputs: &[Literal],
+        supports: &[Vec<usize>],
+    ) {
+        let all = rule == "*";
+        let candidates = if all {
+            self.enabled.as_slice()
+        } else {
+            std::slice::from_ref(&rule)
+        };
+        for name in candidates {
+            let d = self.index[name];
+            let (premises, conclusion, via, checked) = match &d.role {
+                Role::Assumption {
+                    premises,
+                    conclusion,
+                } => {
+                    if !all && !self.enabled.contains(name) {
+                        proof
+                            .diagnostics
+                            .push(at.error("inactive_assumption", *name));
+                        continue;
+                    }
+                    (premises, conclusion, "assumption", true)
+                }
+                Role::Claim {
+                    premises,
+                    conclusion,
+                    ..
+                } => (
+                    premises,
+                    conclusion,
+                    "claim",
+                    self.verified[&d.name.as_str()],
+                ),
+                _ => unreachable!("resolution restricts formal applications"),
+            };
+            if let Some(bindings) = bind(premises, inputs) {
+                proof.facts.push(Fact {
+                    id: proof.facts.len(),
+                    line: at.span.line,
+                    result: instantiate(conclusion, &bindings),
+                    via,
+                    declaration: Some(&d.name),
+                    bindings,
+                    inputs: supports.to_vec(),
+                    verified: checked && proof.supported(supports),
+                });
+            } else if !all {
+                proof.diagnostics.push(at.error(
+                    "premise_mismatch",
+                    format!("inputs do not jointly instantiate {name}"),
+                ));
+            }
+        }
+    }
+
+    fn step(&self, proof: &mut Assessment<'a>, module: &str, step: &Step) {
+        let at = Location {
+            module: module.to_owned(),
+            span: step.span,
+        };
+        match &step.operation {
+            Operation::Opaque { reason } => proof
+                .diagnostics
+                .push(at.error("opaque_translation", reason)),
+            Operation::Unsupported { reason } => proof
+                .diagnostics
+                .push(at.error("unsupported_inference", reason)),
+            Operation::Unfold { input } => {
+                let Some(inputs) = proof.inputs(&at, std::slice::from_ref(input)) else {
+                    return;
+                };
+                let d = self.index[input.predicate.as_str()];
+                let Role::Definition { expansion } = &d.role else {
+                    unreachable!()
+                };
+                let bindings: Bindings = d
+                    .parameters
+                    .iter()
+                    .cloned()
+                    .zip(input.args.iter().cloned())
+                    .collect();
+                for pattern in expansion {
+                    proof.facts.push(Fact {
+                        id: proof.facts.len(),
+                        line: at.span.line,
+                        result: instantiate(pattern, &bindings),
+                        via: "definition",
+                        declaration: Some(&d.name),
+                        bindings: bindings.clone(),
+                        verified: proof.supported(&inputs),
+                        inputs: inputs.clone(),
+                    });
+                }
+            }
+            Operation::Apply { rule, inputs } => {
+                if let Some(supports) = proof.inputs(&at, inputs) {
+                    self.apply(proof, &at, rule, inputs, &supports);
+                }
+            }
+        }
+    }
+}
+
+impl Assessment<'_> {
+    fn matching(&self, input: &Literal) -> Vec<usize> {
+        self.facts
+            .iter()
+            .filter(|f| f.result == *input)
+            .map(|f| f.id)
+            .collect()
+    }
+
+    fn inputs(&mut self, at: &Location, inputs: &[Literal]) -> Option<Vec<Vec<usize>>> {
+        let mut groups = vec![];
+        for input in inputs {
+            let matches = self.matching(input);
+            if matches.is_empty() {
+                self.diagnostics
+                    .push(at.error("missing_premise", format!("{input} has no earlier support")));
+                return None;
+            }
+            groups.push(matches);
+        }
+        Some(groups)
+    }
+
+    fn supported(&self, groups: &[Vec<usize>]) -> bool {
+        groups
+            .iter()
+            .all(|group| group.iter().any(|&id| self.facts[id].verified))
+    }
+
+    fn finish(&mut self) {
+        self.warrants = self.matching(self.target);
+        self.outcome = if self.warrants.iter().any(|&id| self.facts[id].verified) {
+            "verified"
+        } else if !self.warrants.is_empty() {
+            self.reason = Some("Every supplied path relies on an unresolved claim.".into());
+            "conditional"
+        } else if !self.diagnostics.is_empty() {
+            self.reason = Some("Assessment incomplete. See the step diagnostics.".into());
+            "indeterminate"
+        } else {
+            self.reason = Some(format!(
+                "No supplied step yields {} from the available facts under this reading.",
+                self.target
+            ));
+            "hermeneutical_leap"
+        };
+    }
+}
+
+impl Library {
+    /// Checks only the written steps. Imported modules' own selections never
+    /// change the reading chosen by the entry file.
+    #[must_use]
+    pub fn check(&self) -> Report<'_> {
+        let index = self.index();
+        let enabled = self
+            .modules
+            .iter()
+            .filter(|m| m.name == self.entry)
+            .flat_map(|m| &m.enable)
+            .map(|r| r.name.as_str())
+            .filter(|name| matches!(index[name].role, Role::Assumption { .. }))
+            .collect();
+        let mut context = Context {
+            index,
+            enabled,
+            verified: BTreeMap::new(),
+        };
+        let mut claims = vec![];
+        for d in self.modules.iter().flat_map(|m| &m.declarations) {
+            let Role::Claim {
+                premises,
+                conclusion,
+                steps,
+            } = &d.role
+            else {
+                continue;
+            };
+            let facts = premises
+                .iter()
+                .enumerate()
+                .map(|(id, input)| Fact {
+                    id,
+                    line: d.location.span.line,
+                    result: input.clone(),
+                    via: "hypothesis",
+                    declaration: None,
+                    bindings: Bindings::new(),
+                    inputs: vec![],
+                    verified: true,
+                })
+                .collect();
+            let mut proof = Assessment {
+                claim: &d.name,
+                outcome: "unassessed",
+                target: conclusion,
+                warrants: vec![],
+                facts,
+                diagnostics: vec![],
+                reason: None,
+            };
+            for step in steps {
+                context.step(&mut proof, &d.location.module, step);
+            }
+            proof.finish();
+            context
+                .verified
+                .insert(&d.name, proof.outcome == "verified");
+            claims.push(proof);
+        }
+        Report {
+            status: "compiled",
+            scope: "explicit_steps",
+            library: self,
+            enabled_assumptions: context.enabled,
+            claims,
+        }
+    }
+}

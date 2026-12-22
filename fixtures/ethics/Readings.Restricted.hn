@@ -1,0 +1,5 @@
+module Readings.Restricted
+import Ethics.I.Definitions
+
+assumption OnlyModes(a, b): DependsOn(a, b) and Substance(b) => PriorByNature(b, a)
+  note "An alternative reading requires an additional premise about the ground."

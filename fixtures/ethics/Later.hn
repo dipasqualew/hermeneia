@@ -1,0 +1,9 @@
+module Later
+import Ethics.I.Propositions
+import Ethics.I.Definitions
+
+primitive Mention(x)
+
+claim Later(x, y): ModeOf(x, y) => PriorByNature(y, x)
+  note "Editorial test of reuse across intervening declarations. Relies on the outcome of P1."
+  apply Ethics.I.Propositions.P1 from ModeOf(x, y)

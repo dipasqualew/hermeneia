@@ -1,0 +1,4 @@
+module ReplacePriority
+import Ethics.I.Propositions
+import Readings.Restricted
+enable OnlyModes

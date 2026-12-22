@@ -1,0 +1,5 @@
+module Std.Identity
+primitive Equal(left, right)
+  note "Identity on the selected domain. No inference rules for equality are assumed."
+define Distinct(x, y) := not Equal(x, y)
+  note "Explicit denial of equality. Different variable names alone prove nothing."

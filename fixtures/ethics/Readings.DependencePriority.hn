@@ -1,0 +1,5 @@
+module Readings.DependencePriority
+import Ethics.I.Definitions
+
+assumption Priority(a, b): DependsOn(a, b) => PriorByNature(b, a)
+  note "Additional interpretive principle. The ground of dependence has natural priority over the dependent."

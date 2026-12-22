@@ -1,5 +1,7 @@
 //! File-based vocabulary, readings and explicit reconstructions.
 
+mod check;
+pub use check::{Assessment, Report};
 mod parse;
 mod resolve;
 

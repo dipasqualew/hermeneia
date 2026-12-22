@@ -1,0 +1,14 @@
+module Ethics.I.Propositions
+import Ethics.I.Definitions
+import Std.Identity
+
+claim P1(s, m): ModeOf(m, s) => PriorByNature(s, m)
+  source "I P1 — Substance is by nature prior to its modifications."
+  cited_grounds D3, D5
+  note "The text appeals to the two definitions. The following steps are an editorial reconstruction."
+  unfold ModeOf(m, s)
+  unfold Substance(s)
+  unfold DependsOn(m, s)
+  unfold Std.Identity.Distinct(m, s)
+  apply * from DependsOn(m, s)
+  apply * from DependsOn(m, s) and Substance(s)

@@ -1,0 +1,4 @@
+module WithPriority
+import Ethics.I.Propositions
+import Readings.DependencePriority
+enable Readings.DependencePriority.Priority

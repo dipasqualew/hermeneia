@@ -1,0 +1,10 @@
+module Reverse
+import Ethics.I.Definitions
+import Readings.DependencePriority
+enable Priority
+
+claim Reverse(s, m): ModeOf(m, s) => PriorByNature(m, s)
+  note "Editorial direction control. This target reverses P1."
+  unfold ModeOf(m, s)
+  apply * from DependsOn(m, s)
+  apply * from DependsOn(m, s) and Substance(s)
