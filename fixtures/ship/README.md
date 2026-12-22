@@ -1,6 +1,6 @@
 # The ship of Theseus
 
-A short retelling written for this project. It is not a translation or a quotation of Plutarch or anyone else. Two later ships each have some claim to be the one Theseus sailed, and the passage does not choose.
+A short retelling written for this project. It is not a translation or a quotation of Plutarch or anyone else. Two later ships each have some claim to be the one Theseus sailed, and the passage does not choose. To see the two accounts at work, follow the [recorded walkthrough](../../docs/demo/E10.md).
 
 | File | Contents |
 | - | - |

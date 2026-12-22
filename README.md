@@ -64,7 +64,7 @@ If claims, definitions or imports are circular, `check` exits with `1` but still
 cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus --disable-rule return_condition
 ```
 
-[`docs/demo/E1.md`](docs/demo/E1.md) shows the two `orpheus` commands with their output and explains how to read it. [`docs/demo/E8.md`](docs/demo/E8.md) does the same for readings and reconstructions, and [`docs/demo/E7.md`](docs/demo/E7.md) compares three readings of one passage. [`docs/demo/E3.md`](docs/demo/E3.md) goes from choosing and inspecting a reading to a warrant, and then disables its rule. [`docs/demo/E9.md`](docs/demo/E9.md) walks back from P15 of the *Ethics* and changes a principle upstream, and [`docs/accounts.md`](docs/accounts.md) reviews the distinctions that the argument relies on.
+[`docs/demo/E1.md`](docs/demo/E1.md) shows the two `orpheus` commands with their output and explains how to read it. [`docs/demo/E8.md`](docs/demo/E8.md) does the same for readings and reconstructions, and [`docs/demo/E7.md`](docs/demo/E7.md) compares three readings of one passage. [`docs/demo/E3.md`](docs/demo/E3.md) goes from choosing and inspecting a reading to a warrant, and then disables its rule. [`docs/demo/E9.md`](docs/demo/E9.md) walks back from P15 of the *Ethics* and changes a principle upstream, and [`docs/accounts.md`](docs/accounts.md) reviews the distinctions that the argument relies on. [`docs/demo/E10.md`](docs/demo/E10.md) follows two rival accounts of the ship of Theseus, edits one of them without rebuilding, and finds what the ship shares with the *Ethics*.
 
 | Exit code | Meaning |
 | - | - |

@@ -21,8 +21,8 @@ A contributor can ship a second corpus and rival accounts using only `.hn` files
 
 ## Dependencies
 
-- [E7](../completed/E7-three-readings.md) shows how several rules can license one move and where their conditions coincide.
-- [E9](../completed/E9-ethics.md) supplies the *Ethics* reconstruction, proof comparison and [candidates for reuse](../../accounts.md#candidates-for-e10).
+- [E7](E7-three-readings.md) shows how several rules can license one move and where their conditions coincide.
+- [E9](E9-ethics.md) supplies the *Ethics* reconstruction, proof comparison and [candidates for reuse](../../accounts.md#candidates-for-e10).
 
 ## Scope
 
@@ -46,16 +46,16 @@ Automatic analogy, universal metaphysical defaults, new inference forms and chan
 
 ## Open questions
 
-None. [E10-06](../completed/E10-06-shared-library.md) asked which recurrent structures justify inclusion in `Std`. The answer is [`Std.Identity` alone](../../accounts.md#what-the-two-works-share).
+None. [E10-06](E10-06-shared-library.md) asked which recurrent structures justify inclusion in `Std`. The answer is [`Std.Identity` alone](../../accounts.md#what-the-two-works-share).
 
 ## Issues
 
 | ID | Title |
 | - | - |
-| E10-01 | [Record the ship narrative and the rival predictions](../completed/E10-01-ship-narrative.md) |
-| E10-02 | [Read one narration by service and by material](../completed/E10-02-rival-readings.md) |
-| E10-03 | [Keep names, identity and substitution separate](../completed/E10-03-identity.md) |
-| E10-04 | [Check inverse and transitive uses of parthood](../completed/E10-04-parthood.md) |
-| E10-05 | [Trace which grounds each account can reuse](../completed/E10-05-reuse.md) |
-| E10-06 | [Share only what both works use](../completed/E10-06-shared-library.md) |
+| E10-01 | [Record the ship narrative and the rival predictions](E10-01-ship-narrative.md) |
+| E10-02 | [Read one narration by service and by material](E10-02-rival-readings.md) |
+| E10-03 | [Keep names, identity and substitution separate](E10-03-identity.md) |
+| E10-04 | [Check inverse and transitive uses of parthood](E10-04-parthood.md) |
+| E10-05 | [Trace which grounds each account can reuse](E10-05-reuse.md) |
+| E10-06 | [Share only what both works use](E10-06-shared-library.md) |
 | E10-07 | [Verify E10 through the CLI](E10-07-acceptance.md) |
