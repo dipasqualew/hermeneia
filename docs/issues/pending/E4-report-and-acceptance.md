@@ -2,9 +2,9 @@
 id: E4
 title: "Report contract and acceptance suite"
 type: epic
-priority: 5
+priority: 8
 requirements: [R2, R4]
-depends_on: [E2, E3]
+depends_on: [E2, E3, E10]
 ---
 
 # E4 · Report contract and acceptance suite
@@ -20,6 +20,7 @@ A reader, or a downstream tool such as a later HTML view, can rely on a document
 
 ## Dependencies
 
+- E10 supplies the cross-tradition evidence cases.
 - E2, which supplies the evidence fields, opaque atoms and diagnostics that the report must carry.
 - E3, which supplies the vocabulary diagnostics and the hermeneutic metadata.
 
@@ -48,6 +49,7 @@ A reader, or a downstream tool such as a later HTML view, can rely on a document
 | Unrecognised but grammatical expression | The atom survives with a warning. The move is a leap. |
 | Malformed syntax | A located diagnostic, no relationships and `status: syntax_error`. |
 | Repeat compilation | The same program, hermeneutic version and settings give byte-identical reports. |
+| Reconstructions | Validate linked citations, applications, alternatives and transitive commitments. Distinguish unsupported inference, opaque input, resource exhaustion and bad references from leaps. |
 | Schema | Every golden report validates against the schema. |
 
 ## Exclusions

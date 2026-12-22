@@ -2,7 +2,7 @@
 id: E6
 title: "Reproducible workflow and MVP review"
 type: epic
-priority: 7
+priority: 10
 requirements: [R1, R2, R3, R4]
 depends_on: [E4, E5]
 ---
@@ -27,8 +27,8 @@ R1–R4 (verification and documentation).
 - A README with install, quick start, the workflow (passage → packet → model → edit → compile → inspect) and links to `docs/language.md` and `docs/report.md`.
 - A single command that runs every acceptance test (`cargo test`, or `make acceptance`).
 - CI that runs the tests and the schema validation.
-- A gap review in `docs/mvp-review.md`. It records the status of each of R1–R4, the known limitations (adjacent-only scope, single-premise rules, hardcoded hermeneutic, JSON only) and the decisions on FL-1 to FL-3.
-- Link the E7 comparison and explain which differences the model could express. Record joint support from several atoms as a possible extension, with its implications for scope and `supporting_atoms`.
+- A gap review in `docs/mvp-review.md`. It records the status of each of R1–R4, the known limitations (narration scope, supported proof forms, JSON only) and the decisions on FL-1 to FL-3.
+- Link the E7 comparison and explain which differences the model could express. Reproduce E8–E10, including joint premises and reading changes without a rebuild.
 
 ## Acceptance tests
 

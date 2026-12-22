@@ -2,9 +2,9 @@
 id: E3
 title: "Hermeneutic model: vocabulary, rules and versions"
 type: epic
-priority: 4
+priority: 5
 requirements: [R1, R2]
-depends_on: [E2, E7]
+depends_on: [E2, E7, E8]
 ---
 
 # E3 · Hermeneutic model: vocabulary, rules and versions
@@ -15,11 +15,12 @@ A hermeneutic is a single object that can be inspected. It has an ID, a version,
 
 ## Requirements covered
 
-- **R1:** a hermeneutic specifies the forms it recognises and the rules that license relationships. One hardcoded hermeneutic is still enough.
+- **R1:** a hermeneutic specifies the forms it recognises and the rules that license relationships. Inspect and version file-based readings.
 - **R2:** atoms that are grammatical but unrecognised survive compilation. Assessable moves keep every matching rule or give one leap when none match.
 
 ## Dependencies
 
+- E8 supplies the module loader and reading selection.
 - E1, which supplies the minimal hermeneutic structure and the matcher.
 - E2 supplies the full expression grammar, including opaque expressions.
 - E7 supplies multi-rule assessment and the comparison of three readings. Review which distinctions the vocabulary and rule model can express before finalising them.
@@ -29,8 +30,8 @@ A hermeneutic is a single object that can be inspected. It has an ID, a version,
 - Hermeneutic data model: `id`, `version`, `description`, `vocabulary` (predicate name, arity, argument role names, gloss) and `rules` (name, premise pattern, conclusion pattern, relationship kind, gloss).
 - Validation of the hermeneutic itself when it is loaded. Rule names must be unique within a hermeneutic version, rules must use declared predicates, and every variable in a conclusion must be bound by the premise.
 - Checking atoms against the vocabulary: unknown predicate, or a known predicate with the wrong arity. These give warnings, not errors.
-- A registry of built-in hermeneutics (only `orpheus` v1 for now) and `hermeneia hermeneutics list` / `show <id>`.
-- A test-only way to derive variants (for example `orpheus` without `return_condition`) without a public configuration language (AS-6).
+- A catalogue of installed .hn libraries and `hermeneia hermeneutics list` / `show <id>`.
+- Expose imports and explicitly enabled rules, including disabled variants.
 - The hermeneutic is serialised to JSON, both for the report and for the translation packet in E5.
 
 ## Acceptance tests
@@ -47,9 +48,7 @@ A hermeneutic is a single object that can be inspected. It has an ID, a version,
 
 ## Exclusions
 
-- A public language or file format for defining hermeneutics.
-- More than one tradition or hermeneutic in the product (test variants are allowed).
-- Rules with several premises, negated premises or chains of rules.
+- General proof search. E8 owns the initial proof language.
 
 ## Open questions
 

@@ -2,9 +2,9 @@
 id: E2
 title: "Narration language: grammar, evidence and diagnostics"
 type: epic
-priority: 3
+priority: 4
 requirements: [R2, R3]
-depends_on: [E1]
+depends_on: [E1, E7-02]
 ---
 
 # E2 · Narration language: grammar, evidence and diagnostics
@@ -51,7 +51,7 @@ A person or a model can write a narration program from a short documented gramma
 
 - Formatter or pretty-printer (nice to have, not required).
 - Editor support and syntax highlighting.
-- Multi-premise and non-local link syntax. Leave room for it in the grammar, but do not implement it.
+- E8 already handles joint premises and explicit links in modules. Keep the narration grammar separate.
 
 ## Open questions
 

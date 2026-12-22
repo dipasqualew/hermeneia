@@ -42,14 +42,17 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-Delivery follows priority, independent of the ID. E2-01 through E2-03 are complete. Run E7 next, then resume E2 at E2-04. The experiment tests the existing grammar before we extend it.
+Delivery follows priority, independent of the ID. E2-01 through E2-03 and E7-01 are complete. E8 takes precedence over E7-02 under [decision 001](../decisions/001-reconstructions.md).
 
 | ID | Epic | Requirements |
 | - | - | - |
 | E1 | [Walking skeleton: the backward glance end to end](completed/E1-walking-skeleton.md) | R1 (min), R2, R4 |
+| E8 | [Check the first move in the Ethics](pending/E8-reconstructions.md) | R1, R2, R4 |
 | E7 | [One narration, three readings](pending/E7-three-readings.md) | R1, R2, R4 |
 | E2 | [Narration language: grammar, evidence and diagnostics](pending/E2-narration-language.md) | R2, R3 |
 | E3 | [Hermeneutic model: vocabulary, rules and versions](pending/E3-hermeneutic-model.md) | R1, R2 |
+| E9 | [Trace Ethics I, Propositions I–XV](pending/E9-ethics.md) | R1, R2, R4 |
+| E10 | [Grow the library across traditions](pending/E10-library.md) | R1, R2, R4 |
 | E4 | [Report contract and acceptance suite](pending/E4-report-and-acceptance.md) | R2, R4 |
 | E5 | [LLM translation packet and handoff](pending/E5-llm-translation.md) | R3 |
 | E6 | [Reproducible workflow and MVP review](pending/E6-mvp-closeout.md) | R1–R4 |

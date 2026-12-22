@@ -16,7 +16,7 @@ Give readers and downstream tools a reproducible contract for every move outcome
 
 ## Tasks
 
-- [ ] Write the versioned JSON Schema and field reference specified in E4. Explain how to read repeated endpoints and implicit scope.
+- [ ] Write the versioned JSON Schema and field reference specified in E4. Explain repeated endpoints, implicit scope and E8 proof dependencies, including conditional paths.
 - [ ] Cover every case in the epic table with fixtures and named tests. Refresh the recorded demo and validate all golden reports in CI.
 - [ ] Check deterministic output and reject contradictory outcomes for the same move in acceptance tests.
 

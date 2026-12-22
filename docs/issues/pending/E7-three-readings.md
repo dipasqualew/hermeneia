@@ -2,9 +2,9 @@
 id: E7
 title: "One narration, three readings"
 type: epic
-priority: 2
+priority: 3
 requirements: [R1, R2, R4]
-depends_on: [E2-03]
+depends_on: [E2-03, E8]
 ---
 
 # E7 · One narration, three readings
@@ -21,7 +21,7 @@ A reader can compare narrative causality, psychological interpretation and relig
 
 ## Dependencies
 
-E2-03 is complete. Run this experiment with the grammar already available, before extending it in E2-04 or fixing the vocabulary model in E3.
+E8 supplies file-based readings. E2-03 is complete. Run this experiment with the grammar already available, before extending it in E2-04 or fixing the vocabulary model in E3.
 
 ## Acceptance tests
 
@@ -34,7 +34,7 @@ E2-03 is complete. Run this experiment with the grammar already available, befor
 
 ## Exclusions
 
-- New public hermeneutics, a configuration language or automatic discovery of interpretations.
+- Automatic discovery of interpretations or new kernel features.
 - Adding interpretive premises to the passage, extending the grammar during the experiment or implementing multi-premise inference.
 
 ## Open questions

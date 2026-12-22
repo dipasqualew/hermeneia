@@ -5,7 +5,7 @@ type: issue
 epic: E7
 priority: 2
 requirements: [R1, R2, R4]
-depends_on: [E7-01]
+depends_on: [E7-01, E8]
 ---
 
 # E7-02 · Compare three readings of one passage
@@ -18,7 +18,7 @@ Find out whether different interpretive principles can change what counts as gro
 
 - [ ] Choose one short passage with enough evidence for all three readings. Save it with one hand-authored, headerless program in `fixtures/three-readings/`. Keep any claims about motives or sacred significance that the passage leaves implicit in the readings.
 - [ ] Before running the compiler, write down what each reading should recognise and why. Include a move one reading should leave unsupported.
-- [ ] Define three test-only Rust hermeneutics with IDs, versions, vocabulary and a small set of explained rules each. Try narrative cause, psychological motive and religious symbolism. Include overlapping warrants within one reading.
+- [ ] Define three fixture .hn readings with IDs, versions, vocabulary and a small set of explained rules each. Try narrative cause, psychological motive and religious symbolism. Include overlapping warrants within one reading.
 - [ ] Parse once, compile under each with `adjacent_forward` and save the reports. Test the results offline and document the command in `docs/demo/E7.md`.
 - [ ] Compare intended and observed results by move. Record limits and recommendations for E2 and E3 in the demo and link the findings from the affected issues.
 
@@ -32,4 +32,4 @@ Find out whether different interpretive principles can change what counts as gro
 ## Notes
 
 - A negative finding about expressiveness is useful. Preserve the intended reading alongside the engine's actual output.
-- For example, a tragic reading might need love (A1), fear of loss (A2) and a backward glance (A3) together to interpret a loss (A4). One joint warrant `{A1, A2, A3} → A4` differs from three independent edges. Explore a directed hypergraph on paper, retaining `supporting_atoms` for the joint support. Implementation stays outside the MVP.
+- For example, a tragic reading might need love (A1), fear of loss (A2) and a backward glance (A3) together to interpret a loss (A4). One joint warrant `{A1, A2, A3} → A4` differs from three independent edges. Explore a directed hypergraph on paper, retaining `supporting_atoms` for the joint support. Compare with E8 joint premises, keeping the adjacent scope intact.

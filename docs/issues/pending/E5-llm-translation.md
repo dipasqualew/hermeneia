@@ -2,9 +2,9 @@
 id: E5
 title: "LLM translation packet and handoff"
 type: epic
-priority: 6
+priority: 9
 requirements: [R3]
-depends_on: [E2, E3]
+depends_on: [E2, E3, E8]
 ---
 
 # E5 · LLM translation packet and handoff
@@ -19,10 +19,13 @@ A person runs `hermeneia packet --hermeneutic orpheus`. They paste the result an
 
 ## Dependencies
 
+- E8 supplies checkable reconstructions.
 - E2, which supplies the grammar the packet teaches.
 - E3, which supplies the vocabulary and rules that are serialised into the packet.
 
 ## Scope
+
+- Teach importing prior work, introducing definitions, labelling editorial additions, citing grounds and preserving unresolved moves. Include a reconstruction in the handoff.
 
 - `hermeneia packet --hermeneutic <id>` emits a reusable translation packet (markdown). It contains the hermeneutic's vocabulary and rules, a grammar summary, worked examples (including the backward glance), guidance on ambiguity, opaque expressions and uncertainty, and output instructions.
 - Explicit instructions in the packet: preserve negation, modality, speaker attribution and claims of inference. Keep implicit premises out of the source atoms. Put any proposed additions in a separate, optional, clearly marked section that the compiler ignores unless the person adopts them.
@@ -35,6 +38,7 @@ A person runs `hermeneia packet --hermeneutic orpheus`. They paste the result an
 
 | Case | Observable result |
 | - | - |
+| Separate judgements | Retain a human fidelity review alongside the compiler report. Include a formally valid addition absent from the text as a negative control. |
 | Packet is complete | The packet contains the vocabulary, the rules, the grammar, at least two worked examples and the instructions on implicit premises. A snapshot test covers it. |
 | Evidence and limits | Worked examples show an opaque passage producing an indeterminate move and a marked but unsupported inference producing a leap. Both retain the source words. |
 | Reference handoff | The backward-glance passage is translated by a real model and saved as a fixture. The compiled report matches the E1 classifications, or any differences are explained in `edits.md`. |
@@ -50,4 +54,4 @@ A person runs `hermeneia packet --hermeneutic orpheus`. They paste the result an
 
 ## Open questions
 
-- Whether proposed additions use a dedicated block in the grammar (E2) or a separate file. The default is a separate `proposals` block that the compiler ignores unless a flag is passed.
+- How should a reviewer compare two plausible reconstructions? Proposed principles live in separate opt-in modules.
