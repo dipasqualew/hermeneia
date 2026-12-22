@@ -1,0 +1,157 @@
+module Ethics.I.Unity
+import Ethics.I.Definitions
+import Ethics.I.Axioms
+import Ethics.I.Substance
+import Ethics.I.Existence
+import Std.Identity
+
+# The conventions are those of Ethics.I.Existence. P14 and P15 each say several things at once, and a claim has one
+# conclusion. Their demonstrations therefore have no formula, and each thing they say is checked as a part.
+
+proposition P12
+  source "I P12 — No attribute of substance can be conceived from which it would follow that substance can be divided."
+claim P12_dem(s, a): Substance(s) and AttributeOf(a, s) => not DivisibleThrough(s, a)
+  demonstrates P12
+  source "I P12 dem — The parts into which substance as thus conceived would be divided either will retain the nature of substance, or they will not."
+  cited_grounds P8, P6, P5, P2, AttributeOf, P10, P7
+  note "P12_dem_substance and P12_dem_not_substance check the two alternatives. Both conclude that a given p is not a part of s. Three things are missing: that one of the alternatives holds, that what is shown of p holds of every part, and the way from having no parts to the attribute a. The step here gives only what the second alternative conflicts with."
+  apply P7_dem_in_general from Substance(s)
+  apply * from EssenceInvolvesExistence(s)
+  unsupported "Division into parts that retain the nature of substance and parts that do not. The checker has no cases, and cannot generalise from one given part to all."
+claim P12_dem_substance(s, p): Substance(s) and Substance(p) and Distinct(p, s) => not PartOf(p, s)
+  source "I P12 dem — several substances could be formed out of one substance, which (by Prop. vi.) is absurd. Moreover, the parts (by Prop. ii.) would have nothing in common with their whole"
+  note "The first alternative, that the part p is a substance. It is a hypothesis of this claim only. The text gives two arguments, one by P6 and one by P5 and P2, and each is a separate warrant. P8 is applied because the text says that each part would be infinite, but neither argument needs it. For 'self-caused' the text cites P6, which does not mention it. D4 and P10 are cited for the whole being conceived without its parts, and are not applied."
+  apply P8_dem from Substance(p)
+  apply P8_n1 from Substance(p)
+  apply P6_dem from Substance(p) and Substance(s) and Distinct(p, s)
+  apply * from not ProducedBy(p, s)
+  apply P5_dem from Substance(p) and Substance(s) and Distinct(p, s)
+  apply P2_dem from Substance(p) and Substance(s) and Distinct(p, s) and NoSharedAttribute(p, s)
+  apply * from NothingInCommon(p, s)
+claim P12_dem_not_substance(s, p): Substance(s) and not Substance(p) => not PartOf(p, s)
+  source "I P12 dem — it would lose the nature of substance, and would cease to exist, which (by Prop. vii.) is absurd"
+  note "The second alternative, that the part p is not a substance. It is a hypothesis of this claim only. The text divides the whole into equal parts, which is left out."
+  apply P7_dem_in_general from Substance(s)
+  apply * from EssenceInvolvesExistence(s)
+  apply * from not Substance(p) and not CanCease(s)
+
+proposition P13
+  source "I P13 — Substance absolutely infinite is indivisible"
+claim P13_dem(g): God(g) => not Divisible(g)
+  demonstrates P13
+  source "I P13 dem — the parts into which it was divided would either retain the nature of absolutely infinite substance, or they would not"
+  cited_grounds P5, P7, P11
+  note "Substance absolutely infinite is God by D6. P13_dem_same_nature and P13_dem_lost_nature check the two alternatives for a given p. The step here gives only what the second conflicts with. The Latin has 'as above' for the reference to P7, which points to the proof of P12."
+  apply P11_dem1 from God(g)
+  apply P11_dem1_directly from God(g)
+  apply P11_dem2 from God(g)
+  apply * from NecessarilyExists(g)
+  unsupported "Division into parts that retain the nature of absolutely infinite substance and parts that do not. The checker has no cases, and cannot generalise from one given part to all."
+claim P13_dem_same_nature(g, p): God(g) and God(p) and Distinct(p, g) => not PartOf(p, g)
+  source "I P13 dem — If the former, we should have several substances of the same nature, which (by Prop. v.) is absurd."
+  note "The first alternative. To retain the nature of absolutely infinite substance is to meet D6, so p is God as well as g. That is a hypothesis of this claim only."
+  unfold God(g)
+  unfold God(p)
+  apply P5_dem from Substance(p) and Substance(g) and Distinct(p, g)
+  apply * from AbsolutelyInfinite(p) and AbsolutelyInfinite(g) and NoSharedAttribute(p, g)
+claim P13_dem_lost_nature(g, p): God(g) and not God(p) => not PartOf(p, g)
+  source "I P13 dem — substance absolutely infinite could cease to exist, which (by Prop. xi.) is also absurd"
+  note "The second alternative, that p does not meet D6. It is a hypothesis of this claim only. P11 is applied in each form that needs only God(g), because the text does not choose. The third proof also needs that something exists. P7 is only cited."
+  apply P11_dem1 from God(g)
+  apply P11_dem1_directly from God(g)
+  apply P11_dem2 from God(g)
+  apply * from NecessarilyExists(g)
+  apply * from not God(p) and not CanCease(g)
+
+proposition P14
+  source "I P14 — Besides God no substance can be granted or conceived."
+  note "Two statements. P14_dem_granted is about being and P14_dem_conceived about conception. Neither is the whole. Takes 'besides God' to mean distinct from him, and 'granted' to mean that it exists. 'Can' is left out of both."
+claim P14_dem_granted(g, s): God(g) and Substance(s) and Distinct(s, g) => not Exists(s)
+  source "I P14 dem — two substances with the same attribute would exist, which (by Prop. v.) is absurd ; therefore, besides God no substance can be granted"
+  note "The first part of the proof. The text supposes that s is granted, so that it shares an attribute with God, and P5 forbids that. These steps take the same grounds in the opposite direction: by P5 s shares no attribute with God, and God leaves none over. P11 is applied in each form that needs only God(g). By P7 the essence of s involves existence, so the result says that there is no such s. The checker does not draw that conclusion."
+  unfold God(g)
+  apply P11_dem1 from God(g)
+  apply P11_dem1_directly from God(g)
+  apply P11_dem2 from God(g)
+  apply P5_dem from Substance(s) and Substance(g) and Distinct(s, g)
+  apply * from AbsolutelyInfinite(g) and NecessarilyExists(g) and Substance(s) and NoSharedAttribute(s, g)
+claim P14_dem_conceived(g, s): God(g) and Substance(s) and Distinct(s, g) => not Conceivable(s)
+  source "I P14 dem — If it could be conceived, it would necessarily have to be conceived as existent ; but this (by the first part of this proof) is absurd."
+  note "The second part of the proof. It applies the first. P7 is applied for 'would necessarily have to be conceived as existent', for which the text gives no reference."
+  apply P14_dem_granted from God(g) and Substance(s) and Distinct(s, g)
+  apply P7_dem_in_general from Substance(s)
+  apply * from EssenceInvolvesExistence(s) and not Exists(s)
+claim P14_dem
+  demonstrates P14
+  source "I P14 dem — Therefore, besides God no substance can be granted or conceived."
+  cited_grounds God, P11, P5, P14_dem_granted
+  note "The whole. See P14_dem_granted and P14_dem_conceived. The last reference is to 'the first part of this proof'."
+  opaque "Two statements in one, about what is granted and what is conceived. A claim has one conclusion."
+
+proposition P15
+  source "I P15 — Whatsoever is, is in God, and without God nothing can be, or be conceived."
+  note "Three statements: P15_dem_in, P15_dem_without and P15_dem_conceived. None is the whole."
+
+# What is not a mode of God: a substance besides him, or a mode of one. Each use of P14 is here.
+claim P15_dem_substance_being(g, x): God(g) and In(x, x) and ConceivedThrough(x, x) and Distinct(x, g) => not Exists(x)
+  source "I P15 dem — Besides God, no substance is granted or can be conceived (by Prop. xiv.), that is (by Def. iii.) nothing which is in itself and is conceived through itself."
+  note "Applies the first part of P14. D3 is needed from its parts to 'substance'."
+  apply * from In(x, x) and ConceivedThrough(x, x)
+  apply P14_dem_granted from God(g) and Substance(x) and Distinct(x, g)
+claim P15_dem_substance_conception(g, x): God(g) and In(x, x) and ConceivedThrough(x, x) and Distinct(x, g) => not Conceivable(x)
+  source "I P15 dem — Besides God, no substance is granted or can be conceived (by Prop. xiv.), that is (by Def. iii.) nothing which is in itself and is conceived through itself."
+  note "Applies the second part of P14."
+  apply * from In(x, x) and ConceivedThrough(x, x)
+  apply P14_dem_conceived from God(g) and Substance(x) and Distinct(x, g)
+claim P15_dem_mode_being(g, s, m): God(g) and ModeOf(m, s) and Distinct(s, g) => not Exists(m)
+  source "I P15 dem — modes (by Def. v.) can neither be, nor be conceived without substance"
+  note "A mode of a substance s besides God. Applies the first part of P14 to s. D5 gives that m is in s."
+  unfold ModeOf(m, s)
+  unfold DependsOn(m, s)
+  apply P14_dem_granted from God(g) and Substance(s) and Distinct(s, g)
+  apply * from In(m, s) and not Exists(s)
+claim P15_dem_mode_conception(g, s, m): God(g) and ModeOf(m, s) and Distinct(s, g) => not Conceivable(m)
+  source "I P15 dem — modes (by Def. v.) can neither be, nor be conceived without substance"
+  note "As P15_dem_mode_being, for conception. Applies the second part of P14 to s. D5 gives that m is conceived through s."
+  unfold ModeOf(m, s)
+  unfold DependsOn(m, s)
+  apply P14_dem_conceived from God(g) and Substance(s) and Distinct(s, g)
+  apply * from ConceivedThrough(m, s) and not Conceivable(s)
+
+# The modes of God. D5 is enough.
+claim P15_dem_mode_in_god(g, m): God(g) and ModeOf(m, g) => In(m, g)
+  source "I P15 dem — wherefore they can only be in the divine nature"
+  note "That m is a mode of God, and not of something else, is a hypothesis here. The text draws it from P14. God(g) is not used."
+  unfold ModeOf(m, g)
+  unfold DependsOn(m, g)
+claim P15_dem_mode_through_god(g, m): God(g) and ModeOf(m, g) => ConceivedThrough(m, g)
+  source "I P15 dem — can only through it be conceived"
+  note "As P15_dem_mode_in_god, for conception."
+  unfold ModeOf(m, g)
+  unfold DependsOn(m, g)
+
+# The three statements of P15.
+claim P15_dem_in(g, x): God(g) and Exists(x) => In(x, g)
+  source "I P15 dem — substances and modes form the sum total of existence (by Ax. i.)"
+  note "The first statement. The cases are x as God himself, a substance besides him, a mode of God and a mode of another substance. The claims above check all but the first, in which D3 gives that God is in himself. No step says which case x is, so the last step lacks its premise."
+  unfold God(g)
+  unfold Substance(g)
+  unsupported "Division of everything that exists into substances and modes (A1), and rejection of whatever is not God or a mode of God. The checker has neither cases nor reductio, and A1 has no formula."
+  apply P15_dem_mode_in_god from God(g) and ModeOf(x, g)
+claim P15_dem_conceived(g, x): God(g) and Conceivable(x) => ConceivedThrough(x, g)
+  source "I P15 dem — without God nothing can be, or be conceived"
+  note "The statement about conception, taken as: whatever can be conceived is conceived through God. A1 divides what exists. The text applies it to what can be conceived as well."
+  unfold God(g)
+  unfold Substance(g)
+  unsupported "Division of everything that can be conceived into substances and modes, and rejection of whatever is not God or a mode of God. The checker has neither cases nor reductio."
+  apply P15_dem_mode_through_god from God(g) and ModeOf(x, g)
+claim P15_dem_without
+  source "I P15 dem — without God nothing can be"
+  note "The second statement. Being in God is not the same as being impossible without him, so P15_dem_in does not stand in for it."
+  opaque "Says what could not be if there were no God. The language has no 'could' and no suppositions contrary to fact."
+claim P15_dem
+  demonstrates P15
+  source "I P15 dem — therefore, without God nothing can be, or be conceived."
+  cited_grounds P14, D3, D5, A1
+  note "The whole. P14 is cited here and applied only in the four claims about what is not in God, whose names begin with P15_dem_substance and P15_dem_mode."
+  opaque "Three statements in one: what is, is in God; nothing can be without him; nothing can be conceived without him. A claim has one conclusion."

@@ -1,18 +1,22 @@
-# Ethics I, P1–P11
+# Ethics I, P1–P15
 
-A reconstruction of two arguments: that one substance cannot produce another (P1–P6), and that God necessarily exists (P7–P11). [`source/`](source/README.md) has the text. [`docs/demo/E8.md`](../../docs/demo/E8.md#the-first-move-in-the-ethics) covers P1 and its controls. `tests/ethics_substance.rs` and `tests/ethics_existence.rs` check the results below.
+A reconstruction of three arguments: that one substance cannot produce another (P1–P6), that God necessarily exists (P7–P11), and that whatever is, is in God (P12–P15). [`source/`](source/README.md) has the text. [`docs/demo/E8.md`](../../docs/demo/E8.md#the-first-move-in-the-ethics) covers P1 and its controls. `tests/ethics_substance.rs`, `tests/ethics_existence.rs` and `tests/ethics_unity.rs` check the results below.
 
 ```sh
 target/debug/hermeneia check fixtures/ethics/WithBridges.hn -I library
 target/debug/hermeneia check fixtures/ethics/WithExistence.hn -I library
+target/debug/hermeneia check fixtures/ethics/WithUnity.hn -I library
 ```
+
+To read the argument from its end, start at [Back from P15](#back-from-p15).
 
 | Module | Contents |
 | - | - |
 | `Ethics.I.Definitions`, `Ethics.I.Axioms` | The vocabulary, the definitions and the axioms used |
 | `Ethics.I.Propositions`, `Ethics.I.Substance` | P1, then P2–P6 and the corollary to P6 |
 | `Ethics.I.Existence` | P7–P11 |
-| `Readings.DependencePriority`, `Readings.SubstanceBridges`, `Readings.ExistenceBridges` | Editorial principles, each with a note on the gap it closes |
+| `Ethics.I.Unity` | P12–P15 |
+| `Readings.DependencePriority`, `Readings.SubstanceBridges`, `Readings.ExistenceBridges`, `Readings.UnityBridges` | Editorial principles, each with a note on the gap it closes |
 
 ## P1–P6: outcomes
 
@@ -104,6 +108,81 @@ P7 is applied as `P7_dem_in_general` throughout. Four things follow for a reader
 - **Nothing here says that there is a God.** Each formula is about a given thing that is God by D6. It says that such a thing necessarily exists.
 
 The second note to P8 and the notes to P10 and P11 are not reconstructed.
+
+## P12–P15: outcomes
+
+These entry modules import the whole sequence, P1–P15. `WithUnity` adds every principle of `Readings.UnityBridges` to the selection of `WithExistence`. `UnityWithoutNecessity` leaves out *EssenceToNecessity*. P1–P11 have the results given above for `WithExistence` and `WithoutNecessity`.
+
+| Claim | `UnityWithoutNecessity` | `WithUnity` |
+| - | - | - |
+| `P12_dem` | `indeterminate` | `indeterminate` |
+| `P12_dem_substance` (part) | `conditional` | `conditional` |
+| `P12_dem_not_substance` (part) | `verified` | `verified` |
+| `P13_dem` | `indeterminate` | `indeterminate` |
+| `P13_dem_same_nature` (part) | `conditional` | `conditional` |
+| `P13_dem_lost_nature` (part) | `conditional` | `verified` |
+| `P14_dem_granted` (part) | `conditional` | `conditional` |
+| `P14_dem_conceived` (part) | `conditional` | `conditional` |
+| `P14_dem` | `indeterminate` | `indeterminate` |
+| `P15_dem_substance_being`, `P15_dem_substance_conception` (parts) | `conditional` | `conditional` |
+| `P15_dem_mode_being`, `P15_dem_mode_conception` (parts) | `conditional` | `conditional` |
+| `P15_dem_mode_in_god`, `P15_dem_mode_through_god` (parts) | `verified` | `verified` |
+| `P15_dem_in`, `P15_dem_conceived`, `P15_dem_without` (parts) | `indeterminate` | `indeterminate` |
+| `P15_dem` | `indeterminate` | `indeterminate` |
+
+## P12–P15: printed grounds and actual support
+
+The text cites its grounds for a demonstration as a whole:
+
+| Claim | Printed grounds | Where it stops |
+| - | - | - |
+| `P12_dem` | P8, P6, P5, P2, D4, P10, P7 | The division into parts that are substances and parts that are not |
+| `P13_dem` | P5, P7, P11 | The same division, for absolutely infinite substance |
+| `P14_dem` | D6, P11, P5, the first part of this proof | It says two things, and a claim has one conclusion |
+| `P15_dem` | P14, D3, D5, A1 | It says three things |
+
+The parts are where the steps are. These are the grounds that each result depends on, under both selections:
+
+| Part | What the result depends on | What is missing |
+| - | - | - |
+| `P12_dem_substance` | P6, *FormedFromWhole*. Separately: P5, P2, *PartInCommon* | P5 is unresolved, and P6 rests on it |
+| `P12_dem_not_substance` | P7, *NoCeasing*, *LostSubstance* | |
+| `P13_dem_same_nature` | D6, P5, *SameNatureShares* | P5 |
+| `P13_dem_lost_nature` | P11, *NecessaryNoCeasing*, *LostInfinity* | P11, without *EssenceToNecessity* |
+| `P14_dem_granted` | D6, P11, P5, *NoAttributeLeft* | P5. Also P11, without *EssenceToNecessity* |
+| `P14_dem_conceived` | `P14_dem_granted`, P7, *ConceivedAsExistent* | What `P14_dem_granted` lacks |
+| `P15_dem_substance_being`, `P15_dem_substance_conception` | *D3_backwards*, the matching part of P14 | What P14 lacks |
+| `P15_dem_mode_being` | D5, `P14_dem_granted`, *NotWithoutGround* | What P14 lacks |
+| `P15_dem_mode_conception` | D5, `P14_dem_conceived`, *NotConceivedWithoutGround* | What P14 lacks |
+| `P15_dem_mode_in_god`, `P15_dem_mode_through_god` | D5 | |
+| `P15_dem_in`, `P15_dem_conceived` | No result. D6 and D3 give that God is in himself and is conceived through himself. | That whatever exists, or can be conceived, is God or a mode of God |
+| `P15_dem_without` | Not translated | A way to say what could not be if there were no God |
+
+P7 is applied as `P7_dem_in_general`. P11 is applied as `P11_dem1`, `P11_dem1_directly` and `P11_dem2`, which are alternatives. Only the second is ever verified. The third proof of P11 also needs something that is given as existing, so it is not applied.
+
+Four things follow for a reader:
+
+- **Cases are not discharged.** In P12 and P13 both cases conclude that a given thing is not a part, one supposing that it keeps the nature of the whole and the other that it does not. No step says that one of them must hold, so neither demonstration is complete, even where a case is `verified`.
+- **P14 is about whatever is distinct from God.** It never says that a given substance is God. The checker has no laws of equality, so P15 takes a mode *of God* as a hypothesis of its own.
+- **Being and conception are separate all the way.** P15 applies one part of P14 for each. *ConceivedAsExistent* is the only link between them.
+- **P14 and P15 use neither P12 nor P13.** The text does not cite them there, and coming earlier in the order supports nothing.
+
+The corollaries to P13 and P14 and the notes to P13 and P15 are not reconstructed. The demonstrations of P14 and P15 do not cite them.
+
+## Back from P15
+
+In the report, `cited_grounds` in the declaration of `P15_dem` refers to P14. An actual use is a fact with `via` set to `claim`. There are four, and each names the part of P14 it applies. This is the route from one of them under `WithUnity`:
+
+| Claim | Outcome | Go on to |
+| - | - | - |
+| `P15_dem_mode_being` | `conditional` | `P14_dem_granted`. D5 and *NotWithoutGround* are in place. |
+| `P14_dem_granted` | `conditional` | `P11_dem1_directly` and `P5_dem`. D6 and *NoAttributeLeft* are in place. |
+| `P11_dem1_directly` | `verified` | `P7_dem_in_general`, with D6 and *EssenceToNecessity* |
+| `P7_dem_in_general` | `verified` | Nothing earlier. It ends in *NoExternalProducer*, *OwnCause* and D1. |
+| `P5_dem` | `conditional` | `P4_dem`. *SetAside* and *TotalDifference* are in place. |
+| `P4_dem` | `indeterminate` | The route ends here, at the division of all things in A1. |
+
+Under `UnityWithoutNecessity` the outcomes of the first two are the same, but the route through P11 ends as well: `P11_dem1_directly` is a `hermeneutical_leap`, and its last supported step is that God's essence involves existence.
 
 ## Controls
 

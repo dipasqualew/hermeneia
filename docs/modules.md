@@ -129,6 +129,7 @@ This is from [`fixtures/demonstrations/`](../fixtures/demonstrations/README.md),
 - **Reuse.** `apply` names a claim, never a proposition. The application needs the premises of that claim, and is conditional if that claim is not verified, even when another demonstration is.
 - **What cannot be expressed.** If only the method is missing, write the formula and an `unsupported` step. If the statement has no faithful formula, write `claim NAME` alone with its `source` and an `opaque` line. Do not invent a hypothesis or a target for it. Its outcome is `indeterminate`, and no claim can apply it.
 - **Parts of a demonstration.** A claim can check one case, or what follows from a supposition, with that case as a hypothesis. Give it a `source` but no `demonstrates` line, because it does not prove the proposition.
+- **Compound statements.** A claim has one conclusion. If a proposition says several things, check each as a part, and write the demonstration itself as a claim with no formula and an `opaque` line. Checking every part still leaves it `indeterminate`.
 - **One claim is enough** when a proposition has one demonstration and nothing needs to refer to the statement on its own.
 
 Several steps can also reach the same result within one claim. They are alternatives inside one demonstration, and `warrants` lists each of them.

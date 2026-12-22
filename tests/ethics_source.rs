@@ -309,6 +309,7 @@ fn quotations_in_the_modules_match_the_text() {
         "Ethics.I.Propositions",
         "Ethics.I.Substance",
         "Ethics.I.Existence",
+        "Ethics.I.Unity",
     ] {
         let path = format!("fixtures/ethics/{module}.hn");
         for line in std::fs::read_to_string(path).unwrap().lines() {
@@ -328,6 +329,7 @@ fn quotations_in_the_modules_match_the_text() {
         "I P1",
         "I P6 C dem 2",
         "I P11 dem 3",
+        "I P15 dem",
     ] {
         assert!(checked.iter().any(|c| c == locator), "{locator}");
     }

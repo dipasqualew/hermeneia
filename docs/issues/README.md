@@ -42,7 +42,7 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-Delivery follows priority, independent of the ID. E1, E2, E3, E7 and E8 are complete, and so are E9-01 to E9-04. [E9-05](pending/E9-05-indivisibility-and-unity.md) is next in [E9](pending/E9-ethics.md#issues). [Decision 001](../decisions/001-reconstructions.md) put E8 ahead of it.
+Delivery follows priority, independent of the ID. E1, E2, E3, E7 and E8 are complete, and so are E9-01 to E9-05. [E9-06](pending/E9-06-proof-paths.md) is next in [E9](pending/E9-ethics.md#issues). [Decision 001](../decisions/001-reconstructions.md) put E8 ahead of it.
 
 | ID | Epic | Requirements |
 | - | - | - |

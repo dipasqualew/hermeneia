@@ -1,0 +1,30 @@
+module Readings.UnityBridges
+import Ethics.I.Definitions
+
+# Editorial principles for P12–P15. As in Readings.SubstanceBridges, each closes one gap that the text leaves open.
+# The text argues by supposing the contrary. Most of these take the same thought in the opposite direction instead.
+
+assumption FormedFromWhole(p, s): not ProducedBy(p, s) => not PartOf(p, s)
+  note "Used in P12_dem_substance. The contrapositive of 'a part is produced from the whole that is divided'. P6 is about production and says nothing about parts."
+assumption PartInCommon(p, s): NothingInCommon(p, s) => not PartOf(p, s)
+  note "Used in P12_dem_substance. A part has something in common with its whole. The text says that everyone will admit this."
+assumption NoCeasing(s): EssenceInvolvesExistence(s) => not CanCease(s)
+  note "Used in P12. What exists by its own nature could not cease to exist."
+assumption LostSubstance(s, p): not Substance(p) and not CanCease(s) => not PartOf(p, s)
+  note "Used in P12_dem_not_substance. The contrapositive of 'a substance divided into what is not substance would lose its nature and could cease to exist'."
+assumption SameNatureShares(p, g): AbsolutelyInfinite(p) and AbsolutelyInfinite(g) and NoSharedAttribute(p, g) => not PartOf(p, g)
+  note "Used in P13_dem_same_nature. A part that keeps the nature of an absolutely infinite whole shares an attribute with it."
+assumption NecessaryNoCeasing(g): NecessarilyExists(g) => not CanCease(g)
+  note "Used in P13. What necessarily exists could not cease to exist. Kept apart from NoCeasing, because P12 rests this on P7 and P13 on P11."
+assumption LostInfinity(g, p): not God(p) and not CanCease(g) => not PartOf(p, g)
+  note "Used in P13_dem_lost_nature. As LostSubstance, for the nature of absolutely infinite substance. A part that is a substance without being absolutely infinite falls under this one only."
+assumption NoAttributeLeft(g, s): AbsolutelyInfinite(g) and NecessarilyExists(g) and Substance(s) and NoSharedAttribute(s, g) => not Exists(s)
+  note "Used in P14_dem_granted. No attribute can be denied of God. So if God exists, a substance that shares none with him has none left, and is not granted. This takes 'infinite attributes' in D6 to mean all of them."
+assumption ConceivedAsExistent(s): EssenceInvolvesExistence(s) and not Exists(s) => not Conceivable(s)
+  note "Used in P14_dem_conceived. What exists by its nature could be conceived only as existent, so if it does not exist it cannot be conceived."
+assumption D3_backwards(x): In(x, x) and ConceivedThrough(x, x) => Substance(x)
+  note "Used in P15. The other direction of D3. A definition gives both, but the checker only replaces a defined term with its parts."
+assumption NotWithoutGround(m, s): In(m, s) and not Exists(s) => not Exists(m)
+  note "Used in P15_dem_mode_being. What is in another thing cannot be without it."
+assumption NotConceivedWithoutGround(m, s): ConceivedThrough(m, s) and not Conceivable(s) => not Conceivable(m)
+  note "Used in P15_dem_mode_conception. What is conceived through another thing cannot be conceived without it."

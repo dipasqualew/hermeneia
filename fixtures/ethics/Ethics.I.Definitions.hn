@@ -68,3 +68,15 @@ primitive Prevents(cause, thing)
   note "Reading of the second proof of I P11: the cause is a reason why the thing does not exist."
 primitive Prevented(thing)
   note "Reading of the second proof of I P11: there is some reason, within the thing or outside it, why it does not exist. A primitive for the same reason as ProducedExternally."
+
+# The vocabulary below is used from P12 onwards.
+primitive PartOf(part, whole)
+  note "Reading of I P12 and P13: one of the parts into which the whole would be divided. Kept apart from In, since a mode is in substance without being a part of it."
+primitive DivisibleThrough(substance, attribute)
+  note "Reading of I P12: from this attribute it would follow that the substance can be divided."
+primitive Divisible(thing)
+  note "Reading of I P13: it can be divided. A primitive, because the language cannot say 'some part'. PartOf names one part."
+primitive CanCease(thing)
+  note "Reading of I P12 and P13: it could cease to exist. Kept apart from not Exists, which says that it does not exist."
+primitive Conceivable(thing)
+  note "Reading of I P14 and P15: it can be conceived. Kept apart from Exists, because both propositions claim something about each. Kept apart from ConceivableAsNonexistent, which says how."
