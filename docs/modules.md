@@ -123,6 +123,8 @@ This is from [`fixtures/demonstrations/`](../fixtures/demonstrations/README.md),
 
 - **Names.** Name a claim after its locator: `P11_dem2` for `I P11 dem 2`, `P6_C_dem1` for `I P6 C dem 1`. Start `source` with the locator itself, then ` — ` and the words quoted.
 - **Citations.** `cited_grounds` can name a proposition, as the text does when it does not say which demonstration it means.
+- **Axioms.** Declare an axiom of the work as an `assumption`, which the entry module must enable. If it has no formula in this language, declare it as a `proposition`, so that it can be cited.
+- **Editorial principles.** Keep them in a reading module. In the work, write a step that needs one as `apply * from …`, and say in the `note` what is missing.
 - **Separate results.** Each claim has its own hypotheses, steps and outcome. Two incomplete demonstrations never complete each other. The checker does not compare their formulas, so differences in their hypotheses stay visible.
 - **Reuse.** `apply` names a claim, never a proposition. The application needs the premises of that claim, and is conditional if that claim is not verified, even when another demonstration is.
 - **What cannot be expressed.** If only the method is missing, write the formula and an `unsupported` step. If the statement has no faithful formula, write `claim NAME` alone with its `source` and an `opaque` line. Do not invent a hypothesis or a target for it. Its outcome is `indeterminate`, and no claim can apply it.

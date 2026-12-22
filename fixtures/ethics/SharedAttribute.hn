@@ -1,0 +1,25 @@
+module SharedAttribute
+import Ethics.I.Definitions
+import Ethics.I.Axioms
+import Readings.DependencePriority
+import Readings.SubstanceBridges
+import Std.Identity
+enable A4
+enable A5
+enable Priority
+enable Independence
+enable NothingShared
+enable A4_backwards
+enable SetAside
+enable SetAsideByPriority
+enable TotalDifference
+enable NoCauseNoProduction
+
+claim Same(s, t, a): Substance(s) and Substance(t) and AttributeOf(a, s) and AttributeOf(a, t) => Equal(s, t)
+  note "Editorial control. A shared attribute does not make two substances one."
+  apply * from AttributeOf(a, s) and AttributeOf(a, t)
+  apply * from Substance(s) and Substance(t) and AttributeOf(a, s) and AttributeOf(a, t)
+claim Exchanged(s, t, a, m): AttributeOf(a, s) and AttributeOf(a, t) and ModeOf(m, s) => ModeOf(m, t)
+  note "Editorial control. What holds of one is not carried over to the other."
+  apply * from AttributeOf(a, s) and AttributeOf(a, t)
+  apply * from AttributeOf(a, s) and AttributeOf(a, t) and ModeOf(m, s)

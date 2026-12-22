@@ -1,0 +1,93 @@
+module Ethics.I.Substance
+import Ethics.I.Definitions
+import Ethics.I.Axioms
+import Ethics.I.Propositions
+import Std.Identity
+
+# cited_grounds follows the printed text, even where the source record suggests a correction.
+# "apply *" marks a step for which the text names no declaration that licenses it. The reading may supply one.
+
+proposition P2
+  source "I P2 — Two substances, whose attributes are different, have nothing in common."
+claim P2_dem(s, t): Substance(s) and Substance(t) and Distinct(s, t) and NoSharedAttribute(s, t) => NothingInCommon(s, t)
+  demonstrates P2
+  source "I P2 dem — the conception of one does not imply the conception of the other"
+  cited_grounds D3
+  note "Takes 'different' to mean that no attribute is shared. D3 gives self-conception. Two steps remain: from there to independence of the other, and from independence to nothing in common, which is the converse of A5. Only one direction of independence is used, because the other needs Distinct(t, s)."
+  unfold Substance(s)
+  unfold Substance(t)
+  apply * from Substance(s) and Distinct(s, t)
+  apply * from Substance(s) and Substance(t) and NoSharedAttribute(s, t) and not ConceivedThrough(s, t)
+
+proposition P3
+  source "I P3 — Things which have nothing in common cannot be one the cause of the other."
+claim P3_dem(x, y): NothingInCommon(x, y) => not CauseOf(y, x)
+  demonstrates P3
+  source "I P3 dem — one cannot be apprehended by means of the other (Ax. v.), and, therefore, one cannot be the cause of the other (Ax. iv.)"
+  cited_grounds A5, A4
+  note "Covers one order of the pair. The last step uses A4 backwards, from no conceptual dependence to no cause. The checker does not contrapose, so A4 as declared does not license it."
+  apply A5 from NothingInCommon(x, y)
+  apply * from not ConceivedThrough(x, y)
+
+proposition P4
+  source "I P4 — Two or more distinct things are distinguished one from the other, either by the difference of the attributes of the substances, or by the difference of their modifications."
+claim P4_dem(x, y): Distinct(x, y) and not DifferInModifications(x, y) => DifferInAttributes(x, y)
+  demonstrates P4
+  source "I P4 dem — Nothing is, therefore, given besides the understanding, by which several things may be distinguished one from the other, except the substances, or, in other words (see Ax. iv.), their attributes and modifications."
+  cited_grounds A1, D3, D5, A4
+  note "The language has no 'or', so this states P4 as: distinct things that do not differ in modifications differ in attributes. P5 uses it in this form. The printed A4 is about causes. The Latin has D4, which the reconstruction would follow."
+  unsupported "The proof divides everything into what is in itself and what is in something else (A1), and concludes that nothing else can distinguish things. The checker has no cases and no such exhaustive claims."
+
+proposition P5
+  source "I P5 — There cannot exist in the universe two or more substances having the same nature or attribute."
+claim P5_dem(s, t): Substance(s) and Substance(t) and Distinct(s, t) => NoSharedAttribute(s, t)
+  demonstrates P5
+  source "I P5 dem — setting the modifications aside, and considering substance in itself"
+  cited_grounds P4, P1, D3, God
+  note "P1 is cited but not applied, because no modification is given here to which it could apply. P5_dem_by_modes applies it. The last step goes from some difference in attributes to none shared, and the text does not argue for it. The printed D6 is about God. The Latin has A6, on true ideas, which fits 'that is truly'."
+  apply * from Substance(s) and Substance(t)
+  apply P4_dem from Distinct(s, t) and not DifferInModifications(s, t)
+  apply * from Substance(s) and Substance(t) and DifferInAttributes(s, t)
+claim P5_dem_by_modes(s, t, m, n): ModeOf(m, s) and ModeOf(n, t) and Distinct(s, t) => NoSharedAttribute(s, t)
+  demonstrates P5
+  source "I P5 dem — as substance is naturally prior to its modifications (Prop. i.)"
+  cited_grounds P4, P1, D3, God
+  note "A second proposal for the same demonstration, which applies P1. It covers only substances that each have a modification, so P6 cannot rely on it."
+  unfold ModeOf(m, s)
+  unfold ModeOf(n, t)
+  apply Ethics.I.Propositions.P1 from ModeOf(m, s)
+  apply Ethics.I.Propositions.P1 from ModeOf(n, t)
+  apply * from PriorByNature(s, m) and PriorByNature(t, n)
+  apply P4_dem from Distinct(s, t) and not DifferInModifications(s, t)
+  apply * from Substance(s) and Substance(t) and DifferInAttributes(s, t)
+
+proposition P6
+  source "I P6 — One substance cannot be produced by another substance."
+claim P6_dem(s, t): Substance(s) and Substance(t) and Distinct(s, t) => not ProducedBy(s, t)
+  demonstrates P6
+  source "I P6 dem — one cannot be the cause of the other, neither can one be produced by the other"
+  cited_grounds P2, P3
+  note "Also applies P5, for the opening words about an identical attribute. The Latin cites it there and this edition does not. The last step, from causes to production, has no ground in the text."
+  apply P5_dem from Substance(s) and Substance(t) and Distinct(s, t)
+  apply P2_dem from Substance(s) and Substance(t) and Distinct(s, t) and NoSharedAttribute(s, t)
+  apply P3_dem from NothingInCommon(s, t)
+  apply * from not CauseOf(t, s)
+
+proposition P6_C
+  source "I P6 C — Hence it follows that a substance cannot be produced by anything external to itself."
+  note "Takes 'external to itself' to mean distinct from it."
+claim P6_C_dem1(s, x): Substance(s) and Distinct(s, x) => not ProducedBy(s, x)
+  demonstrates P6_C
+  source "I P6 C dem 1 — For in the universe nothing is granted, save substances and their modifications"
+  cited_grounds A1, D3, D5, P6
+  note "P6 answers the case in which the external thing is a substance. That is not given, so its application lacks a premise. The text says nothing more about the case of a modification."
+  unsupported "Division into substances and modifications. The checker has no cases."
+  apply P6_dem from Substance(s) and Substance(x) and Distinct(s, x)
+claim P6_C_dem2(s, x): Substance(s) and Distinct(s, x) => not ProducedBy(s, x)
+  demonstrates P6_C
+  source "I P6 C dem 2 — if substance be produced by an external cause, the knowledge of it would depend on the knowledge of its cause (Ax. iv.), and (by Def. iii.) it would itself not be substance"
+  cited_grounds A4, D3
+  note "The text supposes the contrary and finds it absurd. These steps take the same grounds in the opposite direction, so nothing has to be supposed. They use neither P5 nor P6. As in P3 and P6, A4 is used backwards and causes are exchanged for production."
+  apply * from Substance(s) and Distinct(s, x)
+  apply * from not ConceivedThrough(s, x)
+  apply * from not CauseOf(x, s)

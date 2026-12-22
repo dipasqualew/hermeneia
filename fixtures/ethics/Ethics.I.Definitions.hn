@@ -16,3 +16,23 @@ define DependsOn(m, s) := Std.Identity.Distinct(m, s) and In(m, s) and Conceived
 define D5 ModeOf(m, s) := Substance(s) and DependsOn(m, s)
   source "I D5 — something other than itself"
   note "Editorial reconstruction. Take the other entity in D5 to be the very substance modified."
+
+# The vocabulary below is used from P2 onwards. Nothing connects these relations to one another.
+primitive AttributeOf(attribute, substance)
+  source "I D4 — that which the intellect perceives as constituting the essence of substance"
+  note "Having an attribute is not being it. That two things share one makes them neither equal nor interchangeable."
+primitive NoSharedAttribute(left, right)
+  note "Reading of I P2 and P5: no attribute belongs to both. A primitive, because the language cannot say 'no attribute' in terms of AttributeOf."
+primitive DifferInAttributes(left, right)
+  note "Reading of I P4: some difference in their attributes tells them apart. Weaker than NoSharedAttribute, since two things can share one attribute and differ in another."
+primitive DifferInModifications(left, right)
+  note "Reading of I P4: some difference in their modifications tells them apart."
+primitive NothingInCommon(left, right)
+  note "Reading of I A5, P2 and P3. Kept apart from NoSharedAttribute, because P2 argues from one to the other."
+primitive CauseOf(cause, effect)
+  note "Reading of I A4 and P3. Kept apart from conceptual dependence, which A4 connects with it."
+primitive ProducedBy(product, producer)
+  note "Reading of I P6. Kept apart from CauseOf, because P6 moves from one to the other without citing a ground."
+primitive God(being)
+  source "I D6 — a being absolutely infinite"
+  note "Not expanded. The language cannot count attributes. Declared here because the printed proof of P5 cites it."

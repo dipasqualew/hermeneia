@@ -1,0 +1,20 @@
+module Readings.SubstanceBridges
+import Ethics.I.Definitions
+import Std.Identity
+
+# Editorial principles for P2–P6. None is a statement of the work. Each closes one gap that the text leaves open.
+
+assumption Independence(s, x): Substance(s) and Distinct(s, x) => not ConceivedThrough(s, x)
+  note "Used in P2 and in the second proof of the corollary to P6. Takes D3 to exclude being conceived through anything else, as its closing words suggest. The formula for D3 does not say so."
+assumption NothingShared(s, t): Substance(s) and Substance(t) and NoSharedAttribute(s, t) and not ConceivedThrough(s, t) => NothingInCommon(s, t)
+  note "Used in P2. For substances, having no attribute in common and being conceived apart leaves nothing in common. A5 gives only the converse."
+assumption A4_backwards(c, e): not ConceivedThrough(e, c) => not CauseOf(c, e)
+  note "Used in P3 and in the second proof of the corollary to P6. The contrapositive of A4, which the checker does not derive."
+assumption SetAside(s, t): Substance(s) and Substance(t) => not DifferInModifications(s, t)
+  note "Used in P5. Modifications never tell two substances apart. The text rests this on P1, but the principle does not mention priority."
+assumption SetAsideByPriority(s, t, m, n): PriorByNature(s, m) and PriorByNature(t, n) => not DifferInModifications(s, t)
+  note "Used in P5_dem_by_modes. What is prior to its modifications is not told apart by them. This makes P1 a required ground."
+assumption TotalDifference(s, t): Substance(s) and Substance(t) and DifferInAttributes(s, t) => NoSharedAttribute(s, t)
+  note "Used in P5. Substances that differ in attributes share none. This excludes two substances that share one attribute and differ in another."
+assumption NoCauseNoProduction(c, e): not CauseOf(c, e) => not ProducedBy(e, c)
+  note "Used in P6 and in the second proof of its corollary. The contrapositive of 'what produces a thing is its cause'."

@@ -1,0 +1,13 @@
+module Ethics.I.Axioms
+import Ethics.I.Definitions
+
+# Axioms are part of the work, but like any assumption they count only when the entry module enables them.
+proposition A1
+  source "I A1 — Everything which exists, exists either in itself or in something else."
+  note "An axiom with no formula. The language has neither 'or' nor 'something'. It can be cited but not applied."
+assumption A4(c, e): CauseOf(c, e) => ConceivedThrough(e, c)
+  source "I A4 — The knowledge of an effect depends on and involves the knowledge of a cause."
+  note "Reads dependence of knowledge as the conceptual dependence of D3. The text gives this direction only."
+assumption A5(x, y): NothingInCommon(x, y) => not ConceivedThrough(x, y)
+  source "I A5 — Things which have nothing in common cannot be understood, the one by means of the other"
+  note "The text denies both directions. This gives one. The other needs NothingInCommon(y, x), because no symmetry is assumed."

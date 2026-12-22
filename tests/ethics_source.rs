@@ -303,7 +303,12 @@ fn a_broken_link_is_detected() {
 #[test]
 fn quotations_in_the_modules_match_the_text() {
     let mut checked = Vec::new();
-    for module in ["Ethics.I.Definitions", "Ethics.I.Propositions"] {
+    for module in [
+        "Ethics.I.Definitions",
+        "Ethics.I.Axioms",
+        "Ethics.I.Propositions",
+        "Ethics.I.Substance",
+    ] {
         let path = format!("fixtures/ethics/{module}.hn");
         for line in std::fs::read_to_string(path).unwrap().lines() {
             let Some(source) = line.trim().strip_prefix("source ") else {
@@ -315,7 +320,7 @@ fn quotations_in_the_modules_match_the_text() {
             checked.push(locator.to_owned());
         }
     }
-    for locator in ["I D3", "I D5", "I P1"] {
+    for locator in ["I D3", "I D5", "I A5", "I P1", "I P6 C dem 2"] {
         assert!(checked.iter().any(|c| c == locator), "{locator}");
     }
 }

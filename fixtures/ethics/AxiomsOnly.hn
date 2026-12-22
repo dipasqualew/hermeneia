@@ -1,0 +1,8 @@
+module AxiomsOnly
+import Ethics.I.Substance
+import Ethics.I.Axioms
+import Readings.DependencePriority
+import Readings.SubstanceBridges
+# The editorial principles are visible, but only the axioms are selected.
+enable A4
+enable A5

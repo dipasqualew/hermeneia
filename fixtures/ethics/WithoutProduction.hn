@@ -1,0 +1,15 @@
+module WithoutProduction
+import Ethics.I.Substance
+import Ethics.I.Axioms
+import Readings.DependencePriority
+import Readings.SubstanceBridges
+enable A4
+enable A5
+enable Priority
+enable Independence
+enable NothingShared
+enable A4_backwards
+enable SetAside
+enable SetAsideByPriority
+enable TotalDifference
+# NoCauseNoProduction is visible but not selected.

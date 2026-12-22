@@ -1,0 +1,19 @@
+module NarratedProduction
+import Ethics.I.Substance
+import Ethics.I.Axioms
+import Ethics.I.Definitions
+import Readings.DependencePriority
+import Readings.SubstanceBridges
+enable A4
+enable A5
+enable Priority
+enable Independence
+enable NothingShared
+enable A4_backwards
+enable SetAside
+enable SetAsideByPriority
+enable TotalDifference
+enable producing
+
+rule narrative_consequence producing(c, e): not CauseOf(c, e) => not ProducedBy(e, c)
+  note "Editorial control. The same pattern as NoCauseNoProduction, as a narrative rule. It supports no claim."
