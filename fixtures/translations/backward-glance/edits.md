@@ -25,10 +25,10 @@ From the root of the repository, with no rules disabled:
 
 ```sh
 d=fixtures/translations/backward-glance
-hermeneia compile $d/program.hn --hermeneutic orpheus
+hermeneia compile $d/program.hn --hermeneutic orpheus | diff $d/report.json -
 hermeneia check-translation $d/program.hn --passage $d/passage.txt
-hermeneia check $d/LoveDestroys.Argument.hn -I library
-hermeneia check $d/LoveDestroys.WithProposal.hn -I library
+hermeneia check $d/LoveDestroys.Argument.hn -I library | diff $d/expected.Argument.check.json -
+hermeneia check $d/LoveDestroys.WithProposal.hn -I library | diff $d/expected.WithProposal.check.json -
 ```
 
-The first command prints `report.json`. The last two print `expected.Argument.check.json` and `expected.WithProposal.check.json`. `cargo test --test model_handoff` runs all four.
+`diff` prints nothing when the output is the saved report. The second command prints the source check, with the status `passed`. `cargo test --test e5_acceptance` reads these lines and runs all four.

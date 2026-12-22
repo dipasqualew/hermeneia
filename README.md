@@ -56,6 +56,12 @@ cargo run -- packet --hermeneutic orpheus > packet.md
 cargo run -- check-translation fixtures/job/program.hn --passage fixtures/job/passage.txt
 ```
 
+[`docs/demo/E5.md`](docs/demo/E5.md) follows two model translations from the reply to the reviewed result. Replay both without a model:
+
+```sh
+cargo test --offline --test e5_acceptance
+```
+
 `check` checks the explicit steps of a formal reconstruction. `-I DIR` adds a second directory for imports to `check` or `compile`:
 
 ```sh

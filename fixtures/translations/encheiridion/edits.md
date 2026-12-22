@@ -15,8 +15,8 @@ From the root of the repository, with no imports and no rules disabled:
 
 ```sh
 d=fixtures/translations/encheiridion
-hermeneia compile $d/program.hn --hermeneutic orpheus
+hermeneia compile $d/program.hn --hermeneutic orpheus | diff $d/report.json -
 hermeneia check-translation $d/program.hn --passage $d/passage.txt
 ```
 
-The first command prints [`report.json`](report.json). `cargo test --test model_handoff` runs both.
+`diff` prints nothing when the output is [`report.json`](report.json), and the five warnings go to stderr. The second command prints the source check, with the status `passed`. `cargo test --test e5_acceptance` reads these lines and runs both.

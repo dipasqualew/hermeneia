@@ -17,7 +17,7 @@ Find out whether a person can use the same procedure on a new passage without gi
 ## Tasks
 
 - [x] Choose a short passage outside Orpheus, the reference corpus and the packet examples. Record its origin and the chosen reading. Identify a point where a translator could supply missing grounds or change who asserts a claim.
-- [x] In a fresh chat, have a person give a real model the generated packet and passage. Keep the reviewer's expectations out of the prompt. Save the [complete exchange](../pending/E5-llm-translation.md#translation-fixtures).
+- [x] In a fresh chat, have a person give a real model the generated packet and passage. Keep the reviewer's expectations out of the prompt. Save the [complete exchange](E5-llm-translation.md#translation-fixtures).
 - [x] Inspect the extracted program before editing. Record first-pass diagnostics, check each source mapping and review omissions and invented premises. Record each manual change or explicitly say none was needed.
 - [x] Compile the reviewed program under the recorded selection. Trace one move from the words through the translation to its assessment. Explain any remaining ambiguity in the review.
 

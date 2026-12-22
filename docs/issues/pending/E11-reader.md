@@ -21,6 +21,11 @@ R4. Present the existing evidence in a small local viewer.
 
 E5 supplies reviewed translations and E9 supplies alternative proof paths.
 
+The reviewed translations are in `fixtures/translations/`, and [the E5 walkthrough](../../demo/E5.md) follows both:
+
+- [`backward-glance`](../../../fixtures/translations/backward-glance/review.md) has an asserted inference (“Therefore” on A3) beside a leap, and one argument checked with and without a proposed principle.
+- [`encheiridion`](../../../fixtures/translations/encheiridion/review.md) has uncertainty notes on four atoms, two markers and only leaps. Neither passage has opaque text, so use [`fixtures/opaque`](../../../fixtures/opaque/README.md) for that.
+
 ## Acceptance tests
 
 - Open a saved narration, inspect the words and see an asserted inference alongside its independent assessment. Show uncertainties and opaque text.

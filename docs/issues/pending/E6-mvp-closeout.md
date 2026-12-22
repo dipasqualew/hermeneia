@@ -20,7 +20,7 @@ R1–R4 (verification and documentation).
 ## Dependencies
 
 - E4, which supplies the acceptance suite.
-- E5, which supplies the translation fixtures.
+- E5, which supplies the translation fixtures. `cargo test --offline --test e5_acceptance` replays all of them, and [the walkthrough](../../demo/E5.md) explains the results.
 
 ## Scope
 
