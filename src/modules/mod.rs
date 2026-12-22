@@ -3,6 +3,7 @@
 mod check;
 pub use check::{Assessment, Report};
 mod parse;
+mod reading;
 mod resolve;
 
 use std::collections::BTreeMap;
@@ -107,7 +108,11 @@ pub struct Module {
     pub name: String,
     pub imports: Vec<Reference>,
     pub enable: Vec<Reference>,
+    /// The ID and version this module has when it is used as a reading.
     pub reading: Option<(String, String)>,
+    /// The note under the `reading` line.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
     pub declarations: Vec<Declaration>,
 }
 

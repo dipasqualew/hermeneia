@@ -20,6 +20,13 @@ fn location(module: &str, line: usize, raw: &str) -> Location {
     }
 }
 
+/// Kinds that would make a licensed relationship read as a different outcome.
+const RESERVED_KINDS: [&str; 3] = [
+    crate::compile::HERMENEUTICAL_LEAP,
+    "indeterminate",
+    "unassessed",
+];
+
 fn ident(name: &str) -> Result<String, &'static str> {
     if name.starts_with(|c: char| c.is_ascii_alphabetic())
         && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
@@ -110,6 +117,7 @@ fn declaration(keyword: &str, rest: &str, at: &Location) -> Result<Declaration, 
                     premises,
                     conclusion,
                 },
+                _ if RESERVED_KINDS.contains(&kind) => return Err("reserved relationship kind"),
                 _ => Role::Rule {
                     kind: ident(kind)?,
                     premises,
@@ -201,14 +209,23 @@ pub(super) fn module(file: &str, text: &str) -> Result<Module, Diagnostic> {
         imports: vec![],
         enable: vec![],
         reading: None,
+        description: None,
         declarations: vec![],
     };
     let mut can_annotate = false;
+    let mut can_describe = false;
     for (i, raw) in lines {
         let at = location(&m.name, i + 1, raw);
         let syntax = |msg: &str| at.error("syntax_error", msg);
         let (key, value) = word(raw.trim());
         if raw.starts_with(char::is_whitespace) {
+            if can_describe {
+                if key != "note" || m.description.is_some() {
+                    return Err(syntax("a reading takes one note"));
+                }
+                m.description = Some(quoted(value).map_err(syntax)?);
+                continue;
+            }
             let d = m
                 .declarations
                 .last_mut()
@@ -218,6 +235,7 @@ pub(super) fn module(file: &str, text: &str) -> Result<Module, Diagnostic> {
             continue;
         }
         can_annotate = false;
+        can_describe = false;
         match key {
             "import" | "enable" => {
                 let dest = if key == "import" {
@@ -236,6 +254,7 @@ pub(super) fn module(file: &str, text: &str) -> Result<Module, Diagnostic> {
                     return Err(syntax("expected numeric version"));
                 }
                 m.reading = Some((ident(id).map_err(syntax)?, version.to_owned()));
+                can_describe = true;
             }
             _ => {
                 m.declarations

@@ -1,5 +1,7 @@
 # Narration language
 
+This page covers narration programs. Readings, stories and formal reconstructions are [modules](modules.md), with their own grammar.
+
 The first part of this page describes what the parser accepts today. [Planned grammar](#planned-grammar) gives the agreed syntax for the rest of E2, which is **not built yet**. Each E2 issue moves its construct from the second part to the first.
 
 A narration program is a `.hn` file (AS-2). Each atom is one line: an optional ID, then an expression. Indented **annotation lines** may follow it directly. They say how the atom relates to the passage:

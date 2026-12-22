@@ -343,7 +343,7 @@ mod tests {
 
     use super::*;
     use crate::compile::{AdjacentForward, compile};
-    use crate::hermeneutic::builtin::orpheus::orpheus_v1;
+    use crate::hermeneutic::registry;
     use crate::syntax::parse;
 
     const PROGRAM: &str = include_str!("../../fixtures/backward-glance/program.hn");
@@ -364,18 +364,23 @@ mod tests {
 
     #[test]
     fn the_reference_run_equals_the_golden_report() {
-        assert_eq!(compile_to_json(PROGRAM, &orpheus_v1()), REFERENCE);
+        assert_eq!(
+            compile_to_json(PROGRAM, &registry::get("orpheus").unwrap()),
+            REFERENCE
+        );
     }
 
     #[test]
     fn the_control_run_equals_the_golden_report() {
-        let control = orpheus_v1().without_rule("return_condition");
+        let control = registry::get("orpheus")
+            .unwrap()
+            .without_rule("return_condition");
         assert_eq!(compile_to_json(PROGRAM, &control), CONTROL);
     }
 
     #[test]
     fn emitting_twice_gives_identical_text() {
-        let hermeneutic = orpheus_v1();
+        let hermeneutic = registry::get("orpheus").unwrap();
         let program = parse(PROGRAM).unwrap();
         let result = compile(&program, &hermeneutic, &AdjacentForward);
         let emit = || to_json(&to_report(&result, &hermeneutic));
@@ -384,7 +389,10 @@ mod tests {
 
     #[test]
     fn an_atom_without_a_source_has_a_null_source() {
-        let report = value(&compile_to_json("A1 p(X)", &orpheus_v1()));
+        let report = value(&compile_to_json(
+            "A1 p(X)",
+            &registry::get("orpheus").unwrap(),
+        ));
         assert_eq!(report["atoms"][0].get("source"), Some(&Value::Null));
         assert_eq!(report["relationships"], json!([]));
     }
@@ -394,7 +402,7 @@ mod tests {
         let report = value(&compile_to_json(
             "A1 looks_back_before_daylight(\"Orpheus\", Eurydice)\n\
              A2 loses_again(\"Orpheus\", Eurydice)",
-            &orpheus_v1(),
+            &registry::get("orpheus").unwrap(),
         ));
         assert_eq!(
             report["relationships"][0]["bindings"],
@@ -404,7 +412,7 @@ mod tests {
 
     #[test]
     fn a_licensed_move_without_variables_keeps_empty_bindings() {
-        let mut hermeneutic = orpheus_v1();
+        let mut hermeneutic = registry::get("orpheus").unwrap();
         hermeneutic.rules[0].premise.args.clear();
         hermeneutic.rules[0].conclusion.args.clear();
         let report = value(&compile_to_json(
@@ -417,7 +425,7 @@ mod tests {
 
     #[test]
     fn compile_diagnostics_are_reported() {
-        let hermeneutic = orpheus_v1();
+        let hermeneutic = registry::get("orpheus").unwrap();
         let program = parse("A1 p(X)").unwrap();
         let mut result = compile(&program, &hermeneutic, &AdjacentForward);
         result.diagnostics.push(compile::Diagnostic {
@@ -464,7 +472,10 @@ mod tests {
 }
 "#;
         assert_eq!(
-            to_json(&syntax_error_report(&error, &orpheus_v1())),
+            to_json(&syntax_error_report(
+                &error,
+                &registry::get("orpheus").unwrap()
+            )),
             expected
         );
     }

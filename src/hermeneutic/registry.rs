@@ -1,9 +1,23 @@
-//! Looks up built-in hermeneutics by ID.
+//! Looks up hermeneutics that have a short name on the command line.
+//!
+//! They are ordinary modules from `library/`, embedded so that the names work in any directory.
 
 use std::fmt;
 
-use super::builtin::orpheus::orpheus_v1;
 use super::model::Hermeneutic;
+use crate::modules::Library;
+
+/// The embedded modules, by name.
+const MODULES: &[(&str, &str)] = &[
+    (
+        "Readings.Orpheus",
+        include_str!("../../library/Readings.Orpheus.hn"),
+    ),
+    (
+        "Stories.BackwardGlance",
+        include_str!("../../library/Stories.BackwardGlance.hn"),
+    ),
+];
 
 /// The IDs of the built-in hermeneutics.
 pub const IDS: &[&str] = &["orpheus"];
@@ -35,17 +49,32 @@ impl std::error::Error for UnknownHermeneutic {}
 ///
 /// # Panics
 ///
-/// Panics if the built-in fails [`Hermeneutic::validate`]. That is a bug in the compiler, not in
+/// Panics if an embedded module does not load. That is a bug in the compiler, not in
 /// the user's input.
 pub fn get(id: &str) -> Result<Hermeneutic, UnknownHermeneutic> {
-    let hermeneutic = match id {
-        "orpheus" => orpheus_v1(),
+    let entry = match id {
+        "orpheus" => "Readings.Orpheus",
         _ => return Err(UnknownHermeneutic { id: id.to_owned() }),
     };
-    if let Err(error) = hermeneutic.validate() {
-        panic!("built-in hermeneutic `{id}` is invalid: {error}");
+    let text = embedded(entry).expect("every alias has an embedded module");
+    let hermeneutic =
+        Library::from_source(entry, text, |name| embedded(name).map(ToOwned::to_owned))
+            .and_then(|library| library.reading());
+    match hermeneutic {
+        Ok(hermeneutic) => Ok(hermeneutic),
+        Err(error) => panic!(
+            "built-in hermeneutic `{id}` is invalid: {}: {}",
+            error.location.module, error.message
+        ),
     }
-    Ok(hermeneutic)
+}
+
+fn embedded(name: &str) -> std::io::Result<&'static str> {
+    MODULES
+        .iter()
+        .find(|(module, _)| *module == name)
+        .map(|(_, text)| *text)
+        .ok_or_else(|| std::io::ErrorKind::NotFound.into())
 }
 
 #[cfg(test)]
@@ -59,6 +88,32 @@ mod tests {
         assert_eq!(orpheus.version, "1");
         let rules: Vec<_> = orpheus.rules.iter().map(|r| r.name.as_str()).collect();
         assert_eq!(rules, ["return_condition"]);
+        assert_eq!(orpheus.rules[0].kind, "narrative_consequence");
+        assert_eq!(orpheus.validate(), Ok(()));
+    }
+
+    #[test]
+    fn orpheus_keeps_its_vocabulary() {
+        let orpheus = get("orpheus").unwrap();
+        let signatures: Vec<_> = orpheus
+            .predicates
+            .iter()
+            .map(|p| (p.name.as_str(), p.arity, p.roles.join(", ")))
+            .collect();
+        assert_eq!(
+            signatures,
+            [
+                (
+                    "looks_back_before_daylight",
+                    2,
+                    "rescuer, rescued".to_owned()
+                ),
+                ("loses_again", 2, "rescuer, rescued".to_owned()),
+                ("universal_claim", 1, "text".to_owned()),
+            ]
+        );
+        assert!(orpheus.predicates.iter().all(|p| !p.gloss.is_empty()));
+        assert_ne!(orpheus.description, "");
     }
 
     #[test]

@@ -18,18 +18,32 @@ cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus
 
 This prints a JSON report to stdout. Use `-o REPORT.json` to write it to a file instead. Messages for people go to stderr.
 
+`--hermeneutic` takes the built-in name `orpheus` or the path of a reading, a `.hn` module that you can write or edit without rebuilding:
+
+```sh
+cargo run -- compile fixtures/icarus/program.hn --hermeneutic fixtures/icarus/Readings.Excess.hn
+```
+
+`check` checks the explicit steps of a formal reconstruction. `-I DIR` adds a second directory for imports to either command:
+
+```sh
+cargo run -- check fixtures/ethics/WithPriority.hn -I library
+```
+
+[`docs/modules.md`](docs/modules.md) describes how to write modules, and [`docs/language.md`](docs/language.md) how to write narrations.
+
 `--disable-rule NAME` switches off one of the hermeneutic's rules, and can be repeated. It exists for control experiments and tests: it shows which moves depend on a rule. The report lists the rule under `hermeneutic.disabled_rules`.
 
 ```sh
 cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus --disable-rule return_condition
 ```
 
-[`docs/demo/E1.md`](docs/demo/E1.md) shows both commands with their output and explains how to read it.
+[`docs/demo/E1.md`](docs/demo/E1.md) shows the two `orpheus` commands with their output and explains how to read it. [`docs/demo/E8.md`](docs/demo/E8.md) does the same for readings and reconstructions.
 
 | Exit code | Meaning |
 | - | - |
 | `0` | The program compiled, even if every move is a leap. |
-| `1` | The program has a syntax error. The report has `status: syntax_error` and gives its location. |
+| `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check`. |
 | `2` | Usage error, or a file that could not be read or written. |
 | `70` | Internal compiler error. The report has `status: internal_error`. |
 

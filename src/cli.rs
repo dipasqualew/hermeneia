@@ -4,11 +4,12 @@ use std::any::Any;
 use std::fs;
 use std::io::Write;
 use std::panic::{AssertUnwindSafe, catch_unwind};
+use std::path::Path;
 
 use crate::VERSION;
 use crate::compile::{AdjacentForward, compile};
 use crate::hermeneutic::{Hermeneutic, registry};
-use crate::modules::Library;
+use crate::modules::{Diagnostic, Library};
 use crate::report::{internal_error_report, syntax_error_report, to_json, to_report};
 use crate::syntax::parse;
 
@@ -25,7 +26,8 @@ pub const EXIT_INTERNAL: u8 = 70;
 
 const USAGE: &str = "\
 usage: hermeneia [-h] [--version]
-       hermeneia compile PROGRAM.hn --hermeneutic ID [--disable-rule NAME]... [-o REPORT.json]
+       hermeneia compile PROGRAM.hn --hermeneutic ID|READING.hn [-I LIBRARY]
+                         [--disable-rule NAME]... [-o REPORT.json]
        hermeneia check ENTRY.hn [-I LIBRARY] [-o REPORT.json]";
 
 const HELP: &str = "\
@@ -40,9 +42,14 @@ options:
   --version            show program's version number and exit
 
 compile options:
-  --hermeneutic ID     the hermeneutic to compile under (required)
+  --hermeneutic ID|READING.hn
+                       the hermeneutic to compile under (required): a built-in name, or the
+                       path of a module with a `reading` line
   --disable-rule NAME  switch off one of its rules, for control experiments and tests;
                        can be repeated, and the report records it
+
+options of both commands:
+  -I LIBRARY           a second directory for imports, after the entry module's own
   -o REPORT.json       write the report to a file instead of stdout";
 
 /// Runs the CLI with `args` (excluding the program name) and returns the exit code.
@@ -107,7 +114,7 @@ impl CompileArgs {
                 _ => Err(format!("{arg} needs a value")),
             };
             match arg.as_str() {
-                "-I" if check => set_once(&mut library, value()?, arg)?,
+                "-I" => set_once(&mut library, value()?, arg)?,
                 "--hermeneutic" if !check => set_once(&mut hermeneutic, value()?, arg)?,
                 "-o" => set_once(&mut output, value()?, arg)?,
                 "--disable-rule" if !check => disabled_rules.push(value()?),
@@ -181,7 +188,25 @@ fn compile_file(args: &CompileArgs) -> Result<Outcome, String> {
     let Some(id) = &args.hermeneutic else {
         return Ok(check_file(args));
     };
-    let hermeneutic = load_hermeneutic(id, &args.disabled_rules)?;
+    let original = match load_hermeneutic(id, args.library.as_deref())? {
+        Ok(hermeneutic) => hermeneutic,
+        Err(error) => {
+            return Ok(Outcome {
+                code: EXIT_SYNTAX,
+                report: format!(
+                    "{:#}\n",
+                    serde_json::json!({
+                        "status": "hermeneutic_error",
+                        "atoms": [],
+                        "relationships": [],
+                        "diagnostics": [error],
+                    })
+                ),
+                message: Some(module_message(&error)),
+            });
+        }
+    };
+    let hermeneutic = disable_rules(&original, &args.disabled_rules)?;
     let text = fs::read_to_string(&args.program)
         .map_err(|error| format!("cannot read {}: {error}", args.program))?;
 
@@ -203,7 +228,6 @@ fn compile_file(args: &CompileArgs) -> Result<Outcome, String> {
 }
 
 fn check_file(args: &CompileArgs) -> Outcome {
-    use std::path::Path;
     match Library::load(
         Path::new(&args.program),
         args.library.as_deref().map(Path::new),
@@ -222,7 +246,6 @@ fn check_file(args: &CompileArgs) -> Outcome {
                 "read_error" => "read_error",
                 _ => "declaration_error",
             };
-            let at = &error.location;
             Outcome {
                 code: if status == "read_error" {
                     EXIT_USAGE
@@ -233,17 +256,44 @@ fn check_file(args: &CompileArgs) -> Outcome {
                     "{:#}\n",
                     serde_json::json!({"status":status,"claims":[],"diagnostics":[error]})
                 ),
-                message: Some(format!(
-                    "{}:{}:{}: {}: {}",
-                    at.module, at.span.line, at.span.column, error.code, error.message
-                )),
+                message: Some(module_message(&error)),
             }
         }
     }
 }
 
-fn load_hermeneutic(id: &str, disabled_rules: &[String]) -> Result<Hermeneutic, String> {
-    let original = registry::get(id).map_err(|error| error.to_string())?;
+fn module_message(error: &Diagnostic) -> String {
+    let at = &error.location;
+    format!(
+        "{}:{}:{}: {}: {}",
+        at.module, at.span.line, at.span.column, error.code, error.message
+    )
+}
+
+/// Loads a built-in hermeneutic by name, or a reading by path when `id` ends in `.hn`.
+///
+/// The outer error is a usage error's message. The inner one is a fault in the reading itself.
+fn load_hermeneutic(
+    id: &str,
+    library: Option<&str>,
+) -> Result<Result<Hermeneutic, Diagnostic>, String> {
+    let path = Path::new(id);
+    if path.extension().is_none_or(|extension| extension != "hn") {
+        if library.is_some() {
+            return Err("-I needs --hermeneutic READING.hn".to_owned());
+        }
+        return registry::get(id).map(Ok).map_err(|error| error.to_string());
+    }
+    match Library::load(path, library.map(Path::new)).and_then(|library| library.reading()) {
+        Err(error) if error.code == "read_error" => {
+            Err(format!("cannot read {id}: {}", error.message))
+        }
+        result => Ok(result),
+    }
+}
+
+fn disable_rules(original: &Hermeneutic, disabled_rules: &[String]) -> Result<Hermeneutic, String> {
+    let id = &original.id;
     let mut hermeneutic = original.clone();
     for name in disabled_rules {
         // Look in the original, so that naming the same rule twice is harmless.

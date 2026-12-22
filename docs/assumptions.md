@@ -24,6 +24,8 @@ This file records assumptions made while planning and building the MVP. Reversib
 | AS-16 | At most 32 wrappers can be inside one another (`E008`). The limit is part of the grammar, so a program that exceeds it is not syntactically valid. It keeps a hostile line from overflowing the stack, which would end the process with no report. | Yes | E2-03 |
 | AS-17 | **Decided (E7-01).** Each matching rule gives its own directed relationship, including rules of the same kind. Preserve narrative order, then rule declaration order for display. Rule order confers no priority. | Yes | E7-01, E3, E4 |
 | AS-18 | Explicit reconstruction scope uses one domain, forward definition expansion and ordered joint premises. Import grants visibility. Only entry selections activate assumptions. No implicit equality laws. | Yes | E8–E10 |
+| AS-19 | **Decided (E8-03).** A narration names predicates without their module. A reading's vocabulary is what its entry module declares or imports directly, and two predicates with the same name there are an error. A selected rule needs one plain premise and only variables. Anything else is an error when the reading loads, so that a rule that cannot match never shows up as a leap. | Yes | E8-03, E7, E3 |
+| AS-20 | A fault in a reading gives `compile` the status `hermeneutic_error` and exit code `1`, with the module's name in the diagnostic. A reading file that cannot be read is a usage error (`2`), as for a program (AS-8). | Yes | E8-03, E4 |
 
 ## Product decisions
 

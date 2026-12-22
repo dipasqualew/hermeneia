@@ -1,0 +1,7 @@
+module Readings.Icarus
+import Stories.Icarus
+
+reading icarus 1
+  note "Reads the fall by what heat and height do to the wings."
+enable melting
+enable falling

@@ -1,0 +1,9 @@
+# The fall of Icarus: a hand-authored narration.
+A1 flies_close_to_sun(Icarus)
+   source "Icarus flew close to the sun."
+A2 loses_wings(Icarus)
+   source "The wax of his wings melted."
+A3 falls_into_sea(Icarus)
+   source "He fell into the sea."
+A4 curses_craft(Daedalus)
+   source "Daedalus cursed his own craft."

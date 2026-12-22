@@ -84,7 +84,7 @@ fn leap(mv: Move<'_>, hermeneutic: &Hermeneutic) -> Relationship {
 mod tests {
     use super::*;
     use crate::hermeneutic::PatternArg;
-    use crate::hermeneutic::builtin::orpheus::orpheus_v1;
+    use crate::hermeneutic::registry;
     use crate::syntax::{Arg, parse};
 
     /// Assesses the move between the two atoms of `text`.
@@ -115,7 +115,7 @@ mod tests {
     fn a_matching_rule_licenses_the_move() {
         let relationships = assess_pair(
             "A1 looks_back_before_daylight(Orpheus, Eurydice)\nA2 loses_again(Orpheus, Eurydice)",
-            &orpheus_v1(),
+            &registry::get("orpheus").unwrap(),
         );
         assert_eq!(
             relationships,
@@ -141,7 +141,7 @@ mod tests {
             "loses_again(Eurydice, Orpheus)",
         ] {
             let text = format!("A1 looks_back_before_daylight(Orpheus, Eurydice)\nA2 {loss}");
-            assert_leap(&assess_pair(&text, &orpheus_v1()));
+            assert_leap(&assess_pair(&text, &registry::get("orpheus").unwrap()));
         }
     }
 
@@ -149,7 +149,7 @@ mod tests {
     fn a_rule_does_not_license_the_reverse_move() {
         assert_leap(&assess_pair(
             "A1 loses_again(Orpheus, Eurydice)\nA2 looks_back_before_daylight(Orpheus, Eurydice)",
-            &orpheus_v1(),
+            &registry::get("orpheus").unwrap(),
         ));
     }
 
@@ -158,14 +158,14 @@ mod tests {
         assert_leap(&assess_pair(
             "A1 loses_again(Orpheus, Eurydice)\nA2 universal_claim(\"love destroys\")\n   \
              source \"Therefore love destroys.\"\n   marker \"Therefore\"",
-            &orpheus_v1(),
+            &registry::get("orpheus").unwrap(),
         ));
     }
 
     #[test]
     fn every_matching_rule_licenses_the_move_with_its_own_bindings() {
         let var = |name: &str| PatternArg::Var(name.to_owned());
-        let mut hermeneutic = orpheus_v1();
+        let mut hermeneutic = registry::get("orpheus").unwrap();
         // Uses the same variable names for the opposite roles, so shared bindings would clash.
         let mut swapped = hermeneutic.rules[0].clone();
         swapped.name = "swapped".to_owned();

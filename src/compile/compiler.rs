@@ -65,7 +65,7 @@ pub fn compile<'a>(
 mod tests {
     use super::*;
     use crate::compile::AdjacentForward;
-    use crate::hermeneutic::builtin::orpheus::orpheus_v1;
+    use crate::hermeneutic::registry;
     use crate::syntax::parse;
 
     const REFERENCE: &str = include_str!("../../fixtures/backward-glance/program.hn");
@@ -82,7 +82,11 @@ mod tests {
     #[test]
     fn the_reference_has_one_consequence_and_one_leap() {
         let program = parse(REFERENCE).unwrap();
-        let result = compile(&program, &orpheus_v1(), &AdjacentForward);
+        let result = compile(
+            &program,
+            &registry::get("orpheus").unwrap(),
+            &AdjacentForward,
+        );
 
         assert_eq!(result.atoms, program.atoms);
         assert_eq!(result.scope, "adjacent_forward");
@@ -106,10 +110,16 @@ mod tests {
     #[test]
     fn without_the_return_rule_both_moves_are_leaps() {
         let program = parse(REFERENCE).unwrap();
-        let reference = compile(&program, &orpheus_v1(), &AdjacentForward);
+        let reference = compile(
+            &program,
+            &registry::get("orpheus").unwrap(),
+            &AdjacentForward,
+        );
         let control = compile(
             &program,
-            &orpheus_v1().without_rule("return_condition"),
+            &registry::get("orpheus")
+                .unwrap()
+                .without_rule("return_condition"),
             &AdjacentForward,
         );
 
@@ -128,7 +138,11 @@ mod tests {
     fn programs_without_moves_compile() {
         for text in ["", "A1 loses_again(Orpheus, Eurydice)"] {
             let program = parse(text).unwrap();
-            let result = compile(&program, &orpheus_v1(), &AdjacentForward);
+            let result = compile(
+                &program,
+                &registry::get("orpheus").unwrap(),
+                &AdjacentForward,
+            );
             assert_eq!(result.atoms, program.atoms);
             assert_eq!(result.relationships, []);
             assert_eq!(result.unassessed, []);

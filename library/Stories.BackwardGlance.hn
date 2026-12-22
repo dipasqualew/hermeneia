@@ -1,0 +1,11 @@
+module Stories.BackwardGlance
+
+primitive looks_back_before_daylight(rescuer, rescued)
+  note "The rescuer looks back at the person being rescued before reaching daylight."
+primitive loses_again(rescuer, rescued)
+  note "The rescuer loses the person being rescued again."
+primitive universal_claim(text)
+  note "A claim, given as text, that is said to hold in every case."
+
+rule narrative_consequence return_condition(x, y): looks_back_before_daylight(x, y) => loses_again(x, y)
+  note "Looking back at the person being rescued before reaching daylight causes the rescuer to lose that person again."

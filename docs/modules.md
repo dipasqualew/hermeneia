@@ -1,0 +1,127 @@
+# Modules
+
+A module is a `.hn` file that declares vocabulary, principles, narrative rules or claims. A new story or system needs only modules: no Rust, and no rebuild. [Narration programs](language.md) are a separate kind of `.hn` file with their own grammar.
+
+| Command | What it does with the entry module |
+| - | - |
+| `hermeneia compile PROGRAM.hn --hermeneutic ENTRY.hn` | Uses it as a **reading**: its enabled rules assess the narration. |
+| `hermeneia check ENTRY.hn` | Checks the **claims** in it and in everything it imports, under its enabled assumptions. |
+
+[`demo/E8.md`](demo/E8.md) shows both with their results.
+
+## A reading
+
+```text
+module Readings.Icarus
+import Stories.Icarus
+
+reading icarus 1
+  note "Reads the fall by what heat and height do to the wings."
+enable melting
+enable falling
+```
+
+The story it imports declares the vocabulary and the rules:
+
+```text
+module Stories.Icarus
+
+primitive flies_close_to_sun(flyer)
+  note "The flyer comes close to the sun on wings held together by wax."
+primitive loses_wings(flyer)
+
+rule narrative_consequence melting(x): flies_close_to_sun(x) => loses_wings(x)
+  note "The heat of the sun melts the wax."
+```
+
+**Importing a module enables nothing.** Only the `enable` lines of the entry module count. Those of an imported module are ignored.
+
+## Declarations
+
+| Line | Meaning |
+| - | - |
+| `module NAME` | Must come first. The name must match the file name of an imported module: `Stories.Icarus` is in `Stories.Icarus.hn`. |
+| `import NAME` | Makes the declarations of a module visible here. It is looked up next to the entry module, then in the `-I` directory. |
+| `reading ID VERSION` | The ID and whole-number version that reports give when this module is used as a reading. At most one. |
+| `enable NAME` | Selects a rule or an assumption. |
+| `primitive P(a, b)` | A predicate with no definition. The parameters name its roles. |
+| `define [LABEL] P(a) := Q(a) and not R(a)` | A predicate with a definition. A label such as `D3` is another name for it, for citations. |
+| `rule KIND NAME(x): P(x) => Q(x)` | A narrative rule. It licenses a relationship of that kind. |
+| `assumption NAME(x): P(x) and Q(x) => R(x)` | A formal principle, which claims can apply when it is enabled. |
+| `claim NAME(x): P(x) => Q(x)` | A formal claim, with its steps on the lines below. |
+
+Indented lines belong to the declaration above them:
+
+| Line | Where | Meaning |
+| - | - | - |
+| `note "…"` | Any declaration, `reading` | An explanation. |
+| `source "…"` | Any declaration | The words of the work. |
+| `cited_grounds D3, D5` | Any declaration | What the text itself appeals to. It is recorded, and grants no step. |
+| `unfold P(x)` | Claim | Replaces a definition with its parts. |
+| `apply NAME from P(x) and Q(x)` | Claim | Applies an enabled assumption or an earlier claim. `apply *` tries every enabled assumption. |
+| `opaque "…"`, `unsupported "…"` | Claim | A step that could not be translated, or a method the checker does not have. |
+
+A rule can only license moves in a narration, and an assumption can only support claims. A module may enable both. Each command uses the kind that concerns it.
+
+## Grammar
+
+```ebnf
+module      = "module" ws name newline { line } ;
+line        = blank | comment | import | enable | reading | declaration ;
+import      = "import" ws name newline ;
+enable      = "enable" ws name newline ;
+reading     = "reading" ws ident ws digit { digit } newline [ indent "note" ws string newline ] ;
+declaration = ( primitive | define | rule | assumption | claim ) newline { indent annotation newline } ;
+primitive   = "primitive" ws signature ;
+define      = "define" ws [ ident ws ] signature ":=" literals ;
+rule        = "rule" ws ident ws signature ":" literals "=>" literal ;
+assumption  = "assumption" ws signature ":" literals "=>" literal ;
+claim       = "claim" ws signature ":" literals "=>" literal ;
+annotation  = ( "note" | "source" | "opaque" | "unsupported" ) ws string
+            | "cited_grounds" ws name { "," name }
+            | "unfold" ws literal
+            | "apply" ws ( name | "*" ) " from " literals ;
+literals    = literal { " and " literal } ;
+literal     = [ "not " ] name "(" [ ident { "," ident } ] ")" ;
+signature   = ident "(" [ ident { "," ident } ] ")" ;
+name        = ident { "." ident } ;
+ident       = letter { letter | digit | "_" } ;
+```
+
+- Each declaration, annotation or step is one line. Comments start with `#` and take a whole line. Unlike in a narration, blank and comment lines do not end a declaration.
+- Strings are JSON strings.
+- A name is looked up in this module and its direct imports. When several match, qualify it: `Stories.Icarus.melting`.
+- Arguments are always variables, and each must be a parameter of the declaration. In a rule, assumption or claim, every parameter must occur in a premise.
+- Imports, definitions and claims cannot be circular.
+
+## Readings and narrations
+
+- A narration names predicates without their module. It can use those that the entry module declares or imports directly. Two of them with the same name are an error.
+- A predicate in a narration starts with a lowercase letter and is not a reserved word such as `not`. Others can be declared, but an enabled rule cannot use them.
+- An enabled rule has exactly one premise, and neither side can be negated. The scope compares neighbouring atoms only.
+- Relationships from several rules are listed in declaration order, whatever the order of the `enable` lines. The order gives no priority (AS-17).
+- `hermeneutical_leap`, `indeterminate` and `unassessed` cannot be the kind of a rule.
+- A definition is not expanded in a narration. Rules match the predicate as it is written.
+
+## Limits
+
+- A rule cannot name a particular person, or conclude something about someone its premise does not mention.
+- Rules with several premises work in claims only.
+- The checker follows the steps as written. It does not search for a proof, and it has no built-in laws of equality.
+- An atom whose predicate the reading does not know gives a leap with no warning until E3.
+
+## Errors
+
+The first error stops the run. The diagnostic names the module and the place in it. `compile` reports it with the status `hermeneutic_error`, and never as a leap.
+
+| Code | Meaning |
+| - | - |
+| `syntax_error` | The line does not fit the grammar, or uses a reserved kind. |
+| `missing_reading` | The entry module has no `reading` line. |
+| `unsupported_rule` | An enabled rule that narrations cannot match: several premises, a negation, or a predicate that a narration cannot write. |
+| `missing_import`, `wrong_module`, `circular_import` | An import cannot be read, declares another name, or leads back to itself. |
+| `unbound_name`, `ambiguous_name`, `duplicate_name` | A name matches nothing visible, several things, or an earlier declaration. |
+| `invalid_selection`, `duplicate_selection` | `enable` names something other than a rule or assumption, or names it twice. |
+| `expected_predicate`, `arity` | Something else is used as a predicate, or it has the wrong number of arguments. |
+| `unbound_variable`, `duplicate_variable`, `unbound_premise_variable` | A variable is not a parameter, is one twice, or occurs in no premise. |
+| `circular_justification`, `forward_reference`, `unsupported_inference` | A definition or claim relies on itself or on a later claim, or a step uses something that cannot support it, such as a narrative rule. |

@@ -1,0 +1,14 @@
+module Stories.Icarus
+
+primitive flies_close_to_sun(flyer)
+  note "The flyer comes close to the sun on wings held together by wax."
+primitive loses_wings(flyer)
+  note "The wax melts and the flyer's wings come apart."
+primitive falls_into_sea(flyer)
+primitive curses_craft(maker)
+  note "The maker curses the skill that made the wings."
+
+rule narrative_consequence melting(x): flies_close_to_sun(x) => loses_wings(x)
+  note "The heat of the sun melts the wax."
+rule narrative_consequence falling(x): loses_wings(x) => falls_into_sea(x)
+  note "Without wings, the flyer falls."

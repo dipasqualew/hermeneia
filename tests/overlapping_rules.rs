@@ -2,7 +2,7 @@
 
 use hermeneia::compile::{AdjacentForward, compile};
 use hermeneia::hermeneutic::Hermeneutic;
-use hermeneia::hermeneutic::builtin::orpheus::orpheus_v1;
+use hermeneia::hermeneutic::registry;
 use hermeneia::report::{to_json, to_report};
 use hermeneia::syntax::parse;
 use serde_json::{Value, json};
@@ -12,7 +12,7 @@ const PROGRAM: &str = include_str!("../fixtures/backward-glance/program.hn");
 /// `orpheus` with two more rules for the glance and the loss. `broken_vow` has the same kind as
 /// `return_condition`, and `fear_of_loss` has another.
 fn overlapping() -> Hermeneutic {
-    let mut hermeneutic = orpheus_v1();
+    let mut hermeneutic = registry::get("orpheus").unwrap();
     for (name, kind) in [
         ("broken_vow", "narrative_consequence"),
         ("fear_of_loss", "psychological_motive"),
@@ -112,7 +112,10 @@ fn disabling_rules_removes_only_their_warrants_until_a_leap_is_left() {
 
 #[test]
 fn extra_warrants_leave_the_atoms_and_scope_unchanged() {
-    let (one, many) = (report(&orpheus_v1()), report(&overlapping()));
+    let (one, many) = (
+        report(&registry::get("orpheus").unwrap()),
+        report(&overlapping()),
+    );
     for key in ["atoms", "scope", "unassessed", "diagnostics"] {
         assert_eq!(one[key], many[key], "{key}");
     }

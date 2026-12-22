@@ -1,0 +1,6 @@
+module Readings.Orpheus
+import Stories.BackwardGlance
+
+reading orpheus 1
+  note "Reads the story of Orpheus and Eurydice by the myth's internal rules."
+enable return_condition

@@ -1,6 +1,5 @@
 //! Hermeneutics: the interpretive systems that narrations are compiled under.
 
-pub mod builtin;
 pub mod model;
 pub mod registry;
 

@@ -1,0 +1,9 @@
+module Readings.Excess
+import Stories.Icarus
+
+reading excess 1
+  note "Reads the loss of the wings as the price of going too far. Leaves the fall itself unexplained."
+
+rule moral_consequence price_of_excess(x): flies_close_to_sun(x) => loses_wings(x)
+  note "Whoever goes beyond the measure loses the means of going."
+enable price_of_excess

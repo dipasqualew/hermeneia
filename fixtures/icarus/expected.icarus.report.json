@@ -1,0 +1,130 @@
+{
+  "status": "compiled",
+  "hermeneutic": {
+    "id": "icarus",
+    "version": "1"
+  },
+  "scope": "adjacent_forward",
+  "atoms": [
+    {
+      "id": "A1",
+      "source": "Icarus flew close to the sun.",
+      "expression": {
+        "predicate": "flies_close_to_sun",
+        "args": [
+          {
+            "constant": "Icarus"
+          }
+        ]
+      },
+      "span": {
+        "line": 2,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 42
+      }
+    },
+    {
+      "id": "A2",
+      "source": "The wax of his wings melted.",
+      "expression": {
+        "predicate": "loses_wings",
+        "args": [
+          {
+            "constant": "Icarus"
+          }
+        ]
+      },
+      "span": {
+        "line": 4,
+        "column": 1,
+        "end_line": 5,
+        "end_column": 41
+      }
+    },
+    {
+      "id": "A3",
+      "source": "He fell into the sea.",
+      "expression": {
+        "predicate": "falls_into_sea",
+        "args": [
+          {
+            "constant": "Icarus"
+          }
+        ]
+      },
+      "span": {
+        "line": 6,
+        "column": 1,
+        "end_line": 7,
+        "end_column": 34
+      }
+    },
+    {
+      "id": "A4",
+      "source": "Daedalus cursed his own craft.",
+      "expression": {
+        "predicate": "curses_craft",
+        "args": [
+          {
+            "constant": "Daedalus"
+          }
+        ]
+      },
+      "span": {
+        "line": 8,
+        "column": 1,
+        "end_line": 9,
+        "end_column": 43
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "A1",
+      "to": "A2",
+      "kind": "narrative_consequence",
+      "rule": "melting",
+      "bindings": {
+        "x": "Icarus"
+      },
+      "supporting_atoms": [
+        "A1"
+      ]
+    },
+    {
+      "from": "A2",
+      "to": "A3",
+      "kind": "narrative_consequence",
+      "rule": "falling",
+      "bindings": {
+        "x": "Icarus"
+      },
+      "supporting_atoms": [
+        "A2"
+      ]
+    },
+    {
+      "from": "A3",
+      "to": "A4",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in icarus v1"
+    }
+  ],
+  "unassessed": [
+    {
+      "from": "A1",
+      "to": "A3"
+    },
+    {
+      "from": "A1",
+      "to": "A4"
+    },
+    {
+      "from": "A2",
+      "to": "A4"
+    }
+  ],
+  "diagnostics": []
+}
