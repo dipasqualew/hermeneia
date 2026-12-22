@@ -1,0 +1,7 @@
+# Control: each quotation is exact, and each span is wrong
+A1 calls(Echo)
+   source "Écho called." at 0..13
+A2 calls(Echo)
+   source "Écho called." at 13..25
+A3 dark(Cafe)
+   source "The café was dark." at 41..60

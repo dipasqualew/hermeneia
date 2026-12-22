@@ -1,0 +1,200 @@
+{
+  "status": "compiled",
+  "hermeneutic": {
+    "id": "parallel",
+    "version": "1",
+    "description": "Read giving and taking as a balanced pair. The blessing stands on its own.",
+    "module": "Readings.Parallel",
+    "imports": [
+      "Job"
+    ],
+    "vocabulary": [
+      {
+        "name": "credits_gift",
+        "module": "Job",
+        "arity": 2,
+        "roles": [
+          "speaker",
+          "giver"
+        ],
+        "gloss": null
+      },
+      {
+        "name": "credits_loss",
+        "module": "Job",
+        "arity": 2,
+        "roles": [
+          "speaker",
+          "taker"
+        ],
+        "gloss": null
+      },
+      {
+        "name": "blesses_name",
+        "module": "Job",
+        "arity": 2,
+        "roles": [
+          "speaker",
+          "recipient"
+        ],
+        "gloss": null
+      }
+    ],
+    "rules": [
+      {
+        "name": "same_agent",
+        "module": "Readings.Parallel",
+        "active": true,
+        "kind": "poetic_parallelism",
+        "premise": {
+          "predicate": "credits_gift",
+          "args": [
+            {
+              "variable": "j"
+            },
+            {
+              "variable": "g"
+            }
+          ]
+        },
+        "conclusion": {
+          "predicate": "credits_loss",
+          "args": [
+            {
+              "variable": "j"
+            },
+            {
+              "variable": "g"
+            }
+          ]
+        },
+        "gloss": "The second clause repeats the subject and reverses the action."
+      }
+    ]
+  },
+  "scope": "adjacent_forward",
+  "atoms": [
+    {
+      "id": "A1",
+      "source": "the Lord gave,",
+      "source_span": {
+        "start": 0,
+        "end": 14
+      },
+      "uncertainties": [
+        {
+          "about": "reference",
+          "note": "The speaker comes from the opening of the verse and the preceding verse. No object is named here."
+        }
+      ],
+      "expression": {
+        "predicate": "credits_gift",
+        "args": [
+          {
+            "constant": "Job"
+          },
+          {
+            "constant": "Lord"
+          }
+        ]
+      },
+      "span": {
+        "line": 2,
+        "column": 1,
+        "end_line": 4,
+        "end_column": 123
+      }
+    },
+    {
+      "id": "A2",
+      "source": "and the Lord hath taken away;",
+      "source_span": {
+        "start": 15,
+        "end": 44
+      },
+      "expression": {
+        "predicate": "credits_loss",
+        "args": [
+          {
+            "constant": "Job"
+          },
+          {
+            "constant": "Lord"
+          }
+        ]
+      },
+      "span": {
+        "line": 5,
+        "column": 1,
+        "end_line": 6,
+        "end_column": 52
+      }
+    },
+    {
+      "id": "A3",
+      "source": "blessed be the name of the Lord.",
+      "source_span": {
+        "start": 45,
+        "end": 77
+      },
+      "expression": {
+        "predicate": "blesses_because_of_loss",
+        "args": [
+          {
+            "constant": "Job"
+          },
+          {
+            "constant": "Lord"
+          }
+        ]
+      },
+      "span": {
+        "line": 7,
+        "column": 1,
+        "end_line": 8,
+        "end_column": 55
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "A1",
+      "to": "A2",
+      "kind": "poetic_parallelism",
+      "rule": "same_agent",
+      "bindings": {
+        "g": "Lord",
+        "j": "Job"
+      },
+      "supporting_atoms": [
+        "A1"
+      ]
+    },
+    {
+      "from": "A2",
+      "to": "A3",
+      "kind": "hermeneutical_leap",
+      "rule": null,
+      "reason": "No matching rule in parallel v1"
+    }
+  ],
+  "unassessed": [
+    {
+      "from": "A1",
+      "to": "A3"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "W001",
+      "severity": "warning",
+      "message": "predicate `blesses_because_of_loss` is not in the vocabulary of parallel v1",
+      "span": {
+        "line": 7,
+        "column": 1,
+        "end_line": 8,
+        "end_column": 55
+      }
+    }
+  ]
+}

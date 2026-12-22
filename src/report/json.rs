@@ -218,15 +218,7 @@ pub fn syntax_error_report<'a>(
         hermeneutic: hermeneutic.into(),
         atoms: [],
         relationships: [],
-        diagnostics: errors
-            .iter()
-            .map(|error| Diagnostic {
-                code: error.code.as_str(),
-                severity: severity_name(Severity::Error),
-                message: &error.message,
-                span: Some(error.span.into()),
-            })
-            .collect(),
+        diagnostics: errors.iter().map(Into::into).collect(),
     }
 }
 
@@ -288,6 +280,17 @@ impl<'a> From<&'a Hermeneutic> for HermeneuticRef<'a> {
             id: &hermeneutic.id,
             version: &hermeneutic.version,
             disabled_rules: &hermeneutic.disabled_rules,
+        }
+    }
+}
+
+impl<'a> From<&'a SyntaxDiagnostic> for Diagnostic<'a> {
+    fn from(error: &'a SyntaxDiagnostic) -> Self {
+        Self {
+            code: error.code.as_str(),
+            severity: severity_name(Severity::Error),
+            message: &error.message,
+            span: Some(error.span.into()),
         }
     }
 }

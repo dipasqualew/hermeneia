@@ -50,6 +50,12 @@ cargo run -- hermeneutics show fixtures/three-readings/Readings.Motive.hn
 cargo run -- packet --hermeneutic orpheus > packet.md
 ```
 
+`check-translation` checks a program's quotations, spans and markers against the passage. It cannot tell whether an atom says what its quotation says, so [`docs/translation-review.md`](docs/translation-review.md) describes how to review that by hand:
+
+```sh
+cargo run -- check-translation fixtures/job/program.hn --passage fixtures/job/passage.txt
+```
+
 `check` checks the explicit steps of a formal reconstruction. `-I DIR` adds a second directory for imports to `check` or `compile`:
 
 ```sh
@@ -81,7 +87,7 @@ cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus -
 | Exit code | Meaning |
 | - | - |
 | `0` | The program compiled, even if every move is a leap or `indeterminate`. |
-| `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_mismatch` for a narration whose header names another hermeneutic or version, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check`. After a cycle, the `check` report still has the claims. `hermeneutics list`, `hermeneutics show` and `packet` have no report: they name the faulty reading on stderr. |
+| `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_mismatch` for a narration whose header names another hermeneutic or version, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check`. After a cycle, the `check` report still has the claims. `hermeneutics list`, `hermeneutics show` and `packet` have no report: they name the faulty reading on stderr. `check-translation` also exits with `1` when the evidence does not agree with the passage, with the status `defects_found`. |
 | `2` | Usage error, a file that could not be read or written, or two reports that cannot be compared. |
 | `70` | Internal compiler error. The report has `status: internal_error`. |
 

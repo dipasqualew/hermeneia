@@ -1,0 +1,8 @@
+# Job 1:21, final clauses. Control: A3 adds a reason that the verse leaves open.
+A1 credits_gift(Job, Lord)
+   source "the Lord gave," at 0..14
+   uncertain reference "The speaker comes from the opening of the verse and the preceding verse. No object is named here."
+A2 credits_loss(Job, Lord)
+   source "and the Lord hath taken away;" at 15..44
+A3 blesses_because_of_loss(Job, Lord)
+   source "blessed be the name of the Lord." at 45..77

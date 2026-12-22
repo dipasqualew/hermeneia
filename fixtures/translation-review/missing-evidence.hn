@@ -1,0 +1,6 @@
+# Job 1:21, final clauses. Control: A2 has no quotation.
+A1 credits_gift(Job, Lord)
+   source "the Lord gave,"
+A2 credits_loss(Job, Lord)
+A3 blesses_name(Job, Lord)
+   source "blessed be the name of the Lord."

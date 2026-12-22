@@ -1,0 +1,91 @@
+{
+  "status": "defects_found",
+  "passage_length": 58,
+  "atoms": [
+    {
+      "id": "A1",
+      "source": "Écho called.",
+      "source_span": {
+        "start": 0,
+        "end": 13
+      },
+      "occurrences": [
+        {
+          "start": 0,
+          "end": 12
+        },
+        {
+          "start": 26,
+          "end": 38
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "source": "Écho called.",
+      "source_span": {
+        "start": 13,
+        "end": 25
+      },
+      "occurrences": [
+        {
+          "start": 0,
+          "end": 12
+        },
+        {
+          "start": 26,
+          "end": 38
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "source": "The café was dark.",
+      "source_span": {
+        "start": 41,
+        "end": 60
+      },
+      "occurrences": [
+        {
+          "start": 39,
+          "end": 57
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "code": "T003",
+      "atom": "A1",
+      "message": "span 0..13 is \"Écho called. \", but the quotation is at 0..12, 26..38",
+      "span": {
+        "line": 2,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 34
+      }
+    },
+    {
+      "code": "T003",
+      "atom": "A2",
+      "message": "span 13..25 is \"No one came.\", but the quotation is at 0..12, 26..38",
+      "span": {
+        "line": 4,
+        "column": 1,
+        "end_line": 5,
+        "end_column": 35
+      }
+    },
+    {
+      "code": "T004",
+      "atom": "A3",
+      "message": "span 41..60 goes past the end of the passage, which has 58 characters",
+      "span": {
+        "line": 6,
+        "column": 1,
+        "end_line": 7,
+        "end_column": 41
+      }
+    }
+  ]
+}

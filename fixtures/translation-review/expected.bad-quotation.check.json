@@ -1,0 +1,70 @@
+{
+  "status": "defects_found",
+  "passage_length": 78,
+  "atoms": [
+    {
+      "id": "A1",
+      "source": "the Lord gave,",
+      "source_span": {
+        "start": 0,
+        "end": 14
+      },
+      "occurrences": [
+        {
+          "start": 0,
+          "end": 14
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "source": "and the Lord has taken away;",
+      "source_span": {
+        "start": 15,
+        "end": 44
+      },
+      "occurrences": []
+    },
+    {
+      "id": "A3",
+      "source": "blessed be the name of the Lord.",
+      "source_span": {
+        "start": 45,
+        "end": 77
+      },
+      "occurrences": [
+        {
+          "start": 45,
+          "end": 77
+        }
+      ],
+      "markers": [
+        "therefore"
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "code": "T002",
+      "atom": "A2",
+      "message": "the passage does not have “and the Lord has taken away;”",
+      "span": {
+        "line": 4,
+        "column": 1,
+        "end_line": 5,
+        "end_column": 51
+      }
+    },
+    {
+      "code": "T005",
+      "atom": "A3",
+      "message": "the quotation does not have the marker “therefore”",
+      "span": {
+        "line": 6,
+        "column": 1,
+        "end_line": 8,
+        "end_column": 22
+      }
+    }
+  ]
+}

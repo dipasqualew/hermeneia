@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "passage_length": 58,
+  "atoms": [
+    {
+      "id": "A1",
+      "source": "Écho called.",
+      "source_span": {
+        "start": 0,
+        "end": 12
+      },
+      "occurrences": [
+        {
+          "start": 0,
+          "end": 12
+        },
+        {
+          "start": 26,
+          "end": 38
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "source": "Écho called.",
+      "source_span": {
+        "start": 26,
+        "end": 38
+      },
+      "occurrences": [
+        {
+          "start": 0,
+          "end": 12
+        },
+        {
+          "start": 26,
+          "end": 38
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "source": "The café was dark.",
+      "source_span": {
+        "start": 39,
+        "end": 57
+      },
+      "occurrences": [
+        {
+          "start": 39,
+          "end": 57
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "source": "The café",
+      "occurrences": [
+        {
+          "start": 39,
+          "end": 47
+        }
+      ]
+    }
+  ],
+  "defects": []
+}

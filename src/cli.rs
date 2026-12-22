@@ -13,8 +13,8 @@ use crate::hermeneutic::{Hermeneutic, registry};
 use crate::modules::compare::{Saved, compare};
 use crate::modules::{Diagnostic, Library, catalogue};
 use crate::report::{
-    Reading, internal_error_report, mismatch_report, one_line, packet, syntax_error_report,
-    to_json, to_report,
+    Reading, SourceCheck, check_sources, internal_error_report, mismatch_report, one_line, packet,
+    syntax_error_report, to_json, to_report, unparsed,
 };
 use crate::syntax::parse;
 
@@ -22,7 +22,8 @@ use crate::syntax::parse;
 
 /// The program compiled, even if every move is a leap.
 pub const EXIT_OK: u8 = 0;
-/// The program has syntax errors, or its header names another hermeneutic.
+/// The program has syntax errors, its header names another hermeneutic, or its evidence does not
+/// agree with the passage.
 pub const EXIT_SYNTAX: u8 = 1;
 /// The command line is wrong, or a file it names cannot be read or written.
 pub const EXIT_USAGE: u8 = 2;
@@ -44,13 +45,15 @@ usage: hermeneia [-h] [--version]
        hermeneia hermeneutics show ID|READING.hn [-I LIBRARY]
                          [--disable-rule NAME]... [--json]
        hermeneia packet --hermeneutic ID|READING.hn [-I LIBRARY]
-                         [--disable-rule NAME]...";
+                         [--disable-rule NAME]...
+       hermeneia check-translation PROGRAM.hn --passage PASSAGE.txt [-o CHECK.json]";
 
 const HELP: &str = "\
 Compile narration programs under a hermeneutic.
 
 commands:
   check                check the claims imported by an entry module
+  check-translation    check a program's quotations, spans and markers against the passage
   compare              show which proof paths differ between two reports from check
   compile              compile a narration program and print its JSON report
   hermeneutics list    list the readings that --hermeneutic can select
@@ -88,6 +91,11 @@ packet options:
   --hermeneutic ID|READING.hn, -I LIBRARY, --disable-rule NAME
                        as for compile, to describe the reading that it would use
 
+check-translation options:
+  --passage PASSAGE.txt
+                       the exact text that was translated (required)
+  -o CHECK.json        write the result to a file instead of stdout
+
 examples:
   hermeneia hermeneutics show orpheus
   hermeneia hermeneutics show READING.hn --disable-rule NAME --json
@@ -113,6 +121,7 @@ pub fn run(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
                 Err(message) => usage_error(&message, err),
             }
         }
+        Some("check-translation") => run_check_translation(&args[1..], out, err),
         Some("compare") => run_compare(&args[1..], out, err),
         Some("hermeneutics") => run_hermeneutics(&args[1..], out, err),
         Some("packet") => run_packet(&args[1..], out, err),
@@ -305,6 +314,98 @@ fn compare_files(args: &CompareArgs) -> Result<Outcome, String> {
         code: EXIT_OK,
         report: format!("{}\n", serde_json::to_string_pretty(&comparison).unwrap()),
         message: None,
+    })
+}
+
+fn run_check_translation(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
+    if args.iter().any(|arg| arg == "-h" || arg == "--help") {
+        return print_help(out);
+    }
+    let result = TranslationArgs::parse(args).and_then(|args| {
+        let outcome = catch_internal_errors(|| check_translation(&args))?;
+        Ok((args, outcome))
+    });
+    match result {
+        Ok((args, outcome)) => deliver(&outcome, args.output.as_deref(), out, err),
+        Err(message) => usage_error(&message, err),
+    }
+}
+
+/// The arguments of `hermeneia check-translation`.
+#[derive(Debug, PartialEq, Eq)]
+struct TranslationArgs {
+    program: String,
+    passage: String,
+    output: Option<String>,
+}
+
+impl TranslationArgs {
+    fn parse(args: &[String]) -> Result<Self, String> {
+        let (mut program, mut passage, mut output) = (None, None, None);
+        let mut args = args.iter();
+        while let Some(arg) = args.next() {
+            match arg.as_str() {
+                "--passage" => set_once(&mut passage, option_value(arg, args.next())?, arg)?,
+                "-o" => set_once(&mut output, option_value(arg, args.next())?, arg)?,
+                other if other.starts_with('-') => {
+                    return Err(format!("unrecognized argument: {other}"));
+                }
+                path => set_once(&mut program, path.to_owned(), "PROGRAM.hn")?,
+            }
+        }
+        Ok(Self {
+            program: program.ok_or("PROGRAM.hn is required")?,
+            passage: passage.ok_or("--passage is required")?,
+            output,
+        })
+    }
+}
+
+/// Checks a program's evidence against the passage. The error is a usage error's message.
+fn check_translation(args: &TranslationArgs) -> Result<Outcome, String> {
+    let read = |path: &str| {
+        fs::read_to_string(path).map_err(|error| format!("cannot read {path}: {error}"))
+    };
+    let (text, passage) = (read(&args.program)?, read(&args.passage)?);
+    let program = &args.program;
+    let (report, lines) = match parse(&text) {
+        Ok(parsed) => {
+            let check = check_sources(&parsed, &passage);
+            let lines: Vec<_> = match &check {
+                SourceCheck::DefectsFound(evidence) => evidence
+                    .defects
+                    .iter()
+                    .map(|defect| {
+                        format!(
+                            "{program}:{}:{}: {}: {}: {}",
+                            defect.span.line,
+                            defect.span.column,
+                            defect.code.as_str(),
+                            defect.atom,
+                            defect.message
+                        )
+                    })
+                    .collect(),
+                SourceCheck::Passed(_) | SourceCheck::SyntaxError { .. } => vec![],
+            };
+            (to_json(&check), lines)
+        }
+        Err(errors) => (
+            to_json(&unparsed(&errors)),
+            errors
+                .iter()
+                .map(|error| format!("{program}:{error}"))
+                .collect(),
+        ),
+    };
+    Ok(Outcome {
+        code: if lines.is_empty() {
+            EXIT_OK
+        } else {
+            EXIT_SYNTAX
+        },
+        report,
+        message: (!lines.is_empty()).then(|| lines.join("\n")),
     })
 }
 

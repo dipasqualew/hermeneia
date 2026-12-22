@@ -1,0 +1,8 @@
+# Job 1:21, final clauses. Control: A2 modernises the words, and A3 quotes no marker.
+A1 credits_gift(Job, Lord)
+   source "the Lord gave," at 0..14
+A2 credits_loss(Job, Lord)
+   source "and the Lord has taken away;" at 15..44
+A3 blesses_name(Job, Lord)
+   source "blessed be the name of the Lord." at 45..77
+   marker "therefore"

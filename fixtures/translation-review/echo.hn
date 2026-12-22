@@ -1,0 +1,9 @@
+# Repeated text, characters of more than one byte, a gap, an overlap and a quotation without a span
+A1 calls(Echo)
+   source "Écho called." at 0..12
+A2 calls(Echo)
+   source "Écho called." at 26..38
+A3 dark(Cafe)
+   source "The café was dark." at 39..57
+A4 names_place(Cafe)
+   source "The café"

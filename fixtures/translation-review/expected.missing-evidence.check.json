@@ -1,0 +1,44 @@
+{
+  "status": "defects_found",
+  "passage_length": 78,
+  "atoms": [
+    {
+      "id": "A1",
+      "source": "the Lord gave,",
+      "occurrences": [
+        {
+          "start": 0,
+          "end": 14
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "source": null,
+      "occurrences": []
+    },
+    {
+      "id": "A3",
+      "source": "blessed be the name of the Lord.",
+      "occurrences": [
+        {
+          "start": 45,
+          "end": 77
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "code": "T001",
+      "atom": "A2",
+      "message": "no `source` line",
+      "span": {
+        "line": 4,
+        "column": 1,
+        "end_line": 4,
+        "end_column": 27
+      }
+    }
+  ]
+}

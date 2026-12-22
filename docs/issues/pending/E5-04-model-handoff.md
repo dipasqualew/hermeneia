@@ -18,7 +18,7 @@ Show what a real model returns for the reference passage, what a person has to c
 
 - [ ] Have a person send the `orpheus` packet and [original passage](../../../fixtures/backward-glance/passage.txt) to a model in a separate chat. Request a narration and a separate reconstruction of the move from loss to the universal claim, with any proposed warrant clearly labelled.
 - [ ] Save the [exchange and replay inputs](E5-llm-translation.md#translation-fixtures) before editing. Record whether the extracted narration compiled on the first attempt, every repair and the reason for it. Preserve failures and any follow-up messages.
-- [ ] Complete the [fidelity review](E5-03-fidelity-review.md), compile the reviewed program and compare the evidence and classifications with E1 and the [marker fixture](../../../fixtures/inference-marker/README.md).
+- [ ] Complete the [fidelity review](../../translation-review.md), compile the reviewed program and compare the evidence and classifications with E1 and the [marker fixture](../../../fixtures/inference-marker/README.md).
 - [ ] Save and `check` the reviewed reconstruction separately. Trace the conclusion with the proposed principle omitted, then explicitly enabled in a separate entry. Keep the work and narration fixed.
 
 ## Acceptance criteria

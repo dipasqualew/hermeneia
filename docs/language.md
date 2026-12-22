@@ -23,7 +23,7 @@ To compile a program under the built-in hermeneutic `orpheus`, run `hermeneia co
 | `marker "…"` | A word or phrase that presents the atom as an inference, such as "Therefore". | Any number |
 | `uncertain … "…"` | What the translator is unsure of, with a note. See [Uncertainty](#uncertainty). | Any number |
 
-An annotation is evidence. It never licenses a move or changes how one is classified: a marker shows that the narrator presents a conclusion, not that the conclusion follows. The compiler does not check that a marker occurs in the `source` quotation.
+An annotation is evidence. It never licenses a move or changes how one is classified: a marker shows that the narrator presents a conclusion, not that the conclusion follows. The compiler does not check that a marker occurs in the `source` quotation. [`check-translation`](translation-review.md) does.
 
 ## Header
 
@@ -66,7 +66,7 @@ Offsets count the characters of the whole file from 0, and `END` is exclusive, s
 }
 ```
 
-The compiler does not read the passage. It does not check that the quotation or its span is right.
+The compiler does not read the passage. It does not check that the quotation or its span is right. To check them, run [`check-translation`](translation-review.md) with the program and the passage.
 
 ## Uncertainty
 
