@@ -42,7 +42,7 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-Delivery follows priority, independent of the ID. E1, E2, E3, E7 and E8 are complete. [E9](pending/E9-ethics.md) is next, and its issues are still to be written. [Decision 001](../decisions/001-reconstructions.md) put E8 ahead of it.
+Delivery follows priority, independent of the ID. E1, E2, E3, E7 and E8 are complete. [E9](pending/E9-ethics.md#issues) is next, starting with [E9-01](pending/E9-01-source-record.md). [Decision 001](../decisions/001-reconstructions.md) put E8 ahead of it.
 
 | ID | Epic | Requirements |
 | - | - | - |
