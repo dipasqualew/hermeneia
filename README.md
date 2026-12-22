@@ -4,22 +4,22 @@ A language and compiler for computational hermeneutics. See [`brief.md`](brief.m
 
 ## Setup
 
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.12 or newer.
+Requires a stable Rust toolchain (1.85 or newer), installed with [rustup](https://rustup.rs/).
 
 ```sh
-uv sync
+cargo build
 ```
 
 ## Usage
 
 ```sh
-uv run hermeneia --help
+cargo run -- --help
 ```
 
 ## Development
 
 ```sh
-uv run pytest        # run the tests
-uv run ruff check    # lint
-uv run ruff format   # format
+cargo test                                  # run the tests
+cargo clippy --all-targets -- -D warnings   # lint
+cargo fmt                                   # format
 ```

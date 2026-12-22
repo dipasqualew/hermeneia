@@ -16,14 +16,14 @@ Given a parsed program and a hermeneutic, choose which moves to assess (the scop
 
 ## Tasks
 
-- [ ] `src/hermeneia/compile/scope.py`:
-  - A `ScopePolicy` protocol: `name` and `moves(atoms) -> list[Move]`, plus `unassessed(atoms) -> list[Move]`.
+- [ ] `src/compile/scope.rs`:
+  - A `ScopePolicy` trait: `name()`, `moves(atoms) -> Vec<Move>` and `unassessed(atoms) -> Vec<Move>`.
   - `AdjacentForward`: for atoms A1…An, assesses (Ai, Ai+1). Every other ordered pair i < j with j > i+1 is unassessed.
-- [ ] `src/hermeneia/compile/match.py`, where `match(pattern, expression) -> Bindings | None` does one-way matching (AS-5). A variable binds to a constant or string, and repeated variables must bind consistently. Constants must be equal, and the predicate and arity must match.
-- [ ] `src/hermeneia/compile/assess.py`, where `assess(move, hermeneutic) -> Relationship` works as follows:
-  - For each rule in order, match the premise against `from` and the conclusion against `to`, using the bindings from the premise. The first rule that succeeds produces `Relationship(kind=rule.kind, rule=rule.name, bindings, supporting_atoms=[from.id])`.
-  - When no rule succeeds, the result is `Relationship(kind="hermeneutical_leap", rule=None, reason=f"No matching rule in {h.id} v{h.version}")`.
-- [ ] `src/hermeneia/compile/compiler.py`, where `compile(program, hermeneutic, scope=AdjacentForward()) -> CompileResult` returns the atoms, relationships, unassessed moves, scope name and diagnostics.
+- [ ] `src/compile/matching.rs`, where `match_pattern(pattern, expression) -> Option<Bindings>` does one-way matching (AS-5). A variable binds to a constant or string, and repeated variables must bind consistently. Constants must be equal, and the predicate and arity must match.
+- [ ] `src/compile/assess.rs`, where `assess(mv, hermeneutic) -> Relationship` works as follows:
+  - For each rule in order, match the premise against `from` and the conclusion against `to`, using the bindings from the premise. The first rule that succeeds produces a `Relationship` with `kind = rule.kind`, `rule = Some(rule.name)`, the bindings and `supporting_atoms = [from.id]`.
+  - When no rule succeeds, the result is a `Relationship` with `kind = hermeneutical_leap`, `rule = None` and `reason = "No matching rule in {id} v{version}"`.
+- [ ] `src/compile/compiler.rs`, where `compile(program, hermeneutic, scope: &dyn ScopePolicy) -> CompileResult` returns the atoms, relationships, unassessed moves, scope name and diagnostics.
 - [ ] Unit tests:
   - A1 → A2 in the reference is licensed, with bindings `{x: Orpheus, y: Eurydice}`.
   - A2 → A3 is a leap.
@@ -35,7 +35,7 @@ Given a parsed program and a hermeneutic, choose which moves to assess (the scop
 ## Acceptance criteria
 
 - The tests above pass.
-- `compile` never raises on a valid `Program`. Unexpected exceptions go up to the CLI, which reports them as internal errors (E1-07) and never as leaps.
+- `compile` is infallible on a valid `Program` and does not panic. Any panic is caught at the CLI boundary, which reports them as internal errors (E1-07) and never as leaps.
 - With three atoms, A1 → A3 appears in `unassessed` and not in `relationships`.
 
 ## Notes

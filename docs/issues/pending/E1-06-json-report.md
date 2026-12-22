@@ -16,8 +16,8 @@ Serialise a `CompileResult`, or a syntax error, into the deterministic JSON repo
 
 ## Tasks
 
-- [ ] `src/hermeneia/report/json_report.py`:
-  - `to_report(result, hermeneutic) -> dict` and `dumps(report) -> str`. The output has 2-space indentation and keys in a fixed order (not sorted, so that it reads like the brief's example). It ends with a trailing newline.
+- [ ] `src/report/json.rs`:
+  - `to_report(result, hermeneutic) -> Report` and `to_json(&Report) -> String`, using `serde` and `serde_json` (struct field order gives the key order). The output has 2-space indentation and keys in a fixed order (not sorted, so that it reads like the brief's example). It ends with a trailing newline.
   - A successful compilation gives `status: "compiled"`, `hermeneutic {id, version}`, `scope`, `atoms[]`, `relationships[]`, `unassessed[]` and `diagnostics[]`.
   - Each atom has `id`, `source`, `expression {predicate, args[]}` and `span`. Each arg has a type, such as `{"constant": "Orpheus"}` or `{"string": "…"}`.
   - A licensed relationship has `from`, `to`, `kind`, `rule`, `bindings` and `supporting_atoms`.

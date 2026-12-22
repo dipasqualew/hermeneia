@@ -6,12 +6,12 @@ This file records assumptions made while planning and building the MVP. Reversib
 
 | ID | Assumption | Reversible? | Where it applies |
 | - | - | - | - |
-| AS-1 | **Decided (E1-01).** The implementation language is Python 3.12+, managed with `uv` (hatchling build backend, `uv.lock` committed), tested with `pytest` and linted with `ruff`. The parser is hand-written, which keeps location diagnostics under our control and avoids a parser-generator dependency. | Yes, while the codebase is small | E1-01 |
+| AS-1 | **Decided (E1-01, revised).** The compiler is written in Rust (edition 2024, MSRV 1.85) for performance, as one Cargo crate with a library and a `hermeneia` binary. It is tested with `cargo test` and linted with `clippy` (pedantic) and `rustfmt`. An earlier Python scaffold was replaced at the product owner's request. Runtime dependencies are kept small: `serde` and `serde_json` are expected from E1-06, and anything else is noted in the issue that adds it. The parser is hand-written, which keeps location diagnostics under our control and avoids a parser-generator dependency. | Yes, while the codebase is small | E1-01 |
 | AS-2 | Narration program files use the `.hn` extension. | Yes | E1-02 |
 | AS-3 | The hermeneutic is chosen on the command line (`--hermeneutic orpheus`). E2 may add an optional header to the program, which must agree with the flag. | Yes | E1-07, E2 |
 | AS-4 | The MVP has a single scope policy, `adjacent_forward`. It is a separate component from rule assessment, and the report names it. Pairs outside the scope are listed as unassessed and are never reported as leaps. | Yes | E1-05 |
 | AS-5 | In the MVP, a rule has one premise and one conclusion. Its patterns are a predicate plus positional arguments, which are variables or constants. Matching uses one-way pattern matching against the ground arguments of an atom. This is not general unification or proof search. | Yes | E1-04, E1-05 |
-| AS-6 | Hermeneutics are written in Python for the MVP. There is no public configuration language (as the brief allows). Test fixtures can switch individual rules off. | Yes | E1-04, E3 |
+| AS-6 | Hermeneutics are written in Rust for the MVP. There is no public configuration language (as the brief allows). Test fixtures can switch individual rules off. | Yes | E1-04, E3 |
 | AS-7 | The JSON report is deterministic: keys and lists are in a stable order, and it contains no timestamps or absolute paths. Golden-file tests compare reports byte for byte. | Yes | E1-06 |
 | AS-8 | Exit codes: `0` when compilation succeeds (including all-leap narrations), `1` for a syntax error, `2` for a usage error, `70` for an internal error. | Yes | E1-07 |
 

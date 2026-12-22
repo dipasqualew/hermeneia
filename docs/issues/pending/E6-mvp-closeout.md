@@ -25,7 +25,7 @@ R1–R4 (verification and documentation).
 ## Scope
 
 - A README with install, quick start, the workflow (passage → packet → model → edit → compile → inspect) and links to `docs/language.md` and `docs/report.md`.
-- A single command that runs every acceptance test (`uv run pytest`, or `make acceptance`).
+- A single command that runs every acceptance test (`cargo test`, or `make acceptance`).
 - CI that runs the tests and the schema validation.
 - A gap review in `docs/mvp-review.md`. It records the status of each of R1–R4, the known limitations (adjacent-only scope, single-premise rules, hardcoded hermeneutic, JSON only) and the decisions on FL-1 to FL-3.
 - Candidate next steps from the brief's deferred list, without committing to them.

@@ -30,8 +30,8 @@ comment     = "#" { any } newline ;
 
 ## Tasks
 
-- [ ] `src/hermeneia/syntax/ast.py`, with frozen dataclasses: `Program(atoms)`, `Atom(id, expression, source, span)`, `Expression(predicate, args)`, `Constant(name)`, `StringLit(value)` and `Span(line, column, end_line, end_column)`.
-- [ ] `src/hermeneia/syntax/parser.py`, a hand-written line-oriented lexer and parser. `parse(text, filename) -> Program`. On the first error it raises `SyntaxDiagnostic(code, message, span)`.
+- [ ] `src/syntax/ast.rs`, with immutable value types (`#[derive(Debug, Clone, PartialEq, Eq)]`): `Program { atoms }`, `Atom { id, expression, source, span }`, `Expression { predicate, args }`, `Arg::Constant(name)` / `Arg::String(value)` and `Span { line, column, end_line, end_column }`.
+- [ ] `src/syntax/parser.rs`, a hand-written line-oriented lexer and parser. `parse(text: &str) -> Result<Program, SyntaxDiagnostic>`. On the first error it returns `Err(SyntaxDiagnostic { code, message, span })`.
 - [ ] Diagnostic codes for E1: `E001 unexpected token`, `E002 unterminated string`, `E003 missing closing parenthesis` and `E004 source line without atom`.
 - [ ] A short `docs/language.md` stub that holds the grammar above. E2 expands it.
 - [ ] Unit tests for the reference program, the empty program, a single atom, string arguments with escaped quotes, comments and blank lines, and each error code with its expected line and column.
@@ -39,7 +39,7 @@ comment     = "#" { any } newline ;
 ## Acceptance criteria
 
 - Parsing the reference program gives three atoms, A1 to A3, with the expected predicates, arguments and source quotations.
-- `A1 looks_back(Orpheus, Eurydice` (the closing parenthesis is missing) raises `E003` at line 1, with the column pointing to the end of the line.
+- `A1 looks_back(Orpheus, Eurydice` (the closing parenthesis is missing) returns `E003` at line 1, with the column pointing to the end of the line.
 - The parser never returns a partially built program after an error.
 
 ## Notes
