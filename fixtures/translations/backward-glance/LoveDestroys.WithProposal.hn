@@ -1,0 +1,13 @@
+module LoveDestroys.WithProposal
+import Stories.BackwardGlance
+import LoveDestroys.Terms
+import LoveDestroys.Argument
+
+assumption LossCountsAsDestruction(a, b): loses_again(a, b) => LoveDestroys(a, b)
+  note "PROPOSED by the translator. The passage does not say that love caused the loss or that the loss is destruction."
+
+assumption OneCaseShowsAll(a, b, x, y): LoveDestroys(a, b) and Loves(x, y) => LoveDestroys(x, y)
+  note "PROPOSED by the translator. The passage does not say that one case of destructive love holds for all love. This is a very strong premise."
+
+enable LossCountsAsDestruction
+enable OneCaseShowsAll

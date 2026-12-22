@@ -29,4 +29,4 @@ Find out whether a person can use the same procedure on a new passage without gi
 
 ## Notes
 
-Use the procedure established in [E5-04](E5-04-model-handoff.md). A single model can serve both trials. Keep the original packet and reply even if the trial suggests improvements to the instructions.
+Use the procedure established in [E5-04](../completed/E5-04-model-handoff.md). A single model can serve both trials. Keep the original packet and reply even if the trial suggests improvements to the instructions.

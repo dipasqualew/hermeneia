@@ -1,0 +1,470 @@
+{
+  "status": "compiled",
+  "scope": "explicit_steps",
+  "library": {
+    "entry": "LoveDestroys.Argument",
+    "modules": [
+      {
+        "name": "Stories.BackwardGlance",
+        "imports": [],
+        "enable": [],
+        "reading": null,
+        "declarations": [
+          {
+            "name": "Stories.BackwardGlance.looks_back_before_daylight",
+            "parameters": [
+              "rescuer",
+              "rescued"
+            ],
+            "label": null,
+            "source": null,
+            "note": "The rescuer looks back at the person being rescued before reaching daylight.",
+            "cited_grounds": [],
+            "module": "Stories.BackwardGlance",
+            "span": {
+              "line": 3,
+              "column": 1,
+              "end_line": 4,
+              "end_column": 86
+            },
+            "role": "primitive"
+          },
+          {
+            "name": "Stories.BackwardGlance.loses_again",
+            "parameters": [
+              "rescuer",
+              "rescued"
+            ],
+            "label": null,
+            "source": null,
+            "note": "The rescuer loses the person being rescued again.",
+            "cited_grounds": [],
+            "module": "Stories.BackwardGlance",
+            "span": {
+              "line": 5,
+              "column": 1,
+              "end_line": 6,
+              "end_column": 59
+            },
+            "role": "primitive"
+          },
+          {
+            "name": "Stories.BackwardGlance.universal_claim",
+            "parameters": [
+              "text"
+            ],
+            "label": null,
+            "source": null,
+            "note": "A claim, given as text, that is said to hold in every case.",
+            "cited_grounds": [],
+            "module": "Stories.BackwardGlance",
+            "span": {
+              "line": 7,
+              "column": 1,
+              "end_line": 8,
+              "end_column": 69
+            },
+            "role": "primitive"
+          },
+          {
+            "name": "Stories.BackwardGlance.return_condition",
+            "parameters": [
+              "x",
+              "y"
+            ],
+            "label": null,
+            "source": null,
+            "note": "Looking back at the person being rescued before reaching daylight causes the rescuer to lose that person again.",
+            "cited_grounds": [],
+            "module": "Stories.BackwardGlance",
+            "span": {
+              "line": 10,
+              "column": 1,
+              "end_line": 11,
+              "end_column": 121
+            },
+            "role": "rule",
+            "kind": "narrative_consequence",
+            "premises": [
+              {
+                "predicate": "Stories.BackwardGlance.looks_back_before_daylight",
+                "args": [
+                  "x",
+                  "y"
+                ],
+                "negative": false
+              }
+            ],
+            "conclusion": {
+              "predicate": "Stories.BackwardGlance.loses_again",
+              "args": [
+                "x",
+                "y"
+              ],
+              "negative": false
+            }
+          }
+        ]
+      },
+      {
+        "name": "LoveDestroys.Terms",
+        "imports": [],
+        "enable": [],
+        "reading": null,
+        "declarations": [
+          {
+            "name": "LoveDestroys.Terms.Loves",
+            "parameters": [
+              "lover",
+              "beloved"
+            ],
+            "label": null,
+            "source": null,
+            "note": "The lover loves the beloved.",
+            "cited_grounds": [],
+            "module": "LoveDestroys.Terms",
+            "span": {
+              "line": 3,
+              "column": 1,
+              "end_line": 4,
+              "end_column": 38
+            },
+            "role": "primitive"
+          },
+          {
+            "name": "LoveDestroys.Terms.LoveDestroys",
+            "parameters": [
+              "lover",
+              "beloved"
+            ],
+            "label": null,
+            "source": null,
+            "note": "The lover's love destroys the beloved. A paraphrase of the passage's personified love.",
+            "cited_grounds": [],
+            "module": "LoveDestroys.Terms",
+            "span": {
+              "line": 5,
+              "column": 1,
+              "end_line": 6,
+              "end_column": 96
+            },
+            "role": "primitive"
+          }
+        ]
+      },
+      {
+        "name": "LoveDestroys.Argument",
+        "imports": [
+          {
+            "name": "Stories.BackwardGlance",
+            "span": {
+              "line": 2,
+              "column": 1,
+              "end_line": 2,
+              "end_column": 30
+            }
+          },
+          {
+            "name": "LoveDestroys.Terms",
+            "span": {
+              "line": 3,
+              "column": 1,
+              "end_line": 3,
+              "end_column": 26
+            }
+          }
+        ],
+        "enable": [],
+        "reading": null,
+        "declarations": [
+          {
+            "name": "LoveDestroys.Argument.LossIsDestructionByLove",
+            "parameters": [
+              "a",
+              "b"
+            ],
+            "label": null,
+            "source": null,
+            "note": "An intermediate step supplied by the translator. Missing: that love was at work in the loss, and that the loss counts as destruction.",
+            "cited_grounds": [],
+            "module": "LoveDestroys.Argument",
+            "span": {
+              "line": 5,
+              "column": 1,
+              "end_line": 7,
+              "end_column": 33
+            },
+            "role": "claim",
+            "premises": [
+              {
+                "predicate": "Stories.BackwardGlance.loses_again",
+                "args": [
+                  "a",
+                  "b"
+                ],
+                "negative": false
+              }
+            ],
+            "conclusion": {
+              "predicate": "LoveDestroys.Terms.LoveDestroys",
+              "args": [
+                "a",
+                "b"
+              ],
+              "negative": false
+            },
+            "steps": [
+              {
+                "span": {
+                  "line": 7,
+                  "column": 3,
+                  "end_line": 7,
+                  "end_column": 33
+                },
+                "operation": "apply",
+                "rule": "*",
+                "inputs": [
+                  {
+                    "predicate": "Stories.BackwardGlance.loses_again",
+                    "args": [
+                      "a",
+                      "b"
+                    ],
+                    "negative": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "LoveDestroys.Argument.LoveAlwaysDestroys",
+            "parameters": [
+              "a",
+              "b",
+              "x",
+              "y"
+            ],
+            "label": null,
+            "source": "Therefore love always destroys what it loves.",
+            "note": "\"Therefore\" points back to the loss. Missing: why one case shows what love does in every case.",
+            "cited_grounds": [],
+            "module": "LoveDestroys.Argument",
+            "span": {
+              "line": 9,
+              "column": 1,
+              "end_line": 13,
+              "end_column": 50
+            },
+            "role": "claim",
+            "premises": [
+              {
+                "predicate": "Stories.BackwardGlance.loses_again",
+                "args": [
+                  "a",
+                  "b"
+                ],
+                "negative": false
+              },
+              {
+                "predicate": "LoveDestroys.Terms.Loves",
+                "args": [
+                  "x",
+                  "y"
+                ],
+                "negative": false
+              }
+            ],
+            "conclusion": {
+              "predicate": "LoveDestroys.Terms.LoveDestroys",
+              "args": [
+                "x",
+                "y"
+              ],
+              "negative": false
+            },
+            "steps": [
+              {
+                "span": {
+                  "line": 12,
+                  "column": 3,
+                  "end_line": 12,
+                  "end_column": 55
+                },
+                "operation": "apply",
+                "rule": "LoveDestroys.Argument.LossIsDestructionByLove",
+                "inputs": [
+                  {
+                    "predicate": "Stories.BackwardGlance.loses_again",
+                    "args": [
+                      "a",
+                      "b"
+                    ],
+                    "negative": false
+                  }
+                ]
+              },
+              {
+                "span": {
+                  "line": 13,
+                  "column": 3,
+                  "end_line": 13,
+                  "end_column": 50
+                },
+                "operation": "apply",
+                "rule": "*",
+                "inputs": [
+                  {
+                    "predicate": "LoveDestroys.Terms.LoveDestroys",
+                    "args": [
+                      "a",
+                      "b"
+                    ],
+                    "negative": false
+                  },
+                  {
+                    "predicate": "LoveDestroys.Terms.Loves",
+                    "args": [
+                      "x",
+                      "y"
+                    ],
+                    "negative": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "enabled_assumptions": [],
+  "claims": [
+    {
+      "claim": "LoveDestroys.Argument.LossIsDestructionByLove",
+      "outcome": "hermeneutical_leap",
+      "target": {
+        "predicate": "LoveDestroys.Terms.LoveDestroys",
+        "args": [
+          "a",
+          "b"
+        ],
+        "negative": false
+      },
+      "warrants": [],
+      "facts": [
+        {
+          "id": 0,
+          "line": 5,
+          "result": {
+            "predicate": "Stories.BackwardGlance.loses_again",
+            "args": [
+              "a",
+              "b"
+            ],
+            "negative": false
+          },
+          "via": "hypothesis",
+          "declaration": null,
+          "bindings": {},
+          "inputs": [],
+          "verified": true,
+          "rests_on": {
+            "assumptions": [],
+            "unresolved": []
+          }
+        }
+      ],
+      "diagnostics": [],
+      "reason": "No supplied step yields LoveDestroys.Terms.LoveDestroys(a, b) from the available facts under this reading."
+    },
+    {
+      "claim": "LoveDestroys.Argument.LoveAlwaysDestroys",
+      "outcome": "hermeneutical_leap",
+      "target": {
+        "predicate": "LoveDestroys.Terms.LoveDestroys",
+        "args": [
+          "x",
+          "y"
+        ],
+        "negative": false
+      },
+      "warrants": [],
+      "facts": [
+        {
+          "id": 0,
+          "line": 9,
+          "result": {
+            "predicate": "Stories.BackwardGlance.loses_again",
+            "args": [
+              "a",
+              "b"
+            ],
+            "negative": false
+          },
+          "via": "hypothesis",
+          "declaration": null,
+          "bindings": {},
+          "inputs": [],
+          "verified": true,
+          "rests_on": {
+            "assumptions": [],
+            "unresolved": []
+          }
+        },
+        {
+          "id": 1,
+          "line": 9,
+          "result": {
+            "predicate": "LoveDestroys.Terms.Loves",
+            "args": [
+              "x",
+              "y"
+            ],
+            "negative": false
+          },
+          "via": "hypothesis",
+          "declaration": null,
+          "bindings": {},
+          "inputs": [],
+          "verified": true,
+          "rests_on": {
+            "assumptions": [],
+            "unresolved": []
+          }
+        },
+        {
+          "id": 2,
+          "line": 12,
+          "result": {
+            "predicate": "LoveDestroys.Terms.LoveDestroys",
+            "args": [
+              "a",
+              "b"
+            ],
+            "negative": false
+          },
+          "via": "claim",
+          "declaration": "LoveDestroys.Argument.LossIsDestructionByLove",
+          "bindings": {
+            "a": "a",
+            "b": "b"
+          },
+          "inputs": [
+            [
+              0
+            ]
+          ],
+          "verified": false,
+          "rests_on": {
+            "assumptions": [],
+            "unresolved": [
+              "LoveDestroys.Argument.LossIsDestructionByLove"
+            ]
+          }
+        }
+      ],
+      "diagnostics": [],
+      "reason": "No supplied step yields LoveDestroys.Terms.LoveDestroys(x, y) from the available facts under this reading."
+    }
+  ]
+}

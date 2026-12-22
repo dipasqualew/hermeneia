@@ -1,0 +1,6 @@
+module LoveDestroys.Terms
+
+primitive Loves(lover, beloved)
+  note "The lover loves the beloved."
+primitive LoveDestroys(lover, beloved)
+  note "The lover's love destroys the beloved. A paraphrase of the passage's personified love."

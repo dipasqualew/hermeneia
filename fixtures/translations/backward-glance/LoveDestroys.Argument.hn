@@ -1,0 +1,13 @@
+module LoveDestroys.Argument
+import Stories.BackwardGlance
+import LoveDestroys.Terms
+
+claim LossIsDestructionByLove(a, b): loses_again(a, b) => LoveDestroys(a, b)
+  note "An intermediate step supplied by the translator. Missing: that love was at work in the loss, and that the loss counts as destruction."
+  apply * from loses_again(a, b)
+
+claim LoveAlwaysDestroys(a, b, x, y): loses_again(a, b) and Loves(x, y) => LoveDestroys(x, y)
+  source "Therefore love always destroys what it loves."
+  note "\"Therefore\" points back to the loss. Missing: why one case shows what love does in every case."
+  apply LossIsDestructionByLove from loses_again(a, b)
+  apply * from LoveDestroys(a, b) and Loves(x, y)

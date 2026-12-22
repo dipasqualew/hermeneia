@@ -68,6 +68,6 @@ How should a reviewer compare two plausible reconstructions when they differ in 
 | E5-01 | [Compare readings of Plato, Job and Nietzsche](../completed/E5-01-reference-passages.md) |
 | E5-02 | [Generate a translation packet](../completed/E5-02-translation-packet.md) |
 | E5-03 | [Review the translation against the passage](../completed/E5-03-fidelity-review.md) |
-| E5-04 | [Record the backward-glance model handoff](E5-04-model-handoff.md) |
+| E5-04 | [Record the backward-glance model handoff](../completed/E5-04-model-handoff.md) |
 | E5-05 | [Translate and review unseen prose](E5-05-unseen-prose.md) |
 | E5-06 | [Replay every translation offline](E5-06-acceptance.md) |
