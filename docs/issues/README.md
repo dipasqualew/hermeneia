@@ -42,7 +42,7 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-**Next issue · [E14-04 — Trace broken steps and isolate failures](pending/E14-04-failures.md).** All seven checks of the corpus, five from [Aristotle](../../fixtures/aristotle/README.md) and two from [Plato](../../fixtures/euthydemus/README.md), run from `.hn` through Lean to a report. Their shared vocabulary can be looked up and reused. Keep a failed step visible without losing the results that do not depend on it.
+**Next issue · [E14-05 — Replay and review the complete corpus](pending/E14-05-replay.md).** All seven checks of the corpus, five from [Aristotle](../../fixtures/aristotle/README.md) and two from [Plato](../../fixtures/euthydemus/README.md), run from `.hn` through Lean to a report. A broken step is [traced through later claims](../../fixtures/broken-steps/README.md), and the rest is still judged. Provide one offline command for the whole corpus and write the milestone review.
 
 Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10 and E13 are complete. [Decision 002](../decisions/002-lean-derivability.md) sets the [next milestone](../../brief.md#milestone-requirements). [Decision 001](../decisions/001-reconstructions.md) explains the existing reconstruction path.
 

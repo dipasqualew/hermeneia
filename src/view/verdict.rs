@@ -338,6 +338,9 @@ impl<'a> Page<'a> {
         if let Some(name) = &m.settled_by {
             body += &field("Settled by", &self.link(name));
         }
+        if !m.held_up_by.is_empty() {
+            body += &field("The trouble starts at", &self.links(&m.held_up_by));
+        }
         if !m.rests_on.is_empty() {
             body += &field("In the end it rests on", &self.links(&m.rests_on));
         }
@@ -470,6 +473,13 @@ impl<'a> Page<'a> {
                 d.stated().map_or_default(|f| self.formula(f)),
                 self.origin(d)
             );
+            if e.not_verified.contains(name) {
+                body += if is_model && e.attempt == Attempt::Accepted {
+                    "<p>Not verified. The countermodel grants it all the same.</p>\n"
+                } else {
+                    "<p>Not verified.</p>\n"
+                };
+            }
             if e.restate_target.contains(name) {
                 body += "<p>This says the same as the claim.</p>\n";
             }

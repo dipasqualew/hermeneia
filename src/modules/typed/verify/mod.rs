@@ -99,6 +99,8 @@ pub struct Judged<'a> {
     pub scope: Vec<&'a str>,
     /// Cited grounds that the entry does not assume.
     pub not_assumed: Vec<&'a str>,
+    /// Earlier claims in the scope that are not verified. A countermodel grants them.
+    pub not_verified: Vec<&'a str>,
     /// Grounds in the scope with the same formula as the claim.
     pub restate_target: Vec<&'a str>,
     /// Definitions that were replaced by what they stand for.
@@ -114,6 +116,9 @@ pub struct JudgedMove<'a> {
     pub settled_by: Option<&'a str>,
     /// Why the outcome is what it is.
     pub reason: String,
+    /// If the evidence waits for earlier claims, the ones where the trouble starts. The claims in
+    /// between are open only because of these.
+    pub held_up_by: Vec<&'a str>,
     pub from: &'a [Ground],
     /// For a verified claim, the premises and commitments behind it, through earlier claims.
     pub rests_on: Vec<&'a str>,
@@ -204,8 +209,16 @@ struct Judge<'a, 'i> {
     index: &'i Index<'a>,
     /// Started when the first evidence needs it.
     lean: Option<Result<Lean, String>>,
-    /// Each claim judged so far, with what a verified one rests on.
-    outcomes: BTreeMap<&'a str, (Outcome, Vec<&'a str>)>,
+    /// Each claim judged so far.
+    outcomes: BTreeMap<&'a str, Settled<'a>>,
+}
+
+/// What later claims need to know of an earlier one.
+struct Settled<'a> {
+    outcome: Outcome,
+    rests_on: Vec<&'a str>,
+    /// Where the trouble starts for whatever waits for this claim.
+    trouble: Vec<&'a str>,
 }
 
 /// The steps that repeat a ground, each with that ground.
@@ -222,6 +235,32 @@ fn repeating(d: &Declaration) -> impl Iterator<Item = (&str, &str)> {
 
 fn repeated(d: &Declaration) -> impl Iterator<Item = &str> {
     repeating(d).map(|(_, ground)| ground)
+}
+
+/// The steps that the last one depends on, and itself. The others play no part.
+fn needed(steps: &[Step]) -> impl Iterator<Item = &Step> {
+    let mut needed: BTreeSet<&str> = steps.last().map(|s| s.id.as_str()).into_iter().collect();
+    // Every step comes after those it cites.
+    for step in steps.iter().rev() {
+        if let Reason::Rule { steps, .. } = &step.reason
+            && needed.contains(step.id.as_str())
+        {
+            needed.extend(steps.iter().map(String::as_str));
+        }
+    }
+    steps.iter().filter(move |s| needed.contains(s.id.as_str()))
+}
+
+/// The grounds that the conclusion of a derivation depends on.
+fn required(d: &Declaration) -> impl Iterator<Item = &str> {
+    let steps: &[Step] = match &d.role {
+        Role::Derivation { steps, .. } => steps,
+        _ => &[],
+    };
+    needed(steps).filter_map(|step| match &step.reason {
+        Reason::Ground { ground } => Some(ground.as_str()),
+        _ => None,
+    })
 }
 
 fn unique<'a>(names: impl IntoIterator<Item = &'a str>) -> Vec<&'a str> {
@@ -264,7 +303,7 @@ impl<'a> Judge<'a, '_> {
         if let Some(Attempt::Accepted { used, .. }) = accepted.map(|e| &e.attempt) {
             for ground in used.iter().map(|u| u.ground) {
                 match self.outcomes.get(ground) {
-                    Some((_, behind)) => rests_on.extend(behind),
+                    Some(earlier) => rests_on.extend(&earlier.rests_on),
                     None => rests_on.push(ground),
                 }
             }
@@ -278,17 +317,46 @@ impl<'a> Judge<'a, '_> {
             .collect();
         let assumed = self.of.assumed.iter().map(String::as_str);
         let not_considered = assumed.filter(|name| !cited.contains(name)).collect();
-        self.outcomes.insert(&m.claim, (outcome, rests_on.clone()));
+        let held_up_by = match settled_by {
+            Some(_) => vec![],
+            None => self.trouble(&evidence),
+        };
+        // A claim that only waits is not where the trouble starts.
+        let only_waits = !held_up_by.is_empty()
+            && evidence
+                .iter()
+                .all(|e| matches!(e.attempt, Attempt::Waiting { .. }));
+        let own = (!only_waits).then_some(m.claim.as_str());
+        let settled = Settled {
+            outcome,
+            rests_on: rests_on.clone(),
+            trouble: own.into_iter().chain(held_up_by.iter().copied()).collect(),
+        };
+        self.outcomes.insert(&m.claim, settled);
         JudgedMove {
             claim: &m.claim,
             outcome,
             settled_by,
             reason,
+            held_up_by,
             from: &m.from,
             rests_on,
             not_considered,
             evidence,
         }
+    }
+
+    /// The claims at the start of each chain that the evidence waits for.
+    fn trouble(&self, evidence: &[Judged<'a>]) -> Vec<&'a str> {
+        let open = evidence.iter().flat_map(|e| match &e.attempt {
+            Attempt::Waiting { claims } => claims.as_slice(),
+            _ => &[],
+        });
+        unique(open.flat_map(|claim| self.outcomes[claim].trouble.iter().copied()))
+    }
+
+    fn is_open(&self, name: &str) -> bool {
+        self.is_claim(name) && self.outcomes[name].outcome != Outcome::Verified
     }
 
     /// What the attempts amount to together. A verified derivation counts for more than a
@@ -318,7 +386,7 @@ impl<'a> Judge<'a, '_> {
             .any(|e| matches!(e.attempt, Attempt::BackendError { .. }))
             || waiting
                 .iter()
-                .any(|claim| self.outcomes[claim].0 == Outcome::NotJudged);
+                .any(|claim| self.outcomes[claim].outcome == Outcome::NotJudged);
         let (outcome, reason) = if failed {
             let reason = "Lean could not be run or failed. This says nothing about the move.";
             (Outcome::NotJudged, reason.to_owned())
@@ -358,25 +426,21 @@ impl<'a> Judge<'a, '_> {
                 Standing::Assumed | Standing::Claimed => scope.push(ground.name.as_str()),
             }
         }
+        let scope = unique(scope);
         let mut judged = Judged {
             name: &e.name,
             role: e.role,
             adds: &e.adds,
             attempt: Attempt::TooLarge,
-            scope: unique(scope),
+            not_verified: scope.iter().copied().filter(|g| self.is_open(g)).collect(),
+            scope,
             not_assumed: unique(not_assumed),
             restate_target: vec![],
             definitions: vec![],
             obligation: None,
         };
         // A countermodel shows a gap even if every cited claim is granted. A derivation needs them.
-        let is_open =
-            |name: &&str| self.is_claim(name) && self.outcomes[name].0 != Outcome::Verified;
-        let claims = unique(
-            repeated(d)
-                .filter(|name| judged.scope.contains(name))
-                .filter(is_open),
-        );
+        let claims = unique(required(d).filter(|name| judged.not_verified.contains(name)));
         if !claims.is_empty() {
             judged.attempt = Attempt::Waiting { claims };
             return judged;
@@ -431,19 +495,7 @@ fn accepted<'a>(d: &'a Declaration, grounds: &[String]) -> Attempt<'a> {
             rules: vec![],
         };
     };
-    // Steps that lead nowhere play no part. Every step comes after those it cites.
-    let mut needed: BTreeSet<&str> = steps.last().map(|s| s.id.as_str()).into_iter().collect();
-    for step in steps.iter().rev() {
-        if let Reason::Rule { steps, .. } = &step.reason
-            && needed.contains(step.id.as_str())
-        {
-            needed.extend(steps.iter().map(String::as_str));
-        }
-    }
-    let steps: Vec<&Step> = steps
-        .iter()
-        .filter(|s| needed.contains(s.id.as_str()))
-        .collect();
+    let steps: Vec<&Step> = needed(steps).collect();
     let used = unique(repeated(d))
         .into_iter()
         .filter(|name| grounds.iter().any(|g| g == name))

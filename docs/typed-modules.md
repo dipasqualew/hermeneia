@@ -188,7 +188,8 @@ A ground has a `role`, and a `standing`: `assumed`, `not_assumed`, or `claimed` 
 If a claim has several pieces of evidence, each is judged, and one accepted derivation is enough. A countermodel can be accepted beside it, because its scope can be smaller.
 
 - **Scope.** Evidence is judged on the grounds in `from` and `adds`, without any that the entry does not assume. Other assumed grounds are listed in `not_considered`.
-- **Earlier claims.** A derivation can use one only once it is verified. A countermodel has to make it true, whether or not it is verified.
+- **Earlier claims.** A derivation can use one only once it is verified. A countermodel has to make it true, whether or not it is verified, and the report says which ones it grants.
+- **Broken steps.** A claim that needs an unverified one is `unresolved`, or `not_judged` if Lean failed there. Its `held_up_by` names the claims where the trouble starts, however many files away. Only what the last step depends on counts, not the order of the text. Claims that do not need the broken step are judged as usual, and so is another derivation of the same claim. [`fixtures/broken-steps/`](../fixtures/broken-steps/README.md) shows each case.
 - **Definitions are abbreviations.** Each is replaced by its formula before anything is checked, so no step has to unfold one. Evidence that becomes too large is reported as `too_large` and the claim is `unresolved`.
 
 The JSON report has the fields of [`resolve`](#the-result), with the `status` `checked` or `backend_error`, the pinned toolchain in `lean`, and more in `moves`:
@@ -196,11 +197,12 @@ The JSON report has the fields of [`resolve`](#the-result), with the `status` `c
 | Field | Meaning |
 | - | - |
 | `outcome`, `settled_by`, `reason` | The outcome, the evidence that settles it, and why. |
+| `held_up_by` | For a claim whose evidence waits, the claims where the trouble starts. |
 | `rests_on` | The premises and commitments behind a verified claim, through earlier claims. |
 | `evidence[].result` | `accepted`, `rejected`, `waiting` (`for` lists the open claims), `too_large` or `backend_error`. |
 | `evidence[].used`, `rules` | Each ground that a derivation uses, with the steps that cite it and the steps that consume those. The rules it applies. |
 | `evidence[].problem` | The first thing wrong: a `code`, a `message`, the `step`, what was `expected` and found (`actual`), and the place. Bound variables are called `_1`, `_2` and so on, from the outermost. |
-| `evidence[].scope`, `not_assumed`, `restate_target`, `definitions` | The scope, the cited grounds left out of it, those that say the same as the claim, and the definitions replaced. |
+| `evidence[].scope`, `not_assumed`, `not_verified`, `restate_target`, `definitions` | The scope, the cited grounds left out of it, the earlier claims in it that are not verified, those that say the same as the claim, and the definitions replaced. |
 | `evidence[].obligation` | The name of the Lean file, and a `map` from its lines to IDs, places in `.hn` files and quoted words. |
 
 `--html` writes this report as a page too, and `hermeneia view` turns a saved one into [a page](../README.md#usage). `compare` does not read it yet.

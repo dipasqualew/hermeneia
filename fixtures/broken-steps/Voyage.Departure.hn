@@ -1,0 +1,27 @@
+typed module Voyage.Departure
+import Voyage.Terms
+
+commitment he_has_a_ship: HasAShip(odysseus)
+
+commitment he_sails: Sails(odysseus)
+
+commitment sailors_are_away: every x: Person, Sails(x) implies Away(x)
+
+claim away: Away(odysseus)
+  from he_has_a_ship, he_sails, sailors_are_away
+
+derivation by_ship of away
+  note "The mistake is here: that he has a ship is used where the rule needs that he sails. The claim itself does follow."
+  step ship: HasAShip(odysseus) by ground he_has_a_ship
+  step all: every x: Person, Sails(x) implies Away(x) by ground sailors_are_away
+  step if_he_sails: Sails(odysseus) implies Away(odysseus) by everyElim all with odysseus
+  step gone: Away(odysseus) by impliesElim if_he_sails, ship
+
+claim equipped: HasAShip(odysseus) and Sails(odysseus)
+  from he_has_a_ship, he_sails
+  note "This does not use the broken step, although it comes after it."
+
+derivation by_both of equipped
+  step ship: HasAShip(odysseus) by ground he_has_a_ship
+  step sails: Sails(odysseus) by ground he_sails
+  step both: HasAShip(odysseus) and Sails(odysseus) by andIntro ship, sails

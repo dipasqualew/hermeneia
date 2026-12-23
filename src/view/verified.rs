@@ -103,6 +103,9 @@ pub(super) struct Move {
     pub outcome: Outcome,
     pub settled_by: Option<String>,
     pub reason: String,
+    /// Missing from reports saved before E14-04.
+    #[serde(default)]
+    pub held_up_by: Vec<String>,
     pub from: Vec<Ground>,
     pub rests_on: Vec<String>,
     pub not_considered: Vec<String>,
@@ -153,6 +156,9 @@ pub(super) struct Evidence {
     pub reason: Option<String>,
     pub scope: Vec<String>,
     pub not_assumed: Vec<String>,
+    /// Missing from reports saved before E14-04.
+    #[serde(default)]
+    pub not_verified: Vec<String>,
     pub restate_target: Vec<String>,
     pub definitions: Vec<String>,
     pub obligation: Option<Obligation>,

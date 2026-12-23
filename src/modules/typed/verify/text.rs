@@ -5,7 +5,7 @@ use std::fmt::Write;
 
 use super::super::{Binder, Formula, Role, Term};
 use super::{
-    Attempt, Declaration, Index, Judged, JudgedMove, Outcome, Reason, Verification, stated,
+    Attempt, Declaration, Index, Judged, JudgedMove, Outcome, Problem, Reason, Verification, stated,
 };
 
 /// A formula in the syntax of `.hn`, with brackets around every compound part.
@@ -96,6 +96,7 @@ impl<'a> Names<'a> {
 
 struct Page<'a> {
     names: Names<'a>,
+    moves: &'a [JudgedMove<'a>],
     index: Index<'a>,
     text: String,
 }
@@ -106,6 +107,7 @@ pub(super) fn report(v: &Verification) -> String {
     let mut page = Page {
         names: Names::new(index.keys().copied()),
         index,
+        moves: &v.moves,
         text: String::new(),
     };
     page.line(
@@ -165,19 +167,16 @@ impl Page<'_> {
 
     fn judged_move(&mut self, m: &JudgedMove) {
         let claim = self.index[m.claim];
-        let outcome = match m.outcome {
-            Outcome::Verified => "VERIFIED",
-            Outcome::UnwarrantedInScope => "UNWARRANTED IN SCOPE (a hermeneutical leap)",
-            Outcome::RejectedStep => "REJECTED STEP",
-            Outcome::Unresolved => "UNRESOLVED",
-            Outcome::NotJudged => "NOT JUDGED",
-        };
+        let outcome = outcome(m.outcome);
         self.line(0, "");
         self.say(0, &format!("Claim {}: {outcome}", m.claim));
         self.say(1, &formula(stated(claim)));
         self.origin(1, claim);
         self.line(0, "");
         self.say(1, &m.reason);
+        for name in &m.held_up_by {
+            self.trouble(name);
+        }
         if !m.rests_on.is_empty() {
             let grounds = self.names.list(&m.rests_on);
             self.line(1, &format!("In the end it rests on: {grounds}"));
@@ -197,6 +196,44 @@ impl Page<'_> {
         }
     }
 
+    /// Names the claim that holds another up, and the first thing wrong with each attempt at it.
+    fn trouble(&mut self, name: &str) {
+        let Some(m) = self.moves.iter().find(|m| m.claim == name) else {
+            return;
+        };
+        let at = &self.index[name].location;
+        let outcome = outcome(m.outcome);
+        let line = format!("{}:{}", at.module, at.span.line);
+        let heading = self
+            .names
+            .short(&format!("The trouble starts at {name}: {outcome}"));
+        self.line(1, &format!("{heading} (at {line})"));
+        for e in &m.evidence {
+            if let Attempt::Rejected { problem } = &e.attempt {
+                self.problem(2, problem);
+            }
+        }
+    }
+
+    fn problem(&mut self, indent: usize, problem: &Problem) {
+        let at = &problem.location;
+        let place = format!("{}:{}", at.module, at.span.line);
+        let step = problem.step.as_ref().map(|s| format!(" step {s}"));
+        let step = step.unwrap_or_default();
+        self.say(
+            indent,
+            &format!("Problem at {place}{step}: {}", problem.message),
+        );
+        for (label, text) in [
+            ("Expected", &problem.expected),
+            ("Found   ", &problem.actual),
+        ] {
+            if let Some(text) = text {
+                self.say(indent + 1, &format!("{label} {text}"));
+            }
+        }
+    }
+
     fn evidence(&mut self, e: &Judged) {
         let d = self.index[e.name];
         let result = match &e.attempt {
@@ -210,19 +247,7 @@ impl Page<'_> {
         self.say(1, &format!("{} {}: {result}", capital(e.role), e.name));
         self.origin(2, d);
         if let Attempt::Rejected { problem } = &e.attempt {
-            let at = &problem.location;
-            let place = format!("{}:{}", at.module, at.span.line);
-            let step = problem.step.as_ref().map(|s| format!(" step {s}"));
-            let step = step.unwrap_or_default();
-            self.say(2, &format!("Problem at {place}{step}: {}", problem.message));
-            for (label, text) in [
-                ("Expected", &problem.expected),
-                ("Found   ", &problem.actual),
-            ] {
-                if let Some(text) = text {
-                    self.say(3, &format!("{label} {text}"));
-                }
-            }
+            self.problem(2, problem);
         }
         self.scope(e);
         self.content(d);
@@ -252,6 +277,7 @@ impl Page<'_> {
             let role = match &d.role {
                 Role::Premise { .. } => "premise",
                 Role::Commitment { .. } => "commitment",
+                _ if e.not_verified.contains(name) => "earlier claim, not verified",
                 _ => "earlier claim",
             };
             let by = if added.contains(name) {
@@ -269,7 +295,12 @@ impl Page<'_> {
                 continue;
             };
             if e.role == "countermodel" {
-                self.line(4, "True in the model.");
+                let granted = if e.not_verified.contains(name) {
+                    "True in the model, so it is granted here although it is not verified."
+                } else {
+                    "True in the model."
+                };
+                self.line(4, granted);
             } else if let Some(u) = used.iter().find(|u| u.ground == *name) {
                 let mut text = format!("Cited by {}", steps(&u.cited_by));
                 if !u.consumed_by.is_empty() {
@@ -354,6 +385,16 @@ impl Page<'_> {
             self.say(1, &heading);
             self.origin(2, d);
         }
+    }
+}
+
+fn outcome(outcome: Outcome) -> &'static str {
+    match outcome {
+        Outcome::Verified => "VERIFIED",
+        Outcome::UnwarrantedInScope => "UNWARRANTED IN SCOPE (a hermeneutical leap)",
+        Outcome::RejectedStep => "REJECTED STEP",
+        Outcome::Unresolved => "UNRESOLVED",
+        Outcome::NotJudged => "NOT JUDGED",
     }
 }
 

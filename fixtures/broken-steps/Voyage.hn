@@ -1,0 +1,61 @@
+typed module Voyage
+import Voyage.Terms
+import Voyage.Departure
+import Voyage.Absence
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+
+assume he_has_a_ship
+assume he_sails
+assume sailors_are_away
+assume the_away_are_missed
+assume the_missed_are_sought
+assume the_sought_are_sung
+assume sailors_are_sung
+
+commitment the_missed_are_sought: every x: Person, Missed(x) implies Sought(x)
+
+commitment the_sought_are_sung: every x: Person, Sought(x) implies Sung(x)
+
+commitment sailors_are_sung: every x: Person, Sails(x) implies Sung(x)
+
+claim sought: Sought(odysseus)
+  from missed, the_missed_are_sought
+  note "Two files away from the broken step."
+
+derivation by_loss of sought
+  step loss: Missed(odysseus) by ground missed
+  step all: every x: Person, Missed(x) implies Sought(x) by ground the_missed_are_sought
+  step if_missed: Missed(odysseus) implies Sought(odysseus) by everyElim all with odysseus
+  step he_is: Sought(odysseus) by impliesElim if_missed, loss
+
+claim sung: Sung(odysseus)
+  from sought, he_sails
+  note "It has two routes, and only one needs the broken step."
+
+derivation by_search of sung
+  adds the_sought_are_sung
+  step search: Sought(odysseus) by ground sought
+  step all: every x: Person, Sought(x) implies Sung(x) by ground the_sought_are_sung
+  step if_sought: Sought(odysseus) implies Sung(odysseus) by everyElim all with odysseus
+  step he_is: Sung(odysseus) by impliesElim if_sought, search
+
+derivation by_sailing of sung
+  adds sailors_are_sung
+  step sails: Sails(odysseus) by ground he_sails
+  step all: every x: Person, Sails(x) implies Sung(x) by ground sailors_are_sung
+  step if_he_sails: Sails(odysseus) implies Sung(odysseus) by everyElim all with odysseus
+  step he_is: Sung(odysseus) by impliesElim if_he_sails, sails
+
+claim all_are_sought: every x: Person, Sought(x)
+  from sought
+  note "One man says nothing of everyone. The countermodel shows it whether or not `sought` is verified."
+
+countermodel someone_at_home of all_are_sought
+  thing traveller: Person
+  thing neighbour: Person
+  denotes odysseus, traveller
+  fact Sought(traveller)

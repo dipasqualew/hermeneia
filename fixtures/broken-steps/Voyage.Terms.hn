@@ -1,0 +1,13 @@
+typed module Voyage.Terms
+
+type Person
+
+subject odysseus: Person
+
+primitive HasAShip(x: Person)
+primitive Sails(x: Person)
+primitive Away(x: Person)
+primitive Missed(x: Person)
+primitive Sought(x: Person)
+primitive Sung(x: Person)
+  note "Someone sings about him."

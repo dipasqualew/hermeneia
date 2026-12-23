@@ -1,0 +1,14 @@
+typed module Voyage.Absence
+import Voyage.Terms
+import Voyage.Departure
+
+commitment the_away_are_missed: every x: Person, Away(x) implies Missed(x)
+
+claim missed: Missed(odysseus)
+  from away, the_away_are_missed
+
+derivation by_absence of missed
+  step gone: Away(odysseus) by ground away
+  step all: every x: Person, Away(x) implies Missed(x) by ground the_away_are_missed
+  step if_away: Away(odysseus) implies Missed(odysseus) by everyElim all with odysseus
+  step he_is: Missed(odysseus) by impliesElim if_away, gone
