@@ -520,12 +520,7 @@ fn application(
         return Err(at.error("unknown_rule", format!("no calculus has a rule {rule}")));
     };
     if known.steps.len() != cited.len() || known.names_subject != has_subject {
-        let subject = if known.names_subject {
-            " with SUBJECT"
-        } else {
-            ""
-        };
-        let message = format!("expected {rule} {}{subject}", known.steps.join(", "));
+        let message = format!("expected {}", known.form());
         return Err(at.error("wrong_application", message));
     }
     for id in cited {

@@ -30,34 +30,87 @@ pub struct Rule {
     pub steps: &'static [&'static str],
     /// Whether the application names a subject or witness.
     pub names_subject: bool,
+    /// What it licenses, for people. The checker has the exact statement.
+    pub licenses: &'static str,
+    /// Whether it drops a supposition, so that a derivation can make one.
+    pub discharges: bool,
+}
+
+impl Rule {
+    /// How a step applies the rule, such as `someIntro instance with SUBJECT`.
+    #[must_use]
+    pub fn form(&self) -> String {
+        let subject = if self.names_subject {
+            " with SUBJECT"
+        } else {
+            ""
+        };
+        format!("{} {}{subject}", self.name, self.steps.join(", "))
+    }
 }
 
 /// The rules in `lean/Hermeneia/Classical.lean`. A test compares the two.
 pub const CLASSICAL: Calculus = Calculus {
     name: "classical",
     rules: &[
-        rule("andIntro", &["left", "right"], false),
-        rule("impliesElim", &["conditional", "condition"], false),
-        rule("everyElim", &["universal"], true),
-        rule("someIntro", &["instance"], true),
-        rule(
-            "someElim",
-            &["existential", "supposition", "conclusion"],
-            true,
-        ),
-        rule("andElimLeft", &["conjunction"], false),
-        rule("andElimRight", &["conjunction"], false),
-        rule("notIntro", &["supposition", "affirmation", "denial"], false),
+        Rule {
+            name: "andIntro",
+            steps: &["left", "right"],
+            names_subject: false,
+            licenses: "From P and from Q, conclude `P and Q`, in that order.",
+            discharges: false,
+        },
+        Rule {
+            name: "impliesElim",
+            steps: &["conditional", "condition"],
+            names_subject: false,
+            licenses: "From `P implies Q` and from P, conclude Q.",
+            discharges: false,
+        },
+        Rule {
+            name: "everyElim",
+            steps: &["universal"],
+            names_subject: true,
+            licenses: "From `every x: T, P(x)`, conclude `P(s)`. The subject or witness `s` must have the type T.",
+            discharges: false,
+        },
+        Rule {
+            name: "someIntro",
+            steps: &["instance"],
+            names_subject: true,
+            licenses: "From `P(s)`, conclude `some x: T, P(x)`. The subject or witness `s` must have the type T.",
+            discharges: false,
+        },
+        Rule {
+            name: "someElim",
+            steps: &["existential", "supposition", "conclusion"],
+            names_subject: true,
+            licenses: "From `some x: T, P(x)`, and from C reached on the supposition `P(w)`, conclude C and drop that supposition. The witness `w` must have the type T. It must not occur in `some x: T, P(x)`, in C, or in any other supposition or ground that C rests on.",
+            discharges: true,
+        },
+        Rule {
+            name: "andElimLeft",
+            steps: &["conjunction"],
+            names_subject: false,
+            licenses: "From `P and Q`, conclude P.",
+            discharges: false,
+        },
+        Rule {
+            name: "andElimRight",
+            steps: &["conjunction"],
+            names_subject: false,
+            licenses: "From `P and Q`, conclude Q.",
+            discharges: false,
+        },
+        Rule {
+            name: "notIntro",
+            steps: &["supposition", "affirmation", "denial"],
+            names_subject: false,
+            licenses: "From Q and from `not Q`, reached on the supposition P, conclude `not P` and drop that supposition. Either of the two may do without the supposition.",
+            discharges: true,
+        },
     ],
 };
-
-const fn rule(name: &'static str, steps: &'static [&'static str], names_subject: bool) -> Rule {
-    Rule {
-        name,
-        steps,
-        names_subject,
-    }
-}
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

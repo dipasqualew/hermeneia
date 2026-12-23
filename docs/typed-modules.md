@@ -7,9 +7,10 @@ hermeneia resolve ENTRY.hn [-I LIBRARY] [-o RESOLVED.json]
 hermeneia verify ENTRY.hn [-I LIBRARY] [-o REPORT.json] [--text REPORT.txt] [--html PAGE.html] [--obligations DIR]
 hermeneia replay ENTRY.hn... -o DIR [-I LIBRARY]
 hermeneia vocabulary [WORDS]... -I DIR [-I DIR]... [--json] [-o FILE]
+hermeneia packet --typed --hermeneutic classical [-I LIBRARY] [--disable-rule NAME]...
 ```
 
-`resolve` settles every name, type, permission and ground, and prints the result as JSON. **It judges no claim.** The status `resolved` means that the reconstruction is well formed. [`verify`](#verifying) does the same, then has Lean judge each claim by the evidence offered for it. [`vocabulary`](#looking-up-a-sense) finds senses to reuse.
+`resolve` settles every name, type, permission and ground, and prints the result as JSON. **It judges no claim.** The status `resolved` means that the reconstruction is well formed. [`verify`](#verifying) does the same, then has Lean judge each claim by the evidence offered for it. [`vocabulary`](#looking-up-a-sense) finds senses to reuse, and [`packet --typed`](#asking-a-model-for-one) asks a model to write the modules.
 
 Typed modules are separate from the [modules](modules.md) that `compile` and `check` read, whose syntax is unchanged. The first line tells them apart, `typed module NAME` or `module NAME`, and neither kind can import the other. No existing file needs to change.
 
@@ -137,6 +138,21 @@ This searches the typed modules directly inside each directory, and lists types,
 Only the directories given are searched, for uses and for imports. A module that is faulty, or imports a faulty one, is left out: `status` is then `incomplete`, the fault goes to stderr, and the exit code is `1`, or `2` if a file cannot be read. No match is not an error.
 
 The lookup selects no hermeneutic, so it shows restrictions without enforcing them. `resolve` and `verify` do.
+
+## Asking a model for one
+
+`packet --typed` prints Markdown instructions for a language model. Paste them into a separate chat with your passage, and save each file of the reply under its name. Hermeneia never contacts a model.
+
+```sh
+hermeneia packet --typed --hermeneutic classical -I library --disable-rule notIntro > packet.md
+```
+
+- **You choose the logic first.** Every rule of the calculus is enabled except those given to `--disable-rule`. The packet names no disabled rule, and tells the model to leave a claim open if it would need another one.
+- **`-I LIBRARY`** offers the types, subjects and predicate senses of the typed modules in one directory, with their notes. Give the same directory to `resolve` and `verify`. Senses that the calculus may not use are left out. So are premises, claims, quotations and uses, but a note is printed as it is, so check that none gives an answer away.
+- **The packet has no path.** If a module in the directory is faulty, there is no packet, and the exit code is as for `vocabulary`.
+- **The worked example** is two runs of a small argument written for the packet, with a claim left open. [The recorded packet](../fixtures/translation-packet/README.md) shows it.
+
+The reply is a proposal. `resolve` and `verify` do not compare its quotations with the passage.
 
 ## Grammar of formulas
 

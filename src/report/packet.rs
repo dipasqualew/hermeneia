@@ -18,7 +18,7 @@ pub fn packet(reading: &Reading) -> String {
 }
 
 /// `text` as a code block, with a fence longer than any run of backticks in it.
-fn fenced(text: &str) -> String {
+pub(super) fn fenced(text: &str) -> String {
     let longest = text.split(|c| c != '`').map(str::len).max().unwrap_or(0);
     let fence = "`".repeat(3.max(longest + 1));
     format!("{fence}text\n{text}{fence}")

@@ -13,13 +13,13 @@ use crate::VERSION;
 use crate::compile::{self, AdjacentForward, check_header, compile};
 use crate::hermeneutic::{Hermeneutic, registry};
 use crate::modules::compare::{Comparison, Saved, compare};
-use crate::modules::typed::Reconstruction;
 use crate::modules::typed::vocabulary::Vocabulary;
+use crate::modules::typed::{CLASSICAL, Reconstruction, Rule};
 use crate::modules::{Diagnostic, Library, catalogue};
 use crate::replay::{Run, Summary};
 use crate::report::{
     Reading, SourceCheck, check_sources, internal_error_report, mismatch_report, one_line, packet,
-    syntax_error_report, to_json, to_report, unparsed,
+    syntax_error_report, to_json, to_report, typed_packet, unparsed,
 };
 use crate::syntax::parse;
 use crate::view;
@@ -59,6 +59,8 @@ usage: hermeneia [-h] [--version]
                          [--disable-rule NAME]... [--json]
        hermeneia packet --hermeneutic ID|READING.hn [-I LIBRARY]
                          [--disable-rule NAME]...
+       hermeneia packet --typed --hermeneutic CALCULUS [-I LIBRARY]
+                         [--disable-rule NAME]...
        hermeneia check-translation PROGRAM.hn --passage PASSAGE.txt [-o CHECK.json]
        hermeneia view REPORT.json [AFTER.json] [-o PAGE.html]";
 
@@ -73,7 +75,8 @@ commands:
   hermeneutics list    list the readings that --hermeneutic can select
   hermeneutics show    show the vocabulary and rules of one reading
   packet               print Markdown instructions that ask a model to translate a passage into
-                       a narration program for one reading
+                       a narration program for one reading, or with --typed into a typed
+                       reconstruction under one calculus
   replay               verify several entry modules, and save every report, the Lean files and a
                        summary in one directory
   resolve              resolve the names, types and grounds of a typed reconstruction, without
@@ -128,6 +131,10 @@ hermeneutics show options:
 packet options:
   --hermeneutic ID|READING.hn, -I LIBRARY, --disable-rule NAME
                        as for compile, to describe the reading that it would use
+  --typed              ask for a typed reconstruction, which resolve and verify read. Then
+                       --hermeneutic names a calculus, such as classical, all of its rules are
+                       enabled except those given to --disable-rule, and -I LIBRARY offers the
+                       senses of the typed modules in that directory
 
 check-translation options:
   --passage PASSAGE.txt
@@ -141,6 +148,7 @@ examples:
   hermeneia hermeneutics show orpheus
   hermeneia hermeneutics show READING.hn --disable-rule NAME --json
   hermeneia packet --hermeneutic orpheus > packet.md
+  hermeneia packet --typed --hermeneutic classical -I library > packet.md
   hermeneia view report.json -o report.html
   hermeneia view before.json after.json -o comparison.html";
 
@@ -497,8 +505,12 @@ fn run_packet(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8
     if args.iter().any(|arg| arg == "-h" || arg == "--help") {
         return print_help(out);
     }
-    let result =
-        ShowArgs::parse(args, true).and_then(|args| catch_internal_errors(|| show_reading(&args)));
+    let result = ShowArgs::parse(args, true).and_then(|args| {
+        catch_internal_errors(|| match args.format {
+            Format::TypedPacket => show_calculus(&args),
+            _ => show_reading(&args),
+        })
+    });
     deliver_reading(result, out, err)
 }
 
@@ -650,6 +662,7 @@ enum Format {
     Text,
     Json,
     Packet,
+    TypedPacket,
 }
 
 /// The arguments of `hermeneia hermeneutics show` and `hermeneia packet`.
@@ -677,6 +690,7 @@ impl ShowArgs {
                     set_once(&mut reading, option_value(arg, args.next())?, arg)?;
                 }
                 "--json" if !packet => format = Format::Json,
+                "--typed" if packet => format = Format::TypedPacket,
                 other if packet || other.starts_with('-') => {
                     return Err(format!("unrecognized argument: {other}"));
                 }
@@ -717,9 +731,51 @@ fn show_reading(args: &ShowArgs) -> Result<Outcome, String> {
             Format::Text => reading.to_string(),
             Format::Json => to_json(&reading),
             Format::Packet => packet(&reading),
+            Format::TypedPacket => unreachable!("a typed packet has no reading"),
         },
         message: None,
     })
+}
+
+/// The packet for typed reconstructions under a calculus. The error is a usage error's message.
+fn show_calculus(args: &ShowArgs) -> Result<Outcome, String> {
+    let id = &args.reading;
+    if id != CLASSICAL.name {
+        let known = CLASSICAL.name;
+        return Err(format!("unknown calculus `{id}` (known: {known})"));
+    }
+    let rules = CLASSICAL.rules;
+    for name in &args.disabled_rules {
+        if !rules.iter().any(|rule| rule.name == name) {
+            return Err(no_rule(id, name, rules.iter().map(|rule| rule.name)));
+        }
+    }
+    let is_enabled = |rule: &&Rule| !args.disabled_rules.iter().any(|name| name == rule.name);
+    let enabled: Vec<_> = rules.iter().filter(is_enabled).collect();
+
+    let directories: Vec<_> = args.library.iter().map(Path::new).collect();
+    let vocabulary = Vocabulary::load(&directories)?;
+    // A packet without some of the senses would look complete to the model.
+    let message = module_messages(&vocabulary.diagnostics);
+    let senses = vocabulary.find(&[]).senses;
+    Ok(Outcome {
+        code: vocabulary_code(&vocabulary),
+        report: if message.is_some() {
+            String::new()
+        } else {
+            typed_packet(CLASSICAL.name, &enabled, &senses)
+        },
+        message,
+    })
+}
+
+/// The exit code for what is wrong with the modules that were searched, if anything.
+fn vocabulary_code(vocabulary: &Vocabulary) -> u8 {
+    let codes = vocabulary.diagnostics.iter().map(|d| match d.code {
+        "read_error" => EXIT_USAGE,
+        _ => EXIT_SYNTAX,
+    });
+    codes.max().unwrap_or(EXIT_OK)
 }
 
 /// Lists the built-in readings, then those in `directory`. The error is a usage error's message.
@@ -1178,10 +1234,6 @@ fn look_up(args: &VocabularyArgs) -> Result<Outcome, String> {
     let vocabulary = Vocabulary::load(&directories)?;
     let found = vocabulary.find(&args.words);
     // What is wrong with one module does not hide the others.
-    let codes = vocabulary.diagnostics.iter().map(|d| match d.code {
-        "read_error" => EXIT_USAGE,
-        _ => EXIT_SYNTAX,
-    });
     let mut messages: Vec<_> = module_messages(&vocabulary.diagnostics)
         .into_iter()
         .collect();
@@ -1189,7 +1241,7 @@ fn look_up(args: &VocabularyArgs) -> Result<Outcome, String> {
         messages.push(format!("nothing matches: {}", args.words.join(" ")));
     }
     Ok(Outcome {
-        code: codes.max().unwrap_or(EXIT_OK),
+        code: vocabulary_code(&vocabulary),
         report: if args.json {
             to_json(&found)
         } else {
@@ -1275,15 +1327,23 @@ fn disable_rules(original: &Hermeneutic, disabled_rules: &[String]) -> Result<He
     for name in disabled_rules {
         // Look in the original, so that naming the same rule twice is harmless.
         if !original.rules.iter().any(|rule| rule.name == *name) {
-            let known: Vec<_> = original.rules.iter().map(|r| r.name.as_str()).collect();
-            return Err(format!(
-                "hermeneutic `{id}` has no rule `{name}` (rules: {})",
-                known.join(", ")
+            return Err(no_rule(
+                id,
+                name,
+                original.rules.iter().map(|r| r.name.as_str()),
             ));
         }
         hermeneutic = hermeneutic.without_rule(name);
     }
     Ok(hermeneutic)
+}
+
+fn no_rule<'a>(id: &str, name: &str, known: impl Iterator<Item = &'a str>) -> String {
+    let known: Vec<_> = known.collect();
+    format!(
+        "hermeneutic `{id}` has no rule `{name}` (rules: {})",
+        known.join(", ")
+    )
 }
 
 /// Runs `pipeline`, turning a panic into an `internal_error` report.
