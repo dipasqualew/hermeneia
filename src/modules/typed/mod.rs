@@ -44,6 +44,9 @@ pub const CLASSICAL: Calculus = Calculus {
             &["existential", "supposition", "conclusion"],
             true,
         ),
+        rule("andElimLeft", &["conjunction"], false),
+        rule("andElimRight", &["conjunction"], false),
+        rule("notIntro", &["supposition", "affirmation", "denial"], false),
     ],
 };
 

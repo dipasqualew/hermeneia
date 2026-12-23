@@ -1,0 +1,11 @@
+typed module Aristotle.ParticularAffirmative
+import Aristotle.Terms
+
+premise some_B_is_A: some x: Thing, B(x) and A(x)
+  source "some B is A" at 1228..1239 in Jenkinson "I.2 25a21"
+
+claim some_A_is_B: some x: Thing, A(x) and B(x)
+  source "if some B is A, then some of the As must be B" at 1225..1270 in Jenkinson "I.2 25a21-22"
+  source "some of the As must be B" at 1246..1270 in Jenkinson "I.2 25a21-22"
+  from some_B_is_A
+  note "`Some` means at least one, although the text has a plural. `Must` marks that this follows."

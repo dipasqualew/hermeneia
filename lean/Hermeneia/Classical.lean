@@ -81,8 +81,8 @@ def Formula.typed (sig : Signature) (permitted : Subject → Bool) (binders : Li
 
 /-! ## Rules
 
-These are the inference rules an author can enable. They are the ones the first pair needs: a rule
-is added here only when the corpus calls for it. -/
+These are the inference rules an author can enable. They are the ones the corpus needs: a rule is
+added here only when an argument in it calls for one. -/
 
 inductive Rule where
   | andIntro
@@ -90,6 +90,9 @@ inductive Rule where
   | everyElim
   | someIntro
   | someElim
+  | andElimLeft
+  | andElimRight
+  | notIntro
 deriving DecidableEq, Repr
 
 /-- `Derives enabled grounds conclusion`: the enabled rules lead from the grounds to the conclusion.
@@ -112,6 +115,14 @@ inductive Derives (enabled : List Rule) : List Formula → Formula → Prop wher
       Derives enabled Γ (.some w.type a) → Derives enabled (a.at w :: Δ) c →
       a.lacks w → c.lacks w → (∀ d ∈ Δ, d.lacks w) →
       Derives enabled (Γ ++ Δ) c
+  | andElimLeft : .andElimLeft ∈ enabled →
+      Derives enabled Γ (.and a b) → Derives enabled Γ a
+  | andElimRight : .andElimRight ∈ enabled →
+      Derives enabled Γ (.and a b) → Derives enabled Γ b
+  /-- What leads to a contradiction is false. Nothing here concludes `a` from `not (not a)`. -/
+  | notIntro : .notIntro ∈ enabled →
+      Derives enabled (a :: Γ) b → Derives enabled (a :: Δ) (.not b) →
+      Derives enabled (Γ ++ Δ) (.not a)
 
 /-! ## Meaning -/
 
@@ -259,5 +270,19 @@ theorem Derives.sound {enabled : List Rule} {grounds : List Formula} {conclusion
     | tail _ mem =>
       exact (M.satisfies_rename names w x g (freshGrounds g mem) []).mpr
         (given g (List.mem_append_right _ mem))
+  | andElimLeft _ _ ih => intro M names given; exact (ih M names given).1
+  | andElimRight _ _ ih => intro M names given; exact (ih M names given).2
+  | @notIntro a Γ b Δ _ _ _ affirmed denied =>
+    intro M names given supposed
+    apply denied M names
+    · intro g mem
+      cases mem with
+      | head => exact supposed
+      | tail _ mem => exact given g (List.mem_append_right _ mem)
+    · apply affirmed M names
+      intro g mem
+      cases mem with
+      | head => exact supposed
+      | tail _ mem => exact given g (List.mem_append_left _ mem)
 
 end Hermeneia

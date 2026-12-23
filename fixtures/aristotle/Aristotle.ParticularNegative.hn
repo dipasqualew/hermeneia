@@ -1,0 +1,11 @@
+typed module Aristotle.ParticularNegative
+import Aristotle.Terms
+
+premise some_B_is_not_A: some x: Thing, B(x) and not A(x)
+  source "some B is not A" at 1319..1334 in Jenkinson "I.2 25a23"
+
+claim some_A_is_not_B: some x: Thing, A(x) and not B(x)
+  source "if some B is not A, there is no necessity that some of the As should not be B" at 1316..1393 in Jenkinson "I.2 25a23-24"
+  source "some of the As should not be B" at 1363..1393 in Jenkinson "I.2 25a23-24"
+  from some_B_is_not_A
+  note "Aristotle states this conversion in order to deny it. A leap here is his result, not his mistake."

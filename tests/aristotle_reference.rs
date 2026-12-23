@@ -1,4 +1,4 @@
-//! Checks the source and the independent Lean references for Aristotle's conversion (E13-01).
+//! Checks the source and the independent Lean references for Aristotle's conversions (E13-01, E14-01).
 use serde_json::Value;
 use std::{fs, path::Path, process::Command};
 
@@ -38,7 +38,7 @@ fn every_span_quotes_the_passage() {
     let source = json(SOURCE);
     let characters: Vec<char> = PASSAGE.chars().collect();
     let spans = source["spans"].as_array().unwrap();
-    assert_eq!(spans.len(), 5);
+    assert_eq!(spans.len(), 17);
     for span in spans {
         let offset = |key: &str| usize::try_from(span[key].as_u64().unwrap()).unwrap();
         let words: String = characters[offset("start")..offset("end")].iter().collect();
@@ -47,10 +47,10 @@ fn every_span_quotes_the_passage() {
 }
 
 #[test]
-fn the_runs_differ_only_in_the_existence_commitment() {
+fn the_pair_differs_only_in_the_existence_commitment() {
     let expected = json(EXPECTED);
-    let [with, without] = expected["runs"].as_array().unwrap().as_slice() else {
-        panic!("expected two runs");
+    let [with, without, ..] = expected["runs"].as_array().unwrap().as_slice() else {
+        panic!("expected the pair");
     };
     for key in ["source", "logic", "premise", "target"] {
         assert!(with[key].is_string(), "{key}");
@@ -58,31 +58,37 @@ fn the_runs_differ_only_in_the_existence_commitment() {
     }
     assert_eq!(with["existence_commitments"].as_array().unwrap().len(), 1);
     assert_eq!(without["existence_commitments"], serde_json::json!([]));
+}
 
-    // The runs, their words and their proofs all lead somewhere.
+/// The runs, their words and their proofs all lead somewhere.
+#[test]
+fn every_run_has_its_words_and_a_reference() {
+    let expected = json(EXPECTED);
+    let runs = expected["runs"].as_array().unwrap();
+    assert_eq!(runs.len(), 5);
     let source = json(SOURCE);
     let quote = |id: &Value| {
         let spans = source["spans"].as_array().unwrap();
         spans.iter().find(|s| s["id"] == *id).unwrap()["quote"].clone()
     };
-    let inference = quote(&with["source"]);
-    for key in ["premise", "target"] {
-        assert_eq!(quote(&key.into()), with[key]);
-        assert!(
-            inference
-                .as_str()
-                .unwrap()
-                .contains(with[key].as_str().unwrap())
-        );
-    }
-    for run in [with, without] {
+    for run in runs {
+        let inference = quote(&run["source"]);
+        for key in ["premise", "target"] {
+            let id = match run["source"].as_str().unwrap() {
+                "inference" => key.to_owned(),
+                conversion => format!("{conversion}_{key}"),
+            };
+            assert_eq!(quote(&id.into()), run[key]);
+            let words = run[key].as_str().unwrap();
+            assert!(inference.as_str().unwrap().contains(words), "{words}");
+        }
         let theorem = format!("theorem {} :", run["reference"].as_str().unwrap());
         assert!(REFERENCE.contains(&theorem), "{theorem}");
     }
 }
 
 #[test]
-fn both_references_check_with_the_pinned_lean() {
+fn the_references_check_with_the_pinned_lean() {
     let pin = include_str!("../lean-toolchain").trim();
     let version = pin.rsplit_once(":v").unwrap().1;
     let source = format!("{REFERENCE}\n#guard Lean.versionString == \"{version}\"\n");

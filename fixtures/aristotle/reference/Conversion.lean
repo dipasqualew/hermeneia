@@ -1,5 +1,6 @@
 /-
-Reference for the conversion of the universal affirmative in Prior Analytics I.2 (E13-01).
+References for the conversions in Prior Analytics I.2: the universal affirmative (E13-01), then the
+universal negative, the particular affirmative and the particular negative (E14-01).
 
 Written by hand from the edition. It is a test of the compiler's results and never an input to
 them: nothing generated or trusted by Hermeneia may import this file. It needs only the Lean
@@ -66,6 +67,58 @@ theorem does_not_convert_without_existence : ¬ Follows [everyBIsA] someAIsB := 
   | head => exact noB_satisfies_the_universal
   | tail _ rest => cases rest
 
+/-! ## The universal negative -/
+
+/-- "some B is A" -/
+def someBIsA : Sentence := fun M => ∃ x, M.B x ∧ M.A x
+
+/-- "no B is A" -/
+def noBIsA : Sentence := fun M => ¬ someBIsA M
+
+/-- "neither can any A be B" -/
+def noAIsB : Sentence := fun M => ¬ someAIsB M
+
+/-- Aristotle's argument: an `A` that is `B`, say `c`, would be a `B` that is `A`. -/
+theorem universal_negative_converts : Follows [noBIsA] noAIsB := by
+  intro M given ⟨c, isA, isB⟩
+  exact given _ (.head _) ⟨c, isB, isA⟩
+
+/-- "Every B is not A" says the same as "no B is A", so that choice cannot change the result. -/
+theorem universal_negative_as_every (M : Model) : noBIsA M ↔ ∀ x, M.B x → ¬ M.A x :=
+  ⟨fun none x isB isA => none ⟨x, isB, isA⟩, fun every ⟨x, isB, isA⟩ => every x isB isA⟩
+
+/-! ## The particular affirmative -/
+
+theorem particular_affirmative_converts : Follows [someBIsA] someAIsB := by
+  intro M given
+  have ⟨b, isB, isA⟩ : someBIsA M := given _ (.head _)
+  exact ⟨b, isA, isB⟩
+
+/-! ## The particular negative -/
+
+/-- "some B is not A" -/
+def someBIsNotA : Sentence := fun M => ∃ x, M.B x ∧ ¬ M.A x
+
+/-- "some of the As should not be B" -/
+def someAIsNotB : Sentence := fun M => ∃ x, M.A x ∧ ¬ M.B x
+
+/-- Aristotle's terms. `true` is a man, and `false` another animal. `B` is animal, `A` is man. -/
+def animals : Model where
+  Thing := Bool
+  nonempty := ⟨true⟩
+  A := fun x => x = true
+  B := fun _ => True
+
+theorem particular_negative_does_not_convert : ¬ Follows [someBIsNotA] someAIsNotB := by
+  intro follows
+  have ⟨_, _, notAnimal⟩ : someAIsNotB animals := by
+    apply follows
+    intro premise listed
+    cases listed with
+    | head => exact ⟨false, trivial, Bool.noConfusion⟩
+    | tail _ rest => cases rest
+  exact notAnimal trivial
+
 /-! ## Audit
 
 Each message must be exactly as written, or this file fails to check. An unfinished proof would add
@@ -79,5 +132,17 @@ Each message must be exactly as written, or this file fails to check. An unfinis
 
 /-- info: 'Reference.Aristotle.noB_falsifies_existence' does not depend on any axioms -/
 #guard_msgs in #print axioms noB_falsifies_existence
+
+/-- info: 'Reference.Aristotle.universal_negative_converts' does not depend on any axioms -/
+#guard_msgs in #print axioms universal_negative_converts
+
+/-- info: 'Reference.Aristotle.universal_negative_as_every' does not depend on any axioms -/
+#guard_msgs in #print axioms universal_negative_as_every
+
+/-- info: 'Reference.Aristotle.particular_affirmative_converts' does not depend on any axioms -/
+#guard_msgs in #print axioms particular_affirmative_converts
+
+/-- info: 'Reference.Aristotle.particular_negative_does_not_convert' does not depend on any axioms -/
+#guard_msgs in #print axioms particular_negative_does_not_convert
 
 end Reference.Aristotle

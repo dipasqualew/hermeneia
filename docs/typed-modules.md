@@ -13,7 +13,7 @@ Typed modules are separate from the [modules](modules.md) that `compile` and `ch
 
 ## An example
 
-[`fixtures/aristotle/`](../fixtures/aristotle/README.md) has one argument in two runs. The vocabulary and the argument are shared modules:
+[`fixtures/aristotle/`](../fixtures/aristotle/README.md) has one argument in two runs, and three more arguments. The vocabulary and the argument are shared modules:
 
 ```hn
 type Thing
@@ -91,12 +91,14 @@ A reason is one of these. It names earlier steps of the same derivation, and `wi
 | Reason | Meaning |
 | - | - |
 | `ground NAME` | Repeats a ground in `from` or `adds`. |
-| `suppose` | Supposes something, for a later `someElim`. |
+| `suppose` | Supposes something, for a later `someElim` or `notIntro`. |
 | `andIntro left, right` | Joins two steps. |
 | `impliesElim conditional, condition` | Draws the result of a conditional. |
 | `everyElim universal with s` | Says of `s` what holds of everything. |
 | `someIntro instance with s` | Says of something what holds of `s`. |
 | `someElim existential, supposition, conclusion with w` | Keeps the conclusion and drops the supposition about `w`. |
+| `andElimLeft conjunction`, `andElimRight conjunction` | Takes the first or the second half of an `and`. |
+| `notIntro supposition, affirmation, denial` | Denies the supposition and drops it, because the other two steps contradict each other: `denial` is `not` followed by what `affirmation` says. |
 
 ## Grammar of formulas
 

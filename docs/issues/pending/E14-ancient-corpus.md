@@ -45,7 +45,7 @@ How should the intermediate inference in the dog exchange be quoted and formalis
 
 | ID | Title |
 | - | - |
-| E14-01 | [Complete the Aristotle conversions](E14-01-conversions.md) |
+| E14-01 | [Complete the Aristotle conversions](../completed/E14-01-conversions.md) |
 | E14-02 | [Distinguish ownership and kinship in Plato](E14-02-dog-passage.md) |
 | E14-03 | [Find and reuse meanings across files](E14-03-vocabulary.md) |
 | E14-04 | [Trace broken steps and isolate failures](E14-04-failures.md) |

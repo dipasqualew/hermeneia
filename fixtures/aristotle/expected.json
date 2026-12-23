@@ -21,6 +21,36 @@
       "existence_commitments": [],
       "expected": "countermodel",
       "reference": "does_not_convert_without_existence"
+    },
+    {
+      "id": "universal-negative",
+      "source": "universal_negative",
+      "logic": "classical_first_order",
+      "premise": "no B is A",
+      "target": "neither can any A be B",
+      "existence_commitments": [],
+      "expected": "derivation",
+      "reference": "universal_negative_converts"
+    },
+    {
+      "id": "particular-affirmative",
+      "source": "particular_affirmative",
+      "logic": "classical_first_order",
+      "premise": "some B is A",
+      "target": "some of the As must be B",
+      "existence_commitments": [],
+      "expected": "derivation",
+      "reference": "particular_affirmative_converts"
+    },
+    {
+      "id": "particular-negative",
+      "source": "particular_negative",
+      "logic": "classical_first_order",
+      "premise": "some B is not A",
+      "target": "some of the As should not be B",
+      "existence_commitments": [],
+      "expected": "countermodel",
+      "reference": "particular_negative_does_not_convert"
     }
   ]
 }

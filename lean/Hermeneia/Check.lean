@@ -96,7 +96,7 @@ end Move
 inductive Reason where
   /-- Repeats a cited ground. -/
   | ground (id : Ident)
-  /-- Supposes that the witness of a later `someElim` is as described. -/
+  /-- Supposes something, which a later `someElim` or `notIntro` has to discharge. -/
   | suppose
   | andIntro (left right : Ident)
   | impliesElim (conditional condition : Ident)
@@ -104,6 +104,10 @@ inductive Reason where
   | someIntro (instance_ : Ident) (subject : Subject)
   /-- Concludes what `conclusion` concludes, no longer supposing `supposition`. -/
   | someElim (existential : Ident) (witness : Subject) (supposition conclusion : Ident)
+  | andElimLeft (conjunction : Ident)
+  | andElimRight (conjunction : Ident)
+  /-- Denies `supposition`, because `denial` denies what `affirmation` concludes. -/
+  | notIntro (supposition affirmation denial : Ident)
 deriving Repr
 
 structure Step where
@@ -119,6 +123,10 @@ structure Line where
   /-- The grounds and undischarged suppositions behind it. -/
   rests : List Ground
   supposed : Bool := false
+
+/-- What the line rests on, apart from this supposition. -/
+def Line.without (l supposition : Line) : List Ground :=
+  l.rests.filter (· ≠ ⟨supposition.id, supposition.formula⟩)
 
 namespace Check
 
@@ -189,6 +197,30 @@ def yields (m : Move) (lines : List Line) (s : Step) : Except Problem (Formula �
       | some occursIn => throw (.witnessNotFresh s.id w occursIn)
       | none => return (conclusion.formula, existential.rests ++ others)
     | other => throw (.wrongForm s.id existential.id "some" other)
+  | .andElimLeft conjunction =>
+    rule .andElimLeft
+    let conjunction ← find lines s.id conjunction
+    match conjunction.formula with
+    | .and a _ => return (a, conjunction.rests)
+    | other => throw (.wrongForm s.id conjunction.id "and" other)
+  | .andElimRight conjunction =>
+    rule .andElimRight
+    let conjunction ← find lines s.id conjunction
+    match conjunction.formula with
+    | .and _ b => return (b, conjunction.rests)
+    | other => throw (.wrongForm s.id conjunction.id "and" other)
+  | .notIntro supposition affirmation denial =>
+    rule .notIntro
+    let supposition ← find lines s.id supposition
+    let affirmation ← find lines s.id affirmation
+    let denial ← find lines s.id denial
+    require supposition.supposed (.notAnAssumption s.id supposition.id)
+    match denial.formula with
+    | .not b =>
+      require (affirmation.formula = b) (.mismatch s.id b affirmation.formula)
+      let others := affirmation.without supposition ++ denial.without supposition
+      return (.not supposition.formula, others)
+    | other => throw (.wrongForm s.id denial.id "not" other)
 
 def step (m : Move) (lines : List Line) (s : Step) : Except Problem Line := do
   require (lines.all (·.id != s.id) && m.available.all (·.id != s.id)) (.duplicateId s.id)
@@ -246,6 +278,17 @@ theorem find_sound {m : Move} {lines : List Line} (sound : ∀ l ∈ lines, Line
   unfold find at h; split at h
   · next found => cases h; exact sound _ (List.mem_of_find?_eq_some found)
   · cases h
+
+/-- Setting a supposition apart loses nothing. -/
+theorem without_sound {m : Move} {l supposition : Line} (sound : Line.Sound m l) :
+    Derives m.rules (supposition.formula :: (l.without supposition).map (·.formula))
+      l.formula := by
+  refine .weaken sound fun a mem => ?_
+  have ⟨g, inRests, eq⟩ := List.mem_map.mp mem
+  rw [← eq]
+  by_cases isIt : g = ⟨supposition.id, supposition.formula⟩
+  · rw [isIt]; exact .head _
+  · exact .tail _ (List.mem_map.mpr ⟨g, by simp [Line.without, inRests, isIt], rfl⟩)
 
 theorem yields_sound {m : Move} {lines : List Line} (sound : ∀ l ∈ lines, Line.Sound m l)
     {s : Step} {a : Formula} {rests : List Ground} (h : yields m lines s = .ok (a, rests)) :
@@ -340,6 +383,44 @@ theorem yields_sound {m : Move} {lines : List Line} (sound : ∀ l ∈ lines, Li
         · simpa using fresh _ (.inr (.inl rfl))
         · intro d mem
           simpa using fresh d (.inr (.inr mem))
+    · cases h
+  · have ⟨_, enabled, h⟩ := bind_ok h
+    have ⟨c, hc, h⟩ := bind_ok h
+    split at h
+    · next form =>
+      cases h
+      have hc := find_sound sound hc
+      unfold Line.Sound at hc
+      rw [form] at hc
+      exact .andElimLeft (by simpa using require_ok enabled) hc
+    · cases h
+  · have ⟨_, enabled, h⟩ := bind_ok h
+    have ⟨c, hc, h⟩ := bind_ok h
+    split at h
+    · next form =>
+      cases h
+      have hc := find_sound sound hc
+      unfold Line.Sound at hc
+      rw [form] at hc
+      exact .andElimRight (by simpa using require_ok enabled) hc
+    · cases h
+  · have ⟨_, enabled, h⟩ := bind_ok h
+    have ⟨p, _, h⟩ := bind_ok h
+    have ⟨y, hy, h⟩ := bind_ok h
+    have ⟨n, hn, h⟩ := bind_ok h
+    have ⟨_, _, h⟩ := bind_ok h
+    split at h
+    · next form =>
+      have ⟨_, same, h⟩ := bind_ok h
+      cases h
+      have hy := without_sound (supposition := p) (find_sound sound hy)
+      have hn := without_sound (supposition := p) (find_sound sound hn)
+      have same := require_ok same
+      simp only [decide_eq_true_eq] at same
+      rw [same] at hy
+      rw [form] at hn
+      rw [List.map_append]
+      exact .notIntro (by simpa using require_ok enabled) hy hn
     · cases h
 
 theorem step_sound {m : Move} {lines : List Line} (sound : ∀ l ∈ lines, Line.Sound m l)
@@ -554,6 +635,9 @@ def Rule.name : Rule → String
   | .everyElim => "everyElim"
   | .someIntro => "someIntro"
   | .someElim => "someElim"
+  | .andElimLeft => "andElimLeft"
+  | .andElimRight => "andElimRight"
+  | .notIntro => "notIntro"
 
 /-- What went wrong, then the particulars in the order of the constructor. -/
 def Problem.words : Problem → List String

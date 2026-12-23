@@ -1,0 +1,26 @@
+typed module ParticularAffirmative
+import Aristotle.Terms
+import Aristotle.ParticularAffirmative
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume some_B_is_A
+
+derivation by_witness of some_A_is_B
+  note "The B that is A is an A that is B. Aristotle argues at 25a22 from the universal negative instead."
+  witness b: Thing
+  step given: some x: Thing, B(x) and A(x) by ground some_B_is_A
+  step b_is_both: B(b) and A(b) by suppose
+  step b_is_B: B(b) by andElimLeft b_is_both
+  step b_is_A: A(b) by andElimRight b_is_both
+  step turned: A(b) and B(b) by andIntro b_is_A, b_is_B
+  step some_one: some x: Thing, A(x) and B(x) by someIntro turned with b
+  step converts: some x: Thing, A(x) and B(x) by someElim given, b_is_both, some_one with b

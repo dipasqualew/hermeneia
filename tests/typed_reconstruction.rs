@@ -97,9 +97,16 @@ fn every_source_quotes_the_passage() {
         .collect();
     let recorded: Value =
         serde_json::from_str(include_str!("../fixtures/aristotle/source.json")).unwrap();
-    let (run, _) = resolve(&fixture("WithExistence"), 0);
+    let entries = [
+        "WithExistence",
+        "UniversalNegative",
+        "ParticularAffirmative",
+        "ParticularNegative",
+    ];
+    let runs = entries.map(|entry| resolve(&fixture(entry), 0).0);
+    let modules = runs.iter().flat_map(shared);
     let mut count = 0;
-    for d in shared(&run).iter().flat_map(|m| array(&m["declarations"])) {
+    for d in modules.flat_map(|m| array(&m["declarations"])) {
         for source in d["sources"].as_array().into_iter().flatten() {
             let offset = |key: &str| usize::try_from(source[key].as_u64().unwrap()).unwrap();
             let words: String = passage[offset("start")..offset("end")].iter().collect();
@@ -112,7 +119,8 @@ fn every_source_quotes_the_passage() {
             count += 1;
         }
     }
-    assert_eq!(count, 5);
+    // Two for the vocabulary in each run, and three for each argument.
+    assert_eq!(count, 20);
 }
 
 #[test]

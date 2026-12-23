@@ -2,7 +2,7 @@
 
 A language and compiler for computational hermeneutics. See [`brief.md`](brief.md) for the product brief and [`docs/issues/`](docs/issues/README.md) for the backlog.
 
-**Next milestone** · [Check ancient arguments under one declared classical logic](brief.md). The [Aristotle pair](docs/demo/E13.md) runs from `.hn` through Lean to a report. The [seven-check corpus](docs/issues/pending/E14-ancient-corpus.md) is next.
+**Next milestone** · [Check ancient arguments under one declared classical logic](brief.md). [Aristotle's five conversions](fixtures/aristotle/README.md) run from `.hn` through Lean to a report, and [a walkthrough](docs/demo/E13.md) follows two of them. The two Plato moves of the [seven-check corpus](docs/issues/pending/E14-ancient-corpus.md) are next.
 
 ## Setup
 

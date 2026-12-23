@@ -1,0 +1,23 @@
+typed module ParticularNegative
+import Aristotle.Terms
+import Aristotle.ParticularNegative
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume some_B_is_not_A
+
+countermodel man_and_animal of some_A_is_not_B
+  note "Aristotle's own example, at 25a24-26: B is animal and A is man. The horse is ours: he says only that not every animal is a man."
+  thing man: Thing
+  thing horse: Thing
+  fact A(man)
+  fact B(man)
+  fact B(horse)

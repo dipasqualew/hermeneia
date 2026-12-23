@@ -1,0 +1,12 @@
+typed module Aristotle.UniversalNegative
+import Aristotle.Terms
+
+premise no_B_is_A: not some x: Thing, B(x) and A(x)
+  source "no B is A" at 946..955 in Jenkinson "I.2 25a15"
+  note "The denial of `some B is A`. It is true when there is no B."
+
+claim no_A_is_B: not some x: Thing, A(x) and B(x)
+  source "If no B is A, neither can any A be B" at 943..979 in Jenkinson "I.2 25a15"
+  source "neither can any A be B" at 957..979 in Jenkinson "I.2 25a15"
+  from no_B_is_A
+  note "`Can` marks that this follows. It is not read as a claim about what is possible."

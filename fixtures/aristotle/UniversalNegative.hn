@@ -1,0 +1,28 @@
+typed module UniversalNegative
+import Aristotle.Terms
+import Aristotle.UniversalNegative
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume no_B_is_A
+
+derivation by_contradiction of no_A_is_B
+  note "Aristotle's own argument, at 25a15-17: if some A, say C, were B, it would not be true that no B is A, for C is a B."
+  witness c: Thing
+  step some_A_is_B: some x: Thing, A(x) and B(x) by suppose
+  step c_is_both: A(c) and B(c) by suppose
+  step c_is_A: A(c) by andElimLeft c_is_both
+  step c_is_B: B(c) by andElimRight c_is_both
+  step turned: B(c) and A(c) by andIntro c_is_B, c_is_A
+  step c_is_one: some x: Thing, B(x) and A(x) by someIntro turned with c
+  step some_B_is_A: some x: Thing, B(x) and A(x) by someElim some_A_is_B, c_is_both, c_is_one with c
+  step none: not some x: Thing, B(x) and A(x) by ground no_B_is_A
+  step converts: not some x: Thing, A(x) and B(x) by notIntro some_A_is_B, some_B_is_A, none

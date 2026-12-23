@@ -49,6 +49,90 @@
       "start": 1100,
       "end": 1174,
       "quote": "For if no A were B, then no B could be A. But we assumed that every B is A"
+    },
+    {
+      "id": "universal_negative",
+      "locator": "I.2 25a15",
+      "start": 943,
+      "end": 979,
+      "quote": "If no B is A, neither can any A be B"
+    },
+    {
+      "id": "universal_negative_premise",
+      "locator": "I.2 25a15",
+      "start": 946,
+      "end": 955,
+      "quote": "no B is A"
+    },
+    {
+      "id": "universal_negative_target",
+      "locator": "I.2 25a15",
+      "start": 957,
+      "end": 979,
+      "quote": "neither can any A be B"
+    },
+    {
+      "id": "universal_negative_argument",
+      "locator": "I.2 25a15-17",
+      "start": 981,
+      "end": 1060,
+      "quote": "For if some A (say C) were B, it would not be true that no B is A; for C is a B"
+    },
+    {
+      "id": "particular_affirmative",
+      "locator": "I.2 25a21-22",
+      "start": 1225,
+      "end": 1270,
+      "quote": "if some B is A, then some of the As must be B"
+    },
+    {
+      "id": "particular_affirmative_premise",
+      "locator": "I.2 25a21",
+      "start": 1228,
+      "end": 1239,
+      "quote": "some B is A"
+    },
+    {
+      "id": "particular_affirmative_target",
+      "locator": "I.2 25a21-22",
+      "start": 1246,
+      "end": 1270,
+      "quote": "some of the As must be B"
+    },
+    {
+      "id": "particular_affirmative_argument",
+      "locator": "I.2 25a22",
+      "start": 1272,
+      "end": 1310,
+      "quote": "For if none were, then no B would be A"
+    },
+    {
+      "id": "particular_negative",
+      "locator": "I.2 25a23-24",
+      "start": 1316,
+      "end": 1393,
+      "quote": "if some B is not A, there is no necessity that some of the As should not be B"
+    },
+    {
+      "id": "particular_negative_premise",
+      "locator": "I.2 25a23",
+      "start": 1319,
+      "end": 1334,
+      "quote": "some B is not A"
+    },
+    {
+      "id": "particular_negative_target",
+      "locator": "I.2 25a23-24",
+      "start": 1363,
+      "end": 1393,
+      "quote": "some of the As should not be B"
+    },
+    {
+      "id": "particular_negative_example",
+      "locator": "I.2 25a24-26",
+      "start": 1400,
+      "end": 1491,
+      "quote": "let B stand for animal and A for man. Not every animal is a man; but every man is an animal"
     }
   ]
 }

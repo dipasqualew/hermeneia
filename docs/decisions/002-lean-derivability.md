@@ -39,7 +39,7 @@ E13-02 added the checker in [`lean/Hermeneia/`](../../lean/Hermeneia). It needs 
 | Formulas | Predicates, conjunction, implication, negation, "every" and "some". |
 | Variables | A variable is the number of its binder, counted outwards, so the names chosen for bound variables make no difference. Subjects are substituted for variables, and contain none, so nothing is captured. |
 
-The rules are those that the first pair needs. An author enables each one by name.
+The rules are those that the corpus needs so far. An author enables each one by name.
 
 | Rule | From | To | Condition |
 | - | - | - | - |
@@ -48,10 +48,14 @@ The rules are those that the first pair needs. An author enables each one by nam
 | `everyElim` | every x is φ(x) | φ(s) | s has the type of x |
 | `someIntro` | φ(s) | some x is φ(x) | s has the type of x |
 | `someElim` | some x is φ(x), and χ on the supposition φ(w) | χ, without that supposition | w has the type of x, and occurs in none of φ(x), χ and whatever else χ rests on |
+| `andElimLeft` | φ ∧ ψ | φ | |
+| `andElimRight` | φ ∧ ψ | ψ | |
+| `notIntro` | ψ and ¬ψ, each on the supposition φ | ¬φ, without that supposition | either may do without the supposition |
 
-Citing a ground, supposing something and ignoring a ground need no permission. A supposition grants nothing: only `someElim` discharges it, and a derivation that still rests on one is rejected.
+Citing a ground, supposing something and ignoring a ground need no permission. A supposition grants nothing: only `someElim` and `notIntro` discharge it, and a derivation that still rests on one is rejected.
 
-- **Changed from the plan.** Negation has no rules yet. E14-01 adds what its conversions need, each with its case in the proof that the rules preserve truth. Until then a valid move that needs another rule stays unresolved. It cannot become a leap, because its countermodel would have to be a real one.
+- **Rules follow the corpus.** E13 needed the first five. E14-01 added the last three, each with its case in the proof that the rules preserve truth. Aristotle's argument for converting "no B is A" is a reductio: it takes an A that is B, separates the two halves, and denies the supposition.
+- **The rules are not complete.** Nothing yet derives an `implies` or an `every`, or φ from ¬¬φ. A valid move that needs another rule stays unresolved. It cannot become a leap, because its countermodel would have to be a real one.
 - **Nonempty types are felt in the rules.** As usual in classical logic, `everyElim` may name any subject of the right type. So "every thing is φ" yields "some thing is φ" with no further ground. It never yields a member of a predicate.
 - **The judgements.** `Derivable` says that the enabled rules lead from the cited grounds to the target. `Unwarranted` says that no selection of these rules does. A countermodel proves the second, since the rules preserve truth in every model. Its scope is the cited grounds. Both also require a well-typed move with unique IDs.
 - **The evidence.** A derivation is a list of steps, each with an ID, its conclusion and its reason. A countermodel lists the things of each type, what each subject is, and the facts. The checker returns the first problem. It never searches.

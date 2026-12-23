@@ -1,4 +1,5 @@
-//! Runs the Aristotle pair, altered copies of it and a chain of claims from source to report (E13-04).
+//! Runs Aristotle's conversions, altered copies of them and a chain of claims from source to report
+//! (E13-04, E14-01).
 use std::fmt::Write;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -135,6 +136,61 @@ fn without_existence_the_countermodel_decides() {
     assert_eq!(m["settled_by"], "WithoutExistence.nothing_is_B");
     assert_eq!(m["evidence"][0]["scope"], json!([PREMISE]));
     assert!(run.text.contains("A(a) is true\n"));
+}
+
+/// The expected results are written from the edition and the reference, never from a report.
+#[test]
+fn the_five_conversions_come_out_as_expected() {
+    let expected = fs::read_to_string(format!("{FIXTURES}/expected.json")).unwrap();
+    let expected: Value = serde_json::from_str(&expected).unwrap();
+    let runs = array(&expected["runs"]);
+    let entries = [
+        ("with-existence", "WithExistence"),
+        ("without-existence", "WithoutExistence"),
+        ("universal-negative", "UniversalNegative"),
+        ("particular-affirmative", "ParticularAffirmative"),
+        ("particular-negative", "ParticularNegative"),
+    ];
+    assert_eq!(runs.len(), entries.len());
+    for (expected, (id, entry)) in runs.iter().zip(entries) {
+        assert_eq!(expected["id"], id);
+        let run = verify(&format!("five-{id}"), entry);
+        assert_eq!(run.report["status"], "checked");
+        let m = run.only_move();
+        let outcome = match expected["expected"].as_str().unwrap() {
+            "derivation" => "verified",
+            "countermodel" => "unwarranted_in_scope",
+            other => panic!("{other}"),
+        };
+        assert_eq!(m["outcome"], outcome, "{id}");
+        assert_eq!(m["evidence"][0]["role"], expected["expected"]);
+
+        // The claim quotes the inference, then its target. Its one textual ground is the premise.
+        let declarations = shared(&run.report).iter();
+        let declarations: Vec<_> = declarations
+            .flat_map(|m| array(&m["declarations"]))
+            .collect();
+        let quoted = |name: &Value, i: usize| {
+            let d = declarations.iter().find(|d| d["name"] == *name).unwrap();
+            d["sources"][i]["words"].clone()
+        };
+        assert_eq!(quoted(&m["claim"], 1), expected["target"], "{id}");
+        assert_eq!(array(&m["from"]).len(), 1);
+        assert_eq!(quoted(&m["from"][0]["name"], 0), expected["premise"]);
+        let commitments = array(&expected["existence_commitments"]).len();
+        let assumed = array(&run.report["assumed"]);
+        assert_eq!(assumed.len(), 1 + commitments, "{id}");
+    }
+}
+
+/// The three later runs share one selection of rules, so the third does not fail for want of one.
+#[test]
+fn the_later_conversions_have_the_same_rules() {
+    let rules = |name| verify(&format!("rules-{name}"), name).report["enabled_rules"].clone();
+    let all = rules("UniversalNegative");
+    assert_eq!(array(&all).len(), 8);
+    assert_eq!(rules("ParticularAffirmative"), all);
+    assert_eq!(rules("ParticularNegative"), all);
 }
 
 #[test]
@@ -305,6 +361,96 @@ fn a_faulty_application_is_a_rejected_step() {
     );
     let shown = "Expected B(b)\n      Found    some _1: Thing, B(_1)\n";
     assert!(run.text.contains(shown), "{}", run.text);
+}
+
+/// The rules for `and` and `not` accept nothing but their own form.
+#[test]
+fn a_faulty_reductio_is_a_rejected_step() {
+    let last = "not some x: Thing, A(x) and B(x) by notIntro some_A_is_B, some_B_is_A, none";
+    let notintro = "notIntro some_A_is_B, some_B_is_A, none";
+    for (test, from, to, code, step) in [
+        (
+            "and-rule",
+            "enable andElimLeft\n",
+            "",
+            "rule_not_enabled",
+            "c_is_A",
+        ),
+        (
+            "not-rule",
+            "enable notIntro\n",
+            "",
+            "rule_not_enabled",
+            "converts",
+        ),
+        (
+            "left-form",
+            "andElimLeft c_is_both",
+            "andElimLeft some_A_is_B",
+            "wrong_form",
+            "c_is_A",
+        ),
+        (
+            "right-form",
+            "andElimRight c_is_both",
+            "andElimRight c_is_A",
+            "wrong_form",
+            "c_is_B",
+        ),
+        (
+            "wrong-side",
+            "andElimLeft c_is_both",
+            "andElimRight c_is_both",
+            "mismatch",
+            "c_is_A",
+        ),
+        (
+            "not-supposed",
+            notintro,
+            "notIntro none, some_B_is_A, none",
+            "not_a_supposition",
+            "converts",
+        ),
+        (
+            "no-contradiction",
+            notintro,
+            "notIntro some_A_is_B, some_A_is_B, none",
+            "mismatch",
+            "converts",
+        ),
+        (
+            "no-denial",
+            notintro,
+            "notIntro some_A_is_B, some_B_is_A, some_B_is_A",
+            "wrong_form",
+            "converts",
+        ),
+        // Dropping one supposition leaves the other.
+        (
+            "other-supposition",
+            last,
+            "not (A(c) and B(c)) by notIntro c_is_both, some_B_is_A, none",
+            "supposition_not_discharged",
+            "some_A_is_B",
+        ),
+    ] {
+        let run = altered(test, "UniversalNegative", from, to);
+        let m = run.only_move();
+        assert_eq!(m["outcome"], "rejected_step", "{test}");
+        let problem = &m["evidence"][0]["problem"];
+        assert_eq!(problem["code"], code, "{test}");
+        assert_eq!(problem["step"], step, "{test}");
+    }
+}
+
+/// If the horse is not B either, nothing is B without being A, and the premise is false.
+#[test]
+fn the_particular_negative_needs_a_b_that_is_not_a() {
+    let horse = "  fact B(horse)\n";
+    let run = altered("no-horse", "ParticularNegative", horse, "");
+    assert_eq!(run.only_move()["outcome"], "unresolved");
+    let problem = &run.only_move()["evidence"][0]["problem"];
+    assert_eq!(problem["code"], "ground_false");
 }
 
 #[test]
