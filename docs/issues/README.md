@@ -42,7 +42,7 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-**Next issue · [E11-06 — Reproduce the reader walkthrough offline](pending/E11-06-acceptance.md).** The classical milestone is complete: one command replays all seven checks, and [the review](../demo/E14.md) lists the decisions that need a person. The reader is under way.
+**Next issue · [E11-08 — Compare two Lean reports for the same claim](pending/E11-08-compare-verdicts.md).** The classical milestone is complete: one command replays all seven checks, and [the review](../demo/E14.md) lists the decisions that need a person. The reader is under way.
 
 Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10, E13 and E14 are complete. [Decision 002](../decisions/002-lean-derivability.md) sets the [classical milestone](../../brief.md#milestone-requirements). [Decision 001](../decisions/001-reconstructions.md) explains the existing reconstruction path.
 
@@ -59,8 +59,17 @@ Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10, E
 | E13 | [Check Aristotle’s conversion with and without existential import](completed/E13-existential-import.md) | R1, R3–R7 |
 | E14 | [Reproduce seven ancient inferences under one logic](completed/E14-ancient-corpus.md) | R1, R3–R7 |
 | E11 | [Explore a reading offline](pending/E11-reader.md) | R4, R7 |
+| E15 | [From prose to a reviewed Lean reconstruction](pending/E15-typed-translation.md) | R3–R7 |
+| E16 | [Test the same rules on unfamiliar arguments](pending/E16-blind-trial.md) | R1, R3–R7 |
 | E12 | [Test the limits of narration](pending/E12-narration-review.md) | R1, R2, R4, R7 |
+| E17 | [Test a second hermeneutic on the same words](pending/E17-second-hermeneutic.md) | R1, R4–R7 |
 | E4 | [Report contract and acceptance suite](pending/E4-report-and-acceptance.md) | R2, R4, R5, R7 |
 | E6 | [Reproducible workflow and MVP review](pending/E6-mvp-closeout.md) | R1–R7 |
 
-E11-01 to E11-05 and E11-07 are complete. Resume the reader at [E11-06](pending/E11-06-acceptance.md). E12 then reviews scope, E4 versions the reports and E6 checks the full workflow. The classical milestone includes its own readable and machine-readable results and offline replay.
+## After the classical milestone
+
+The reader can now [compare Rust reconstructions](completed/E11-05-compare-readings.md). Finish the [Lean comparison](pending/E11-08-compare-verdicts.md) before the [offline walkthrough](pending/E11-06-acceptance.md).
+
+The next question is how much work it takes to learn something from an unfamiliar passage. E15 measures the repairs needed on a known example. E16 freezes the rules and tests independent readings of fresh passages. E12 uses those findings to review narration before E17 chooses a second hermeneutic. E4 then versions the reports and E6 checks the complete workflow from a fresh clone.
+
+Keep broad library expansion, a visual editor, general proof search and automatic countermodel discovery outside this sequence.

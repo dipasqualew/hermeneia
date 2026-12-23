@@ -15,7 +15,7 @@ A reader can pick a move or claim, follow its grounds and see what changes under
 
 ## Requirements covered
 
-R4 and R7. Present saved evidence in a small local viewer. E11-01 to E11-05 and E11-07 are complete. Resume at E11-06.
+R4 and R7. Present saved evidence in a small local viewer. E11-01 to E11-05 and E11-07 are complete. Resume at E11-08.
 
 ## Dependencies
 
@@ -25,7 +25,7 @@ R4 and R7. Present saved evidence in a small local viewer. E11-01 to E11-05 and 
 
 ## Scope
 
-Open saved `compile`, `check` and classical corpus reports locally. Label each by its checker and scope. Let a reader choose a move or claim, follow the evidence and return to the starting point. Use the existing [comparison of two readings](../../modules.md#comparing-two-readings) for pairs of successful `check` reports.
+Open saved `compile`, `check` and classical corpus reports locally. Label each by its checker and scope. Let a reader choose a move or claim, follow the evidence and return to the starting point. Use the existing [comparison of two readings](../../modules.md#comparing-two-readings) for pairs of successful `check` reports. Compare two saved `verify` reports separately, starting with Aristotle's existence commitment.
 
 Keep the words, the translator's choices and the compiler's assessment distinguishable. Where the reports leave a question open, show what is missing and record the example for E4.
 
@@ -42,6 +42,7 @@ Keep the words, the translator's choices and the compiler's assessment distingui
 | Inspect a Lean result | Locate the existence commitment in one run and the checked countermodel in the other. Follow a broken application to its dependants. | E11-03, E11-04 |
 | Follow a proof | Walk back from a part of P15 through P14 to the unresolved P4 and return to explore the alternatives at P11. | E11-04 |
 | Switch readings | Find a changed justification with the same verdict. Follow each difference to the evidence in the relevant reading. | E11-05 |
+| Compare Lean runs | Follow the added premise to the proof on one side and inspect the countermodel on the other. | E11-08 |
 | Replay offline | Reproduce the walkthrough and identify what was difficult to recover from the reports for E4. | E11-06 |
 
 ## Exclusions
@@ -61,5 +62,6 @@ None. [E11-01](../completed/E11-01-open-report.md#notes) chose a local HTML page
 | E11-03 | [Read a claim alongside its source](../completed/E11-03-inspect-claim.md) |
 | E11-04 | [Follow required premises and alternative proofs](../completed/E11-04-proof-paths.md) |
 | E11-05 | [Switch readings and trace a changed justification](../completed/E11-05-compare-readings.md) |
-| E11-06 | [Reproduce the reader walkthrough offline](E11-06-acceptance.md) |
 | E11-07 | [See a Lean verdict as a page](../completed/E11-07-view-verified.md) |
+| E11-08 | [Compare two Lean reports for the same claim](E11-08-compare-verdicts.md) |
+| E11-06 | [Reproduce the reader walkthrough offline](E11-06-acceptance.md) |

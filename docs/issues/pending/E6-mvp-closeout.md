@@ -2,9 +2,9 @@
 id: E6
 title: "Reproducible workflow and MVP review"
 type: epic
-priority: 14
+priority: 17
 requirements: [R1, R2, R3, R4, R5, R6, R7]
-depends_on: [E4, E5, E14]
+depends_on: [E4, E5, E14, E15, E16, E17]
 ---
 
 # E6 · Reproducible workflow and MVP review
@@ -21,6 +21,7 @@ R1–R7 (verification and documentation).
 
 - [E14](../completed/E14-ancient-corpus.md) supplies the corpus replay and review. Integrate them into the full suite.
 - E4, which supplies the acceptance suite.
+- E15 supplies reviewed typed modules, E16 the blind trial and E17 two accounts of one passage. Replay the saved records without new model calls.
 - E5, which supplies the translation fixtures. `cargo test --offline --test e5_acceptance` replays all of them, and [the walkthrough](../../demo/E5.md) explains the results.
 
 ## Scope
@@ -37,6 +38,7 @@ R1–R7 (verification and documentation).
 | - | - |
 | Fresh clone | A person (or a clean container) follows the README and gets the documented output for the reference and control runs. |
 | Ancient corpus | After pinned toolchain setup, replay all seven checks offline. Match both report formats to E14 and reproduce a premise change without a Rust rebuild. |
+| Research workflow | From a clean checkout, replay the Epictetus pair, reproduce the trial counts and inspect the two hermeneutics. The review separates measured results from open research questions. |
 | Full suite | Every acceptance case in the brief maps to a passing test. A table in `docs/mvp-review.md` cross-references them. |
 | Three readings | The documented offline command reproduces the comparison, including simultaneous warrants under one reading. |
 | Gap record | `docs/mvp-review.md` covers each requirement, saying what is met, what is partial and what is missing. |
@@ -48,3 +50,10 @@ R1–R7 (verification and documentation).
 ## Open questions
 
 - Which limitation exposed by the three readings most affects what a reader can learn from the report?
+
+## Issues
+
+| ID | Title |
+| - | - |
+| E6-01 | [Replay the complete workflow from a fresh clone](E6-01-clean-replay.md) |
+| E6-02 | [Review the MVP against the brief and trial evidence](E6-02-mvp-review.md) |

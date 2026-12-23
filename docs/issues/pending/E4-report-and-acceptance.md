@@ -2,9 +2,9 @@
 id: E4
 title: "Report contract and acceptance suite"
 type: epic
-priority: 13
+priority: 16
 requirements: [R2, R4, R5, R7]
-depends_on: [E2, E3, E10, E12, E14]
+depends_on: [E2, E3, E10, E12, E14, E17]
 ---
 
 # E4 · Report contract and acceptance suite
@@ -22,6 +22,7 @@ A reader or downstream tool can rely on a documented and versioned JSON report. 
 ## Dependencies
 
 - E14 supplies the seven-case reports. E12 reviews their interpretation alongside earlier scopes.
+- E17 supplies a second judgement. E15 and E16 supply reviewed translations and trial records that must remain replayable across report versions.
 - E10 supplies the cross-tradition evidence cases.
 - E2, which supplies the evidence fields, opaque atoms and diagnostics that the report must carry.
 - E3, which supplies the vocabulary diagnostics and the hermeneutic metadata.
@@ -53,6 +54,8 @@ A reader or downstream tool can rely on a documented and versioned JSON report. 
 | Repeat compilation | The same program, hermeneutic version and settings give byte-identical reports. |
 | Reconstructions | Validate linked citations, applications, alternatives and transitive commitments. Distinguish unsupported inference, opaque input, resource exhaustion and bad references from leaps. |
 | Classical corpus | Validate all seven cases and failure controls. Keep the scope, checked evidence, rejected attempts, dependent results, source maps and backend errors distinct. |
+| Two hermeneutics | Identify the judgement, its rules and what its evidence establishes. Catch a report that attributes one system's evidence to the other. |
+| Saved readings | E11 comparisons, E15 translations and E16 trial results remain reproducible. Earlier raw replies and the frozen trial record survive schema changes. |
 | Schema | Every golden report validates against the schema. |
 
 ## Exclusions

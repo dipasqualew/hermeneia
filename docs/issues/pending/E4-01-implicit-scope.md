@@ -5,7 +5,7 @@ type: issue
 epic: E4
 priority: 1
 requirements: [R2, R4]
-depends_on: [E2, E3]
+depends_on: [E2, E3, E17-03]
 ---
 
 # E4-01 · Make unassessed pairs implicit by default

@@ -20,6 +20,7 @@ Give readers and downstream tools a reproducible contract for every move outcome
 - [ ] Cover every case in the epic table with fixtures and named tests. Refresh the recorded demo and validate all golden reports in CI.
 - [ ] Check deterministic output and reject contradictory outcomes for the same move in acceptance tests.
 - [ ] Version the E14 report variant. Include the selected logic, permitted grounds, actual dependencies, proof diagnostics, checked countermodels and source maps.
+- [ ] Describe E17's distinct judgement and validate its controls. Test the reader and comparisons against supported versions and document handling of older reports. Preserve E15 and E16 originals when generating versioned copies.
 
 ## Acceptance criteria
 
@@ -27,6 +28,7 @@ Give readers and downstream tools a reproducible contract for every move outcome
 
 - Every golden report validates. Repeated runs with identical settings are byte-identical.
 - Tests distinguish a move with several warrants, a leap, an indeterminate move and an unassessed pair. Error reports contain no invented assessments.
+- Tests reject evidence attributed to the wrong system. Original trial results can be reconciled with the new reports by stable IDs and recorded settings.
 
 ## Notes
 

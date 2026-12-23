@@ -3,9 +3,9 @@ id: E11-06
 title: "Reproduce the reader walkthrough offline"
 type: issue
 epic: E11
-priority: 6
+priority: 7
 requirements: [R4, R7]
-depends_on: [E11-02, E11-05]
+depends_on: [E11-02, E11-05, E11-08]
 ---
 
 # E11-06 · Reproduce the reader walkthrough offline
@@ -20,7 +20,7 @@ Give another reader a reproducible route from words to assessment and from a cha
 - [ ] Walk through a marked leap, an uncertainty, opaque text and multiple warrants. Follow P15 to P4, return to the P11 alternatives and switch readings at P15.
 - [ ] Exercise the documented reader actions offline. Check displayed results and evidence against the reports. Map every [epic acceptance case](E11-reader.md#acceptance-tests) to named tests and any manual checks in Notes.
 - [ ] Record concrete examples for [E4](E4-report-and-acceptance.md) in the walkthrough. For each difficult question, give the report, fields or links followed, and what remained ambiguous or unavailable. Direct questions about inference scope to [E12](E12-narration-review.md).
-- [ ] Add the Aristotle pair and Plato's disputed inference to the offline walkthrough. Check the displayed evidence against E14's machine-readable reports.
+- [ ] Compare the Aristotle pair on one page using E11-08 and inspect Plato's disputed inference. Check the displayed evidence against E14's machine-readable reports.
 
 ## Acceptance criteria
 
