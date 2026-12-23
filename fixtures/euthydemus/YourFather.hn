@@ -1,0 +1,40 @@
+typed module YourFather
+import Euthydemus.Terms
+import Euthydemus.Dog
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume father_of_puppies
+assume dog_is_yours
+
+derivation by_a_puppy of a_father_and_yours
+  note "Whoever is the father of a puppy is a father. That he is yours is repeated as it was granted."
+  witness p: Creature
+  step given: some x: Creature, Puppy(x) and FatherOf(the_dog, x) by ground father_of_puppies
+  step a_puppy: Puppy(p) and FatherOf(the_dog, p) by suppose
+  step father_of_it: FatherOf(the_dog, p) by andElimRight a_puppy
+  step some_child: IsAFather(the_dog) by someIntro father_of_it with p
+  step a_father: IsAFather(the_dog) by someElim given, a_puppy, some_child with p
+  step yours: Owns(ctesippus, the_dog) by ground dog_is_yours
+  step both: IsAFather(the_dog) and Owns(ctesippus, the_dog) by andIntro a_father, yours
+
+countermodel an_ordinary_household of your_father
+  note "Ctesippus owns a dog, the dog has a puppy, and the father of Ctesippus is a man. The man is ours. He shows that the gap remains even when Ctesippus has a father."
+  thing owner: Creature
+  thing dog: Creature
+  thing puppy: Creature
+  thing man: Creature
+  denotes ctesippus, owner
+  denotes the_dog, dog
+  fact Owns(owner, dog)
+  fact Puppy(puppy)
+  fact FatherOf(dog, puppy)
+  fact FatherOf(man, owner)

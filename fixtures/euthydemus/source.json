@@ -1,0 +1,140 @@
+{
+  "edition": {
+    "work": "Euthydemus",
+    "author": "Plato",
+    "translator": "Benjamin Jowett",
+    "url": "https://classics.mit.edu/Plato/euthydemus.html",
+    "retrieved": "2026-12-23",
+    "last_modified": "2021-06-09",
+    "sha256": "966602b95692d5e53875a93956ed419628751402cffc70b13e81256a446ee725",
+    "locators_from": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg021/tlg0059.tlg021.perseus-grc2.xml"
+  },
+  "passage": {
+    "file": "passage.txt",
+    "locator": "298d-e",
+    "narrator": "Socrates",
+    "offsets": "unicode_scalar_values"
+  },
+  "spans": [
+    {
+      "id": "have_dog",
+      "locator": "298d",
+      "speaker": "Dionysodorus",
+      "start": 394,
+      "end": 422,
+      "quote": "You say that you have a dog."
+    },
+    {
+      "id": "have_dog_answer",
+      "locator": "298d",
+      "speaker": "Ctesippus",
+      "start": 423,
+      "end": 446,
+      "quote": "Yes, a villain of a one"
+    },
+    {
+      "id": "has_puppies",
+      "locator": "298e",
+      "speaker": "Dionysodorus",
+      "start": 464,
+      "end": 483,
+      "quote": "And he has puppies?"
+    },
+    {
+      "id": "has_puppies_answer",
+      "locator": "298e",
+      "speaker": "Ctesippus",
+      "start": 484,
+      "end": 520,
+      "quote": "Yes, and they are very like himself."
+    },
+    {
+      "id": "father_of_them",
+      "locator": "298e",
+      "speaker": "Dionysodorus",
+      "start": 525,
+      "end": 554,
+      "quote": "the dog is the father of them"
+    },
+    {
+      "id": "father_of_them_answer",
+      "locator": "298e",
+      "speaker": "Ctesippus",
+      "start": 556,
+      "end": 634,
+      "quote": "Yes, he said, I certainly saw him and the mother of the puppies come together."
+    },
+    {
+      "id": "is_he_yours",
+      "locator": "298e",
+      "speaker": "Dionysodorus",
+      "start": 635,
+      "end": 655,
+      "quote": "And is he not yours?"
+    },
+    {
+      "id": "is_he_yours_answer",
+      "locator": "298e",
+      "speaker": "Ctesippus",
+      "start": 656,
+      "end": 673,
+      "quote": "To be sure he is."
+    },
+    {
+      "id": "argument",
+      "locator": "298e",
+      "speaker": "Dionysodorus",
+      "start": 674,
+      "end": 771,
+      "quote": "Then he is a father, and he is yours; ergo, he is your father, and the puppies are your brothers."
+    },
+    {
+      "id": "intermediate",
+      "locator": "298e",
+      "speaker": "Dionysodorus",
+      "start": 679,
+      "end": 710,
+      "quote": "he is a father, and he is yours"
+    },
+    {
+      "id": "father",
+      "locator": "298e",
+      "speaker": "Dionysodorus",
+      "start": 679,
+      "end": 693,
+      "quote": "he is a father"
+    },
+    {
+      "id": "yours",
+      "locator": "298e",
+      "speaker": "Dionysodorus",
+      "start": 699,
+      "end": 710,
+      "quote": "he is yours"
+    },
+    {
+      "id": "disputed",
+      "locator": "298e",
+      "speaker": "Dionysodorus",
+      "start": 718,
+      "end": 735,
+      "quote": "he is your father"
+    },
+    {
+      "id": "brothers",
+      "locator": "298e",
+      "speaker": "Dionysodorus",
+      "start": 741,
+      "end": 770,
+      "quote": "the puppies are your brothers"
+    },
+    {
+      "id": "beaten",
+      "locator": "298e",
+      "speaker": "Dionysodorus",
+      "start": 1016,
+      "end": 1041,
+      "quote": "Then you beat your father"
+    }
+  ]
+}

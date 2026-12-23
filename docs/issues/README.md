@@ -42,7 +42,7 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-**Next issue · [E14-02 — Distinguish ownership and kinship in Plato](pending/E14-02-dog-passage.md).** All five [Aristotle conversions](../../fixtures/aristotle/README.md) run from `.hn` through Lean to a report. Take the dog passage through the same pipeline, keeping the two senses of the possessive apart.
+**Next issue · [E14-03 — Find and reuse meanings across files](pending/E14-03-vocabulary.md).** All seven checks of the corpus, five from [Aristotle](../../fixtures/aristotle/README.md) and two from [Plato](../../fixtures/euthydemus/README.md), run from `.hn` through Lean to a report. Let a writer find and reuse their vocabulary.
 
 Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10 and E13 are complete. [Decision 002](../decisions/002-lean-derivability.md) sets the [next milestone](../../brief.md#milestone-requirements). [Decision 001](../decisions/001-reconstructions.md) explains the existing reconstruction path.
 

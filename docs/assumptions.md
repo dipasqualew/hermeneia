@@ -65,6 +65,7 @@ This file records assumptions made while planning and building the MVP. Reversib
 | AS-50 | **Decided (E13-04).** `verify` exits with `0` whatever it finds about the claims, and with `3` if Lean cannot be run or fails (an addition to AS-8). The claims concerned are then `not_judged`, which is not a verdict. `docs/demo/E13.md` is kept current, as in AS-12. E4 may revisit the fields when it writes the formal schema. | Yes | E13-04, E14, E4 |
 | AS-51 | **Decided (E11-07).** The page for a `verify` report repeats what the report says and evaluates no formula. Only `unwarranted_in_scope` is called a leap, and `not_judged` is called no verdict. A graph is inline SVG whose content is also in a list. The page gives the lines of the Lean files but not their text, because the report does not have it. | Yes | E11-07, E11-03, E14, E4 |
 | AS-52 | **Decided (E14-01).** A move that the text states in order to deny it is still a `claim`, with a note that says so. The report then calls it a leap, which describes the move and is no criticism of the author. Premises that contradict each other go in separate entries, so that no run assumes both. | Yes | E14-01, E14, E4 |
+| AS-53 | **Decided (E14-02).** When one word is used for two relations, each is its own primitive, and a note on each says which use it is. Nothing connects them unless the text says so. They share a type, so that a disputed claim is well formed and can be judged. A later move cites what was granted before it as well as the step that it is drawn from. | Yes | E14-02, E14 |
 
 ## Product decisions
 

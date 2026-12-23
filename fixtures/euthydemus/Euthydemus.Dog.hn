@@ -1,0 +1,25 @@
+typed module Euthydemus.Dog
+import Euthydemus.Terms
+
+premise father_of_puppies: some x: Creature, Puppy(x) and FatherOf(the_dog, x)
+  source "And he has puppies?" at 464..483 in Jowett "298e"
+  source "Yes, and they are very like himself." at 484..520 in Jowett "298e"
+  source "And the dog is the father of them?" at 521..555 in Jowett "298e"
+  source "Yes, he said, I certainly saw him and the mother of the puppies come together." at 556..634 in Jowett "298e"
+  note "Dionysodorus asks and Ctesippus grants it. `Some` means at least one, although the text has a plural."
+
+premise dog_is_yours: Owns(ctesippus, the_dog)
+  source "And is he not yours?" at 635..655 in Jowett "298e"
+  source "To be sure he is." at 656..673 in Jowett "298e"
+  source "You say that you have a dog." at 394..422 in Jowett "298d"
+  note "Dionysodorus asks and Ctesippus grants it. `Yours` answers to `you have a dog`, so it is read as ownership."
+
+claim a_father_and_yours: IsAFather(the_dog) and Owns(ctesippus, the_dog)
+  source "Then he is a father, and he is yours" at 674..710 in Jowett "298e"
+  from father_of_puppies, dog_is_yours
+  note "Dionysodorus. The intermediate step. `Yours` keeps the sense in which Ctesippus granted it."
+
+claim your_father: FatherOf(the_dog, ctesippus)
+  source "ergo, he is your father" at 712..735 in Jowett "298e"
+  from a_father_and_yours, father_of_puppies, dog_is_yours
+  note "Dionysodorus. The disputed step. The text draws it from the one before, and what Ctesippus granted is still in force. That the puppies are his brothers comes after it and is not reconstructed."

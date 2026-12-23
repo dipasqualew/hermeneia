@@ -1,0 +1,35 @@
+typed module Euthydemus.Terms
+
+edition Jowett
+  work "Euthydemus"
+  translator "Benjamin Jowett"
+  url "https://classics.mit.edu/Plato/euthydemus.html"
+  passage "passage.txt"
+  note "source.json has the checksum of the page, the spans and their speakers. The section letters come from the Greek text."
+
+type Creature
+  note "Men and dogs alike. One type for both, so that a dog could be a man's father as far as the types go."
+
+subject ctesippus: Creature
+  source "Yes, a villain of a one, said Ctesippus." at 423..463 in Jowett "298d"
+  note "The person addressed as `you`."
+
+subject the_dog: Creature
+  source "You say that you have a dog." at 394..422 in Jowett "298d"
+
+primitive Owns(owner: Creature, owned: Creature)
+  source "you have a dog" at 407..421 in Jowett "298d"
+  source "he is yours" at 699..710 in Jowett "298e"
+  note "The possessive of property: the dog is Ctesippus's dog. Owning something says nothing about kinship."
+
+primitive FatherOf(father: Creature, child: Creature)
+  source "the dog is the father of them" at 525..554 in Jowett "298e"
+  source "he is your father" at 718..735 in Jowett "298e"
+  note "The possessive of kinship: `your` in `your father` says whose father he is, as `of them` does. The father comes first, then the child."
+
+primitive Puppy(x: Creature)
+  source "And he has puppies?" at 464..483 in Jowett "298e"
+
+define IsAFather(x: Creature) := some child: Creature, FatherOf(x, child)
+  source "he is a father" at 679..693 in Jowett "298e"
+  note "A father of someone or other. The words do not say of whom."

@@ -1,0 +1,29 @@
+{
+  "moves": [
+    {
+      "id": "intermediate",
+      "source": "intermediate",
+      "logic": "classical_first_order",
+      "premises": [
+        "the dog is the father of them",
+        "And is he not yours?"
+      ],
+      "target": "he is a father, and he is yours",
+      "expected": "derivation",
+      "reference": "a_father_and_yours_follows"
+    },
+    {
+      "id": "disputed",
+      "source": "disputed",
+      "logic": "classical_first_order",
+      "premises": [
+        "he is a father, and he is yours",
+        "the dog is the father of them",
+        "And is he not yours?"
+      ],
+      "target": "he is your father",
+      "expected": "countermodel",
+      "reference": "your_father_does_not_follow"
+    }
+  ]
+}
