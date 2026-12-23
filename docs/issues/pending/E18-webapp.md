@@ -25,7 +25,7 @@ R1–R3 cover choosing and editing readings, compiling narrations and reviewing 
 
 Build the frontend with Vite, TypeScript and React. Use Material UI components throughout the app.
 
-Require Playwright end-to-end tests for happy paths through critical user journeys (CUJs) only. Start with running an example in [E18-01](E18-01-local-runner.md). Cover passage review and comparing readings as those journeys become available. Use unit, component and integration tests for the remaining CLI options, edge cases and failures.
+Require Playwright end-to-end tests for happy paths through critical user journeys (CUJs) only. Start with running an example in [E18-01](../completed/E18-01-local-runner.md). Cover passage review and comparing readings as those journeys become available. Use unit, component and integration tests for the remaining CLI options, edge cases and failures.
 
 ## Acceptance tests
 
@@ -47,7 +47,7 @@ When several inferences share a sentence, which links should stay visible while 
 
 | ID | Title |
 | - | - |
-| E18-01 | [Run Hermeneia from a local web page](E18-01-local-runner.md) |
+| E18-01 | [Run Hermeneia from a local web page](../completed/E18-01-local-runner.md) |
 | E18-02 | [Edit local inputs and rerun the checkers](E18-02-workspace.md) |
 | E18-03 | [Read the original passage alongside its formalisation](E18-03-passage.md) |
 | E18-04 | [Trace an inference from one sentence to another](E18-04-inferences.md) |

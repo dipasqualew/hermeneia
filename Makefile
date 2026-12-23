@@ -1,7 +1,7 @@
 BIN := $(CURDIR)/target/release/hermeneia
 LINK := $(HOME)/.local/bin/hermeneia
 
-.PHONY: build link ethics
+.PHONY: build link ethics web
 
 ETHICS := fixtures/ethics-lean/PartOne.hn -I library
 
@@ -13,6 +13,12 @@ ethics:
 	target/debug/hermeneia vocabulary -I library -I fixtures/ethics-lean -o target/ethics-vocabulary.txt
 	target/debug/hermeneia verify $(ETHICS) -o target/ethics.json --text target/ethics.txt --html target/ethics.html --obligations target/ethics-lean
 	@echo "Open target/ethics.html"
+
+# Build the binary and the page, then serve them at http://127.0.0.1:4518.
+web:
+	cargo build --locked
+	npm --prefix web run build
+	npm --prefix web start
 
 # Build the optimised binary.
 build:

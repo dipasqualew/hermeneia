@@ -1,6 +1,6 @@
 # Backlog
 
-**Next issue · [E18-01 — Run Hermeneia from a local web page](pending/E18-01-local-runner.md)**
+**Next issue · [E18-02 — Edit local inputs and rerun the checkers](pending/E18-02-workspace.md)**
 
 ## Epic index
 

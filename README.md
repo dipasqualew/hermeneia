@@ -27,6 +27,14 @@ make ethics
 
 Open [`target/ethics.html`](target/ethics.html). [Follow P3 into the generated Lean](fixtures/ethics-lean/README.md#see-it), or [start from a word and reuse its sense](fixtures/ethics-lean/README.md#from-a-word-to-a-checked-step). For an example using Rust alone, run `cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus`.
 
+### Run it from a web page
+
+With [Node](https://nodejs.org/) 24 or newer, install the page's packages once with `npm --prefix web ci`. Then start the page and open <http://127.0.0.1:4518>. Set `PORT` to use another port.
+
+```sh
+make web
+```
+
 ### Choose a workflow
 
 | Input | Commands | Guide |
@@ -58,6 +66,14 @@ Run `cargo run -- --help` for all command forms. Use `-I DIR` for additional imp
 cargo test                                  # run the tests
 cargo clippy --all-targets -- -D warnings   # lint
 cargo fmt                                   # format
+```
+
+The web page has its own checks. Run them from `web/`, after `cargo build`.
+
+```sh
+npm test                                          # component and server tests, needs Lean
+npx playwright install chromium --only-shell      # once, fetches the browser
+npm run e2e                                       # the happy path in a browser, works without Lean
 ```
 
 `verify` and `replay` keep what Lean found for each generated file in
