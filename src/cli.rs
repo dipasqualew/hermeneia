@@ -16,6 +16,7 @@ use crate::modules::compare::{Saved, compare};
 use crate::modules::typed::Reconstruction;
 use crate::modules::typed::vocabulary::Vocabulary;
 use crate::modules::{Diagnostic, Library, catalogue};
+use crate::replay::{Run, Summary};
 use crate::report::{
     Reading, SourceCheck, check_sources, internal_error_report, mismatch_report, one_line, packet,
     syntax_error_report, to_json, to_report, unparsed,
@@ -50,6 +51,7 @@ usage: hermeneia [-h] [--version]
        hermeneia resolve ENTRY.hn [-I LIBRARY] [-o RESOLVED.json]
        hermeneia verify ENTRY.hn [-I LIBRARY] [-o REPORT.json] [--text REPORT.txt]
                          [--html PAGE.html] [--obligations DIR]
+       hermeneia replay ENTRY.hn... -o DIR [-I LIBRARY]
        hermeneia vocabulary [WORDS]... -I DIR [-I DIR]... [--json] [-o FILE]
        hermeneia compare BEFORE.json AFTER.json [-o COMPARISON.json]
        hermeneia hermeneutics list [-I DIR]
@@ -72,6 +74,8 @@ commands:
   hermeneutics show    show the vocabulary and rules of one reading
   packet               print Markdown instructions that ask a model to translate a passage into
                        a narration program for one reading
+  replay               verify several entry modules, and save every report, the Lean files and a
+                       summary in one directory
   resolve              resolve the names, types and grounds of a typed reconstruction, without
                        judging its claims
   verify               judge the claims of a typed reconstruction with Lean
@@ -91,7 +95,7 @@ compile options:
   --disable-rule NAME  switch off one of its rules, for control experiments and tests;
                        can be repeated, and the report records it
 
-options of compile, check, resolve and verify:
+options of compile, check, resolve and verify (replay takes -I too):
   -I LIBRARY           a second directory for imports, after the entry module's own
   -o REPORT.json       write the report to a file instead of stdout
 
@@ -99,6 +103,9 @@ verify options:
   --text REPORT.txt    also write the report for people to a file
   --html PAGE.html     also write the page that view would make from the report
   --obligations DIR    save the generated Lean files in this directory
+
+replay options:
+  -o DIR               where to save the results (required): a new or empty directory
 
 vocabulary options:
   -I DIR               look in the typed modules among the .hn files in this directory (required);
@@ -157,6 +164,7 @@ pub fn run(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
         }
         Some("resolve") => run_resolve(&args[1..], out, err),
         Some("verify") => run_verify(&args[1..], out, err),
+        Some("replay") => run_replay(&args[1..], out, err),
         Some("check-translation") => run_check_translation(&args[1..], out, err),
         Some("compare") => run_compare(&args[1..], out, err),
         Some("hermeneutics") => run_hermeneutics(&args[1..], out, err),
@@ -848,12 +856,16 @@ fn run_verify(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8
         Ok(args) => args,
         Err(message) => return usage_error(&message, err),
     };
+    match verify_and_write(&args, err) {
+        Ok(outcome) => deliver(&outcome, args.entry.output.as_deref(), out, err),
+        Err(message) => usage_error(&message, err),
+    }
+}
+
+/// Verifies one entry and writes everything but the JSON. The error is a usage error's message.
+fn verify_and_write(args: &VerifyArgs, err: &mut impl Write) -> Result<Outcome, String> {
     let mut text = None;
-    let result = catch_internal_errors(|| verify_file(&args, &mut text));
-    let mut outcome = match result {
-        Ok(outcome) => outcome,
-        Err(message) => return usage_error(&message, err),
-    };
+    let mut outcome = catch_internal_errors(|| verify_file(args, &mut text))?;
     if let Some(path) = &args.text {
         // After a failure the file says so, rather than keep the report of an earlier run.
         let message = outcome.message.clone().unwrap_or_default();
@@ -876,7 +888,116 @@ fn run_verify(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8
             outcome.code = outcome.code.max(EXIT_USAGE);
         }
     }
-    deliver(&outcome, args.entry.output.as_deref(), out, err)
+    Ok(outcome)
+}
+
+/// The arguments of `hermeneia replay`.
+#[derive(Debug, PartialEq, Eq)]
+struct ReplayArgs {
+    entries: Vec<String>,
+    library: Option<String>,
+    directory: String,
+}
+
+impl ReplayArgs {
+    fn parse(args: &[String]) -> Result<Self, String> {
+        let (mut entries, mut library, mut directory) = (vec![], None, None);
+        let mut args = args.iter();
+        while let Some(arg) = args.next() {
+            match arg.as_str() {
+                "-I" => set_once(&mut library, option_value(arg, args.next())?, arg)?,
+                "-o" => set_once(&mut directory, option_value(arg, args.next())?, arg)?,
+                other if other.starts_with('-') => {
+                    return Err(format!("unrecognized argument: {other}"));
+                }
+                path => entries.push(path.to_owned()),
+            }
+        }
+        if entries.is_empty() {
+            return Err("ENTRY.hn is required".to_owned());
+        }
+        Ok(Self {
+            entries,
+            library,
+            directory: directory.ok_or("replay needs a directory for the results: -o DIR")?,
+        })
+    }
+}
+
+fn run_replay(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
+    if args.iter().any(|arg| arg == "-h" || arg == "--help") {
+        return print_help(out);
+    }
+    let result = ReplayArgs::parse(args).and_then(|args| replay_entries(&args, err));
+    match result {
+        Ok(outcome) => deliver(&outcome, None, out, err),
+        Err(message) => usage_error(&message, err),
+    }
+}
+
+/// Verifies each entry into a folder of its own, then writes the summary. What is wrong with one
+/// entry does not stop the others. The error is a usage error's message.
+fn replay_entries(args: &ReplayArgs, err: &mut impl Write) -> Result<Outcome, String> {
+    let directory = Path::new(&args.directory);
+    let mut names = vec![];
+    for entry in &args.entries {
+        let name = Path::new(entry).file_stem().unwrap_or_default();
+        let name = name.to_string_lossy().into_owned();
+        // Compare without case, because some file systems do.
+        if names.iter().any(|n: &String| n.eq_ignore_ascii_case(&name)) {
+            return Err(format!("two entries are called {name}"));
+        }
+        names.push(name);
+    }
+    let cannot_write = |path: &Path, error| format!("cannot write to {}: {error}", path.display());
+    fs::create_dir_all(directory).map_err(|error| cannot_write(directory, error))?;
+    // Results of an earlier run could pass for results of this one.
+    let mut existing = fs::read_dir(directory).map_err(|error| cannot_write(directory, error))?;
+    if existing.next().is_some() {
+        return Err(format!("{} is not empty", args.directory));
+    }
+
+    let mut code = EXIT_OK;
+    let mut runs = vec![];
+    for (entry, name) in args.entries.iter().zip(names) {
+        let folder = directory.join(&name);
+        fs::create_dir(&folder).map_err(|error| cannot_write(&folder, error))?;
+        let path = |file: &str| folder.join(file).to_string_lossy().into_owned();
+        let verify = VerifyArgs {
+            entry: CompileArgs {
+                program: entry.clone(),
+                hermeneutic: None,
+                library: args.library.clone(),
+                disabled_rules: vec![],
+                output: Some(path("report.json")),
+            },
+            text: Some(path("report.txt")),
+            html: Some(path("report.html")),
+            obligations: Some(path("obligations")),
+        };
+        let outcome = verify_and_write(&verify, err)?;
+        code = code.max(deliver(
+            &outcome,
+            verify.entry.output.as_deref(),
+            &mut std::io::sink(),
+            err,
+        ));
+        runs.push(Run::new(name, &outcome.report));
+    }
+    let summary = Summary::new(runs);
+    let text = summary.to_string();
+    for (file, content) in [
+        ("summary.json", to_json(&summary)),
+        ("summary.txt", text.clone()),
+    ] {
+        let path = directory.join(file);
+        fs::write(&path, content).map_err(|error| cannot_write(&path, error))?;
+    }
+    Ok(Outcome {
+        code,
+        report: text,
+        message: None,
+    })
 }
 
 /// Judges a typed reconstruction. `text` gets the report for people. The error is a usage error's

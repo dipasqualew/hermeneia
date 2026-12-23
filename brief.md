@@ -1,8 +1,8 @@
 # Hermeneia · Project brief
 
-**Next milestone** · Write reconstructions of ancient arguments in `.hn`, compile each claimed move to Lean under one declared classical logic and show which steps check, which fail and why.
+**Classical milestone** · Write reconstructions of ancient arguments in `.hn`, compile each claimed move to Lean under one declared classical logic and show which steps check, which fail and why.
 
-[E13](docs/issues/completed/E13-existential-import.md) delivers two runs of one passage. [E14](docs/issues/pending/E14-ancient-corpus.md) expands that same pipeline to seven checks. These are planned capabilities. The [README](README.md) describes the current commands.
+[E13](docs/issues/completed/E13-existential-import.md) delivers two runs of one passage. [E14](docs/issues/completed/E14-ancient-corpus.md) expands that same pipeline to seven checks. Both are complete, and [the review](docs/demo/E14.md) has the results. The [README](README.md) describes the current commands.
 
 ## Research question
 

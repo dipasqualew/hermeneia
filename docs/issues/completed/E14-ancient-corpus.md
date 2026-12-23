@@ -19,7 +19,7 @@ R1, R3 and R4 preserve explicit selection, editable translation and inspection. 
 
 ## Dependencies
 
-[E13](../completed/E13-existential-import.md) supplies the working pair, the classical calculus, pinned Lean and the report path. Extend these through the same compiler.
+[E13](E13-existential-import.md) supplies the working pair, the classical calculus, pinned Lean and the report path. Extend these through the same compiler.
 
 ## Acceptance tests
 
@@ -39,14 +39,14 @@ A second hermeneutic, cross-system translation, general proof search, model disc
 
 ## Open questions
 
-E14-02 [settled](../../../fixtures/euthydemus/README.md#editorial-decisions) how the intermediate inference in the dog exchange is quoted and formalised. Where could an alternative sense or historical reading change the outcome? Record the reasons for the choices in the corpus review.
+E14-02 [settled](../../../fixtures/euthydemus/README.md#editorial-decisions) how the intermediate inference in the dog exchange is quoted and formalised. The [corpus review](../../demo/E14.md#6-decisions-that-need-review) lists where an alternative sense or historical reading could change an outcome, with the reasons for each choice.
 
 ## Issues
 
 | ID | Title |
 | - | - |
-| E14-01 | [Complete the Aristotle conversions](../completed/E14-01-conversions.md) |
-| E14-02 | [Distinguish ownership and kinship in Plato](../completed/E14-02-dog-passage.md) |
-| E14-03 | [Find and reuse meanings across files](../completed/E14-03-vocabulary.md) |
-| E14-04 | [Trace broken steps and isolate failures](../completed/E14-04-failures.md) |
+| E14-01 | [Complete the Aristotle conversions](E14-01-conversions.md) |
+| E14-02 | [Distinguish ownership and kinship in Plato](E14-02-dog-passage.md) |
+| E14-03 | [Find and reuse meanings across files](E14-03-vocabulary.md) |
+| E14-04 | [Trace broken steps and isolate failures](E14-04-failures.md) |
 | E14-05 | [Replay and review the complete corpus](E14-05-replay.md) |

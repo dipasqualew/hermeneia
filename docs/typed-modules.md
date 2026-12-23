@@ -5,6 +5,7 @@ A typed module is a `.hn` file for reconstructing an argument whose moves are to
 ```sh
 hermeneia resolve ENTRY.hn [-I LIBRARY] [-o RESOLVED.json]
 hermeneia verify ENTRY.hn [-I LIBRARY] [-o REPORT.json] [--text REPORT.txt] [--html PAGE.html] [--obligations DIR]
+hermeneia replay ENTRY.hn... -o DIR [-I LIBRARY]
 hermeneia vocabulary [WORDS]... -I DIR [-I DIR]... [--json] [-o FILE]
 ```
 
@@ -206,6 +207,18 @@ The JSON report has the fields of [`resolve`](#the-result), with the `status` `c
 | `evidence[].obligation` | The name of the Lean file, and a `map` from its lines to IDs, places in `.hn` files and quoted words. |
 
 `--html` writes this report as a page too, and `hermeneia view` turns a saved one into [a page](../README.md#usage). `compare` does not read it yet.
+
+### Several entries at once
+
+`replay` verifies each entry on its own, and one that fails does not stop the others. `-o` names a new or empty directory. Each entry gets a folder there, named after its file, with `report.json`, `report.txt`, `report.html` and `obligations/`. [The corpus review](demo/E14.md) shows a complete run.
+
+`summary.txt`, which is also printed, and `summary.json` repeat what the reports say:
+
+| Field | Meaning |
+| - | - |
+| `outcomes` | How many claims have each outcome. |
+| `failed` | How many entries have a `status` other than `checked`. |
+| `runs` | Each entry's `name`, `status` and `moves`: the `claim`, `outcome`, `settled_by`, `held_up_by`, and the words that it quotes in `sources`. |
 
 ## Errors
 

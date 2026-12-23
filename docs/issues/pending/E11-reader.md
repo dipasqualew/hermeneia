@@ -19,7 +19,7 @@ R4 and R7. Present saved evidence in a small local viewer. E11-01 and E11-02 rem
 
 ## Dependencies
 
-- [E14](E14-ancient-corpus.md) supplies the Lean reports and their source maps. It delivers both required report formats independently of this viewer.
+- [E14](../completed/E14-ancient-corpus.md) supplies the Lean reports and their source maps. It delivers both required report formats independently of this viewer.
 - [E5](../../demo/E5.md) supplies two reviewed narrations and a separate reconstruction of the backward glance.
 - [E9](../../demo/E9.md) supplies the *Ethics* proof paths and the comparison of two readings of the same work.
 

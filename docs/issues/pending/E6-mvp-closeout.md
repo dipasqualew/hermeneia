@@ -19,7 +19,7 @@ R1–R7 (verification and documentation).
 
 ## Dependencies
 
-- [E14](E14-ancient-corpus.md) supplies the corpus replay and review. Integrate them into the full suite.
+- [E14](../completed/E14-ancient-corpus.md) supplies the corpus replay and review. Integrate them into the full suite.
 - E4, which supplies the acceptance suite.
 - E5, which supplies the translation fixtures. `cargo test --offline --test e5_acceptance` replays all of them, and [the walkthrough](../../demo/E5.md) explains the results.
 

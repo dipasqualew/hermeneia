@@ -4,6 +4,7 @@ pub mod cli;
 pub mod compile;
 pub mod hermeneutic;
 pub mod modules;
+mod replay;
 pub mod report;
 pub mod syntax;
 pub mod view;

@@ -2,7 +2,7 @@
 
 A language and compiler for computational hermeneutics. See [`brief.md`](brief.md) for the product brief and [`docs/issues/`](docs/issues/README.md) for the backlog.
 
-**Next milestone** · [Check ancient arguments under one declared classical logic](brief.md). [Aristotle's five conversions](fixtures/aristotle/README.md) and [Plato's two moves about the dog](fixtures/euthydemus/README.md) run from `.hn` through Lean to a report, and [a walkthrough](docs/demo/E13.md) follows two of them. Their shared vocabulary [can be looked up and reused](docs/typed-modules.md#shared-vocabulary). A broken step is [traced through later conclusions](fixtures/broken-steps/README.md). Replaying it all with one command is the next step of the [seven-check corpus](docs/issues/pending/E14-ancient-corpus.md).
+**Latest milestone** · [Check ancient arguments under one declared classical logic](brief.md). [One command replays all seven checks](docs/demo/E14.md), and the same page reviews the results. [Aristotle's five conversions](fixtures/aristotle/README.md) and [Plato's two moves about the dog](fixtures/euthydemus/README.md) run from `.hn` through Lean to a report, and [a walkthrough](docs/demo/E13.md) follows two of them. Their shared vocabulary [can be looked up and reused](docs/typed-modules.md#shared-vocabulary). A broken step is [traced through later conclusions](fixtures/broken-steps/README.md).
 
 ## Setup
 
@@ -96,6 +96,14 @@ cargo run -- resolve fixtures/aristotle/WithExistence.hn
 cargo run -- verify fixtures/aristotle/WithExistence.hn -o report.json --text report.txt --html report.html --obligations obligations
 ```
 
+`replay` verifies several entries in one run. Each gets a folder in a new directory, with both reports, the page and the Lean files. A summary is printed, and saved as text and JSON:
+
+```sh
+cargo run -- replay fixtures/aristotle/WithExistence.hn fixtures/euthydemus/YourFather.hn -I library -o target/replay
+```
+
+[`docs/demo/E14.md`](docs/demo/E14.md) has the command for the whole corpus.
+
 `vocabulary` looks up the senses that typed modules declare, by name or by the words that describe them. It shows what each means, where it is permitted and [what uses it](docs/typed-modules.md#looking-up-a-sense):
 
 ```sh
@@ -133,11 +141,13 @@ cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus -
 
 | Exit code | Meaning |
 | - | - |
-| `0` | The program compiled, even if every move is a leap or `indeterminate`. `verify` judged the claims, whatever it found. |
+| `0` | The program compiled, even if every move is a leap or `indeterminate`. `verify` or `replay` judged the claims, whatever it found. |
 | `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_mismatch` for a narration whose header names another hermeneutic or version, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check`, `resolve` and `verify`. After a cycle, the `check` report still has the claims. `vocabulary` exits with `1` if a module in its directories is faulty, and still shows the senses of the others. `hermeneutics list`, `hermeneutics show` and `packet` have no report: they name the faulty reading on stderr. `check-translation` also exits with `1` when the evidence does not agree with the passage, with the status `defects_found`. |
 | `2` | Usage error, a file that could not be read or written, two reports that cannot be compared, or a file that `view` cannot show. `view` exits with `0` for any report it can show, including one of an error. |
-| `3` | `verify` could not run Lean, or Lean failed. The report has `status: backend_error`, and the claims concerned are `not_judged`. |
+| `3` | `verify` or `replay` could not run Lean, or Lean failed. The report has `status: backend_error`, and the claims concerned are `not_judged`. |
 | `70` | Internal compiler error. The report has `status: internal_error`. |
+
+`replay` goes on after a faulty entry, and exits with the highest code of them all.
 
 ## Development
 

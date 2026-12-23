@@ -42,9 +42,9 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-**Next issue · [E14-05 — Replay and review the complete corpus](pending/E14-05-replay.md).** All seven checks of the corpus, five from [Aristotle](../../fixtures/aristotle/README.md) and two from [Plato](../../fixtures/euthydemus/README.md), run from `.hn` through Lean to a report. A broken step is [traced through later claims](../../fixtures/broken-steps/README.md), and the rest is still judged. Provide one offline command for the whole corpus and write the milestone review.
+**Next issue · [E11-03 — Read a claim alongside its source](pending/E11-03-inspect-claim.md).** The classical milestone is complete: one command replays all seven checks, and [the review](../demo/E14.md) lists the decisions that need a person. The reader comes next.
 
-Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10 and E13 are complete. [Decision 002](../decisions/002-lean-derivability.md) sets the [next milestone](../../brief.md#milestone-requirements). [Decision 001](../decisions/001-reconstructions.md) explains the existing reconstruction path.
+Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10, E13 and E14 are complete. [Decision 002](../decisions/002-lean-derivability.md) sets the [classical milestone](../../brief.md#milestone-requirements). [Decision 001](../decisions/001-reconstructions.md) explains the existing reconstruction path.
 
 | ID | Epic | Requirements |
 | - | - | - |
@@ -57,10 +57,10 @@ Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10 an
 | E10 | [Grow the library across traditions](completed/E10-library.md) | R1, R2, R4 |
 | E5 | [LLM translation packet and handoff](completed/E5-llm-translation.md) | R3 |
 | E13 | [Check Aristotle’s conversion with and without existential import](completed/E13-existential-import.md) | R1, R3–R7 |
-| E14 | [Reproduce seven ancient inferences under one logic](pending/E14-ancient-corpus.md) | R1, R3–R7 |
+| E14 | [Reproduce seven ancient inferences under one logic](completed/E14-ancient-corpus.md) | R1, R3–R7 |
 | E11 | [Explore a reading offline](pending/E11-reader.md) | R4, R7 |
 | E12 | [Test the limits of narration](pending/E12-narration-review.md) | R1, R2, R4, R7 |
 | E4 | [Report contract and acceptance suite](pending/E4-report-and-acceptance.md) | R2, R4, R5, R7 |
 | E6 | [Reproducible workflow and MVP review](pending/E6-mvp-closeout.md) | R1–R7 |
 
-E11-01, E11-02 and E11-07 are complete. Resume the reader at [E11-03](pending/E11-03-inspect-claim.md) after E14. E12 then reviews scope, E4 versions the reports and E6 checks the full workflow. The classical milestone includes its own readable and machine-readable results and offline replay.
+E11-01, E11-02 and E11-07 are complete. Resume the reader at [E11-03](pending/E11-03-inspect-claim.md). E12 then reviews scope, E4 versions the reports and E6 checks the full workflow. The classical milestone includes its own readable and machine-readable results and offline replay.

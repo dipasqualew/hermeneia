@@ -1,6 +1,6 @@
 # 002 · Check derivability in one declared classical fragment
 
-Planning decision for [E13](../issues/completed/E13-existential-import.md) and [E14](../issues/pending/E14-ancient-corpus.md). The Lean checker is [implemented](#the-fragment-as-implemented). [Typed modules](../typed-modules.md) express a reconstruction in `.hn`. `hermeneia verify` [lowers them to Lean](#from-hn-to-an-obligation). [Decision 001](001-reconstructions.md) still describes the Rust reconstruction checker.
+Planning decision for [E13](../issues/completed/E13-existential-import.md) and [E14](../issues/completed/E14-ancient-corpus.md). The Lean checker is [implemented](#the-fragment-as-implemented). [Typed modules](../typed-modules.md) express a reconstruction in `.hn`. `hermeneia verify` [lowers them to Lean](#from-hn-to-an-obligation). [Decision 001](001-reconstructions.md) still describes the Rust reconstruction checker.
 
 ## Why change the checker?
 

@@ -10,7 +10,7 @@ This file records assumptions made while planning and building the MVP. Reversib
 | - | - | - |
 | AS-43 | One declared modern classical first-order fragment uses nonempty domains with possibly empty predicate extensions. Existence of a member of a particular class is a separate commitment. | E13 pair |
 | AS-44 | A checked application must cite permitted rules and available grounds. Import, textual order, source attribution and a proof of the conclusion in unrestricted Lean cannot grant a step. | E13-02, E14-04 |
-| AS-45 | The expected split of four derivations and three countermodels is a hypothesis about the proposed reconstructions. Investigate mismatches against the editions and record interpretive choices. | E14-05 |
+| AS-45 | The expected split of four derivations and three countermodels is a hypothesis about the proposed reconstructions. Investigate mismatches against the editions and record interpretive choices. **Confirmed** for these reconstructions, with no mismatch ([review](demo/E14.md)). | E14-05 |
 
 ## Assumptions
 
@@ -68,6 +68,7 @@ This file records assumptions made while planning and building the MVP. Reversib
 | AS-53 | **Decided (E14-02).** When one word is used for two relations, each is its own primitive, and a note on each says which use it is. Nothing connects them unless the text says so. They share a type, so that a disputed claim is well formed and can be judged. A later move cites what was granted before it as well as the step that it is drawn from. | Yes | E14-02, E14 |
 | AS-54 | **Decided (E14-03).** A sense that belongs to no single work is a typed module in `library/`, without premises, quotations or selections. The work that uses it has the words. A sense moves there when it has a general meaning, so the letters A and B stay with Aristotle. `vocabulary` searches only the directories given and enforces no restriction: `resolve` does, once a hermeneutic is selected. | Yes | E14-03, E14, E11 |
 | AS-55 | **Decided (E14-04).** A failed proof is a result about one claim, and the rest of the report stands. A fault that leaves it unclear what is claimed or offered, such as an undeclared name, rule or ground, a restricted sense or a circle, refuses the whole program. A claim depends on another only if the last step of its evidence does. A claim that waits names the claims where the trouble starts, and an accepted countermodel names the unverified claims that it grants. | Yes | E14-04, E14, E11, E4 |
+| AS-56 | **Decided (E14-05).** `replay` verifies each entry as `verify` does and only collects the results. It writes to a new or empty directory, so that results of two runs never mix, and exits with the highest code of its entries. Expected results stay in the tests: the command never compares with them. `docs/demo/E14.md` is the review of the milestone, and a test keeps its command and output current. | Yes | E14-05, E4, E6 |
 
 ## Product decisions
 
