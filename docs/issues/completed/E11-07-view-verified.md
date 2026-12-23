@@ -33,7 +33,7 @@ Open a saved `verify` report in a browser and see how the words, the formulas, t
 ## Notes
 
 - Both dependencies are complete, so this can be done before E14. The epic as a whole still depends on E14.
-- [E11-03](../pending/E11-03-inspect-claim.md) also has a task to show the two E13 reports. That task is now done, and the others there remain.
+- [E11-03](E11-03-inspect-claim.md) also has a task to show the two E13 reports. That task is now done, and the others there remain.
 - The report has the names of the Lean files and line numbers, but not the Lean text. **Decided: show only the reference.** The epic excludes changes to the report, and `verify --obligations` saves the text. Each step links to a row for its line in a table on the page.
 - [AS-42](../../assumptions.md) sets the rules for pages: no script, numbered anchors and escaped text. The fields are in [Typed modules](../../typed-modules.md#verifying).
 - A derivation is drawn in layers as inline SVG. The numbered list under it has the same content. Over 100 steps, only the list is shown.

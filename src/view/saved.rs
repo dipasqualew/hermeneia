@@ -11,7 +11,7 @@ use serde_json::Value;
 
 use super::verified::Verification;
 use super::visible;
-use crate::modules::Literal;
+use crate::modules::{Literal, Location};
 use crate::report::json::Span;
 
 /// A saved report.
@@ -205,6 +205,9 @@ pub(super) struct Reconstruction {
     pub scope: String,
     pub library: Library,
     pub enabled_assumptions: Vec<String>,
+    /// Left out when no module declares one.
+    #[serde(default)]
+    pub propositions: Vec<Proposition>,
     pub claims: Vec<Claim>,
     #[serde(default)]
     pub diagnostics: Vec<Diagnostic>,
@@ -213,6 +216,52 @@ pub(super) struct Reconstruction {
 #[derive(Debug, Deserialize)]
 pub(super) struct Library {
     pub entry: String,
+    pub modules: Vec<Module>,
+}
+
+#[derive(Debug, Deserialize)]
+pub(super) struct Module {
+    pub declarations: Vec<Declaration>,
+}
+
+/// Which of the later fields there are depends on the `role`.
+#[derive(Debug, Deserialize)]
+pub(super) struct Declaration {
+    pub name: String,
+    pub parameters: Vec<String>,
+    pub label: Option<String>,
+    pub source: Option<String>,
+    pub note: Option<String>,
+    pub cited_grounds: Vec<String>,
+    #[serde(flatten)]
+    pub location: Location,
+    pub role: String,
+    #[serde(default)]
+    pub expansion: Vec<Literal>,
+    #[serde(default)]
+    pub premises: Vec<Literal>,
+    pub conclusion: Option<Literal>,
+    pub demonstrates: Option<String>,
+    #[serde(default)]
+    pub steps: Vec<Step>,
+}
+
+/// A step as written. Which of the later fields there are depends on the `operation`.
+#[derive(Debug, Deserialize)]
+pub(super) struct Step {
+    pub span: Span,
+    pub operation: String,
+    pub rule: Option<String>,
+    pub input: Option<Literal>,
+    #[serde(default)]
+    pub inputs: Vec<Literal>,
+}
+
+#[derive(Debug, Deserialize)]
+pub(super) struct Proposition {
+    #[serde(rename = "proposition")]
+    pub name: String,
+    pub demonstrations: Vec<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -222,7 +271,30 @@ pub(super) struct Claim {
     pub outcome: String,
     pub target: Option<Literal>,
     pub reason: Option<String>,
+    /// The facts that equal the target.
+    pub warrants: Vec<usize>,
+    pub facts: Vec<Fact>,
     pub diagnostics: Vec<Diagnostic>,
+}
+
+/// A hypothesis, or what one step gives.
+#[derive(Debug, Deserialize)]
+pub(super) struct Fact {
+    /// Its number, which means nothing in another claim.
+    pub id: usize,
+    pub line: usize,
+    pub result: Literal,
+    pub via: String,
+    pub declaration: Option<String>,
+    pub verified: bool,
+    pub rests_on: Grounds,
+}
+
+/// What all routes behind a fact lead to, with alternatives pooled.
+#[derive(Debug, Deserialize)]
+pub(super) struct Grounds {
+    pub assumptions: Vec<String>,
+    pub unresolved: Vec<String>,
 }
 
 #[derive(Debug, Deserialize)]

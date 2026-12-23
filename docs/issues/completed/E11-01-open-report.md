@@ -47,5 +47,5 @@ Following and returning are most of E11-04 and E11-05, so the browser's own hist
 - A page that opens reports through a file picker would need a script and a second parser, so the binary makes the page instead. The page then works without the binary.
 - Relationships with the same endpoints are one row, so a move with two warrants is selected once.
 - A successful view of a failed report exits with `0`. An unsupported file exits with `2` and names the input. `-o` refuses to overwrite the report.
-- Markers, uncertainties, glosses and bindings are not shown yet ([E11-02](E11-02-inspect-move.md)). Nor are sources, notes and warrants ([E11-03](../pending/E11-03-inspect-claim.md)).
+- Markers, uncertainties, glosses and bindings are not shown yet ([E11-02](E11-02-inspect-move.md)). Nor are sources, notes and warrants ([E11-03](E11-03-inspect-claim.md)).
 - For E4: a `hermeneutic_error` report does not name the reading, and no report names its input file. The page says the first and takes its title from the report's file name. `check-translation` also uses the status `syntax_error`, so only the missing lists tell its report from one by `compile`.

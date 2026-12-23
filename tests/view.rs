@@ -142,8 +142,9 @@ fn the_claim_can_be_selected_in_the_reconstruction() {
         ("Argument", "None", "hermeneutical_leap"),
         (
             "WithProposal",
-            "<code>LoveDestroys.WithProposal.LossCountsAsDestruction</code>, \
-             <code>LoveDestroys.WithProposal.OneCaseShowsAll</code>",
+            "<a href=\"#assumption-1\"><code>LoveDestroys.WithProposal.LossCountsAsDestruction\
+             </code></a>, <a href=\"#assumption-2\"><code>LoveDestroys.WithProposal.\
+             OneCaseShowsAll</code></a>",
             "verified",
         ),
     ] {
@@ -164,7 +165,147 @@ fn the_claim_can_be_selected_in_the_reconstruction() {
     }
 }
 
-/// The part of a move about the atom it goes `From` or `To`, or its `Assessment`.
+/// The page for what `check` says of an entry module, with its exit code.
+fn view_check(name: &str, entry: &str) -> (u8, String) {
+    let library = fixture("library");
+    let (code, report, _) = hermeneia(&["check", &fixture(entry), "-I", &library]);
+    (code, view(&alone(name, report)))
+}
+
+/// `html` without its tags.
+fn text(html: &str) -> String {
+    let pieces = html.split('<').enumerate();
+    let pieces = pieces.map(|(n, piece)| match piece.split_once('>') {
+        Some((_, text)) if n > 0 => text,
+        _ => piece,
+    });
+    pieces.collect()
+}
+
+#[test]
+fn a_claim_shows_its_words_and_the_principles_behind_its_warrant() {
+    let argument = view(&fixture(&format!("{GLANCE}/expected.Argument.check.json")));
+    let proposal = view(&fixture(&format!(
+        "{GLANCE}/expected.WithProposal.check.json"
+    )));
+    assert!(field(&argument, "Checker").contains("Lean has not judged these claims"));
+
+    let step = "LoveDestroys.Argument.LossIsDestructionByLove";
+    let conclusion = "LoveDestroys.Argument.LoveAlwaysDestroys";
+    for page in [&argument, &proposal] {
+        let (_, item) = select(page, step);
+        assert!(item.contains("The module quotes no words for this."));
+        assert!(field(item, "Note").starts_with(
+            "An intermediate step supplied by the translator. Missing: that love was at work"
+        ));
+        let (_, item) = select(page, conclusion);
+        assert!(item.contains(
+            "<blockquote dir=\"auto\">Therefore love always destroys what it loves.</blockquote>"
+        ));
+        assert_eq!(
+            field(item, "Declared at"),
+            "<code>LoveDestroys.Argument</code> line 9, column 1"
+        );
+        assert_eq!(
+            field(item, "Hypotheses"),
+            "<code>Stories.BackwardGlance.loses_again(a, b)</code>, \
+             <code>LoveDestroys.Terms.Loves(x, y)</code>"
+        );
+        // There are no propositions here for it to demonstrate.
+        assert!(!item.contains("Demonstrates"));
+    }
+
+    let (_, leap) = select(&argument, conclusion);
+    assert!(part(leap, "Warrants").contains("None. No written step gives the target."));
+    let steps = part(leap, "Written steps");
+    assert!(steps.contains("not verified, because it relies on a claim that is not"));
+    assert!(steps.contains("Gives nothing. No enabled assumption applies to these premises."));
+
+    let (_, verified) = select(&proposal, conclusion);
+    let warrants = part(verified, "Warrants");
+    assert_eq!(warrants.matches("<dl>").count(), 1);
+    assert_eq!(
+        text(field(warrants, "Fact 3, from line 13")),
+        "LoveDestroys.Terms.LoveDestroys(x, y) by the assumption \
+         LoveDestroys.WithProposal.OneCaseShowsAll: verified"
+    );
+    assert_eq!(
+        text(field(warrants, "Assumptions used")),
+        "LoveDestroys.WithProposal.LossCountsAsDestruction, \
+         LoveDestroys.WithProposal.OneCaseShowsAll"
+    );
+    assert_eq!(field(warrants, "Unresolved claims on its routes"), "None");
+    let (row, assumption) = select(&proposal, "LoveDestroys.WithProposal.OneCaseShowsAll");
+    assert!(row.contains("</a> enabled: "));
+    assert!(field(assumption, "Note").starts_with("PROPOSED by the translator."));
+}
+
+#[test]
+fn a_proposition_leads_to_its_demonstrations_and_has_no_verdict() {
+    let (code, page) = view_check("unity", "fixtures/ethics/WithUnity.hn");
+    assert_eq!(code, EXIT_OK);
+    let whole = "Ethics.I.Unity.P15_dem";
+    let being = "Ethics.I.Unity.P15_dem_mode_being";
+
+    let (row, proposition) = select(&page, "Ethics.I.Unity.P15");
+    for verdict in ["verified", "conditional", "indeterminate", "leap"] {
+        assert!(!row.contains(verdict), "{row}");
+    }
+    assert!(!proposition.contains("<dt>Outcome</dt>"));
+    assert!(proposition.contains("A proposition as a whole has no outcome."));
+    let demonstrations = text(part(proposition, "Demonstrations"));
+    assert_eq!(demonstrations.matches("Ethics.I.Unity.").count(), 1);
+    assert!(demonstrations.contains(&format!("{whole} indeterminate I P15 dem — therefore")));
+    let others = text(part(proposition, "Other claims from the same place"));
+    assert_eq!(others.matches("Ethics.I.Unity.").count(), 9);
+    assert!(others.contains(&format!("{being} conditional I P15 dem — modes")));
+    // `I P6 C dem 1` belongs to the corollary, and `I P15` is not a part of `I P1`.
+    let (_, sixth) = select(&page, "Ethics.I.Substance.P6");
+    assert!(!sixth.contains("P6_C"));
+
+    let (row, item) = select(&page, whole);
+    assert!(row.contains("indeterminate"));
+    assert_eq!(
+        field(item, "Target"),
+        "None. The statement was not translated."
+    );
+    assert!(part(item, "Warrants").contains("Without a target, nothing can be a warrant."));
+    assert_eq!(text(field(item, "Demonstrates")), "Ethics.I.Unity.P15");
+    assert_eq!(
+        text(field(item, "Cited by the text")),
+        "Ethics.I.Unity.P14, Ethics.I.Definitions.Substance, Ethics.I.Definitions.ModeOf, \
+         Ethics.I.Axioms.A1. A citation is not a step and supports nothing by itself."
+    );
+    assert!(!part(item, "Written steps").contains("P14"));
+
+    let (row, item) = select(&page, being);
+    assert!(row.contains("conditional"));
+    assert!(field(item, "Demonstrates").starts_with("No proposition."));
+    let warrants = part(item, "Warrants");
+    assert!(field(warrants, "Fact 9, from line 112").contains("not verified"));
+    assert_eq!(
+        text(field(warrants, "Unresolved claims on its routes")),
+        "Ethics.I.Existence.P11_dem1, Ethics.I.Existence.P11_dem2, Ethics.I.Substance.P4_dem"
+    );
+    assert!(
+        text(part(item, "Written steps")).contains("apply Ethics.I.Unity.P14_dem_granted from")
+    );
+}
+
+#[test]
+fn what_a_report_leaves_out_is_said_to_be_missing() {
+    let path = fixture(&format!("{GLANCE}/expected.WithProposal.check.json"));
+    let mut report: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+    report["claims"][0]["claim"] = json!("Elsewhere.Claim");
+    report["claims"][1]["warrants"] = json!([99]);
+    let page = view_value("missing-parts", &report);
+    let (_, item) = select(&page, "Elsewhere.Claim");
+    assert!(item.contains("The report does not declare this claim"));
+    let (_, item) = select(&page, "LoveDestroys.Argument.LoveAlwaysDestroys");
+    assert_eq!(field(item, "Fact 99"), "Not in this claim's facts.");
+}
+
+/// The part of an item under a heading, such as the atom that a move goes `From`.
 fn part<'a>(item: &'a str, heading: &str) -> &'a str {
     let rest = item
         .split("<h4>")
@@ -459,17 +600,36 @@ fn every_other_failure_can_be_opened() {
 
 #[test]
 fn a_partial_report_says_so_and_keeps_its_claims() {
-    let entry = fixture("fixtures/circular-evidence/MutualClaims.hn");
-    let (code, report, _) = hermeneia(&["check", &entry]);
+    let (code, page) = view_check("partial", "fixtures/circular-evidence/MutualClaims.hn");
     assert_eq!(code, EXIT_SYNTAX);
-    let page = view(&alone("partial", report));
     assert!(field(&page, "Status").contains("This report is partial."));
     assert!(page.contains(
         "<li>Rejected: <code>MutualClaims.Baker</code> → <code>MutualClaims.Miller</code>"
     ));
+
+    let (row, item) = select(&page, "MutualClaims.Baker");
+    assert!(row.contains("indeterminate"));
+    assert!(field(item, "Diagnostics").contains("rejected_evidence"));
+    assert!(part(item, "Warrants").contains("None. No written step gives the target."));
+    assert!(part(item, "Written steps").contains("<li><code>rejected_evidence</code>: "));
+
     let (row, item) = select(&page, "MutualClaims.Guard");
     assert!(row.contains("verified"));
-    assert!(field(item, "Diagnostics").contains("rejected_evidence"));
+    assert!(field(item, "Diagnostics").contains("line 16, column 3"));
+    let warrants = part(item, "Warrants");
+    assert_eq!(warrants.matches("<dl>").count(), 1);
+    assert!(field(warrants, "Fact 1, from line 17").ends_with(": verified"));
+    assert_eq!(
+        text(field(warrants, "Assumptions used")),
+        "Rumour.Grounds.Sight"
+    );
+
+    // Here the statements themselves are rejected.
+    let (_, page) = view_check(
+        "partial-definitions",
+        "fixtures/circular-evidence/CircularDefinitions.hn",
+    );
+    assert!(page.contains("Not tried, because the statement itself cannot be used."));
 }
 
 #[test]
@@ -516,14 +676,15 @@ fn text_from_a_report_stays_text() {
     const HOSTILE: &str = "\"'></code></title><script>alert(1)</script>&lt;\u{1b}[2J\u{202e}";
     const SHOWN: &str = "&quot;&#39;&gt;&lt;/code&gt;&lt;/title&gt;&lt;script&gt;alert(1)\
                          &lt;/script&gt;&amp;lt;\\u{1b}[2J\\u{202e}";
-    /// Puts [`HOSTILE`] in place of every string, except those that say what the report is.
+    /// Puts [`HOSTILE`] in place of every string, except those that say what the report or a
+    /// declaration is.
     fn poison(value: &mut Value) {
         match value {
             Value::String(text) => HOSTILE.clone_into(text),
             Value::Array(values) => values.iter_mut().for_each(poison),
             Value::Object(fields) => {
                 for (key, value) in fields {
-                    if key != "status" && key != "scope" {
+                    if !["status", "scope", "role"].contains(&key.as_str()) {
                         poison(value);
                     }
                 }
@@ -536,6 +697,7 @@ fn text_from_a_report_stays_text() {
         "check",
         &fixture("fixtures/circular-evidence/MutualClaims.hn"),
     ]);
+    let (_, propositions, _) = hermeneia(&["check", &fixture("fixtures/demonstrations/Lamp.hn")]);
     let read = |path: &str| fs::read_to_string(fixture(path)).unwrap();
     for (name, text) in [
         (
@@ -551,6 +713,7 @@ fn text_from_a_report_stays_text() {
             read(&format!("{GLANCE}/expected.WithProposal.check.json")),
         ),
         ("hostile-partial", partial),
+        ("hostile-propositions", propositions),
     ] {
         let mut report: Value = serde_json::from_str(&text).unwrap();
         poison(&mut report);

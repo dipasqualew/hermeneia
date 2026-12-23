@@ -6,10 +6,9 @@
 use std::fmt::Write;
 
 use super::saved::{
-    Atom, Claim, Content, Diagnostic, Failure, Hermeneutic, Narration, Reconstruction,
-    Relationship, Saved,
+    Atom, Content, Diagnostic, Failure, Hermeneutic, Narration, Relationship, Saved,
 };
-use super::{verdict, visible};
+use super::{claims, verdict, visible};
 use crate::report::json::Span;
 
 const STYLE: &str = "\
@@ -30,7 +29,7 @@ pub fn page(report: &Saved, file: &str) -> String {
     let (about, results) = match &report.content {
         Content::Verification(verification) => verdict::parts(verification),
         Content::Narration(narration) => narration_parts(narration),
-        Content::Reconstruction(reconstruction) => reconstruction_parts(reconstruction),
+        Content::Reconstruction(reconstruction) => claims::parts(reconstruction),
         Content::Failure(failure) => failure_parts(failure, &report.status),
     };
     let extra = match &report.content {
@@ -355,55 +354,6 @@ fn assessment(relationship: &Relationship, narration: &Narration) -> String {
     fields
 }
 
-fn reconstruction_parts(reconstruction: &Reconstruction) -> (String, String) {
-    let about = field("Entry module", &code(&reconstruction.library.entry))
-        + &field(
-            "Enabled assumptions",
-            &names(&reconstruction.enabled_assumptions),
-        )
-        + &field(
-            "Scope",
-            &format!(
-                "{}. Only the steps written in a claim are checked.",
-                code(&reconstruction.scope)
-            ),
-        );
-    let claims = &reconstruction.claims;
-    let mut results = diagnostics_section(&reconstruction.diagnostics);
-    results += &list(
-        "Claims",
-        "claim",
-        "The report has no claims.",
-        claims
-            .iter()
-            .map(|claim| (escape(&claim.name), code(&claim.outcome))),
-    );
-    for (n, claim) in claims.iter().enumerate() {
-        results += &item(
-            "claim",
-            n,
-            &format!("Claim {}", escape(&claim.name)),
-            &claim_body(claim),
-        );
-    }
-    (about, results)
-}
-
-fn claim_body(claim: &Claim) -> String {
-    let target = claim.target.as_ref().map_or_else(
-        || "None. The statement was not translated.".to_owned(),
-        |target| code(&target.to_string()),
-    );
-    let mut body = field("Outcome", &code(&claim.outcome)) + &field("Target", &target);
-    if let Some(reason) = &claim.reason {
-        body += &field("Reason", &escape(reason));
-    }
-    if !claim.diagnostics.is_empty() {
-        body += &field("Diagnostics", &diagnostics(&claim.diagnostics));
-    }
-    format!("<dl>\n{body}</dl>\n")
-}
-
 fn failure_parts(failure: &Failure, status: &str) -> (String, String) {
     let about = match &failure.hermeneutic {
         Some(hermeneutic) => reading(hermeneutic),
@@ -424,7 +374,7 @@ fn reading(hermeneutic: &Hermeneutic) -> String {
         + &field("Disabled rules", &names(&hermeneutic.disabled_rules))
 }
 
-fn diagnostics_section(found: &[Diagnostic]) -> String {
+pub(super) fn diagnostics_section(found: &[Diagnostic]) -> String {
     let body = if found.is_empty() {
         "<p>None.</p>\n".to_owned()
     } else {

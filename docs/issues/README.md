@@ -42,7 +42,7 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-**Next issue · [E11-03 — Read a claim alongside its source](pending/E11-03-inspect-claim.md).** The classical milestone is complete: one command replays all seven checks, and [the review](../demo/E14.md) lists the decisions that need a person. The reader comes next.
+**Next issue · [E11-04 — Follow required premises and alternative proofs](pending/E11-04-proof-paths.md).** The classical milestone is complete: one command replays all seven checks, and [the review](../demo/E14.md) lists the decisions that need a person. The reader is under way.
 
 Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10, E13 and E14 are complete. [Decision 002](../decisions/002-lean-derivability.md) sets the [classical milestone](../../brief.md#milestone-requirements). [Decision 001](../decisions/001-reconstructions.md) explains the existing reconstruction path.
 
@@ -63,4 +63,4 @@ Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10, E
 | E4 | [Report contract and acceptance suite](pending/E4-report-and-acceptance.md) | R2, R4, R5, R7 |
 | E6 | [Reproducible workflow and MVP review](pending/E6-mvp-closeout.md) | R1–R7 |
 
-E11-01, E11-02 and E11-07 are complete. Resume the reader at [E11-03](pending/E11-03-inspect-claim.md). E12 then reviews scope, E4 versions the reports and E6 checks the full workflow. The classical milestone includes its own readable and machine-readable results and offline replay.
+E11-01, E11-02, E11-03 and E11-07 are complete. Resume the reader at [E11-04](pending/E11-04-proof-paths.md). E12 then reviews scope, E4 versions the reports and E6 checks the full workflow. The classical milestone includes its own readable and machine-readable results and offline replay.

@@ -1,5 +1,6 @@
 //! The reader: turns a saved report into one page that a browser can open offline.
 
+mod claims;
 mod graph;
 mod html;
 mod saved;
