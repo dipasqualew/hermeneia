@@ -1,6 +1,6 @@
 # 002 · Check derivability in one declared classical fragment
 
-Planning decision for [E13](../issues/pending/E13-existential-import.md) and [E14](../issues/pending/E14-ancient-corpus.md). Implementation is pending. [Decision 001](001-reconstructions.md) still describes the Rust reconstruction checker.
+Planning decision for [E13](../issues/pending/E13-existential-import.md) and [E14](../issues/pending/E14-ancient-corpus.md). The Lean checker is [implemented](#the-fragment-as-implemented). Lowering from `.hn` is pending. [Decision 001](001-reconstructions.md) still describes the Rust reconstruction checker.
 
 ## Why change the checker?
 
@@ -27,3 +27,55 @@ Check independent moves separately. Report a rejected application at the first m
 ## Decisions to test against the editions
 
 Justify the interpretation of existential import, the precise intermediate step in the dog passage and the argument positions of ownership and kinship. Keep alternatives in editorial notes. Four derivations and three countermodels are a baseline to investigate, never a reason to silently change the text or axioms.
+
+## The fragment as implemented
+
+E13-02 added the checker in [`lean/Hermeneia/`](../../lean/Hermeneia). It needs only Lean's prelude and the pinned toolchain.
+
+| Part | As implemented |
+| - | - |
+| Types | Every subject and binder has a declared type. Each type has at least one thing, so a class whose existence is in question must be a predicate, never a type. |
+| Predicates | Qualified names with typed arguments, any number of them. A predicate may be true of nothing. |
+| Formulas | Predicates, conjunction, implication, negation, "every" and "some". |
+| Variables | A variable is the number of its binder, counted outwards, so the names chosen for bound variables make no difference. Subjects are substituted for variables, and contain none, so nothing is captured. |
+
+The rules are those that the first pair needs. An author enables each one by name.
+
+| Rule | From | To | Condition |
+| - | - | - | - |
+| `andIntro` | φ, ψ | φ ∧ ψ | |
+| `impliesElim` | φ → ψ, φ | ψ | |
+| `everyElim` | every x is φ(x) | φ(s) | s has the type of x |
+| `someIntro` | φ(s) | some x is φ(x) | s has the type of x |
+| `someElim` | some x is φ(x), and χ on the supposition φ(w) | χ, without that supposition | w has the type of x, and occurs in none of φ(x), χ and whatever else χ rests on |
+
+Citing a ground, supposing something and ignoring a ground need no permission. A supposition grants nothing: only `someElim` discharges it, and a derivation that still rests on one is rejected.
+
+- **Changed from the plan.** Negation has no rules yet. E14-01 adds what its conversions need, each with its case in the proof that the rules preserve truth. Until then a valid move that needs another rule stays unresolved. It cannot become a leap, because its countermodel would have to be a real one.
+- **Nonempty types are felt in the rules.** As usual in classical logic, `everyElim` may name any subject of the right type. So "every thing is φ" yields "some thing is φ" with no further ground. It never yields a member of a predicate.
+- **The judgements.** `Derivable` says that the enabled rules lead from the cited grounds to the target. `Unwarranted` says that no selection of these rules does. A countermodel proves the second, since the rules preserve truth in every model. Its scope is the cited grounds. Both also require a well-typed move with unique IDs.
+- **The evidence.** A derivation is a list of steps, each with an ID, its conclusion and its reason. A countermodel lists the things of each type, what each subject is, and the facts. The checker returns the first problem. It never searches.
+
+### Obligations and the audit
+
+An obligation is a Lean file that imports `Hermeneia.Check`, defines `move` and proves `verdict`. See [`tests/lean/WithExistence.lean`](../../tests/lean/WithExistence.lean). To check one by hand, from the repository root:
+
+```sh
+export LEAN_PATH=target/lean
+mkdir -p target/lean/Hermeneia
+lean -R lean -o target/lean/Hermeneia/Classical.olean lean/Hermeneia/Classical.lean
+lean -R lean -o target/lean/Hermeneia/Check.olean lean/Hermeneia/Check.lean
+lean -R tests/lean -o target/lean/WithExistence.olean tests/lean/WithExistence.lean
+lean --run lean/Hermeneia/Audit.lean target/lean/WithExistence.olean
+```
+
+The last command prints `derivable` or `unwarranted`, or else says why there is no verdict and exits with `1`, or `2` if it cannot read a file. Only this output counts as a verdict. What the obligation itself prints is a diagnostic.
+
+The audit runs nothing from the obligation. It requires that
+
+- the obligation imports only `Hermeneia.Check`, and so no reference proof
+- `verdict` is a theorem that says exactly `move.Derivable` or `move.Unwarranted`
+- the kernel accepts every declaration again
+- the verdict depends only on `propext`, `Classical.choice` and `Quot.sound`, the axioms of Lean's own classical logic. An unfinished proof adds `sorryAx`, and `native_decide` an axiom that trusts compiled code. Both are refused, as is any axiom that the file declares.
+
+What remains trusted is Lean's kernel, the three files in `lean/Hermeneia/`, and that `move` says what the author wrote. E13-04 must make that last link inspectable.

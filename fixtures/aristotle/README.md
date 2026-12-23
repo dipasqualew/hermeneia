@@ -1,6 +1,6 @@
 # Aristotle's conversion of the universal affirmative
 
-One inference, checked twice under one classical logic. "Every B is A" yields "some A is B" when some B exists. Without that commitment there is a countermodel. Hermeneia does not check this pair yet: these files say what [E13](../../docs/issues/pending/E13-existential-import.md) should find.
+One inference, checked twice under one classical logic. "Every B is A" yields "some A is B" when some B exists. Without that commitment there is a countermodel. The Lean checker accepts evidence for both runs, written by hand in [`tests/lean/`](../../tests/lean). Hermeneia does not produce that evidence from `.hn` yet: these files say what [E13](../../docs/issues/pending/E13-existential-import.md) should find.
 
 | File | Contents | Kind |
 | - | - | - |
@@ -52,4 +52,4 @@ Both came out as expected, so there is no discrepancy to explain.
 - **With existence**, the witness is the B that the extra premise supplies. The universal premise makes it an A.
 - **Without it**, take one thing that is A and not B. Every B is A, because there are none, and no A is B. The same model falsifies "some B exists", so it does not touch the first run.
 
-In the reference both runs are statements about `Follows`, and differ only in their list of premises. `Follows` is truth in every model. It says nothing about which rules may be used: that is for the checker in [E13-02](../../docs/issues/pending/E13-02-classical-checker.md).
+In the reference both runs are statements about `Follows`, and differ only in their list of premises. `Follows` is truth in every model. It says nothing about which rules may be used: that is for [the checker](../../docs/decisions/002-lean-derivability.md#the-fragment-as-implemented).
