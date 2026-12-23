@@ -2,6 +2,8 @@
 
 A language and compiler for computational hermeneutics. See [`brief.md`](brief.md) for the product brief and [`docs/issues/`](docs/issues/README.md) for the backlog.
 
+**Next milestone** · [Check ancient arguments under one declared classical logic](brief.md). The [Aristotle pair](docs/issues/pending/E13-existential-import.md) comes first, followed by the [seven-check corpus](docs/issues/pending/E14-ancient-corpus.md). Lean verification is planned. The commands below use the current Rust compiler.
+
 ## Setup
 
 Requires a stable Rust toolchain (1.100 or newer), installed with [rustup](https://rustup.rs/).

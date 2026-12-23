@@ -2,31 +2,33 @@
 id: E4
 title: "Report contract and acceptance suite"
 type: epic
-priority: 11
-requirements: [R2, R4]
-depends_on: [E2, E3, E10]
+priority: 13
+requirements: [R2, R4, R5, R7]
+depends_on: [E2, E3, E10, E12, E14]
 ---
 
 # E4 · Report contract and acceptance suite
 
 ## User outcome
 
-A reader or downstream tool can rely on a documented and versioned JSON report. Every compiler case in the brief's acceptance table has a checked-in fixture and a passing test. The reader can trust that every classification is traceable and can be reproduced.
+A reader or downstream tool can rely on a documented and versioned JSON report. Every compiler case in the brief has a checked-in fixture and a passing test. The reader can trust that every classification is traceable and can be reproduced.
 
 ## Requirements covered
 
 - **R2:** all compilable inputs give a report, including single atoms, all-leap programs and opposing claims.
 - **R4:** the complete report: atoms with their parsed expressions and evidence, relationships with grounds and supporting atoms, the scope policy, optional enumeration of unassessed pairs and diagnostics.
+- R5 and R7 cover verified evidence, negative evidence, dependencies and diagnostics in the Lean reports.
 
 ## Dependencies
 
+- E14 supplies the seven-case reports. E12 reviews their interpretation alongside earlier scopes.
 - E10 supplies the cross-tradition evidence cases.
 - E2, which supplies the evidence fields, opaque atoms and diagnostics that the report must carry.
 - E3, which supplies the vocabulary diagnostics and the hermeneutic metadata.
 
 ## Scope
 
-- A JSON Schema for the report in `schema/report.schema.json`, with a `report_version` field. Every golden file is validated against it in CI.
+- A JSON Schema with distinct variants for narration, Rust reconstruction and Lean assessment in `schema/report.schema.json`, with a `report_version` field. Every golden file is validated against it in CI.
 - Report documentation in `docs/report.md`, with a field-by-field description and the reference example.
 - [Move outcomes](../../assumptions.md#how-to-read-a-move) with separate assertion evidence. A move can have several licensed relationships. An indeterminate move identifies its opaque endpoints and gives a reason.
 - Grounds for each relationship. A licensed relationship has the rule, the bindings, the supporting atom IDs and the rule's gloss. A leap has `rule: null` and a reason that is precise but generic ("No matching rule in orpheus v1"), unless a more specific reason can be derived.
@@ -50,6 +52,7 @@ A reader or downstream tool can rely on a documented and versioned JSON report. 
 | Malformed syntax | A located diagnostic, no relationships and `status: syntax_error`. |
 | Repeat compilation | The same program, hermeneutic version and settings give byte-identical reports. |
 | Reconstructions | Validate linked citations, applications, alternatives and transitive commitments. Distinguish unsupported inference, opaque input, resource exhaustion and bad references from leaps. |
+| Classical corpus | Validate all seven cases and failure controls. Keep the scope, checked evidence, rejected attempts, dependent results, source maps and backend errors distinct. |
 | Schema | Every golden report validates against the schema. |
 
 ## Exclusions

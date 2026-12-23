@@ -4,7 +4,7 @@ title: "Follow required premises and alternative proofs"
 type: issue
 epic: E11
 priority: 4
-requirements: [R4]
+requirements: [R4, R7]
 depends_on: [E11-03]
 ---
 
@@ -20,8 +20,11 @@ Let a reader trace a result to an unresolved claim, return to a branch and try a
 - [ ] Present each group of `inputs` as a required premise and the facts within it as alternatives. Show what each alternative rests on.
 - [ ] Follow applications into earlier claims and back. Show which definitions and selected assumptions a route uses and where it reaches a hypothesis or a claim without a warrant. Keep shared proofs accessible by reference.
 - [ ] Test the [walk back from P15](../../demo/E9.md#2-walk-back-from-p15) and the smaller [joint proof](../../../fixtures/proof-paths/README.md). Exercise a broken link in a temporary copy.
+- [ ] Follow the E14 failure controls from the rejected application through the unresolved conclusions to an independent proof.
 
 ## Acceptance criteria
+
+- A reader can distinguish the first broken step from a downstream dependency and find the cited grounds and locations in the saved Lean report.
 
 - Under `WithUnity`, follow `P15_dem_mode_being` through `P14_dem_granted` and `P5_dem` to `P4_dem`. Its diagnostic explains why this route stops.
 - Back at P14, one required premise has three alternatives. `P11_dem1_directly` is verified, while `P11_dem1` and `P11_dem2` are indeterminate. The verified alternative satisfies that premise. The separate dependency on P5 still leaves P14 conditional.

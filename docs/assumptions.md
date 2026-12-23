@@ -2,6 +2,16 @@
 
 This file records assumptions made while planning and building the MVP. Reversible decisions are listed under **Assumptions**. Questions that could change the meaning of R1–R4 go under **Flagged** until the product owner decides. The decisions below describe the target behaviour. The linked issues track implementation.
 
+## Scope of the Lean milestone
+
+[Decision 002](decisions/002-lean-derivability.md) sets the direction for [R5–R7](../brief.md#milestone-requirements). The existing R1–R4 decisions below still apply to their original commands. In particular, the adjacent-pair table describes `compile`. The absence of a supplied derivation in the new path leaves the move unresolved unless separate evidence settles it.
+
+| ID | Planning assumption | Where to test it |
+| - | - | - |
+| AS-43 | One declared modern classical first-order fragment uses nonempty domains with possibly empty predicate extensions. Existence of a member of a particular class is a separate commitment. | E13 pair |
+| AS-44 | A checked application must cite permitted rules and available grounds. Import, textual order, source attribution and a proof of the conclusion in unrestricted Lean cannot grant a step. | E13-02, E14-04 |
+| AS-45 | The expected split of four derivations and three countermodels is a hypothesis about the proposed reconstructions. Investigate mismatches against the editions and record interpretive choices. | E14-05 |
+
 ## Assumptions
 
 | ID | Assumption | Reversible? | Where it applies |

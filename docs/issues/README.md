@@ -25,7 +25,7 @@ title: Minimal narration parser
 type: issue            # epic | issue
 epic: E1               # issues only
 priority: 1            # epics: order of delivery. Issues: order within the epic
-requirements: [R2]     # from brief.md
+requirements: [R2]     # from brief.md, R1–R4 or R5–R7
 depends_on: [E1-01]
 ---
 ```
@@ -42,7 +42,9 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-Delivery follows priority, independent of the ID. E1, E2, E3, E5, E7, E8, E9 and E10 are complete. [E11](pending/E11-reader.md#issues) is under way, and [E11-03](pending/E11-03-inspect-claim.md) is next. [Decision 001](../decisions/001-reconstructions.md) put E8 ahead of E5.
+**Next issue · [E13-01 — Establish the source and independent Lean pair](pending/E13-01-reference-pair.md).** Start with Aristotle’s existential-import case. Finish both runs from `.hn` through Lean before extending the same pipeline to all seven checks.
+
+Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9 and E10 are complete. [Decision 002](../decisions/002-lean-derivability.md) sets the [next milestone](../../brief.md#milestone-requirements). [Decision 001](../decisions/001-reconstructions.md) explains the existing reconstruction path.
 
 | ID | Epic | Requirements |
 | - | - | - |
@@ -54,9 +56,11 @@ Delivery follows priority, independent of the ID. E1, E2, E3, E5, E7, E8, E9 and
 | E9 | [Trace Ethics I, Propositions I–XV](completed/E9-ethics.md) | R1, R2, R4 |
 | E10 | [Grow the library across traditions](completed/E10-library.md) | R1, R2, R4 |
 | E5 | [LLM translation packet and handoff](completed/E5-llm-translation.md) | R3 |
-| E11 | [Explore a reading offline](pending/E11-reader.md) | R4 |
-| E12 | [Test the limits of narration](pending/E12-narration-review.md) | R1, R2, R4 |
-| E4 | [Report contract and acceptance suite](pending/E4-report-and-acceptance.md) | R2, R4 |
-| E6 | [Reproducible workflow and MVP review](pending/E6-mvp-closeout.md) | R1–R4 |
+| E13 | [Check Aristotle’s conversion with and without existential import](pending/E13-existential-import.md) | R1, R3–R7 |
+| E14 | [Reproduce seven ancient inferences under one logic](pending/E14-ancient-corpus.md) | R1, R3–R7 |
+| E11 | [Explore a reading offline](pending/E11-reader.md) | R4, R7 |
+| E12 | [Test the limits of narration](pending/E12-narration-review.md) | R1, R2, R4, R7 |
+| E4 | [Report contract and acceptance suite](pending/E4-report-and-acceptance.md) | R2, R4, R5, R7 |
+| E6 | [Reproducible workflow and MVP review](pending/E6-mvp-closeout.md) | R1–R7 |
 
-The translation handoff is tested. Next, let readers explore the results before deciding which narrative inferences to add and finalising the report contract.
+E11-01 and E11-02 remain complete. Resume the reader at [E11-03](pending/E11-03-inspect-claim.md) after E14. E12 then reviews scope, E4 versions the reports and E6 checks the full workflow. The classical milestone includes its own readable and machine-readable results and offline replay.

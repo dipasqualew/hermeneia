@@ -2,23 +2,24 @@
 id: E6
 title: "Reproducible workflow and MVP review"
 type: epic
-priority: 12
-requirements: [R1, R2, R3, R4]
-depends_on: [E4, E5]
+priority: 14
+requirements: [R1, R2, R3, R4, R5, R6, R7]
+depends_on: [E4, E5, E14]
 ---
 
 # E6 · Reproducible workflow and MVP review
 
 ## User outcome
 
-Someone new to the project can clone the repository, follow the README and reproduce every MVP result. That includes compiling the reference passage, running the control experiment, generating a translation packet and recompiling the saved model translations. They can also read an honest account of what the MVP does not yet do against R1–R4.
+Someone new to the project can follow the README from a fresh clone through the classical corpus and the original examples. That includes compiling the reference passage, running the control experiment, generating a translation packet and recompiling the saved model translations. They can also read an honest account of what the MVP does not yet do against R1–R7.
 
 ## Requirements covered
 
-R1–R4 (verification and documentation).
+R1–R7 (verification and documentation).
 
 ## Dependencies
 
+- [E14](E14-ancient-corpus.md) supplies the corpus replay and review. Integrate them into the full suite.
 - E4, which supplies the acceptance suite.
 - E5, which supplies the translation fixtures. `cargo test --offline --test e5_acceptance` replays all of them, and [the walkthrough](../../demo/E5.md) explains the results.
 
@@ -27,7 +28,7 @@ R1–R4 (verification and documentation).
 - A README with install, quick start, the workflow (passage → packet → model → edit → compile → inspect) and links to `docs/language.md` and `docs/report.md`.
 - A single command that runs every acceptance test (`cargo test`, or `make acceptance`).
 - CI that runs the tests and the schema validation.
-- A gap review in `docs/mvp-review.md`. It records the status of each of R1–R4, the known limitations (narration scope, supported proof forms, JSON only) and the decisions on FL-1 to FL-3.
+- A gap review in `docs/mvp-review.md`. It records the status of each of R1–R7, the known limitations (narration scope, classical fragment, supported proof forms) and the decisions on FL-1 to FL-3.
 - Link the E7 comparison and explain which differences the model could express. Reproduce E8–E10, including joint premises and reading changes without a rebuild.
 
 ## Acceptance tests
@@ -35,6 +36,7 @@ R1–R4 (verification and documentation).
 | Case | Observable result |
 | - | - |
 | Fresh clone | A person (or a clean container) follows the README and gets the documented output for the reference and control runs. |
+| Ancient corpus | After pinned toolchain setup, replay all seven checks offline. Match both report formats to E14 and reproduce a premise change without a Rust rebuild. |
 | Full suite | Every acceptance case in the brief maps to a passing test. A table in `docs/mvp-review.md` cross-references them. |
 | Three readings | The documented offline command reproduces the comparison, including simultaneous warrants under one reading. |
 | Gap record | `docs/mvp-review.md` covers each requirement, saying what is met, what is partial and what is missing. |

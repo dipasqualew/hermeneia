@@ -2,9 +2,9 @@
 id: E11
 title: "Explore a reading offline"
 type: epic
-priority: 9
-requirements: [R4]
-depends_on: [E5, E9]
+priority: 11
+requirements: [R4, R7]
+depends_on: [E5, E9, E14]
 ---
 
 # E11 · Explore a reading offline
@@ -15,16 +15,17 @@ A reader can pick a move or claim, follow its grounds and see what changes under
 
 ## Requirements covered
 
-R4. Present the existing evidence in a small local viewer.
+R4 and R7. Present saved evidence in a small local viewer. E11-01 and E11-02 remain complete. Resume at E11-03 after the classical corpus.
 
 ## Dependencies
 
+- [E14](E14-ancient-corpus.md) supplies the Lean reports and their source maps. It delivers both required report formats independently of this viewer.
 - [E5](../../demo/E5.md) supplies two reviewed narrations and a separate reconstruction of the backward glance.
 - [E9](../../demo/E9.md) supplies the *Ethics* proof paths and the comparison of two readings of the same work.
 
 ## Scope
 
-Open saved `compile` and `check` reports locally. Let a reader choose a move or claim, follow the evidence and return to the starting point. Use the existing [comparison of two readings](../../modules.md#comparing-two-readings) for pairs of successful `check` reports.
+Open saved `compile`, `check` and classical corpus reports locally. Label each by its checker and scope. Let a reader choose a move or claim, follow the evidence and return to the starting point. Use the existing [comparison of two readings](../../modules.md#comparing-two-readings) for pairs of successful `check` reports.
 
 Keep the words, the translator's choices and the compiler's assessment distinguishable. Where the reports leave a question open, show what is missing and record the example for E4.
 
@@ -38,6 +39,7 @@ Keep the words, the translator's choices and the compiler's assessment distingui
 | Open a report | Identify the reading, scope, results and diagnostics from a saved file alone. | E11-01 |
 | Inspect a move | See “Therefore” alongside a leap, the uncertainty about “for”, two warrants for one move and the opaque words that prevent assessment of another. | E11-02 |
 | Inspect a claim | Find the source, cited grounds, formal claim and outcome. See which added principles support the backward-glance reconstruction. | E11-03 |
+| Inspect a Lean result | Locate the existence commitment in one run and the checked countermodel in the other. Follow a broken application to its dependants. | E11-03, E11-04 |
 | Follow a proof | Walk back from a part of P15 through P14 to the unresolved P4 and return to explore the alternatives at P11. | E11-04 |
 | Switch readings | Find a changed justification with the same verdict. Follow each difference to the evidence in the relevant reading. | E11-05 |
 | Replay offline | Reproduce the walkthrough and identify what was difficult to recover from the reports for E4. | E11-06 |

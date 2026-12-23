@@ -1,26 +1,68 @@
 # Hermeneia · Project brief
 
-**Working title** · Hermeneia\
-**Product** · A language and compiler for computational hermeneutics\
-**First milestone** · Translate a short passage into a narration program, compile it under a specified hermeneutic, and inspect the relationships between its atoms.
+**Next milestone** · Write reconstructions of ancient arguments in `.hn`, compile each claimed move to Lean under one declared classical logic and show which steps check, which fail and why.
 
-## Architecture revision · December 2026
+Start with [E13-01](docs/issues/pending/E13-01-reference-pair.md). [E13](docs/issues/pending/E13-existential-import.md) delivers two runs of one passage. [E14](docs/issues/pending/E14-ancient-corpus.md) expands that same pipeline to seven checks. These are planned capabilities. The [README](README.md) describes the current commands.
 
-After the first demonstration a contributor must be able to ship a new system within the supported inference forms entirely as `.hn` files. Check explicit multi-file reconstructions alongside narrations. Keep source evidence, interpretation and checked consequences distinct. See [decision 001](docs/decisions/001-reconstructions.md) and [delivery order](docs/issues/README.md).
+## Research question
 
-## Assignment for the implementation agent
+Is the reasoning a person performs isomorphic to some mathematical structure? The words available to us can be ambiguous, incomplete or misleading. Several structures may occur in one work. Encoding a passage gives us a hypothesis about the reasoning. To test it, define the rules independently, reuse them on unfamiliar arguments and look for superficially similar moves they exclude.
 
-Read this brief and inspect the repository and its local instructions. Create a prioritised set of epics, break the first into executable tasks, and begin implementation. Use the project's existing planning system where available and authorised. Otherwise, keep the backlog in the repository.
+A human or LLM proposes the interpretation. Lean checks the formal reconstruction. Whether that reconstruction captures the author's thought remains open to argument. A faithful reconstruction of a bad inference is a successful result.
 
-For each epic, state the user outcome, requirements covered, dependencies, acceptance tests and exclusions. Identify the smallest end-to-end demonstration and implement it first. Record assumptions as you go. Make reversible implementation decisions independently. Flag any decision that would change the meaning of the four requirements below.
+## What the writer supplies
 
-## What we are trying to learn
+| Term | Meaning in a reconstruction |
+| - | - |
+| Subject | An entity with an explicit identity and type. |
+| Predicate | A property or relation on one or more subjects. Every sense has a qualified identity, signature and definition or declared primitive status. |
+| Proposition | A claim built by applying predicates, combining propositions or binding variables. |
+| Inference rule | A schema licensing a conclusion from specified premises under stated conditions. |
+| Hermeneutic | A collection of inference rules defined independently of the narrative and selected explicitly before checking. |
+| Narrative | An ordered presentation of propositions and claimed moves. A move may cite several earlier premises across intervening text and module boundaries. |
+| Hermeneutical leap | A move shown to lack a warrant within an explicitly assessed scope. |
 
-Can we make the movement of thought through a narrative inspectable? A reader should be able to ask *How did we get from this statement to the next? Which interpretive rule licenses that move? Where did we make a leap?*
+1. Declare the permitted hermeneutic. Importing a module makes names available. Enabling rules is a separate act. Never change systems or invent a rule to rescue a step.
+2. Import or declare typed subjects and predicate senses in `.hn`. Keep competing senses separately addressable. Declare and enforce any restriction to particular hermeneutics.
+3. Give each proposition and move a stable ID. Cite the words, record interpretive choices and distinguish textual premises, editorial assumptions, definitions and derived results. Preserve a claimed move even when the author gives no proof.
+4. Supply proposed derivations, citing premises and rule applications. Make every suggested extra commitment explicit and traceable. A saved program must check offline without the translator or a model.
 
-The same passage can sustain different readings. A connection licensed by a myth's internal rules might be unsupported in a historical reading. The long-term aim is to let people explore those differences across philosophy, literature and religious thought.
+## Milestone requirements
 
-**A hermeneutical leap is a first-class result.** A leap can be artistically deliberate, philosophically productive or simply unexplained. The compiler reports where the selected hermeneutic runs out of grounds for an inference. The reader decides what to make of that.
+These extend the [original requirements](#four-product-requirements) for a new Lean-backed path. See [decision 002](docs/decisions/002-lean-derivability.md) for the design and limits of the judgement.
+
+| ID | Capability | Acceptance criterion |
+| - | - | - |
+| R5 | Check derivability under a named hermeneutic | Lean verifies the supplied applications of enabled rules to available grounds. A stronger undeclared rule, an unfinished proof, an undeclared axiom or a cycle cannot justify a result. Generated obligations remain inspectable. |
+| R6 | Author and discover typed vocabulary | A contributor adds, reuses and looks up senses in `.hn` within the supported logic without changing Rust or writing Lean. Lookups expose signatures, meanings, dependencies, sources, permissions and uses. |
+| R7 | Explain each move | Human-readable and machine-readable reports connect evidence, interpretation and verdict by stable ID. Locate the first broken step, its dependants and any independent results. Include the actual rules, definitions and assumptions used. |
+
+### Verdicts for the Lean path
+
+| Outcome | Required evidence |
+| - | - |
+| Verified | The supplied derivation checked under the permitted rules and recorded premises. |
+| Rejected step | A specific application or proof failed. Locate it and show the mismatch. |
+| Unwarranted in scope | A checked countermodel or a complete check of the stated fragment establishes a gap. Give the scope and evidence. This is a hermeneutical leap. |
+| Unresolved | Evidence is missing, a required claim remains open or the procedure cannot settle the move. Identify the dependency or limit. |
+
+A failed attempt alone cannot establish a gap. Preserve a rejected attempt separately if independent evidence settles the move. Distinguish malformed input, unavailable definitions, incompatible senses and backend failures from logical verdicts. Continue checking independent moves.
+
+## Corpus and acceptance
+
+Use modern classical first-order logic throughout. Record historical and editorial assumptions, especially existential import and the sense of a possessive. Fetch the linked editions during implementation. For each case keep the translator, URL, canonical locator and exact span in saved source text. Separate the source, reconstruction, expected result and independent Lean reference evidence.
+
+| Edition | Checks | Expected evidence to investigate |
+| - | - | - |
+| Aristotle, [*Prior Analytics* I.2](https://classics.mit.edu/Aristotle/prior.1.i.html), opening conversion discussion | Universal affirmative conversion with and without a nonempty subject class | One derivation with the existence commitment and one countermodel without it |
+| Same passage | Universal negative, particular affirmative, particular negative conversion | Two derivations and a countermodel for particular negative conversion |
+| Plato, [*Euthydemus* 298d–e](https://classics.mit.edu/Plato/euthydemus.html), Dionysodorus and Ctesippus | The intermediate inference and disputed conclusion in the dog passage | A derivation and a countermodel, preserving ownership and kinship as distinct relations |
+
+**First demonstration.** Hold the passage, universal premise, target and hermeneutic fixed. Vary only the explicit existence commitment. Trace the changed result to that premise. Finish this pair end to end before expanding the corpus.
+
+**Exit criteria.** One documented command runs all seven checks from `.hn` through pinned Lean offline after setup. Compare with `AncientFixtures.lean` if available, otherwise reconstruct independent references from the editions. Investigate discrepancies with the expected four derivations and three countermodels. Generated proofs must never import the answers. Exercise changes to premises and cited rules without rebuilding Rust, denied permissions, broken proofs and downstream dependencies. Report results by passage, limitations, migration and decisions needing review.
+
+Defer a second hermeneutic, translations between systems, broad library expansion, proof search, automatic countermodel discovery and automatic selection of interpretations. The [backlog](docs/issues/README.md) schedules the remaining reader and report work after the corpus.
 
 ## Four product requirements
 
@@ -31,109 +73,11 @@ The same passage can sustain different readings. A connection licensed by a myth
 | R3 | Support translation by LLMs | An LLM given the selected hermeneutic, its syntax and a passage can produce a narration program that the compiler can read. A person can inspect and edit that program before compilation. |
 | R4 | Return an inspectable report | The compiler emits JSON or an HTML report showing the atoms, their relationships and the grounds for each classification. One format suffices for the MVP. |
 
-## Shared vocabulary
+## Compatibility with the existing compiler
 
-- **Hermeneutic** — A named interpretive system. It determines how a passage can be expressed and which moves between expressions it recognises. A library declares it in Hermeneia.
+Keep the [backward glance](fixtures/backward-glance/program.hn), its disabled-rule control and the [Spinoza reconstructions](fixtures/ethics/README.md) reproducible. The [narration language](docs/language.md) assesses adjacent atoms. A marker such as “Therefore” records an assertion and supplies no warrant. [Decision 001](docs/decisions/001-reconstructions.md) describes the existing Rust checker for explicit steps. Its outcomes describe the supplied paths. Keep that scope visible when comparing them with a Lean judgement.
 
-- **Narration program** — An ordered representation of a passage written in the syntax of a hermeneutic. It can be authored by a person or generated by a model.
-
-- **Atom** — The smallest unit the program treats as independently addressable. It could represent an event, claim, belief, image or other unit of meaning. A sentence may contain several atoms.
-
-- **Relationship** — A directed connection assessed under a particular hermeneutic. Several rules can independently license relationships between the same atoms. Textual order, an author's assertion of causality and a rule licensing that causality are three distinct facts.
-
-- **Indeterminate** — The translator left content opaque at either end of an in-scope move. The reader can see where the representation prevented assessment.
-
-- **Hermeneutical leap** — An assessed move for which the active hermeneutic supplies no valid inference. This says nothing about whether the destination claim is true or whether a different hermeneutic could support it.
-
-## Reference example · The backward glance
-
-Use this original miniature as the first acceptance fixture.
-
-> Orpheus looked back at Eurydice before they reached daylight. He lost her again. Therefore love always destroys what it loves.
-
-For this exercise, the hermeneutic supplies a rule from the story. Looking back at the person being rescued before reaching daylight causes the rescuer to lose that person again. The rule belongs to the interpretive context. The passage itself need not state it.
-
-One possible program follows. The notation is illustrative and can change.
-
-```text
-A1  looks_back_before_daylight(Orpheus, Eurydice)
-A2  loses_again(Orpheus, Eurydice)
-A3  universal_claim("love always destroys what it loves")
-```
-
-The example rule is scoped to this reading of the myth.
-
-```text
-return_condition
-    looks_back_before_daylight(x, y) => loses_again(x, y)
-```
-
-| Move | Expected result | Grounds |
-| - | - | - |
-| A1 → A2 | Licensed narrative consequence | The two participants match the roles in `return_condition`. |
-| A2 → A3 | Hermeneutical leap | No rule in this reading licenses a universal claim about love from an individual loss. |
-
-“Therefore” is evidence that the narrator presents a conclusion. It cannot supply the missing warrant. Preserve that word in the source evidence. An LLM that silently adds a universal premise has erased the very phenomenon the compiler should expose.
-
-**Control experiment.** Disable the return rule in a test fixture and compile the identical program. Both moves should now be leaps. The atoms and their source evidence should remain unchanged. This test requires no public configuration language.
-
-## Recommended MVP decisions
-
-These are defaults for the implementation agent. The four requirements above take precedence.
-
-### 1. Make the scope of assessment explicit
-
-Start by selecting every consecutive pair in narrative order, whether or not the author asserts a connection. Report that policy in the output. For three atoms, select A1 → A2 and A2 → A3. A1 → A3 is unassessed. Never label an unexamined pair a leap.
-
-This deliberately limits what the first prototype can claim. Earlier context, multiple premises and explicit non-local links are natural extensions. Keep the choice of which moves to assess separate from the rules used to assess them.
-
-### 2. Keep the program inspectable
-
-Use a small, documented grammar with stable atom identifiers or compiler-assigned positions. Allow an opaque expression for a passage the translator cannot formalise faithfully. Preserve source quotations or spans for translated atoms. Mark any uncertainty about segmentation, reference or meaning.
-
-A malformed program should produce a syntax diagnostic with a useful location. A well-formed but unfamiliar expression should survive compilation with a diagnostic where useful. Contradictions and unsupported claims are part of the material being analysed. Translator failures and internal compiler errors must never masquerade as leaps.
-
-### 3. Separate translation from judgement
-
-Give the model a reusable translation packet containing the hermeneutic's vocabulary, grammar, worked examples, treatment of ambiguity and output instructions. Ask it to preserve negation, modality, speaker attribution and claims of inference. Keep implicit premises out of the source atoms. Make any proposed additions visible and optional.
-
-For the MVP, a model in a separate chat can produce the program. Demonstrate the handoff with a real model-generated example. Save the passage, translation instructions, raw response, any human edits and the resulting report as a reproducible fixture. Recompiling a saved program should require no model call.
-
-### 4. Emit JSON first
-
-Prefer a command-line compiler with a machine-readable report. A later HTML view can render the same data. The following abbreviated shape illustrates the observable contract.
-
-```json
-{
-  "status": "compiled",
-  "hermeneutic": { "id": "orpheus", "version": "1" },
-  "scope": "adjacent_forward",
-  "atoms": [
-    { "id": "A1", "source": "Orpheus looked back at Eurydice before they reached daylight." },
-    { "id": "A2", "source": "He lost her again." },
-    { "id": "A3", "source": "Therefore love always destroys what it loves." }
-  ],
-  "relationships": [
-    {
-      "from": "A1", "to": "A2",
-      "kind": "narrative_consequence",
-      "rule": "return_condition",
-      "bindings": { "x": "Orpheus", "y": "Eurydice" }
-    },
-    {
-      "from": "A2", "to": "A3",
-      "kind": "hermeneutical_leap",
-      "rule": null,
-      "reason": "No rule licenses a universal claim about love from this loss."
-    }
-  ],
-  "diagnostics": []
-}
-```
-
-Include the parsed expression for each atom in the full report. Give each licensed relationship a traceable rule and supporting atoms. A precise, generic explanation such as “No matching rule in orpheus v1” is sufficient when a more specific explanation would be speculative.
-
-## Acceptance tests for the backlog
+## Existing narration acceptance tests
 
 | Case | Observable result |
 | - | - |
@@ -148,14 +92,3 @@ Include the parsed expression for each atom in the full report. Give each licens
 | Malformed syntax | A localised diagnostic identifies the problem. No fabricated leap. |
 | Unseen prose | Translate a fresh passage with an LLM. Check the source mapping, inspect for invented premises and compile the result. Record any manual repairs. |
 | Repeat compilation | The same saved program, hermeneutic version and settings yield the same classifications and evidence without an LLM. |
-
-## Delivery sequence and scope
-
-**First demonstration.** Check in the example passage, a hand-authored program and its expected report. Implement the smallest path through parsing, rule matching and reporting. Run the control experiment. Show the commands, observed output and automated tests.
-
-**Complete the MVP.** Add the model translation packet, run the unseen-passage test, cover the remaining acceptance cases and document how another person can reproduce the workflow. Record remaining gaps against R1–R4.
-
-**Defer until the example works.** Automated discovery of interpretations, arbitrary proof search, a visual editor, a hosted service and support for many traditions. Preserve room for these without making them prerequisites.
-
-The first milestone succeeds when a reader can point to a specific transition, see what licensed it or where the leap occurred, and reproduce that result from the saved narration.
-
