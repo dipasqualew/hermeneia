@@ -1,6 +1,8 @@
 //! The reader: turns a saved report into one page that a browser can open offline.
+//! Two reports from `check` can share a page that compares them.
 
 mod claims;
+mod differences;
 mod graph;
 mod html;
 mod proof;
@@ -8,12 +10,13 @@ mod saved;
 mod verdict;
 mod verified;
 
+pub use differences::page as comparison_page;
 pub use html::page;
 pub use saved::Saved;
 
 /// `text` with every character that could steer a terminal or reorder a line written as an escape,
 /// such as `\u{1b}`. Line breaks and tabs stay.
-fn visible(text: &str) -> String {
+pub(crate) fn visible(text: &str) -> String {
     let mut shown = String::with_capacity(text.len());
     for c in text.chars() {
         let steers = c.is_control() && c != '\n' && c != '\t';

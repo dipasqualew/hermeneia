@@ -12,7 +12,7 @@ use serde::Serialize;
 use crate::VERSION;
 use crate::compile::{self, AdjacentForward, check_header, compile};
 use crate::hermeneutic::{Hermeneutic, registry};
-use crate::modules::compare::{Saved, compare};
+use crate::modules::compare::{Comparison, Saved, compare};
 use crate::modules::typed::Reconstruction;
 use crate::modules::typed::vocabulary::Vocabulary;
 use crate::modules::{Diagnostic, Library, catalogue};
@@ -60,7 +60,7 @@ usage: hermeneia [-h] [--version]
        hermeneia packet --hermeneutic ID|READING.hn [-I LIBRARY]
                          [--disable-rule NAME]...
        hermeneia check-translation PROGRAM.hn --passage PASSAGE.txt [-o CHECK.json]
-       hermeneia view REPORT.json [-o PAGE.html]";
+       hermeneia view REPORT.json [AFTER.json] [-o PAGE.html]";
 
 const HELP: &str = "\
 Compile narration programs under a hermeneutic.
@@ -80,7 +80,7 @@ commands:
                        judging its claims
   verify               judge the claims of a typed reconstruction with Lean
   view                 turn a saved report from compile, check or verify into a page to read in a
-                       browser
+                       browser, or two reports from check into a page that compares them
   vocabulary           look up the types, subjects and predicate senses of typed modules, by
                        name or by the words that describe them
 
@@ -140,7 +140,8 @@ examples:
   hermeneia hermeneutics show orpheus
   hermeneia hermeneutics show READING.hn --disable-rule NAME --json
   hermeneia packet --hermeneutic orpheus > packet.md
-  hermeneia view report.json -o report.html";
+  hermeneia view report.json -o report.html
+  hermeneia view before.json after.json -o comparison.html";
 
 /// Runs the CLI with `args` (excluding the program name) and returns the exit code.
 ///
@@ -344,23 +345,44 @@ impl CompareArgs {
 
 /// Compares two saved reports. The error is a usage error's message.
 fn compare_files(args: &CompareArgs) -> Result<Outcome, String> {
-    let load = |path: &str| {
-        let text =
-            fs::read_to_string(path).map_err(|error| format!("cannot read {path}: {error}"))?;
-        Saved::parse(&text).map_err(|error| format!("cannot compare {path}: {error}"))
-    };
-    let (before, after) = (load(&args.before)?, load(&args.after)?);
-    let comparison = compare(&before, &after).map_err(|error| {
-        format!(
-            "cannot compare {} with {}: {error}",
-            args.before, args.after
-        )
+    let (before, after) = (read_text(&args.before)?, read_text(&args.after)?);
+    let report = with_comparison([&args.before, &args.after], [&before, &after], |found| {
+        Ok(format!(
+            "{}\n",
+            serde_json::to_string_pretty(found).unwrap()
+        ))
     })?;
     Ok(Outcome {
         code: EXIT_OK,
-        report: format!("{}\n", serde_json::to_string_pretty(&comparison).unwrap()),
+        report,
         message: None,
     })
+}
+
+fn read_text(path: &str) -> Result<String, String> {
+    fs::read_to_string(path).map_err(|error| format!("cannot read {path}: {error}"))
+}
+
+/// Gives `write` the comparison of two saved reports, or says why there is none. The message is
+/// safe to print to a terminal.
+fn with_comparison(
+    paths: [&str; 2],
+    texts: [&str; 2],
+    write: impl FnOnce(&Comparison) -> Result<String, String>,
+) -> Result<String, String> {
+    let load = |i: usize| {
+        Saved::parse(texts[i]).map_err(|error| {
+            let error = view::visible(&error);
+            format!("cannot compare {}: {error}", paths[i])
+        })
+    };
+    let (before, after) = (load(0)?, load(1)?);
+    let refused = |error: String| {
+        let error = view::visible(&error);
+        format!("cannot compare {} with {}: {error}", paths[0], paths[1])
+    };
+    let comparison = compare(&before, &after).map_err(refused)?;
+    write(&comparison).map_err(refused)
 }
 
 fn run_check_translation(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
@@ -520,12 +542,14 @@ fn run_view(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
 #[derive(Debug, PartialEq, Eq)]
 struct ViewArgs {
     report: String,
+    /// A second report, to compare the first with.
+    after: Option<String>,
     output: Option<String>,
 }
 
 impl ViewArgs {
     fn parse(args: &[String]) -> Result<Self, String> {
-        let (mut report, mut output) = (None, None);
+        let (mut reports, mut output) = (vec![], None);
         let mut args = args.iter();
         while let Some(arg) = args.next() {
             match arg.as_str() {
@@ -533,34 +557,61 @@ impl ViewArgs {
                 other if other.starts_with('-') => {
                     return Err(format!("unrecognized argument: {other}"));
                 }
-                path => set_once(&mut report, path.to_owned(), "REPORT.json")?,
+                path => reports.push(path.to_owned()),
             }
         }
+        if reports.len() > 2 {
+            return Err("view takes one report, or two to compare".to_owned());
+        }
+        let mut reports = reports.into_iter();
         Ok(Self {
-            report: report.ok_or("REPORT.json is required")?,
+            report: reports.next().ok_or("REPORT.json is required")?,
+            after: reports.next(),
             output,
         })
     }
 }
 
-/// Makes a page from a saved report. The error is a usage error's message.
+/// Makes a page from a saved report, or from two. The error is a usage error's message.
 ///
 /// The exit code says whether there is a page, not whether the report is of a success.
 fn view_file(args: &ViewArgs) -> Result<Outcome, String> {
+    let load = |path: &str| {
+        let text = read_text(path)?;
+        if let Some(output) = &args.output
+            && let (Ok(from), Ok(to)) = (fs::canonicalize(path), fs::canonicalize(output))
+            && from == to
+        {
+            return Err(format!("-o {output} would overwrite the report"));
+        }
+        Ok(text)
+    };
+    let parse = |path: &str, text: &str| {
+        view::Saved::parse(text).map_err(|error| format!("cannot view {path}: {error}"))
+    };
+    let name = |path: &str| {
+        let name = Path::new(path).file_name().unwrap_or_default();
+        name.to_string_lossy().into_owned()
+    };
+
     let path = &args.report;
-    let text = fs::read_to_string(path).map_err(|error| format!("cannot read {path}: {error}"))?;
-    if let Some(output) = &args.output
-        && let (Ok(from), Ok(to)) = (fs::canonicalize(path), fs::canonicalize(output))
-        && from == to
-    {
-        return Err(format!("-o {output} would overwrite the report"));
-    }
-    let report =
-        view::Saved::parse(&text).map_err(|error| format!("cannot view {path}: {error}"))?;
-    let name = Path::new(path).file_name().unwrap_or_default();
+    let text = load(path)?;
+    let page = if let Some(after) = &args.after {
+        let after_text = load(after)?;
+        with_comparison([path, after], [&text, &after_text], |found| {
+            let reports = [parse(path, &text)?, parse(after, &after_text)?];
+            view::comparison_page(
+                found,
+                [&reports[0], &reports[1]],
+                [&name(path), &name(after)],
+            )
+        })?
+    } else {
+        view::page(&parse(path, &text)?, &name(path))
+    };
     Ok(Outcome {
         code: EXIT_OK,
-        report: view::page(&report, &name.to_string_lossy()),
+        report: page,
         message: None,
     })
 }

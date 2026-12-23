@@ -10,9 +10,9 @@ use serde_json::Value;
 use super::Literal;
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
-struct Grounds {
-    assumptions: BTreeSet<String>,
-    unresolved: BTreeSet<String>,
+pub(crate) struct Grounds {
+    pub(crate) assumptions: BTreeSet<String>,
+    pub(crate) unresolved: BTreeSet<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -182,70 +182,70 @@ impl Claim {
 }
 
 #[derive(Debug, Serialize)]
-struct Reading<'a> {
-    entry: &'a str,
-    enabled_assumptions: &'a BTreeSet<String>,
+pub(crate) struct Reading<'a> {
+    pub(crate) entry: &'a str,
+    pub(crate) enabled_assumptions: &'a BTreeSet<String>,
 }
 
 #[derive(Debug, Serialize)]
-struct Commitments<'a> {
-    lost: BTreeSet<&'a str>,
-    added: BTreeSet<&'a str>,
+pub(crate) struct Commitments<'a> {
+    pub(crate) lost: BTreeSet<&'a str>,
+    pub(crate) added: BTreeSet<&'a str>,
 }
 
 #[derive(Debug, Serialize)]
-struct Sides<T> {
-    before: T,
-    after: T,
+pub(crate) struct Sides<T> {
+    pub(crate) before: T,
+    pub(crate) after: T,
 }
 
 /// Where to find a support in one of the reports, and what it rests on there.
 #[derive(Debug, Serialize)]
-struct Side<'a> {
-    fact: usize,
-    line: usize,
-    inputs: &'a [Vec<usize>],
-    verified: bool,
-    rests_on: &'a Grounds,
+pub(crate) struct Side<'a> {
+    pub(crate) fact: usize,
+    pub(crate) line: usize,
+    pub(crate) inputs: &'a [Vec<usize>],
+    pub(crate) verified: bool,
+    pub(crate) rests_on: &'a Grounds,
 }
 
 #[derive(Debug, Serialize)]
-struct Support<'a> {
+pub(crate) struct Support<'a> {
     #[serde(skip_serializing_if = "Option::is_none")]
-    change: Option<&'static str>,
-    result: String,
-    via: &'a str,
-    declaration: Option<&'a str>,
-    bindings: &'a BTreeMap<String, String>,
+    pub(crate) change: Option<&'static str>,
+    pub(crate) result: String,
+    pub(crate) via: &'a str,
+    pub(crate) declaration: Option<&'a str>,
+    pub(crate) bindings: &'a BTreeMap<String, String>,
     /// The formula that each group of inputs supports.
-    requires: Vec<String>,
+    pub(crate) requires: Vec<String>,
     /// The changed commitments behind this difference.
     #[serde(skip_serializing_if = "BTreeSet::is_empty")]
-    because: BTreeSet<&'a str>,
+    pub(crate) because: BTreeSet<&'a str>,
     #[serde(flatten)]
-    sides: Sides<Option<Side<'a>>>,
+    pub(crate) sides: Sides<Option<Side<'a>>>,
 }
 
 #[derive(Debug, Serialize)]
-struct Difference<'a> {
-    claim: &'a str,
+pub(crate) struct Difference<'a> {
+    pub(crate) claim: &'a str,
     #[serde(skip_serializing_if = "Option::is_none")]
-    demonstrates: Option<&'a str>,
-    source: Option<&'a str>,
-    outcome: Sides<&'a str>,
-    because: BTreeSet<&'a str>,
-    changes: Vec<Support<'a>>,
-    unchanged_warrants: Vec<Support<'a>>,
+    pub(crate) demonstrates: Option<&'a str>,
+    pub(crate) source: Option<&'a str>,
+    pub(crate) outcome: Sides<&'a str>,
+    pub(crate) because: BTreeSet<&'a str>,
+    pub(crate) changes: Vec<Support<'a>>,
+    pub(crate) unchanged_warrants: Vec<Support<'a>>,
 }
 
 /// What differs between two reports.
 #[derive(Debug, Serialize)]
 pub struct Comparison<'a> {
-    status: &'static str,
+    pub(crate) status: &'static str,
     #[serde(flatten)]
-    readings: Sides<Reading<'a>>,
-    commitments: Commitments<'a>,
-    claims: Vec<Difference<'a>>,
+    pub(crate) readings: Sides<Reading<'a>>,
+    pub(crate) commitments: Commitments<'a>,
+    pub(crate) claims: Vec<Difference<'a>>,
 }
 
 /// The changed commitments that either of the two facts rests on.

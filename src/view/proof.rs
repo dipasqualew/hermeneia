@@ -68,15 +68,18 @@ fn on_a_route(claim: &Claim) -> BTreeSet<usize> {
     seen
 }
 
-/// A link to a fact of claim `n`, or a message that names the claim that lacks it.
-pub(super) fn fact_link(n: usize, claim: &Claim, id: usize) -> String {
-    match position(claim, id) {
-        Some(i) => format!("<a href=\"#fact-{}-{i}\">Fact {id}</a>", n + 1),
-        None => format!("Fact {id}, which is missing from {}", code(&claim.name)),
-    }
-}
-
 impl Page<'_> {
+    /// A link to a fact of claim `n`, or a message that names the claim that lacks it.
+    pub(super) fn fact_link(&self, n: usize, claim: &Claim, id: usize) -> String {
+        match position(claim, id) {
+            Some(i) => {
+                let kind = self.kind("fact");
+                format!("<a href=\"#{kind}-{}-{i}\">Fact {id}</a>", n + 1)
+            }
+            None => format!("Fact {id}, which is missing from {}", code(&claim.name)),
+        }
+    }
+
     /// Every fact of claim `n`, with links to what it needs and to what needs it.
     pub(super) fn proof(&self, n: usize, claim: &Claim) -> String {
         if claim.facts.is_empty() {
@@ -90,8 +93,9 @@ impl Page<'_> {
         for (i, fact) in claim.facts.iter().enumerate() {
             let _ = write!(
                 body,
-                "<div class=\"fact\" id=\"fact-{}-{i}\">\n<h5>Fact {}: {}</h5>\n<dl>\n{}</dl>\n\
+                "<div class=\"fact\" id=\"{}-{}-{i}\">\n<h5>Fact {}: {}</h5>\n<dl>\n{}</dl>\n\
                  </div>\n",
+                self.kind("fact"),
                 n + 1,
                 fact.id,
                 code(&fact.result.to_string()),
@@ -140,7 +144,7 @@ impl Page<'_> {
             let mut inputs = other.inputs.iter().flatten();
             inputs.any(|id| *id == fact.id)
         });
-        let mut users: Vec<_> = users.map(|f| fact_link(n, claim, f.id)).collect();
+        let mut users: Vec<_> = users.map(|f| self.fact_link(n, claim, f.id)).collect();
         if claim.warrants.contains(&fact.id) {
             users.push("the target, as a warrant".to_owned());
         }
@@ -177,7 +181,7 @@ impl Page<'_> {
             };
             let _ = write!(rows, "<li>{premise}: {standing}. {count}:\n<ul>\n");
             for (id, i) in found {
-                let link = fact_link(n, claim, id);
+                let link = self.fact_link(n, claim, id);
                 let _ = match i {
                     Some(i) => writeln!(
                         rows,
@@ -242,7 +246,7 @@ impl Page<'_> {
                 Some(_) => " (not verified)",
                 None => "",
             };
-            fact_link(n, claim, *id) + standing
+            self.fact_link(n, claim, *id) + standing
         });
         format!(
             "{link}, {outcome}. The premises above support its hypotheses, in the same order. Go \
@@ -260,7 +264,7 @@ impl Page<'_> {
                     let _ = writeln!(
                         rows,
                         "<li>{} of {}</li>",
-                        fact_link(n, claim, fact.id),
+                        self.fact_link(n, claim, fact.id),
                         self.link(&claim.name)
                     );
                 }

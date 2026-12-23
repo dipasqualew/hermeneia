@@ -234,7 +234,7 @@ Each claim has its `outcome` before and after, the changed commitments behind it
 | `because` | The changed commitments that lead to this difference. |
 | `before`, `after` | The support in each report, or `null`. `fact` is its ID among the `facts` of this claim in that report. `line`, `inputs`, `verified` and `rests_on` are copied from there. |
 
-To trace a `changed` support back to its cause, look in the same claim for a change to one of its `inputs`. If its `via` is `claim`, look also for that claim in `claims`. Repeat until you reach a support that is `lost` or `added` and whose `declaration` is one of the `commitments`.
+To trace a `changed` support back to its cause by hand (`hermeneia view BEFORE.json AFTER.json` makes the same links on a page), look in the same claim for a change to one of its `inputs`. If its `via` is `claim`, look also for that claim in `claims`. Repeat until you reach a support that is `lost` or `added` and whose `declaration` is one of the `commitments`.
 
 - A change counts even when the outcome stays the same. A `verified` claim can lose one of its routes, and a `conditional` claim can change its grounds and still wait for the same claim.
 - Supports are matched by step, declaration and result. Fact numbers, line numbers and the order of modules make no difference.

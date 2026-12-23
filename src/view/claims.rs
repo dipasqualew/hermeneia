@@ -7,9 +7,17 @@ use std::fmt::Write;
 use super::html::{
     code, diagnostics, diagnostics_section, escape, field, item, list, names, place, quotation,
 };
-use super::proof::{Definitions, definitions, fact_link};
+use super::proof::{Definitions, definitions};
 use super::saved::{Claim, Declaration, Fact, Proposition, Reconstruction, Step};
 use crate::modules::Literal;
+
+/// Which of two compared reports a page part is for. It keeps their anchors and headings apart.
+#[derive(Clone, Copy)]
+pub(super) struct Side {
+    pub(super) name: &'static str,
+    /// Starts every anchor.
+    pub(super) anchor: &'static str,
+}
 
 pub(super) struct Page<'a> {
     pub(super) report: &'a Reconstruction,
@@ -17,80 +25,19 @@ pub(super) struct Page<'a> {
     pub(super) definitions: Definitions<'a>,
     /// Where the page describes each declaration.
     anchors: BTreeMap<&'a str, String>,
+    /// `None` when the page has only this report.
+    side: Option<Side>,
+    /// HTML to start the description of a claim with, by the claim's name.
+    pub(super) notes: BTreeMap<&'a str, String>,
 }
 
-/// What the page says about the whole report, and its results.
-pub(super) fn parts(report: &Reconstruction) -> (String, String) {
-    let declarations = || report.library.modules.iter().flat_map(|m| &m.declarations);
-    let of = |roles: &[&str]| -> Vec<&Declaration> {
-        declarations()
-            .filter(|d| roles.contains(&d.role.as_str()))
-            .collect()
-    };
-    let assumptions = of(&["assumption"]);
-    let words = of(&["primitive", "definition", "rule"]);
-
-    let mut page = Page {
-        report,
-        index: BTreeMap::new(),
-        definitions: definitions(report),
-        anchors: BTreeMap::new(),
-    };
-    for d in declarations() {
-        page.index.entry(&d.name).or_insert(d);
-    }
-    let propositions = report.propositions.iter().map(|p| p.name.as_str());
-    page.anchor("proposition", propositions);
-    page.anchor("claim", report.claims.iter().map(|c| c.name.as_str()));
-    page.anchor("assumption", assumptions.iter().map(|d| d.name.as_str()));
-    page.anchor("word", words.iter().map(|d| d.name.as_str()));
-
-    let mut results = diagnostics_section(&report.diagnostics);
-    if !report.propositions.is_empty() {
-        results += &list(
-            "Propositions",
-            "proposition",
-            "",
-            report
-                .propositions
-                .iter()
-                .map(|p| (escape(&p.name), page.words(&p.name))),
-        );
-    }
-    results += &list(
-        "Claims",
-        "claim",
-        "The report has no claims.",
-        report
-            .claims
-            .iter()
-            .map(|claim| (escape(&claim.name), code(&claim.outcome))),
-    );
-    for (n, p) in report.propositions.iter().enumerate() {
-        let title = format!("Proposition {}", escape(&p.name));
-        results += &item("proposition", n, &title, &page.proposition(p));
-    }
-    for (n, claim) in report.claims.iter().enumerate() {
-        let title = format!("Claim {}", escape(&claim.name));
-        results += &item("claim", n, &title, &page.claim(n, claim));
-    }
-    for (title, kind, all) in [
-        ("Assumptions", "assumption", &assumptions),
-        ("Vocabulary and narrative rules", "word", &words),
-    ] {
-        results += &list(
-            title,
-            kind,
-            "None.",
-            all.iter().map(|d| (escape(&d.name), page.summary(d))),
-        );
-        for (n, d) in all.iter().enumerate() {
-            let body = format!("<p>{}</p>\n{}", page.summary(d), page.origin(d, ""));
-            results += &item(kind, n, &escape(&d.name), &body);
-        }
-    }
-    (page.about(), results)
+fn declarations<'a>(report: &'a Reconstruction, roles: &[&str]) -> Vec<&'a Declaration> {
+    let all = report.library.modules.iter().flat_map(|m| &m.declarations);
+    all.filter(|d| roles.contains(&d.role.as_str())).collect()
 }
+
+const ASSUMPTIONS: &[&str] = &["assumption"];
+const WORDS: &[&str] = &["primitive", "definition", "rule"];
 
 /// The place in the work that a source starts with, as in `I P15 dem — therefore, …` (AS-29).
 fn locator(d: &Declaration) -> Option<&str> {
@@ -113,14 +60,106 @@ fn conjunction(literals: &[Literal]) -> String {
 }
 
 impl<'a> Page<'a> {
+    pub(super) fn new(report: &'a Reconstruction, side: Option<Side>) -> Self {
+        let mut page = Self {
+            report,
+            index: BTreeMap::new(),
+            definitions: definitions(report),
+            anchors: BTreeMap::new(),
+            side,
+            notes: BTreeMap::new(),
+        };
+        for d in report.library.modules.iter().flat_map(|m| &m.declarations) {
+            page.index.entry(&d.name).or_insert(d);
+        }
+        let propositions = report.propositions.iter().map(|p| p.name.as_str());
+        page.anchor("proposition", propositions);
+        page.anchor("claim", report.claims.iter().map(|c| c.name.as_str()));
+        for (kind, roles) in [("assumption", ASSUMPTIONS), ("word", WORDS)] {
+            let found = declarations(report, roles);
+            page.anchor(kind, found.iter().map(|d| d.name.as_str()));
+        }
+        page
+    }
+
     fn anchor(&mut self, kind: &str, names: impl Iterator<Item = &'a str>) {
+        let kind = self.kind(kind);
         for (n, name) in names.enumerate() {
             let anchor = format!("{kind}-{}", n + 1);
             self.anchors.entry(name).or_insert(anchor);
         }
     }
 
-    fn about(&self) -> String {
+    /// What the anchors of these items start with.
+    pub(super) fn kind(&self, kind: &str) -> String {
+        format!("{}{kind}", self.side.map_or("", |side| side.anchor))
+    }
+
+    fn title(&self, title: &str) -> String {
+        match self.side {
+            Some(side) => format!("{} · {title}", side.name),
+            None => title.to_owned(),
+        }
+    }
+
+    fn list(
+        &self,
+        title: &str,
+        kind: &str,
+        empty: &str,
+        rows: impl ExactSizeIterator<Item = (String, String)>,
+    ) -> String {
+        list(&self.title(title), &self.kind(kind), empty, rows)
+    }
+
+    fn item(&self, kind: &str, n: usize, title: &str, body: &str) -> String {
+        item(&self.kind(kind), n, &self.title(title), body)
+    }
+
+    /// The lists of what the report has, and then each item.
+    pub(super) fn results(&self) -> String {
+        let report = self.report;
+        let mut results = diagnostics_section(&report.diagnostics);
+        if !report.propositions.is_empty() {
+            let rows = report.propositions.iter();
+            results += &self.list(
+                "Propositions",
+                "proposition",
+                "",
+                rows.map(|p| (escape(&p.name), self.words(&p.name))),
+            );
+        }
+        let rows = report.claims.iter();
+        results += &self.list(
+            "Claims",
+            "claim",
+            "The report has no claims.",
+            rows.map(|claim| (escape(&claim.name), code(&claim.outcome))),
+        );
+        for (n, p) in report.propositions.iter().enumerate() {
+            let title = format!("Proposition {}", escape(&p.name));
+            results += &self.item("proposition", n, &title, &self.proposition(p));
+        }
+        for (n, claim) in report.claims.iter().enumerate() {
+            let title = format!("Claim {}", escape(&claim.name));
+            results += &self.item("claim", n, &title, &self.claim(n, claim));
+        }
+        for (title, kind, roles) in [
+            ("Assumptions", "assumption", ASSUMPTIONS),
+            ("Vocabulary and narrative rules", "word", WORDS),
+        ] {
+            let all = declarations(report, roles);
+            let rows = all.iter().map(|d| (escape(&d.name), self.summary(d)));
+            results += &self.list(title, kind, "None.", rows);
+            for (n, d) in all.iter().enumerate() {
+                let body = format!("<p>{}</p>\n{}", self.summary(d), self.origin(d, ""));
+                results += &self.item(kind, n, &escape(&d.name), &body);
+            }
+        }
+        results
+    }
+
+    pub(super) fn about(&self) -> String {
         let report = self.report;
         field(
             "Checker",
@@ -277,7 +316,9 @@ impl<'a> Page<'a> {
 
     fn claim(&self, n: usize, claim: &Claim) -> String {
         let declaration = self.index.get(claim.name.as_str()).copied();
-        let mut body = match declaration {
+        let note = self.notes.get(claim.name.as_str());
+        let mut body = note.cloned().unwrap_or_default();
+        body += &match declaration {
             Some(d) => self.origin(d, &self.demonstrates(d)),
             None => "<p>The report does not declare this claim, so its words, hypotheses and \
                      steps are missing.</p>\n"
@@ -351,7 +392,7 @@ impl<'a> Page<'a> {
                 let fact = &claim.facts[i];
                 let name = format!("Fact {id}, from line {}", fact.line);
                 body += &field(&name, &self.fact(fact));
-                body += &field("Follow the proof", &fact_link(n, claim, *id));
+                body += &field("Follow the proof", &self.fact_link(n, claim, *id));
                 body += &field("Assumptions used", &self.links(&fact.rests_on.assumptions));
                 let definitions = self.definitions[n][i].iter().map(|name| self.link(name));
                 body += &field("Definitions used", &joined(definitions));
@@ -360,7 +401,7 @@ impl<'a> Page<'a> {
                     &self.links(&fact.rests_on.unresolved),
                 );
             } else {
-                body += &field("Missing", &fact_link(n, claim, *id));
+                body += &field("Missing", &self.fact_link(n, claim, *id));
             }
             body += "</dl>\n";
         }
@@ -404,7 +445,7 @@ impl<'a> Page<'a> {
                 let _ = writeln!(
                     results,
                     "<li>{}: {}{target}</li>",
-                    fact_link(n, claim, fact.id),
+                    self.fact_link(n, claim, fact.id),
                     self.fact(fact)
                 );
             }

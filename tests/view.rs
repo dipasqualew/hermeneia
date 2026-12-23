@@ -1,5 +1,6 @@
-//! Opens saved reports as a page with `hermeneia view` (E11-01).
+//! Opens saved reports as a page with `hermeneia view` (E11-01), alone or in pairs (E11-05).
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
@@ -43,19 +44,27 @@ fn view(path: &str) -> String {
     let (code, page, err) = hermeneia(&["view", path]);
     assert_eq!((code, err.as_str()), (EXIT_OK, ""), "{path}");
     assert_eq!(fs::read(path).unwrap(), before, "{path} changed");
+    check_page(path, &page);
+    page
+}
 
+/// Checks that a page loads nothing and that each of its links leads to one place in it.
+fn check_page(path: &str, page: &str) {
     assert!(page.contains("default-src 'none'"));
     for active in [
         "<script", "<img", "<link", "<iframe", "http://", "https://", "src=",
     ] {
         assert!(!page.contains(active), "{path}: {active}");
     }
+    let mut ids = BTreeMap::new();
+    for id in page.split(" id=\"").skip(1) {
+        *ids.entry(id.split('"').next().unwrap()).or_insert(0) += 1;
+    }
     for link in page.split("href=\"").skip(1) {
         let target = link.split('"').next().unwrap();
         let id = target.strip_prefix('#').expect("links stay in the page");
-        assert_eq!(page.matches(&format!("id=\"{id}\"")).count(), 1, "{target}");
+        assert_eq!(ids.get(id), Some(&1), "{path}: {target}");
     }
-    page
 }
 
 /// The page for a report that is not saved in the repository.
@@ -916,7 +925,7 @@ fn the_page_goes_to_a_file_but_never_over_the_report() {
 fn arguments_are_checked() {
     for (args, expected) in [
         (&["view"][..], "REPORT.json is required"),
-        (&["view", "a", "b"], "REPORT.json given more than once"),
+        (&["view", "a", "b", "c"], "one report, or two to compare"),
         (&["view", "a", "--json"], "unrecognized argument: --json"),
         (&["view", "a", "-o"], "-o needs a value"),
     ] {
@@ -924,4 +933,278 @@ fn arguments_are_checked() {
         assert_eq!(code, EXIT_USAGE);
         assert!(err.contains(expected), "{err}");
     }
+}
+
+/// Saves the reports of two entry modules, and returns their paths.
+fn pair(name: &str, directory: &str, entries: [&str; 2]) -> [String; 2] {
+    entries.map(|entry| {
+        let program = fixture(&format!("fixtures/{directory}/{entry}.hn"));
+        let (code, report, err) = hermeneia(&["check", &program, "-I", &fixture("library")]);
+        assert_eq!((code, err.as_str()), (EXIT_OK, ""), "{entry}");
+        alone(&format!("{name}-{entry}"), report)
+    })
+}
+
+/// The page that compares two reports, after checking what holds for every page.
+fn view_pair([before, after]: &[String; 2]) -> String {
+    let saved = [before, after].map(|path| fs::read(path).unwrap());
+    let (code, page, err) = hermeneia(&["view", before, after]);
+    assert_eq!((code, err.as_str()), (EXIT_OK, ""));
+    assert_eq!(saved, [before, after].map(|path| fs::read(path).unwrap()));
+    check_page(before, &page);
+    page
+}
+
+/// Follows the first link in `part` whose text is `name` to a section or a fact.
+fn go<'a>(page: &'a str, part: &str, name: &str) -> &'a str {
+    let (before, _) = part
+        .split_once(&format!("\">{name}</a>"))
+        .unwrap_or_else(|| panic!("no link to {name}"));
+    let id = before.rsplit("href=\"#").next().unwrap();
+    let (_, rest) = page.split_once(&format!(" id=\"{id}\">")).unwrap();
+    let end = if id.contains("fact-") || id.starts_with("change-") {
+        "</div>"
+    } else {
+        "</section>"
+    };
+    rest.split_once(end).unwrap().0
+}
+
+/// The changed supports of a difference, in order.
+fn changed(difference: &str) -> Vec<&str> {
+    let supports = part(difference, "Changed supports");
+    let supports = supports.split("<div class=\"fact\"").skip(1);
+    supports
+        .map(|s| s.split_once("</div>").unwrap().0)
+        .collect()
+}
+
+#[test]
+fn a_replaced_principle_is_found_behind_the_same_verdict() {
+    let page = view_pair(&pair(
+        "replaced",
+        "ethics",
+        ["WithPriority", "ReplacePriority"],
+    ));
+    assert!(field(&page, "Before").contains("<code>WithPriority</code>"));
+    assert!(field(&page, "After").contains("<code>ReplacePriority</code>"));
+    let (row, p1) = select(&page, "Ethics.I.Propositions.P1");
+    assert!(text(row).ends_with("verified in both, on changed grounds"));
+
+    let supports = changed(p1);
+    let [lost, added] = supports[..] else {
+        panic!("{} changes", supports.len())
+    };
+    let depends = "Ethics.I.Definitions.DependsOn(m, s)";
+    assert!(lost.contains("<h5>Lost: "));
+    assert_eq!(text(field(lost, "Required premises")), depends);
+    assert!(added.contains("<h5>Added: "));
+    assert_eq!(
+        text(field(added, "Required premises")),
+        format!("{depends}, Ethics.I.Definitions.Substance(s)")
+    );
+
+    // Both are fact 9, each in its own report.
+    for (support, side, other, name) in [
+        (
+            lost,
+            "Before",
+            "After",
+            "Readings.DependencePriority.Priority",
+        ),
+        (added, "After", "Before", "Readings.Restricted.OnlyModes"),
+    ] {
+        assert!(field(support, other).starts_with("This support is missing. The claim is not: "));
+        let fact = go(&page, field(support, side), "Fact 9");
+        assert!(text(field(fact, "Result")).contains(name), "{side}");
+        let cause = field(support, "Follow the change");
+        assert!(text(cause).contains(&format!("It starts here, with {name}")));
+        let principle = go(&page, cause, &format!("<code>{name}</code>"));
+        assert!(principle.contains(&format!("<h3>{side} · {name}</h3>")));
+        assert!(principle.contains("enabled: "));
+    }
+}
+
+#[test]
+fn a_changed_ground_of_p15_is_followed_to_the_principle() {
+    let page = view_pair(&pair(
+        "unity",
+        "ethics",
+        ["WithUnity", "UnityWithoutNecessity"],
+    ));
+    let necessity = "Readings.ExistenceBridges.EssenceToNecessity";
+    let directly = "Ethics.I.Existence.P11_dem1_directly";
+    let p14 = "Ethics.I.Unity.P14_dem_granted";
+    let (row, p15) = select(&page, "Ethics.I.Unity.P15_dem_mode_being");
+    assert!(text(row).ends_with("conditional in both, on changed grounds"));
+
+    // From the warrant to its premise, and from there through the earlier claims.
+    let supports = changed(p15);
+    let warrant = supports.last().unwrap();
+    assert!(field(warrant, "After").contains("a warrant for the target"));
+    assert!(
+        text(field(warrant, "Claims it waits for")).contains(&format!("only after: {directly}"))
+    );
+    let premise = go(
+        &page,
+        field(warrant, "Follow the change"),
+        "not Ethics.I.Definitions.Exists(s)",
+    );
+    assert!(field(premise, "Support").contains(p14));
+    let p14_change = go(
+        &page,
+        field(premise, "Follow the change"),
+        &format!("<code>{p14}</code>"),
+    );
+    assert!(p14_change.contains(&format!("<h3>Difference in {p14}</h3>")));
+    let applied = changed(p14_change)[0];
+    let p11 = go(
+        &page,
+        field(applied, "Follow the change"),
+        &format!("<code>{directly}</code>"),
+    );
+    assert!(p11.contains(&format!("<h3>Difference in {directly}</h3>")));
+    assert!(text(field(p11, "Before")).ends_with("verified"));
+    let after = text(field(p11, "After"));
+    assert!(after.contains("hermeneutical_leap. It has no warrant here. Reason: "));
+    let supports = changed(p11);
+    assert_eq!(supports.len(), 1);
+    assert!(field(supports[0], "Follow the change").contains("It starts here"));
+    assert!(field(supports[0], "Support").contains(necessity));
+
+    // The same claim on either side, and back.
+    let link = format!("<code>{directly}</code>");
+    let before = go(&page, field(p11, "Before"), &link);
+    assert!(before.contains(&format!("<h3>Before · Claim {directly}</h3>")));
+    let after = go(&page, before, &link);
+    assert!(after.contains(&format!("<h3>After · Claim {directly}</h3>")));
+    assert_eq!(field(after, "Outcome"), "<code>hermeneutical_leap</code>");
+    assert_eq!(go(&page, after, &link), before);
+    let (_, switch) = after.split_once("What differs: ").unwrap();
+    assert_eq!(go(&page, switch, &link), p11);
+}
+
+#[test]
+fn an_independent_warrant_stands_and_an_unused_commitment_explains_nothing() {
+    let page = view_pair(&pair(
+        "garden",
+        "reading-comparison",
+        ["RainAndWell", "WellOnly"],
+    ));
+    let added = field(&page, "Added, enabled only after");
+    assert_eq!(text(added).trim(), "Waterings.Shade: explains no change");
+    let (_, rooted) = select(&page, "Garden.Rooted");
+    let supports = changed(rooted);
+    assert_eq!(supports.len(), 1);
+    assert!(supports[0].contains("<h5>Lost: "));
+    assert!(field(supports[0], "Support").contains("Waterings.Rain"));
+    let well = part(rooted, "Unchanged warrants");
+    assert_eq!(well.matches("<dl>").count(), 1);
+    assert!(field(well, "Support").contains("Waterings.Well"));
+    for side in ["Before", "After"] {
+        let fact = go(&page, field(well, side), "Fact 2");
+        assert!(field(fact, "Result").contains("Waterings.Well"));
+    }
+    // Claims that do not differ can be switched too, and are not among the differences.
+    let (row, gap) = select(&page, "Garden.Gap");
+    assert!(row.contains("before-claim-"));
+    assert!(gap.contains("The outcome and supports are the same in both reports."));
+    assert!(!page.contains("Difference in Garden.Gap"));
+}
+
+#[test]
+fn an_outcome_can_differ_without_a_warrant_on_either_side() {
+    let page = view_pair(&pair(
+        "no-route",
+        "ethics",
+        ["AxiomsOnly", "WithoutProduction"],
+    ));
+    let (row, claim) = select(&page, "Ethics.I.Substance.P6_C_dem2");
+    assert!(text(row).ends_with("indeterminate → hermeneutical_leap"));
+    assert!(claim.contains("Neither report has a route to the target"));
+    for side in ["Before", "After"] {
+        let value = field(claim, side);
+        assert!(value.contains("It has no warrant here. Reason: "), "{side}");
+        assert!(!value.trim_end().ends_with("Reason:"), "{side}");
+    }
+    assert!(field(claim, "Before").contains("<li><code>"));
+}
+
+#[test]
+fn identical_reports_show_no_differences() {
+    let [report, _] = pair(
+        "identical",
+        "reading-comparison",
+        ["WellOnly", "RainAndWell"],
+    );
+    let page = view_pair(&[report.clone(), report]);
+    assert!(page.contains("<h2>Differences</h2>\n<p>No differences. "));
+    assert!(!page.contains("id=\"difference-"));
+    assert_eq!(field(&page, "Lost, enabled only before"), "None");
+    assert_eq!(field(&page, "Added, enabled only after"), "None");
+}
+
+#[test]
+fn reports_that_cannot_be_compared_have_no_page() {
+    let [garden, _] = pair("refused", "reading-comparison", ["WellOnly", "RainAndWell"]);
+    let [ethics, _] = pair("refused", "ethics", ["WithPriority", "ReplacePriority"]);
+    let (_, partial, _) = hermeneia(&[
+        "check",
+        &fixture("fixtures/circular-evidence/MutualClaims.hn"),
+    ]);
+    let partial = alone("refused-partial", partial);
+    let narration = fixture(&format!("{GLANCE}/report.json"));
+    let successful = "not the report of a successful `check`";
+    for (other, reason) in [
+        (&ethics, "only one of the reports checks "),
+        (&partial, successful),
+        (&narration, successful),
+    ] {
+        for (before, after) in [(&garden, other), (other, &garden)] {
+            let output = garden.replace("report.json", "page.html");
+            let (code, out, err) = hermeneia(&["view", before, after, "-o", &output]);
+            assert_eq!((code, out.as_str()), (EXIT_USAGE, ""));
+            assert!(err.contains("cannot compare "), "{err}");
+            assert!(
+                err.contains(other.as_str()) && err.contains(reason),
+                "{err}"
+            );
+            assert!(!Path::new(&output).exists());
+        }
+    }
+
+    // Neither report is ever overwritten.
+    let saved = fs::read(&garden).unwrap();
+    let [other, _] = pair(
+        "refused-over",
+        "reading-comparison",
+        ["RainAndWell", "WellOnly"],
+    );
+    for (before, after) in [(&garden, &other), (&other, &garden)] {
+        let (code, _, err) = hermeneia(&["view", before, after, "-o", &garden]);
+        assert_eq!(code, EXIT_USAGE);
+        assert!(err.contains("would overwrite the report"), "{err}");
+        assert_eq!(fs::read(&garden).unwrap(), saved);
+    }
+}
+
+#[test]
+fn text_in_compared_reports_stays_text() {
+    let hostile = "Garden.<script>\u{1b}\u{202e}";
+    let paths = pair(
+        "hostile-pair",
+        "reading-comparison",
+        ["RainAndWell", "WellOnly"],
+    );
+    for path in &paths {
+        let mut report: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+        let text = report.to_string();
+        let name = json!(hostile).to_string();
+        let text = text.replace("Garden.Rooted", name.trim_matches('"'));
+        report = serde_json::from_str(&text).unwrap();
+        fs::write(path, report.to_string()).unwrap();
+    }
+    let page = view_pair(&paths);
+    assert!(page.contains("Difference in Garden.&lt;script&gt;\\u{1b}\\u{202e}"));
+    assert!(!page.contains(['\u{1b}', '\u{202e}']));
 }

@@ -30,15 +30,22 @@ pub fn page(report: &Saved, file: &str) -> String {
     let (about, results) = match &report.content {
         Content::Verification(verification) => verdict::parts(verification),
         Content::Narration(narration) => narration_parts(narration),
-        Content::Reconstruction(reconstruction) => claims::parts(reconstruction),
+        Content::Reconstruction(reconstruction) => {
+            let page = claims::Page::new(reconstruction, None);
+            (page.about(), page.results())
+        }
         Content::Failure(failure) => failure_parts(failure, &report.status),
     };
     let extra = match &report.content {
         Content::Verification(_) => verdict::STYLE,
         _ => "",
     };
-    let file = escape(file);
-    let status = field("Status", &status(report));
+    let about = status(report) + &about;
+    document(&escape(file), extra, &about, &results)
+}
+
+/// A whole page. All but `extra`, which is CSS, is HTML.
+pub(super) fn document(title: &str, extra: &str, about: &str, results: &str) -> String {
     format!(
         "<!DOCTYPE html>\n\
          <html lang=\"en\">\n\
@@ -47,18 +54,18 @@ pub fn page(report: &Saved, file: &str) -> String {
          <meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; \
          style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">\n\
          <meta name=\"viewport\" content=\"width=device-width\">\n\
-         <title>{file} · Hermeneia</title>\n\
+         <title>{title} · Hermeneia</title>\n\
          <style>\n{STYLE}{extra}</style>\n\
          </head>\n\
          <body>\n\
-         <h1>{file}</h1>\n\
-         <dl>\n{status}{about}</dl>\n\
+         <h1>{title}</h1>\n\
+         <dl>\n{about}</dl>\n\
          {results}</body>\n\
          </html>\n"
     )
 }
 
-fn status(report: &Saved) -> String {
+pub(super) fn status(report: &Saved) -> String {
     let meaning = match (&report.content, report.status.as_str()) {
         (Content::Narration(_), _) => {
             "The narration compiled. This does not mean that its moves are licensed."
@@ -84,7 +91,7 @@ fn status(report: &Saved) -> String {
         (_, "read_error") => "A file could not be read, so nothing was assessed.",
         _ => "The compiler failed. This says nothing about the program.",
     };
-    format!("{}. {meaning}", code(&report.status))
+    field("Status", &format!("{}. {meaning}", code(&report.status)))
 }
 
 fn narration_parts(narration: &Narration) -> (String, String) {
