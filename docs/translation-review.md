@@ -196,7 +196,7 @@ Use [the format above](#3-record-the-review), with these changes:
 
 ## 5. Recording the work
 
-A saved exchange with a model has its own directory in `fixtures/typed-translations/`, with the files that [AS-63](assumptions.md) lists. Its `edits.md` says how much of the result the model wrote and how much a person did. Copy [the one about Epictetus](../fixtures/typed-translations/encheiridion/edits.md), and use these sections:
+A saved exchange with a model has its own directory in `fixtures/typed-translations/`, with the files that [AS-63](assumptions/review.md#translation-and-review) lists. Its `edits.md` says how much of the result the model wrote and how much a person did. Copy [the one about Epictetus](../fixtures/typed-translations/encheiridion/edits.md), and use these sections:
 
 | Section | Contents |
 | - | - |

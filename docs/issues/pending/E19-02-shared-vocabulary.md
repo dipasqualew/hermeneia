@@ -28,4 +28,6 @@ Read the first fifteen propositions as one argument and reuse the concepts that 
 
 ## Notes
 
-Look for reuse in relations such as dependence or causation as the proofs need them. [Typed library conventions](../../typed-modules.md#shared-vocabulary) already support definitions and imports. A Lean target without evidence carries no verdict of its own.
+Start with E19-01’s “Write the next move” in `fixtures/ethics-lean/README.md` and `tests/ethics_lean.rs`. Work in `fixtures/ethics-lean/`. Read one passage at a time, e.g. `sed -n '70,75p' fixtures/ethics/source/part-1.txt` for P4. The Rust modules in `fixtures/ethics/` are reference material only.
+
+For [shared vocabulary](../../typed-modules.md#shared-vocabulary), see [one typed definition](../../../library/Std.Kinship.hn). Look for reuse in dependence or causation as the proofs need it. A Lean target without evidence carries no verdict of its own.

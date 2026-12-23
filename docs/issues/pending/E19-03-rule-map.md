@@ -18,7 +18,7 @@ Answer “Which propositions rely on this one?” and “Where does this reading
 
 - [ ] Build a linked overview from the saved text and [verification reports](../../typed-modules.md#verifying). Show the work in reading order and draw directed dependencies. Distinguish a printed citation, a ground used in a checked proof and an editorial addition.
 - [ ] Show a chart of rule applications across the work. Link each rule to the passages, demonstrations and steps that use it. Separate rules merely enabled and attempts that did not check from accepted applications.
-- [ ] Link through to the [existing proof graphs](../completed/E11-07-view-verified.md) and corresponding Lean files and lines. Give open claims a visible place in the overview.
+- [ ] Link through to the existing proof graphs (see `fn graph` in [verdict.rs](../../../src/view/verdict.rs)) and corresponding Lean files and lines. Give open claims a visible place in the overview.
 
 ## Acceptance criteria
 

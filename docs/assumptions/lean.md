@@ -1,0 +1,28 @@
+# Typed modules and Lean
+
+[Assumptions index](../assumptions.md#assumptions)
+
+## Scope of the Lean milestone
+
+[Decision 002](../decisions/002-lean-derivability.md) sets the direction for [R5–R7](../../brief.md#milestone-requirements). The existing [R1–R4 decisions](../assumptions.md#product-decisions) still apply to their original commands. In particular, the adjacent-pair table describes `compile`. The absence of a supplied derivation in the new path leaves the move unresolved unless separate evidence settles it.
+
+| ID | Planning assumption | Where to test it |
+| - | - | - |
+| AS-43 | One declared modern classical first-order fragment uses nonempty domains with possibly empty predicate extensions. Existence of a member of a particular class is a separate commitment. | E13 pair |
+| AS-44 | A checked application must cite permitted rules and available grounds. Import, textual order, source attribution and a proof of the conclusion in unrestricted Lean cannot grant a step. | E13-02, E14-04 |
+| AS-45 | The expected split of four derivations and three countermodels is a hypothesis about the proposed reconstructions. Investigate mismatches against the editions and record interpretive choices. **Confirmed** for these reconstructions, with no mismatch ([review](../demo/E14.md)). | E14-05 |
+
+## Checking claims
+
+| ID | Assumption | Reversible? | Where it applies |
+| - | - | - | - |
+| AS-46 | **Decided (E13-01).** `lean-toolchain` at the root pins one Lean release for the references and the checker. `cargo test` runs Lean and fails if it is missing, because a skipped proof would look like a checked one. Independent references are in a `reference/` folder beside their source. No generated or trusted file may import them. | Yes | E13-01, E13, E14 |
+| AS-47 | **Decided (E13-02).** A verdict on the Lean path is what `lean/Hermeneia/Audit.lean` prints for a compiled obligation, never what the obligation or `lean` prints. A move is judged on the grounds it cites, so a countermodel shows a gap relative to those alone. A type always has something in it, so a class that might be empty is a predicate. A rule is added to the calculus only when the corpus needs it, together with its case in the soundness proof. | Yes | E13-02, E13, E14 |
+| AS-48 | **Decided (E13-03).** An argument for the Lean path is written in [typed modules](../typed-modules.md), a separate kind of `.hn` file that only `resolve` reads. `resolved` means well formed and is never a verdict. The entry module alone selects the hermeneutic, its rules and the assumed grounds, premises of the text included. A claim cites what the text gives, and evidence names any further ground in `adds`. A restriction on a sense passes to every definition built from it. | Yes | E13-03, E13, E14 |
+| AS-49 | **Decided (E13-04).** `verify` judges each piece of evidence apart, on the grounds that it and the claim cite and the entry assumes. An accepted derivation settles the claim before a countermodel does, since the countermodel can only be about fewer grounds. A rejected attempt never shows a leap. A derivation waits for the earlier claims it uses to be verified, and a countermodel must make every cited claim true. Definitions are replaced by their formulas before Lean sees them. | Yes | E13-04, E14 |
+| AS-50 | **Decided (E13-04).** `verify` exits with `0` whatever it finds about the claims, and with `3` if Lean cannot be run or fails (an addition to AS-8). The claims concerned are then `not_judged`, which is not a verdict. `docs/demo/E13.md` is kept current, as in AS-12. E4 may revisit the fields when it writes the formal schema. | Yes | E13-04, E14, E4 |
+| AS-52 | **Decided (E14-01).** A move that the text states in order to deny it is still a `claim`, with a note that says so. The report then calls it a leap, which describes the move and is no criticism of the author. Premises that contradict each other go in separate entries, so that no run assumes both. | Yes | E14-01, E14, E4 |
+| AS-53 | **Decided (E14-02).** When one word is used for two relations, each is its own primitive, and a note on each says which use it is. Nothing connects them unless the text says so. They share a type, so that a disputed claim is well formed and can be judged. A later move cites what was granted before it as well as the step that it is drawn from. | Yes | E14-02, E14 |
+| AS-54 | **Decided (E14-03).** A sense that belongs to no single work is a typed module in `library/`, without premises, quotations or selections. The work that uses it has the words. A sense moves there when it has a general meaning, so the letters A and B stay with Aristotle. `vocabulary` searches only the directories given and enforces no restriction: `resolve` does, once a hermeneutic is selected. | Yes | E14-03, E14, E11 |
+| AS-55 | **Decided (E14-04).** A failed proof is a result about one claim, and the rest of the report stands. A fault that leaves it unclear what is claimed or offered, such as an undeclared name, rule or ground, a restricted sense or a circle, refuses the whole program. A claim depends on another only if the last step of its evidence does. A claim that waits names the claims where the trouble starts, and an accepted countermodel names the unverified claims that it grants. | Yes | E14-04, E14, E11, E4 |
+| AS-56 | **Decided (E14-05).** `replay` verifies each entry as `verify` does and only collects the results. It writes to a new or empty directory, so that results of two runs never mix, and exits with the highest code of its entries. Expected results stay in the tests: the command never compares with them. `docs/demo/E14.md` is the review of the milestone, and a test keeps its command and output current. | Yes | E14-05, E4, E6 |

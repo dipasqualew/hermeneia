@@ -1,14 +1,25 @@
-# Agent notes
+# Working on an issue
 
-## Working with issues
+Given an ID, read just its file, e.g. `cat docs/issues/pending/E19-02-*.md`.
+If choosing work, see `docs/issues/README.md`. Pick the lowest priority number
+with completed dependencies, first among epics, then within the epic.
 
-The backlog is kept as markdown in `docs/issues/`. Read `docs/issues/README.md` for the conventions and the epic index.
+Follow the issue's most specific example or test first. Otherwise choose one
+row below. Use `rg -n '^##' FILE` to locate a section. Skip repository listings,
+epic-wide globs, whole fixture directories, saved reports and history unless needed.
 
-- **Status is the folder.** Open work is in `docs/issues/pending/` and finished work is in `docs/issues/completed/`. Don't add a status field.
-- **Pick work in order.** Take the lowest-priority-number epic whose `depends_on` are all completed. Within it, take the lowest-priority-number issue whose dependencies are done.
-- **Work one issue at a time.** Use its acceptance criteria as the definition of done. Tick its task checkboxes as you go.
-- **Record decisions.** Note decisions made during an issue in its **Notes** section. Add assumptions that hold beyond the issue to `docs/assumptions.md`.
-- **Flag meaning changes.** If a decision would change the meaning of R1–R4 in `brief.md`, add it under **Flagged** in `docs/assumptions.md` and ask before acting on it.
-- **Complete an issue.** In the same commit as the work, `git mv` the issue file to `completed/`. Move the epic too once all of its issues are completed, and update the index in `docs/issues/README.md`.
-- **Add issues.** Name new issues `E<n>-<nn>-<slug>.md` and use the template in `docs/issues/README.md`. IDs never change.
-- **Break down the next epic.** When starting an epic that has no issues yet, write its issues first and list them in the epic file.
+| Task | Start here |
+| - | - |
+| Lean (`verify`, `typed module`) | `fixtures/aristotle/WithExistence.hn`, syntax in `docs/typed-modules.md` |
+| Rust reconstruction (`check`, `module`) | `docs/modules.md`, `fixtures/ethics/WithPriority.hn` |
+| Narration (`compile`) | `docs/language.md`, `fixtures/backward-glance/program.hn` |
+| Offline reader | `src/view/`, matching `tests/view*.rs` |
+
+- Work one issue at a time. Tick tasks as you go and meet its acceptance criteria.
+- Record decisions in Notes and lasting assumptions in `docs/assumptions.md`.
+  If a decision would change R1–R4 in `brief.md`, put it under Flagged and ask before acting.
+- Status is the folder. In the work commit, `git mv` the issue to
+  `docs/issues/completed/`, move the epic too when finished, and update
+  `docs/issues/README.md`.
+- When starting an epic without issues, write and list its issues first. Use the backlog
+  template and stable `E<n>-<nn>-<slug>.md` names.
