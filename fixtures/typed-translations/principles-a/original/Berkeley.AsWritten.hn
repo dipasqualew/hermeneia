@@ -1,0 +1,29 @@
+typed module Berkeley.AsWritten
+import Berkeley.Terms
+import Berkeley.Argument
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume objects_are_sensed
+assume only_ideas_perceived
+assume no_idea_unperceived
+assume no_combination_unperceived
+
+countermodel house_behind_ideas of opinion_is_contradictory
+  note "A house is perceived by sense and can exist unperceived. What is perceived in the sense of the second question is only an idea."
+  thing house: Thing
+  thing idea: Thing
+  fact SensibleObject(house)
+  fact PerceivedBySense(house)
+  fact DistinctExistence(house)
+  fact CanExistUnperceived(house)
+  fact Perceived(idea)
+  fact IdeaOrSensation(idea)

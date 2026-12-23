@@ -1,0 +1,4533 @@
+{
+  "status": "checked",
+  "lean": "leanprover/lean4:v4.37.1",
+  "entry": "Mill.OwnGoodGranted",
+  "hermeneutic": "classical",
+  "enabled_rules": [
+    "andIntro",
+    "impliesElim",
+    "everyElim",
+    "someIntro",
+    "someElim",
+    "andElimLeft",
+    "andElimRight",
+    "notIntro"
+  ],
+  "assumed": [
+    "Mill.Additions.analogy_carries",
+    "Mill.Additions.desire_yields_good",
+    "Mill.Argument.sight",
+    "Mill.Argument.hearing",
+    "Mill.Argument.unacknowledged_unconvincing",
+    "Mill.Argument.only_reason",
+    "Mill.Argument.each_desires_own"
+  ],
+  "modules": [
+    {
+      "name": "Mill.Terms",
+      "imports": [],
+      "declarations": [
+        {
+          "name": "Mill.Terms.Utilitarianism",
+          "role": "edition",
+          "passage": "passage.txt",
+          "work": "John Stuart Mill, Utilitarianism, chapter IV, third paragraph",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 3,
+            "column": 1,
+            "end_line": 5,
+            "end_column": 24
+          }
+        },
+        {
+          "name": "Mill.Terms.Item",
+          "role": "type",
+          "note": "Whatever may be seen, heard, desired or called a good or an end: objects, sounds and happiness alike.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 7,
+            "column": 1,
+            "end_line": 8,
+            "end_column": 111
+          }
+        },
+        {
+          "name": "Mill.Terms.Party",
+          "role": "type",
+          "note": "Whatever something can be a good to: single persons and the aggregate of all persons alike. One type for both, so that `a good to` can be said of each in the same sense.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 10,
+            "column": 1,
+            "end_line": 11,
+            "end_column": 179
+          }
+        },
+        {
+          "name": "Mill.Terms.happiness",
+          "role": "subject",
+          "type": "Mill.Terms.Item",
+          "sources": [
+            {
+              "words": "Happiness",
+              "start": 971,
+              "end": 980,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 7"
+            }
+          ],
+          "note": "Happiness as such, without saying whose. It could also be read as the general happiness. The two are kept apart because the passage names them differently.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 13,
+            "column": 1,
+            "end_line": 15,
+            "end_column": 165
+          }
+        },
+        {
+          "name": "Mill.Terms.general_happiness",
+          "role": "subject",
+          "type": "Mill.Terms.Item",
+          "sources": [
+            {
+              "words": "the general happiness",
+              "start": 554,
+              "end": 575,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 5"
+            }
+          ],
+          "note": "The passage does not say how it is made up of the happiness of each person, so nothing here connects them.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 17,
+            "column": 1,
+            "end_line": 19,
+            "end_column": 116
+          }
+        },
+        {
+          "name": "Mill.Terms.aggregate",
+          "role": "subject",
+          "type": "Mill.Terms.Party",
+          "sources": [
+            {
+              "words": "the aggregate of all persons",
+              "start": 941,
+              "end": 969,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 6"
+            }
+          ],
+          "note": "Treated as one party. Whether it is itself a person is left open.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 21,
+            "column": 1,
+            "end_line": 23,
+            "end_column": 75
+          }
+        },
+        {
+          "name": "Mill.Terms.utilitarian_end",
+          "role": "subject",
+          "type": "Mill.Terms.Item",
+          "sources": [
+            {
+              "words": "the end which the utilitarian doctrine proposes to itself",
+              "start": 350,
+              "end": 407,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 4"
+            }
+          ],
+          "note": "Presumably happiness, but this paragraph does not say so.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 25,
+            "column": 1,
+            "end_line": 27,
+            "end_column": 67
+          }
+        },
+        {
+          "name": "Mill.Terms.Person",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "p",
+              "type": "Mill.Terms.Party"
+            }
+          ],
+          "sources": [
+            {
+              "words": "each person",
+              "start": 602,
+              "end": 613,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 5"
+            }
+          ],
+          "module": "Mill.Terms",
+          "span": {
+            "line": 29,
+            "column": 1,
+            "end_line": 30,
+            "end_column": 91
+          }
+        },
+        {
+          "name": "Mill.Terms.Object",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "sources": [
+            {
+              "words": "an object",
+              "start": 43,
+              "end": 52,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 1"
+            }
+          ],
+          "module": "Mill.Terms",
+          "span": {
+            "line": 32,
+            "column": 1,
+            "end_line": 33,
+            "end_column": 87
+          }
+        },
+        {
+          "name": "Mill.Terms.Sound",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "sources": [
+            {
+              "words": "a sound",
+              "start": 117,
+              "end": 124,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 2"
+            }
+          ],
+          "module": "Mill.Terms",
+          "span": {
+            "line": 35,
+            "column": 1,
+            "end_line": 36,
+            "end_column": 87
+          }
+        },
+        {
+          "name": "Mill.Terms.Sees",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "p",
+              "type": "Mill.Terms.Party"
+            },
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "sources": [
+            {
+              "words": "people actually see it",
+              "start": 73,
+              "end": 95,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 1"
+            }
+          ],
+          "module": "Mill.Terms",
+          "span": {
+            "line": 38,
+            "column": 1,
+            "end_line": 39,
+            "end_column": 100
+          }
+        },
+        {
+          "name": "Mill.Terms.Hears",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "p",
+              "type": "Mill.Terms.Party"
+            },
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "sources": [
+            {
+              "words": "people hear it",
+              "start": 145,
+              "end": 159,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 2"
+            }
+          ],
+          "module": "Mill.Terms",
+          "span": {
+            "line": 41,
+            "column": 1,
+            "end_line": 42,
+            "end_column": 94
+          }
+        },
+        {
+          "name": "Mill.Terms.Desires",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "p",
+              "type": "Mill.Terms.Party"
+            },
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "sources": [
+            {
+              "words": "people do actually desire it",
+              "start": 317,
+              "end": 345,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 3"
+            }
+          ],
+          "module": "Mill.Terms",
+          "span": {
+            "line": 44,
+            "column": 1,
+            "end_line": 45,
+            "end_column": 108
+          }
+        },
+        {
+          "name": "Mill.Terms.PeopleSee",
+          "role": "definition",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "formula": {
+            "some": {
+              "name": "p",
+              "type": "Mill.Terms.Party",
+              "body": {
+                "and": [
+                  {
+                    "holds": {
+                      "predicate": "Mill.Terms.Person",
+                      "args": [
+                        {
+                          "variable": "p"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "holds": {
+                      "predicate": "Mill.Terms.Sees",
+                      "args": [
+                        {
+                          "variable": "p"
+                        },
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "note": "`People` is read as at least one person. It could mean people in general.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 47,
+            "column": 1,
+            "end_line": 48,
+            "end_column": 83
+          }
+        },
+        {
+          "name": "Mill.Terms.PeopleHear",
+          "role": "definition",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "formula": {
+            "some": {
+              "name": "p",
+              "type": "Mill.Terms.Party",
+              "body": {
+                "and": [
+                  {
+                    "holds": {
+                      "predicate": "Mill.Terms.Person",
+                      "args": [
+                        {
+                          "variable": "p"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "holds": {
+                      "predicate": "Mill.Terms.Hears",
+                      "args": [
+                        {
+                          "variable": "p"
+                        },
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "note": "`People` is read as at least one person, as with seeing.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 50,
+            "column": 1,
+            "end_line": 51,
+            "end_column": 66
+          }
+        },
+        {
+          "name": "Mill.Terms.PeopleDesire",
+          "role": "definition",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "formula": {
+            "some": {
+              "name": "p",
+              "type": "Mill.Terms.Party",
+              "body": {
+                "and": [
+                  {
+                    "holds": {
+                      "predicate": "Mill.Terms.Person",
+                      "args": [
+                        {
+                          "variable": "p"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "holds": {
+                      "predicate": "Mill.Terms.Desires",
+                      "args": [
+                        {
+                          "variable": "p"
+                        },
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "note": "`People` is read as at least one person, as with seeing.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 53,
+            "column": 1,
+            "end_line": 54,
+            "end_column": 66
+          }
+        },
+        {
+          "name": "Mill.Terms.ShownVisible",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "sources": [
+            {
+              "words": "The only proof capable of being given that an object is visible",
+              "start": 0,
+              "end": 63,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 1"
+            }
+          ],
+          "note": "Proof can be given that x is visible. This speaks of proof and does not by itself say that x is visible.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 56,
+            "column": 1,
+            "end_line": 58,
+            "end_column": 114
+          }
+        },
+        {
+          "name": "Mill.Terms.ShownAudible",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "sources": [
+            {
+              "words": "The only proof that a sound is audible",
+              "start": 97,
+              "end": 135,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 2"
+            }
+          ],
+          "note": "Proof can be given that x is audible.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 60,
+            "column": 1,
+            "end_line": 62,
+            "end_column": 47
+          }
+        },
+        {
+          "name": "Mill.Terms.ShownDesirable",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "sources": [
+            {
+              "words": "the sole evidence it is possible to produce that anything is desirable",
+              "start": 237,
+              "end": 307,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 3"
+            }
+          ],
+          "note": "Evidence can be produced that x is desirable. `Desirable` is ambiguous: worth desiring, or able to be desired. Read as the first, since the passage goes on to speak of a good. The parallel with `visible` and `audible` suits the second.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 64,
+            "column": 1,
+            "end_line": 66,
+            "end_column": 245
+          }
+        },
+        {
+          "name": "Mill.Terms.HappinessOf",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "h",
+              "type": "Mill.Terms.Item"
+            },
+            {
+              "name": "p",
+              "type": "Mill.Terms.Party"
+            }
+          ],
+          "sources": [
+            {
+              "words": "his own happiness",
+              "start": 666,
+              "end": 683,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 5"
+            }
+          ],
+          "note": "h is the happiness of p. The happiness comes first, then the one whose it is.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 68,
+            "column": 1,
+            "end_line": 70,
+            "end_column": 87
+          }
+        },
+        {
+          "name": "Mill.Terms.BelievesAttainable",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "p",
+              "type": "Mill.Terms.Party"
+            },
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "sources": [
+            {
+              "words": "so far as he believes it to be attainable",
+              "start": 615,
+              "end": 656,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 5"
+            }
+          ],
+          "note": "`So far as` may mark a degree. It is read as a plain condition.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 72,
+            "column": 1,
+            "end_line": 74,
+            "end_column": 73
+          }
+        },
+        {
+          "name": "Mill.Terms.GoodTo",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            },
+            {
+              "name": "q",
+              "type": "Mill.Terms.Party"
+            }
+          ],
+          "sources": [
+            {
+              "words": "a good to that person",
+              "start": 870,
+              "end": 891,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 6"
+            },
+            {
+              "words": "a good to the aggregate of all persons",
+              "start": 931,
+              "end": 969,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 6"
+            }
+          ],
+          "note": "One predicate for both phrases, because the passage uses the same words. It may be doubted that something is a good to an aggregate in the sense in which it is a good to a person.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 76,
+            "column": 1,
+            "end_line": 79,
+            "end_column": 189
+          }
+        },
+        {
+          "name": "Mill.Terms.AcknowledgedInTheory",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "sources": [
+            {
+              "words": "in theory and in practice, acknowledged to be an end",
+              "start": 418,
+              "end": 470,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 4"
+            }
+          ],
+          "note": "Acknowledged in theory to be an end. The passage does not say by whom.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 81,
+            "column": 1,
+            "end_line": 83,
+            "end_column": 80
+          }
+        },
+        {
+          "name": "Mill.Terms.AcknowledgedInPractice",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "sources": [
+            {
+              "words": "in theory and in practice, acknowledged to be an end",
+              "start": 418,
+              "end": 470,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 4"
+            }
+          ],
+          "note": "Acknowledged in practice to be an end. The passage does not say by whom.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 85,
+            "column": 1,
+            "end_line": 87,
+            "end_column": 82
+          }
+        },
+        {
+          "name": "Mill.Terms.CanBeConvinced",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "p",
+              "type": "Mill.Terms.Party"
+            },
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "sources": [
+            {
+              "words": "nothing could ever convince any person that it was so",
+              "start": 472,
+              "end": 525,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 4"
+            }
+          ],
+          "note": "Something could convince p that x is an end. The possibility is inside the predicate, since the logic has no operator for it.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 89,
+            "column": 1,
+            "end_line": 91,
+            "end_column": 135
+          }
+        },
+        {
+          "name": "Mill.Terms.EndOfConduct",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "sources": [
+            {
+              "words": "one of the ends of conduct",
+              "start": 1007,
+              "end": 1033,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 7"
+            }
+          ],
+          "note": "One end among possibly several. The passage does not say here that it is the only one.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 93,
+            "column": 1,
+            "end_line": 95,
+            "end_column": 96
+          }
+        },
+        {
+          "name": "Mill.Terms.CriterionOfMorality",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "sources": [
+            {
+              "words": "one of the criteria of morality",
+              "start": 1052,
+              "end": 1083,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 7"
+            }
+          ],
+          "note": "One criterion among possibly several.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 97,
+            "column": 1,
+            "end_line": 99,
+            "end_column": 47
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mill.Additions",
+      "imports": [
+        {
+          "name": "Mill.Terms",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 18
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Mill.Additions.analogy_carries",
+          "role": "commitment",
+          "formula": {
+            "implies": {
+              "condition": {
+                "and": [
+                  {
+                    "every": {
+                      "name": "x",
+                      "type": "Mill.Terms.Item",
+                      "body": {
+                        "implies": {
+                          "condition": {
+                            "holds": {
+                              "predicate": "Mill.Terms.Object",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          },
+                          "result": {
+                            "and": [
+                              {
+                                "implies": {
+                                  "condition": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.ShownVisible",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "result": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.PeopleSee",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "implies": {
+                                  "condition": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.PeopleSee",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "result": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.ShownVisible",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "every": {
+                      "name": "x",
+                      "type": "Mill.Terms.Item",
+                      "body": {
+                        "implies": {
+                          "condition": {
+                            "holds": {
+                              "predicate": "Mill.Terms.Sound",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          },
+                          "result": {
+                            "and": [
+                              {
+                                "implies": {
+                                  "condition": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.ShownAudible",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "result": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.PeopleHear",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "implies": {
+                                  "condition": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.PeopleHear",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "result": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.ShownAudible",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "result": {
+                "every": {
+                  "name": "x",
+                  "type": "Mill.Terms.Item",
+                  "body": {
+                    "and": [
+                      {
+                        "implies": {
+                          "condition": {
+                            "holds": {
+                              "predicate": "Mill.Terms.ShownDesirable",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          },
+                          "result": {
+                            "holds": {
+                              "predicate": "Mill.Terms.PeopleDesire",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "implies": {
+                          "condition": {
+                            "holds": {
+                              "predicate": "Mill.Terms.PeopleDesire",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          },
+                          "result": {
+                            "holds": {
+                              "predicate": "Mill.Terms.ShownDesirable",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "note": "Needed because nothing said about sight and hearing reaches desire. It says that the analogy holds. Given the two premises, it is as strong as the claim itself.",
+          "module": "Mill.Additions",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 5,
+            "end_column": 170
+          }
+        },
+        {
+          "name": "Mill.Additions.desire_yields_good",
+          "role": "commitment",
+          "formula": {
+            "implies": {
+              "condition": {
+                "and": [
+                  {
+                    "every": {
+                      "name": "x",
+                      "type": "Mill.Terms.Item",
+                      "body": {
+                        "and": [
+                          {
+                            "implies": {
+                              "condition": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.ShownDesirable",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              },
+                              "result": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.PeopleDesire",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "implies": {
+                              "condition": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.PeopleDesire",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              },
+                              "result": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.ShownDesirable",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "every": {
+                      "name": "p",
+                      "type": "Mill.Terms.Party",
+                      "body": {
+                        "every": {
+                          "name": "h",
+                          "type": "Mill.Terms.Item",
+                          "body": {
+                            "implies": {
+                              "condition": {
+                                "and": [
+                                  {
+                                    "and": [
+                                      {
+                                        "holds": {
+                                          "predicate": "Mill.Terms.Person",
+                                          "args": [
+                                            {
+                                              "variable": "p"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "holds": {
+                                          "predicate": "Mill.Terms.HappinessOf",
+                                          "args": [
+                                            {
+                                              "variable": "h"
+                                            },
+                                            {
+                                              "variable": "p"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.BelievesAttainable",
+                                      "args": [
+                                        {
+                                          "variable": "p"
+                                        },
+                                        {
+                                          "variable": "h"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              "result": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.Desires",
+                                  "args": [
+                                    {
+                                      "variable": "p"
+                                    },
+                                    {
+                                      "variable": "h"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "result": {
+                "every": {
+                  "name": "p",
+                  "type": "Mill.Terms.Party",
+                  "body": {
+                    "every": {
+                      "name": "h",
+                      "type": "Mill.Terms.Item",
+                      "body": {
+                        "implies": {
+                          "condition": {
+                            "and": [
+                              {
+                                "holds": {
+                                  "predicate": "Mill.Terms.Person",
+                                  "args": [
+                                    {
+                                      "variable": "p"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "holds": {
+                                  "predicate": "Mill.Terms.HappinessOf",
+                                  "args": [
+                                    {
+                                      "variable": "h"
+                                    },
+                                    {
+                                      "variable": "p"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          "result": {
+                            "holds": {
+                              "predicate": "Mill.Terms.GoodTo",
+                              "args": [
+                                {
+                                  "variable": "h"
+                                },
+                                {
+                                  "variable": "p"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "note": "Needed because no premise mentions a good. Given its grounds, it is as strong as the claim itself. It packs together three thoughts: what can be shown desirable is desirable, what is desirable and desired by someone is a good to that person, and each person believes his own happiness attainable.",
+          "module": "Mill.Additions",
+          "span": {
+            "line": 7,
+            "column": 1,
+            "end_line": 8,
+            "end_column": 306
+          }
+        },
+        {
+          "name": "Mill.Additions.goods_add_up",
+          "role": "commitment",
+          "formula": {
+            "implies": {
+              "condition": {
+                "every": {
+                  "name": "p",
+                  "type": "Mill.Terms.Party",
+                  "body": {
+                    "every": {
+                      "name": "h",
+                      "type": "Mill.Terms.Item",
+                      "body": {
+                        "implies": {
+                          "condition": {
+                            "and": [
+                              {
+                                "holds": {
+                                  "predicate": "Mill.Terms.Person",
+                                  "args": [
+                                    {
+                                      "variable": "p"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "holds": {
+                                  "predicate": "Mill.Terms.HappinessOf",
+                                  "args": [
+                                    {
+                                      "variable": "h"
+                                    },
+                                    {
+                                      "variable": "p"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          "result": {
+                            "holds": {
+                              "predicate": "Mill.Terms.GoodTo",
+                              "args": [
+                                {
+                                  "variable": "h"
+                                },
+                                {
+                                  "variable": "p"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "result": {
+                "holds": {
+                  "predicate": "Mill.Terms.GoodTo",
+                  "args": [
+                    {
+                      "subject": "Mill.Terms.general_happiness"
+                    },
+                    {
+                      "subject": "Mill.Terms.aggregate"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "note": "Needed to pass from each person to all persons together. Given its ground, it is as strong as the claim itself.",
+          "module": "Mill.Additions",
+          "span": {
+            "line": 10,
+            "column": 1,
+            "end_line": 11,
+            "end_column": 121
+          }
+        },
+        {
+          "name": "Mill.Additions.goods_give_title",
+          "role": "commitment",
+          "formula": {
+            "implies": {
+              "condition": {
+                "and": [
+                  {
+                    "every": {
+                      "name": "p",
+                      "type": "Mill.Terms.Party",
+                      "body": {
+                        "every": {
+                          "name": "h",
+                          "type": "Mill.Terms.Item",
+                          "body": {
+                            "implies": {
+                              "condition": {
+                                "and": [
+                                  {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.Person",
+                                      "args": [
+                                        {
+                                          "variable": "p"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.HappinessOf",
+                                      "args": [
+                                        {
+                                          "variable": "h"
+                                        },
+                                        {
+                                          "variable": "p"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              "result": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.GoodTo",
+                                  "args": [
+                                    {
+                                      "variable": "h"
+                                    },
+                                    {
+                                      "variable": "p"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "holds": {
+                      "predicate": "Mill.Terms.GoodTo",
+                      "args": [
+                        {
+                          "subject": "Mill.Terms.general_happiness"
+                        },
+                        {
+                          "subject": "Mill.Terms.aggregate"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "result": {
+                "holds": {
+                  "predicate": "Mill.Terms.EndOfConduct",
+                  "args": [
+                    {
+                      "subject": "Mill.Terms.happiness"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "note": "Needed to pass from being a good to someone to being an end of conduct. Given its grounds, it is as strong as the claim itself.",
+          "module": "Mill.Additions",
+          "span": {
+            "line": 13,
+            "column": 1,
+            "end_line": 14,
+            "end_column": 137
+          }
+        },
+        {
+          "name": "Mill.Additions.ends_are_criteria",
+          "role": "commitment",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "Mill.Terms.Item",
+              "body": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "Mill.Terms.EndOfConduct",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "holds": {
+                      "predicate": "Mill.Terms.CriterionOfMorality",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "note": "Needed because this paragraph does not say how ends of conduct bear on morality. It is general, so it says more than the claim requires.",
+          "module": "Mill.Additions",
+          "span": {
+            "line": 16,
+            "column": 1,
+            "end_line": 17,
+            "end_column": 146
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mill.Argument",
+      "imports": [
+        {
+          "name": "Mill.Terms",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 18
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Mill.Argument.sight",
+          "role": "premise",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "Mill.Terms.Item",
+              "body": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "Mill.Terms.Object",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "and": [
+                      {
+                        "implies": {
+                          "condition": {
+                            "holds": {
+                              "predicate": "Mill.Terms.ShownVisible",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          },
+                          "result": {
+                            "holds": {
+                              "predicate": "Mill.Terms.PeopleSee",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "implies": {
+                          "condition": {
+                            "holds": {
+                              "predicate": "Mill.Terms.PeopleSee",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          },
+                          "result": {
+                            "holds": {
+                              "predicate": "Mill.Terms.ShownVisible",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "The only proof capable of being given that an object is visible, is that people actually see it.",
+              "start": 0,
+              "end": 96,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 1"
+            }
+          ],
+          "note": "`The only proof is` is read as saying two things: there is no proof without people seeing it, and their seeing it is proof.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 6,
+            "end_column": 133
+          }
+        },
+        {
+          "name": "Mill.Argument.hearing",
+          "role": "premise",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "Mill.Terms.Item",
+              "body": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "Mill.Terms.Sound",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "and": [
+                      {
+                        "implies": {
+                          "condition": {
+                            "holds": {
+                              "predicate": "Mill.Terms.ShownAudible",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          },
+                          "result": {
+                            "holds": {
+                              "predicate": "Mill.Terms.PeopleHear",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "implies": {
+                          "condition": {
+                            "holds": {
+                              "predicate": "Mill.Terms.PeopleHear",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          },
+                          "result": {
+                            "holds": {
+                              "predicate": "Mill.Terms.ShownAudible",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "The only proof that a sound is audible, is that people hear it",
+              "start": 97,
+              "end": 159,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 2"
+            }
+          ],
+          "note": "Read in the same two parts as the sentence on sight. The words after it extend the point to the other sources of our experience, which are not named and are left out.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 8,
+            "column": 1,
+            "end_line": 10,
+            "end_column": 176
+          }
+        },
+        {
+          "name": "Mill.Argument.desire_is_evidence",
+          "role": "claim",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "Mill.Terms.Item",
+              "body": {
+                "and": [
+                  {
+                    "implies": {
+                      "condition": {
+                        "holds": {
+                          "predicate": "Mill.Terms.ShownDesirable",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      },
+                      "result": {
+                        "holds": {
+                          "predicate": "Mill.Terms.PeopleDesire",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "implies": {
+                      "condition": {
+                        "holds": {
+                          "predicate": "Mill.Terms.PeopleDesire",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      },
+                      "result": {
+                        "holds": {
+                          "predicate": "Mill.Terms.ShownDesirable",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "from": [
+            {
+              "name": "Mill.Argument.sight",
+              "span": {
+                "line": 14,
+                "column": 3,
+                "end_line": 14,
+                "end_column": 22
+              }
+            },
+            {
+              "name": "Mill.Argument.hearing",
+              "span": {
+                "line": 14,
+                "column": 3,
+                "end_line": 14,
+                "end_column": 22
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "In like manner, I apprehend, the sole evidence it is possible to produce that anything is desirable, is that people do actually desire it.",
+              "start": 208,
+              "end": 346,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 3"
+            }
+          ],
+          "note": "`In like manner` is read as offering sight and hearing in support, so this is a move by analogy. It could instead be a premise that Mill asserts for himself, with `I apprehend`, and only illustrates by them.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 12,
+            "column": 1,
+            "end_line": 15,
+            "end_column": 217
+          }
+        },
+        {
+          "name": "Mill.Argument.unacknowledged_unconvincing",
+          "role": "premise",
+          "formula": {
+            "implies": {
+              "condition": {
+                "not": {
+                  "and": [
+                    {
+                      "holds": {
+                        "predicate": "Mill.Terms.AcknowledgedInTheory",
+                        "args": [
+                          {
+                            "subject": "Mill.Terms.utilitarian_end"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "holds": {
+                        "predicate": "Mill.Terms.AcknowledgedInPractice",
+                        "args": [
+                          {
+                            "subject": "Mill.Terms.utilitarian_end"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "result": {
+                "not": {
+                  "some": {
+                    "name": "p",
+                    "type": "Mill.Terms.Party",
+                    "body": {
+                      "and": [
+                        {
+                          "holds": {
+                            "predicate": "Mill.Terms.Person",
+                            "args": [
+                              {
+                                "variable": "p"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "holds": {
+                            "predicate": "Mill.Terms.CanBeConvinced",
+                            "args": [
+                              {
+                                "variable": "p"
+                              },
+                              {
+                                "subject": "Mill.Terms.utilitarian_end"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "If the end which the utilitarian doctrine proposes to itself were not, in theory and in practice, acknowledged to be an end, nothing could ever convince any person that it was so.",
+              "start": 347,
+              "end": 526,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 4"
+            }
+          ],
+          "note": "A counterfactual, recorded as a plain conditional. No later move cites it.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 17,
+            "column": 1,
+            "end_line": 19,
+            "end_column": 84
+          }
+        },
+        {
+          "name": "Mill.Argument.only_reason",
+          "role": "premise",
+          "formula": {
+            "implies": {
+              "condition": {
+                "holds": {
+                  "predicate": "Mill.Terms.ShownDesirable",
+                  "args": [
+                    {
+                      "subject": "Mill.Terms.general_happiness"
+                    }
+                  ]
+                }
+              },
+              "result": {
+                "every": {
+                  "name": "p",
+                  "type": "Mill.Terms.Party",
+                  "body": {
+                    "every": {
+                      "name": "h",
+                      "type": "Mill.Terms.Item",
+                      "body": {
+                        "implies": {
+                          "condition": {
+                            "and": [
+                              {
+                                "and": [
+                                  {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.Person",
+                                      "args": [
+                                        {
+                                          "variable": "p"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.HappinessOf",
+                                      "args": [
+                                        {
+                                          "variable": "h"
+                                        },
+                                        {
+                                          "variable": "p"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "holds": {
+                                  "predicate": "Mill.Terms.BelievesAttainable",
+                                  "args": [
+                                    {
+                                      "variable": "p"
+                                    },
+                                    {
+                                      "variable": "h"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          "result": {
+                            "holds": {
+                              "predicate": "Mill.Terms.Desires",
+                              "args": [
+                                {
+                                  "variable": "p"
+                                },
+                                {
+                                  "variable": "h"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "No reason can be given why the general happiness is desirable, except that each person, so far as he believes it to be attainable, desires his own happiness.",
+              "start": 527,
+              "end": 684,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 5"
+            }
+          ],
+          "note": "Recorded as an exclusion only: without this fact there is no reason. The words also suggest that the fact is a reason, which is not recorded. The desire named is for one's own happiness, not for the general happiness.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 21,
+            "column": 1,
+            "end_line": 23,
+            "end_column": 227
+          }
+        },
+        {
+          "name": "Mill.Argument.each_desires_own",
+          "role": "premise",
+          "formula": {
+            "every": {
+              "name": "p",
+              "type": "Mill.Terms.Party",
+              "body": {
+                "every": {
+                  "name": "h",
+                  "type": "Mill.Terms.Item",
+                  "body": {
+                    "implies": {
+                      "condition": {
+                        "and": [
+                          {
+                            "and": [
+                              {
+                                "holds": {
+                                  "predicate": "Mill.Terms.Person",
+                                  "args": [
+                                    {
+                                      "variable": "p"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "holds": {
+                                  "predicate": "Mill.Terms.HappinessOf",
+                                  "args": [
+                                    {
+                                      "variable": "h"
+                                    },
+                                    {
+                                      "variable": "p"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "holds": {
+                              "predicate": "Mill.Terms.BelievesAttainable",
+                              "args": [
+                                {
+                                  "variable": "p"
+                                },
+                                {
+                                  "variable": "h"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "result": {
+                        "holds": {
+                          "predicate": "Mill.Terms.Desires",
+                          "args": [
+                            {
+                              "variable": "p"
+                            },
+                            {
+                              "variable": "h"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "each person, so far as he believes it to be attainable, desires his own happiness",
+              "start": 602,
+              "end": 683,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 5"
+            },
+            {
+              "words": "This, however, being a fact",
+              "start": 685,
+              "end": 712,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 6"
+            }
+          ],
+          "note": "The second quotation asserts what the first only mentions. `It` is read as his own happiness. It could also be the general happiness.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 25,
+            "column": 1,
+            "end_line": 28,
+            "end_column": 143
+          }
+        },
+        {
+          "name": "Mill.Argument.each_own_good",
+          "role": "claim",
+          "formula": {
+            "every": {
+              "name": "p",
+              "type": "Mill.Terms.Party",
+              "body": {
+                "every": {
+                  "name": "h",
+                  "type": "Mill.Terms.Item",
+                  "body": {
+                    "implies": {
+                      "condition": {
+                        "and": [
+                          {
+                            "holds": {
+                              "predicate": "Mill.Terms.Person",
+                              "args": [
+                                {
+                                  "variable": "p"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "holds": {
+                              "predicate": "Mill.Terms.HappinessOf",
+                              "args": [
+                                {
+                                  "variable": "h"
+                                },
+                                {
+                                  "variable": "p"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "result": {
+                        "holds": {
+                          "predicate": "Mill.Terms.GoodTo",
+                          "args": [
+                            {
+                              "variable": "h"
+                            },
+                            {
+                              "variable": "p"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "from": [
+            {
+              "name": "Mill.Argument.desire_is_evidence",
+              "span": {
+                "line": 33,
+                "column": 3,
+                "end_line": 33,
+                "end_column": 44
+              }
+            },
+            {
+              "name": "Mill.Argument.each_desires_own",
+              "span": {
+                "line": 33,
+                "column": 3,
+                "end_line": 33,
+                "end_column": 44
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "each person's happiness is a good to that person",
+              "start": 843,
+              "end": 891,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 6"
+            },
+            {
+              "words": "happiness is a good",
+              "start": 817,
+              "end": 836,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 6"
+            }
+          ],
+          "note": "The colon is read as spelling out `happiness is a good` in two parts, of which this is the first. The condition that he believes it attainable has dropped out. `This being a fact` cites the desire; the principle about evidence is taken to be what makes it proof.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 30,
+            "column": 1,
+            "end_line": 34,
+            "end_column": 272
+          }
+        },
+        {
+          "name": "Mill.Argument.general_good",
+          "role": "claim",
+          "formula": {
+            "holds": {
+              "predicate": "Mill.Terms.GoodTo",
+              "args": [
+                {
+                  "subject": "Mill.Terms.general_happiness"
+                },
+                {
+                  "subject": "Mill.Terms.aggregate"
+                }
+              ]
+            }
+          },
+          "from": [
+            {
+              "name": "Mill.Argument.each_own_good",
+              "span": {
+                "line": 38,
+                "column": 3,
+                "end_line": 38,
+                "end_column": 21
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "the general happiness, therefore, a good to the aggregate of all persons",
+              "start": 897,
+              "end": 969,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 6"
+            }
+          ],
+          "note": "`Therefore` marks that this is drawn from the clause before.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 36,
+            "column": 1,
+            "end_line": 39,
+            "end_column": 70
+          }
+        },
+        {
+          "name": "Mill.Argument.happiness_is_end",
+          "role": "claim",
+          "formula": {
+            "holds": {
+              "predicate": "Mill.Terms.EndOfConduct",
+              "args": [
+                {
+                  "subject": "Mill.Terms.happiness"
+                }
+              ]
+            }
+          },
+          "from": [
+            {
+              "name": "Mill.Argument.each_own_good",
+              "span": {
+                "line": 43,
+                "column": 3,
+                "end_line": 43,
+                "end_column": 35
+              }
+            },
+            {
+              "name": "Mill.Argument.general_good",
+              "span": {
+                "line": 43,
+                "column": 3,
+                "end_line": 43,
+                "end_column": 35
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "Happiness has made out its title as one of the ends of conduct",
+              "start": 971,
+              "end": 1033,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 7"
+            }
+          ],
+          "note": "`Has made out its title` is read as drawing on the two parts of `happiness is a good`.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 41,
+            "column": 1,
+            "end_line": 44,
+            "end_column": 96
+          }
+        },
+        {
+          "name": "Mill.Argument.happiness_is_criterion",
+          "role": "claim",
+          "formula": {
+            "holds": {
+              "predicate": "Mill.Terms.CriterionOfMorality",
+              "args": [
+                {
+                  "subject": "Mill.Terms.happiness"
+                }
+              ]
+            }
+          },
+          "from": [
+            {
+              "name": "Mill.Argument.happiness_is_end",
+              "span": {
+                "line": 48,
+                "column": 3,
+                "end_line": 48,
+                "end_column": 24
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "and consequently one of the criteria of morality",
+              "start": 1035,
+              "end": 1083,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "chapter IV, paragraph 3, sentence 7"
+            }
+          ],
+          "note": "`Consequently` marks that this is drawn from its being an end of conduct.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 46,
+            "column": 1,
+            "end_line": 49,
+            "end_column": 83
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mill.OwnGoodGranted",
+      "imports": [
+        {
+          "name": "Mill.Terms",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 18
+          }
+        },
+        {
+          "name": "Mill.Argument",
+          "span": {
+            "line": 3,
+            "column": 1,
+            "end_line": 3,
+            "end_column": 21
+          }
+        },
+        {
+          "name": "Mill.Additions",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 4,
+            "end_column": 22
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Mill.OwnGoodGranted.by_analogy",
+          "role": "derivation",
+          "of": "Mill.Argument.desire_is_evidence",
+          "adds": [
+            {
+              "name": "Mill.Additions.analogy_carries",
+              "span": {
+                "line": 25,
+                "column": 3,
+                "end_line": 25,
+                "end_column": 23
+              }
+            }
+          ],
+          "witnesses": [],
+          "steps": [
+            {
+              "id": "seen",
+              "concludes": {
+                "every": {
+                  "name": "x",
+                  "type": "Mill.Terms.Item",
+                  "body": {
+                    "implies": {
+                      "condition": {
+                        "holds": {
+                          "predicate": "Mill.Terms.Object",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      },
+                      "result": {
+                        "and": [
+                          {
+                            "implies": {
+                              "condition": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.ShownVisible",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              },
+                              "result": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.PeopleSee",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "implies": {
+                              "condition": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.PeopleSee",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              },
+                              "result": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.ShownVisible",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "ground",
+                "ground": "Mill.Argument.sight"
+              },
+              "span": {
+                "line": 26,
+                "column": 3,
+                "end_line": 26,
+                "end_column": 144
+              }
+            },
+            {
+              "id": "heard",
+              "concludes": {
+                "every": {
+                  "name": "x",
+                  "type": "Mill.Terms.Item",
+                  "body": {
+                    "implies": {
+                      "condition": {
+                        "holds": {
+                          "predicate": "Mill.Terms.Sound",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      },
+                      "result": {
+                        "and": [
+                          {
+                            "implies": {
+                              "condition": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.ShownAudible",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              },
+                              "result": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.PeopleHear",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "implies": {
+                              "condition": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.PeopleHear",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              },
+                              "result": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.ShownAudible",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "ground",
+                "ground": "Mill.Argument.hearing"
+              },
+              "span": {
+                "line": 27,
+                "column": 3,
+                "end_line": 27,
+                "end_column": 148
+              }
+            },
+            {
+              "id": "both",
+              "concludes": {
+                "and": [
+                  {
+                    "every": {
+                      "name": "x",
+                      "type": "Mill.Terms.Item",
+                      "body": {
+                        "implies": {
+                          "condition": {
+                            "holds": {
+                              "predicate": "Mill.Terms.Object",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          },
+                          "result": {
+                            "and": [
+                              {
+                                "implies": {
+                                  "condition": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.ShownVisible",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "result": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.PeopleSee",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "implies": {
+                                  "condition": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.PeopleSee",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "result": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.ShownVisible",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "every": {
+                      "name": "x",
+                      "type": "Mill.Terms.Item",
+                      "body": {
+                        "implies": {
+                          "condition": {
+                            "holds": {
+                              "predicate": "Mill.Terms.Sound",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          },
+                          "result": {
+                            "and": [
+                              {
+                                "implies": {
+                                  "condition": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.ShownAudible",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "result": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.PeopleHear",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "implies": {
+                                  "condition": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.PeopleHear",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "result": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.ShownAudible",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "reason": {
+                "by": "rule",
+                "rule": "andIntro",
+                "steps": [
+                  "seen",
+                  "heard"
+                ]
+              },
+              "span": {
+                "line": 28,
+                "column": 3,
+                "end_line": 28,
+                "end_column": 276
+              }
+            },
+            {
+              "id": "carries",
+              "concludes": {
+                "implies": {
+                  "condition": {
+                    "and": [
+                      {
+                        "every": {
+                          "name": "x",
+                          "type": "Mill.Terms.Item",
+                          "body": {
+                            "implies": {
+                              "condition": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.Object",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              },
+                              "result": {
+                                "and": [
+                                  {
+                                    "implies": {
+                                      "condition": {
+                                        "holds": {
+                                          "predicate": "Mill.Terms.ShownVisible",
+                                          "args": [
+                                            {
+                                              "variable": "x"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      "result": {
+                                        "holds": {
+                                          "predicate": "Mill.Terms.PeopleSee",
+                                          "args": [
+                                            {
+                                              "variable": "x"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "implies": {
+                                      "condition": {
+                                        "holds": {
+                                          "predicate": "Mill.Terms.PeopleSee",
+                                          "args": [
+                                            {
+                                              "variable": "x"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      "result": {
+                                        "holds": {
+                                          "predicate": "Mill.Terms.ShownVisible",
+                                          "args": [
+                                            {
+                                              "variable": "x"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "every": {
+                          "name": "x",
+                          "type": "Mill.Terms.Item",
+                          "body": {
+                            "implies": {
+                              "condition": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.Sound",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              },
+                              "result": {
+                                "and": [
+                                  {
+                                    "implies": {
+                                      "condition": {
+                                        "holds": {
+                                          "predicate": "Mill.Terms.ShownAudible",
+                                          "args": [
+                                            {
+                                              "variable": "x"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      "result": {
+                                        "holds": {
+                                          "predicate": "Mill.Terms.PeopleHear",
+                                          "args": [
+                                            {
+                                              "variable": "x"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "implies": {
+                                      "condition": {
+                                        "holds": {
+                                          "predicate": "Mill.Terms.PeopleHear",
+                                          "args": [
+                                            {
+                                              "variable": "x"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      "result": {
+                                        "holds": {
+                                          "predicate": "Mill.Terms.ShownAudible",
+                                          "args": [
+                                            {
+                                              "variable": "x"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "result": {
+                    "every": {
+                      "name": "x",
+                      "type": "Mill.Terms.Item",
+                      "body": {
+                        "and": [
+                          {
+                            "implies": {
+                              "condition": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.ShownDesirable",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              },
+                              "result": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.PeopleDesire",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "implies": {
+                              "condition": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.PeopleDesire",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              },
+                              "result": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.ShownDesirable",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "ground",
+                "ground": "Mill.Additions.analogy_carries"
+              },
+              "span": {
+                "line": 29,
+                "column": 3,
+                "end_line": 29,
+                "end_column": 398
+              }
+            },
+            {
+              "id": "desired",
+              "concludes": {
+                "every": {
+                  "name": "x",
+                  "type": "Mill.Terms.Item",
+                  "body": {
+                    "and": [
+                      {
+                        "implies": {
+                          "condition": {
+                            "holds": {
+                              "predicate": "Mill.Terms.ShownDesirable",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          },
+                          "result": {
+                            "holds": {
+                              "predicate": "Mill.Terms.PeopleDesire",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "implies": {
+                          "condition": {
+                            "holds": {
+                              "predicate": "Mill.Terms.PeopleDesire",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          },
+                          "result": {
+                            "holds": {
+                              "predicate": "Mill.Terms.ShownDesirable",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "reason": {
+                "by": "rule",
+                "rule": "impliesElim",
+                "steps": [
+                  "carries",
+                  "both"
+                ]
+              },
+              "span": {
+                "line": 30,
+                "column": 3,
+                "end_line": 30,
+                "end_column": 152
+              }
+            }
+          ],
+          "module": "Mill.OwnGoodGranted",
+          "span": {
+            "line": 24,
+            "column": 1,
+            "end_line": 30,
+            "end_column": 152
+          }
+        },
+        {
+          "name": "Mill.OwnGoodGranted.by_desire",
+          "role": "derivation",
+          "of": "Mill.Argument.each_own_good",
+          "adds": [
+            {
+              "name": "Mill.Additions.desire_yields_good",
+              "span": {
+                "line": 33,
+                "column": 3,
+                "end_line": 33,
+                "end_column": 26
+              }
+            }
+          ],
+          "witnesses": [],
+          "steps": [
+            {
+              "id": "principle",
+              "concludes": {
+                "every": {
+                  "name": "x",
+                  "type": "Mill.Terms.Item",
+                  "body": {
+                    "and": [
+                      {
+                        "implies": {
+                          "condition": {
+                            "holds": {
+                              "predicate": "Mill.Terms.ShownDesirable",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          },
+                          "result": {
+                            "holds": {
+                              "predicate": "Mill.Terms.PeopleDesire",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "implies": {
+                          "condition": {
+                            "holds": {
+                              "predicate": "Mill.Terms.PeopleDesire",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          },
+                          "result": {
+                            "holds": {
+                              "predicate": "Mill.Terms.ShownDesirable",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "reason": {
+                "by": "ground",
+                "ground": "Mill.Argument.desire_is_evidence"
+              },
+              "span": {
+                "line": 34,
+                "column": 3,
+                "end_line": 34,
+                "end_column": 154
+              }
+            },
+            {
+              "id": "wanted",
+              "concludes": {
+                "every": {
+                  "name": "p",
+                  "type": "Mill.Terms.Party",
+                  "body": {
+                    "every": {
+                      "name": "h",
+                      "type": "Mill.Terms.Item",
+                      "body": {
+                        "implies": {
+                          "condition": {
+                            "and": [
+                              {
+                                "and": [
+                                  {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.Person",
+                                      "args": [
+                                        {
+                                          "variable": "p"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.HappinessOf",
+                                      "args": [
+                                        {
+                                          "variable": "h"
+                                        },
+                                        {
+                                          "variable": "p"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "holds": {
+                                  "predicate": "Mill.Terms.BelievesAttainable",
+                                  "args": [
+                                    {
+                                      "variable": "p"
+                                    },
+                                    {
+                                      "variable": "h"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          "result": {
+                            "holds": {
+                              "predicate": "Mill.Terms.Desires",
+                              "args": [
+                                {
+                                  "variable": "p"
+                                },
+                                {
+                                  "variable": "h"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "ground",
+                "ground": "Mill.Argument.each_desires_own"
+              },
+              "span": {
+                "line": 35,
+                "column": 3,
+                "end_line": 35,
+                "end_column": 158
+              }
+            },
+            {
+              "id": "both",
+              "concludes": {
+                "and": [
+                  {
+                    "every": {
+                      "name": "x",
+                      "type": "Mill.Terms.Item",
+                      "body": {
+                        "and": [
+                          {
+                            "implies": {
+                              "condition": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.ShownDesirable",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              },
+                              "result": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.PeopleDesire",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "implies": {
+                              "condition": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.PeopleDesire",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              },
+                              "result": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.ShownDesirable",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "every": {
+                      "name": "p",
+                      "type": "Mill.Terms.Party",
+                      "body": {
+                        "every": {
+                          "name": "h",
+                          "type": "Mill.Terms.Item",
+                          "body": {
+                            "implies": {
+                              "condition": {
+                                "and": [
+                                  {
+                                    "and": [
+                                      {
+                                        "holds": {
+                                          "predicate": "Mill.Terms.Person",
+                                          "args": [
+                                            {
+                                              "variable": "p"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "holds": {
+                                          "predicate": "Mill.Terms.HappinessOf",
+                                          "args": [
+                                            {
+                                              "variable": "h"
+                                            },
+                                            {
+                                              "variable": "p"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.BelievesAttainable",
+                                      "args": [
+                                        {
+                                          "variable": "p"
+                                        },
+                                        {
+                                          "variable": "h"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              "result": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.Desires",
+                                  "args": [
+                                    {
+                                      "variable": "p"
+                                    },
+                                    {
+                                      "variable": "h"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "reason": {
+                "by": "rule",
+                "rule": "andIntro",
+                "steps": [
+                  "principle",
+                  "wanted"
+                ]
+              },
+              "span": {
+                "line": 36,
+                "column": 3,
+                "end_line": 36,
+                "end_column": 274
+              }
+            },
+            {
+              "id": "yields",
+              "concludes": {
+                "implies": {
+                  "condition": {
+                    "and": [
+                      {
+                        "every": {
+                          "name": "x",
+                          "type": "Mill.Terms.Item",
+                          "body": {
+                            "and": [
+                              {
+                                "implies": {
+                                  "condition": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.ShownDesirable",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "result": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.PeopleDesire",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "implies": {
+                                  "condition": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.PeopleDesire",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "result": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.ShownDesirable",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "every": {
+                          "name": "p",
+                          "type": "Mill.Terms.Party",
+                          "body": {
+                            "every": {
+                              "name": "h",
+                              "type": "Mill.Terms.Item",
+                              "body": {
+                                "implies": {
+                                  "condition": {
+                                    "and": [
+                                      {
+                                        "and": [
+                                          {
+                                            "holds": {
+                                              "predicate": "Mill.Terms.Person",
+                                              "args": [
+                                                {
+                                                  "variable": "p"
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          {
+                                            "holds": {
+                                              "predicate": "Mill.Terms.HappinessOf",
+                                              "args": [
+                                                {
+                                                  "variable": "h"
+                                                },
+                                                {
+                                                  "variable": "p"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "holds": {
+                                          "predicate": "Mill.Terms.BelievesAttainable",
+                                          "args": [
+                                            {
+                                              "variable": "p"
+                                            },
+                                            {
+                                              "variable": "h"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "result": {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.Desires",
+                                      "args": [
+                                        {
+                                          "variable": "p"
+                                        },
+                                        {
+                                          "variable": "h"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "result": {
+                    "every": {
+                      "name": "p",
+                      "type": "Mill.Terms.Party",
+                      "body": {
+                        "every": {
+                          "name": "h",
+                          "type": "Mill.Terms.Item",
+                          "body": {
+                            "implies": {
+                              "condition": {
+                                "and": [
+                                  {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.Person",
+                                      "args": [
+                                        {
+                                          "variable": "p"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "holds": {
+                                      "predicate": "Mill.Terms.HappinessOf",
+                                      "args": [
+                                        {
+                                          "variable": "h"
+                                        },
+                                        {
+                                          "variable": "p"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              "result": {
+                                "holds": {
+                                  "predicate": "Mill.Terms.GoodTo",
+                                  "args": [
+                                    {
+                                      "variable": "h"
+                                    },
+                                    {
+                                      "variable": "p"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "ground",
+                "ground": "Mill.Additions.desire_yields_good"
+              },
+              "span": {
+                "line": 37,
+                "column": 3,
+                "end_line": 37,
+                "end_column": 369
+              }
+            },
+            {
+              "id": "own",
+              "concludes": {
+                "every": {
+                  "name": "p",
+                  "type": "Mill.Terms.Party",
+                  "body": {
+                    "every": {
+                      "name": "h",
+                      "type": "Mill.Terms.Item",
+                      "body": {
+                        "implies": {
+                          "condition": {
+                            "and": [
+                              {
+                                "holds": {
+                                  "predicate": "Mill.Terms.Person",
+                                  "args": [
+                                    {
+                                      "variable": "p"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "holds": {
+                                  "predicate": "Mill.Terms.HappinessOf",
+                                  "args": [
+                                    {
+                                      "variable": "h"
+                                    },
+                                    {
+                                      "variable": "p"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          "result": {
+                            "holds": {
+                              "predicate": "Mill.Terms.GoodTo",
+                              "args": [
+                                {
+                                  "variable": "h"
+                                },
+                                {
+                                  "variable": "p"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "rule",
+                "rule": "impliesElim",
+                "steps": [
+                  "yields",
+                  "both"
+                ]
+              },
+              "span": {
+                "line": 38,
+                "column": 3,
+                "end_line": 38,
+                "end_column": 124
+              }
+            }
+          ],
+          "module": "Mill.OwnGoodGranted",
+          "span": {
+            "line": 32,
+            "column": 1,
+            "end_line": 38,
+            "end_column": 124
+          }
+        },
+        {
+          "name": "Mill.OwnGoodGranted.still_not_all",
+          "role": "countermodel",
+          "of": "Mill.Argument.general_good",
+          "adds": [],
+          "things": [
+            {
+              "name": "one",
+              "type": "Mill.Terms.Party"
+            },
+            {
+              "name": "another",
+              "type": "Mill.Terms.Party"
+            },
+            {
+              "name": "everyone",
+              "type": "Mill.Terms.Party"
+            },
+            {
+              "name": "joy_of_one",
+              "type": "Mill.Terms.Item"
+            },
+            {
+              "name": "joy_of_another",
+              "type": "Mill.Terms.Item"
+            },
+            {
+              "name": "total",
+              "type": "Mill.Terms.Item"
+            }
+          ],
+          "denotations": [
+            {
+              "subject": "Mill.Terms.general_happiness",
+              "thing": "total",
+              "span": {
+                "line": 48,
+                "column": 3,
+                "end_line": 48,
+                "end_column": 35
+              }
+            },
+            {
+              "subject": "Mill.Terms.aggregate",
+              "thing": "everyone",
+              "span": {
+                "line": 49,
+                "column": 3,
+                "end_line": 49,
+                "end_column": 30
+              }
+            }
+          ],
+          "facts": [
+            {
+              "predicate": "Mill.Terms.Person",
+              "things": [
+                "one"
+              ],
+              "span": {
+                "line": 50,
+                "column": 3,
+                "end_line": 50,
+                "end_column": 19
+              }
+            },
+            {
+              "predicate": "Mill.Terms.Person",
+              "things": [
+                "another"
+              ],
+              "span": {
+                "line": 51,
+                "column": 3,
+                "end_line": 51,
+                "end_column": 23
+              }
+            },
+            {
+              "predicate": "Mill.Terms.HappinessOf",
+              "things": [
+                "joy_of_one",
+                "one"
+              ],
+              "span": {
+                "line": 52,
+                "column": 3,
+                "end_line": 52,
+                "end_column": 36
+              }
+            },
+            {
+              "predicate": "Mill.Terms.HappinessOf",
+              "things": [
+                "joy_of_another",
+                "another"
+              ],
+              "span": {
+                "line": 53,
+                "column": 3,
+                "end_line": 53,
+                "end_column": 44
+              }
+            },
+            {
+              "predicate": "Mill.Terms.GoodTo",
+              "things": [
+                "joy_of_one",
+                "one"
+              ],
+              "span": {
+                "line": 54,
+                "column": 3,
+                "end_line": 54,
+                "end_column": 31
+              }
+            },
+            {
+              "predicate": "Mill.Terms.GoodTo",
+              "things": [
+                "joy_of_another",
+                "another"
+              ],
+              "span": {
+                "line": 55,
+                "column": 3,
+                "end_line": 55,
+                "end_column": 39
+              }
+            }
+          ],
+          "note": "Even with the good of each person granted, the general happiness need not be a good to all persons together.",
+          "module": "Mill.OwnGoodGranted",
+          "span": {
+            "line": 40,
+            "column": 1,
+            "end_line": 55,
+            "end_column": 39
+          }
+        }
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "claim": "Mill.Argument.desire_is_evidence",
+      "outcome": "verified",
+      "settled_by": "Mill.OwnGoodGranted.by_analogy",
+      "reason": "The enabled rules lead from the cited grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Mill.Argument.sight",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "Mill.Argument.hearing",
+          "role": "premise",
+          "standing": "assumed"
+        }
+      ],
+      "rests_on": [
+        "Mill.Argument.sight",
+        "Mill.Argument.hearing",
+        "Mill.Additions.analogy_carries"
+      ],
+      "not_considered": [
+        "Mill.Additions.desire_yields_good",
+        "Mill.Argument.unacknowledged_unconvincing",
+        "Mill.Argument.only_reason",
+        "Mill.Argument.each_desires_own"
+      ],
+      "evidence": [
+        {
+          "name": "Mill.OwnGoodGranted.by_analogy",
+          "role": "derivation",
+          "adds": [
+            {
+              "name": "Mill.Additions.analogy_carries",
+              "role": "commitment",
+              "standing": "assumed"
+            }
+          ],
+          "result": "accepted",
+          "used": [
+            {
+              "ground": "Mill.Argument.sight",
+              "cited_by": [
+                "seen"
+              ],
+              "consumed_by": [
+                "both"
+              ]
+            },
+            {
+              "ground": "Mill.Argument.hearing",
+              "cited_by": [
+                "heard"
+              ],
+              "consumed_by": [
+                "both"
+              ]
+            },
+            {
+              "ground": "Mill.Additions.analogy_carries",
+              "cited_by": [
+                "carries"
+              ],
+              "consumed_by": [
+                "desired"
+              ]
+            }
+          ],
+          "rules": [
+            "andIntro",
+            "impliesElim"
+          ],
+          "scope": [
+            "Mill.Argument.sight",
+            "Mill.Argument.hearing",
+            "Mill.Additions.analogy_carries"
+          ],
+          "not_assumed": [],
+          "not_verified": [],
+          "restate_target": [],
+          "definitions": [
+            "Mill.Terms.PeopleDesire",
+            "Mill.Terms.PeopleHear",
+            "Mill.Terms.PeopleSee"
+          ],
+          "obligation": {
+            "file": "1-Mill.OwnGoodGranted.by_analogy.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "Mill.Argument.sight",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 4,
+                  "column": 1,
+                  "end_line": 6,
+                  "end_column": 133
+                },
+                "sources": [
+                  {
+                    "words": "The only proof capable of being given that an object is visible, is that people actually see it.",
+                    "start": 0,
+                    "end": 96,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "chapter IV, paragraph 3, sentence 1"
+                  }
+                ]
+              },
+              {
+                "line": 15,
+                "item": "ground",
+                "id": "Mill.Argument.hearing",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 8,
+                  "column": 1,
+                  "end_line": 10,
+                  "end_column": 176
+                },
+                "sources": [
+                  {
+                    "words": "The only proof that a sound is audible, is that people hear it",
+                    "start": 97,
+                    "end": 159,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "chapter IV, paragraph 3, sentence 2"
+                  }
+                ]
+              },
+              {
+                "line": 17,
+                "item": "ground",
+                "id": "Mill.Additions.analogy_carries",
+                "module": "Mill.Additions",
+                "span": {
+                  "line": 4,
+                  "column": 1,
+                  "end_line": 5,
+                  "end_column": 170
+                }
+              },
+              {
+                "line": 21,
+                "item": "target",
+                "id": "Mill.Argument.desire_is_evidence",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 12,
+                  "column": 1,
+                  "end_line": 15,
+                  "end_column": 217
+                },
+                "sources": [
+                  {
+                    "words": "In like manner, I apprehend, the sole evidence it is possible to produce that anything is desirable, is that people do actually desire it.",
+                    "start": 208,
+                    "end": 346,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "chapter IV, paragraph 3, sentence 3"
+                  }
+                ]
+              },
+              {
+                "line": 24,
+                "item": "step",
+                "id": "seen",
+                "cites": [
+                  "Mill.Argument.sight"
+                ],
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 26,
+                  "column": 3,
+                  "end_line": 26,
+                  "end_column": 144
+                }
+              },
+              {
+                "line": 25,
+                "item": "step",
+                "id": "heard",
+                "cites": [
+                  "Mill.Argument.hearing"
+                ],
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 27,
+                  "column": 3,
+                  "end_line": 27,
+                  "end_column": 148
+                }
+              },
+              {
+                "line": 26,
+                "item": "step",
+                "id": "both",
+                "cites": [
+                  "seen",
+                  "heard"
+                ],
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 28,
+                  "column": 3,
+                  "end_line": 28,
+                  "end_column": 276
+                }
+              },
+              {
+                "line": 27,
+                "item": "step",
+                "id": "carries",
+                "cites": [
+                  "Mill.Additions.analogy_carries"
+                ],
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 29,
+                  "column": 3,
+                  "end_line": 29,
+                  "end_column": 398
+                }
+              },
+              {
+                "line": 28,
+                "item": "step",
+                "id": "desired",
+                "cites": [
+                  "carries",
+                  "both"
+                ],
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 30,
+                  "column": 3,
+                  "end_line": 30,
+                  "end_column": 152
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "claim": "Mill.Argument.each_own_good",
+      "outcome": "verified",
+      "settled_by": "Mill.OwnGoodGranted.by_desire",
+      "reason": "The enabled rules lead from the cited grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Mill.Argument.desire_is_evidence",
+          "role": "claim",
+          "standing": "claimed"
+        },
+        {
+          "name": "Mill.Argument.each_desires_own",
+          "role": "premise",
+          "standing": "assumed"
+        }
+      ],
+      "rests_on": [
+        "Mill.Argument.sight",
+        "Mill.Argument.hearing",
+        "Mill.Additions.analogy_carries",
+        "Mill.Argument.each_desires_own",
+        "Mill.Additions.desire_yields_good"
+      ],
+      "not_considered": [
+        "Mill.Argument.unacknowledged_unconvincing",
+        "Mill.Argument.only_reason"
+      ],
+      "evidence": [
+        {
+          "name": "Mill.OwnGoodGranted.by_desire",
+          "role": "derivation",
+          "adds": [
+            {
+              "name": "Mill.Additions.desire_yields_good",
+              "role": "commitment",
+              "standing": "assumed"
+            }
+          ],
+          "result": "accepted",
+          "used": [
+            {
+              "ground": "Mill.Argument.desire_is_evidence",
+              "cited_by": [
+                "principle"
+              ],
+              "consumed_by": [
+                "both"
+              ]
+            },
+            {
+              "ground": "Mill.Argument.each_desires_own",
+              "cited_by": [
+                "wanted"
+              ],
+              "consumed_by": [
+                "both"
+              ]
+            },
+            {
+              "ground": "Mill.Additions.desire_yields_good",
+              "cited_by": [
+                "yields"
+              ],
+              "consumed_by": [
+                "own"
+              ]
+            }
+          ],
+          "rules": [
+            "andIntro",
+            "impliesElim"
+          ],
+          "scope": [
+            "Mill.Argument.desire_is_evidence",
+            "Mill.Argument.each_desires_own",
+            "Mill.Additions.desire_yields_good"
+          ],
+          "not_assumed": [],
+          "not_verified": [],
+          "restate_target": [],
+          "definitions": [
+            "Mill.Terms.PeopleDesire"
+          ],
+          "obligation": {
+            "file": "2-Mill.OwnGoodGranted.by_desire.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "Mill.Argument.desire_is_evidence",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 12,
+                  "column": 1,
+                  "end_line": 15,
+                  "end_column": 217
+                },
+                "sources": [
+                  {
+                    "words": "In like manner, I apprehend, the sole evidence it is possible to produce that anything is desirable, is that people do actually desire it.",
+                    "start": 208,
+                    "end": 346,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "chapter IV, paragraph 3, sentence 3"
+                  }
+                ]
+              },
+              {
+                "line": 15,
+                "item": "ground",
+                "id": "Mill.Argument.each_desires_own",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 25,
+                  "column": 1,
+                  "end_line": 28,
+                  "end_column": 143
+                },
+                "sources": [
+                  {
+                    "words": "each person, so far as he believes it to be attainable, desires his own happiness",
+                    "start": 602,
+                    "end": 683,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "chapter IV, paragraph 3, sentence 5"
+                  },
+                  {
+                    "words": "This, however, being a fact",
+                    "start": 685,
+                    "end": 712,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "chapter IV, paragraph 3, sentence 6"
+                  }
+                ]
+              },
+              {
+                "line": 17,
+                "item": "ground",
+                "id": "Mill.Additions.desire_yields_good",
+                "module": "Mill.Additions",
+                "span": {
+                  "line": 7,
+                  "column": 1,
+                  "end_line": 8,
+                  "end_column": 306
+                }
+              },
+              {
+                "line": 21,
+                "item": "target",
+                "id": "Mill.Argument.each_own_good",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 30,
+                  "column": 1,
+                  "end_line": 34,
+                  "end_column": 272
+                },
+                "sources": [
+                  {
+                    "words": "each person's happiness is a good to that person",
+                    "start": 843,
+                    "end": 891,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "chapter IV, paragraph 3, sentence 6"
+                  },
+                  {
+                    "words": "happiness is a good",
+                    "start": 817,
+                    "end": 836,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "chapter IV, paragraph 3, sentence 6"
+                  }
+                ]
+              },
+              {
+                "line": 24,
+                "item": "step",
+                "id": "principle",
+                "cites": [
+                  "Mill.Argument.desire_is_evidence"
+                ],
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 34,
+                  "column": 3,
+                  "end_line": 34,
+                  "end_column": 154
+                }
+              },
+              {
+                "line": 25,
+                "item": "step",
+                "id": "wanted",
+                "cites": [
+                  "Mill.Argument.each_desires_own"
+                ],
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 35,
+                  "column": 3,
+                  "end_line": 35,
+                  "end_column": 158
+                }
+              },
+              {
+                "line": 26,
+                "item": "step",
+                "id": "both",
+                "cites": [
+                  "principle",
+                  "wanted"
+                ],
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 36,
+                  "column": 3,
+                  "end_line": 36,
+                  "end_column": 274
+                }
+              },
+              {
+                "line": 27,
+                "item": "step",
+                "id": "yields",
+                "cites": [
+                  "Mill.Additions.desire_yields_good"
+                ],
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 37,
+                  "column": 3,
+                  "end_line": 37,
+                  "end_column": 369
+                }
+              },
+              {
+                "line": 28,
+                "item": "step",
+                "id": "own",
+                "cites": [
+                  "yields",
+                  "both"
+                ],
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 38,
+                  "column": 3,
+                  "end_line": 38,
+                  "end_column": 124
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "claim": "Mill.Argument.general_good",
+      "outcome": "unwarranted_in_scope",
+      "settled_by": "Mill.OwnGoodGranted.still_not_all",
+      "reason": "In the countermodel every ground in the scope is true and the claim is false. No derivation leads from those grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Mill.Argument.each_own_good",
+          "role": "claim",
+          "standing": "claimed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "Mill.Additions.analogy_carries",
+        "Mill.Additions.desire_yields_good",
+        "Mill.Argument.sight",
+        "Mill.Argument.hearing",
+        "Mill.Argument.unacknowledged_unconvincing",
+        "Mill.Argument.only_reason",
+        "Mill.Argument.each_desires_own"
+      ],
+      "evidence": [
+        {
+          "name": "Mill.OwnGoodGranted.still_not_all",
+          "role": "countermodel",
+          "adds": [],
+          "result": "accepted",
+          "scope": [
+            "Mill.Argument.each_own_good"
+          ],
+          "not_assumed": [],
+          "not_verified": [],
+          "restate_target": [],
+          "definitions": [],
+          "obligation": {
+            "file": "3-Mill.OwnGoodGranted.still_not_all.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "Mill.Argument.each_own_good",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 30,
+                  "column": 1,
+                  "end_line": 34,
+                  "end_column": 272
+                },
+                "sources": [
+                  {
+                    "words": "each person's happiness is a good to that person",
+                    "start": 843,
+                    "end": 891,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "chapter IV, paragraph 3, sentence 6"
+                  },
+                  {
+                    "words": "happiness is a good",
+                    "start": 817,
+                    "end": 836,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "chapter IV, paragraph 3, sentence 6"
+                  }
+                ]
+              },
+              {
+                "line": 17,
+                "item": "target",
+                "id": "Mill.Argument.general_good",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 36,
+                  "column": 1,
+                  "end_line": 39,
+                  "end_column": 70
+                },
+                "sources": [
+                  {
+                    "words": "the general happiness, therefore, a good to the aggregate of all persons",
+                    "start": 897,
+                    "end": 969,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "chapter IV, paragraph 3, sentence 6"
+                  }
+                ]
+              },
+              {
+                "line": 21,
+                "item": "thing",
+                "id": "joy_of_one, joy_of_another, total",
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 40,
+                  "column": 1,
+                  "end_line": 55,
+                  "end_column": 39
+                }
+              },
+              {
+                "line": 22,
+                "item": "thing",
+                "id": "one, another, everyone",
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 40,
+                  "column": 1,
+                  "end_line": 55,
+                  "end_column": 39
+                }
+              },
+              {
+                "line": 25,
+                "item": "denotation",
+                "id": "Mill.Terms.general_happiness",
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 48,
+                  "column": 3,
+                  "end_line": 48,
+                  "end_column": 35
+                }
+              },
+              {
+                "line": 26,
+                "item": "denotation",
+                "id": "Mill.Terms.aggregate",
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 49,
+                  "column": 3,
+                  "end_line": 49,
+                  "end_column": 30
+                }
+              },
+              {
+                "line": 29,
+                "item": "fact",
+                "id": "Mill.Terms.Person(one)",
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 50,
+                  "column": 3,
+                  "end_line": 50,
+                  "end_column": 19
+                }
+              },
+              {
+                "line": 30,
+                "item": "fact",
+                "id": "Mill.Terms.Person(another)",
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 51,
+                  "column": 3,
+                  "end_line": 51,
+                  "end_column": 23
+                }
+              },
+              {
+                "line": 31,
+                "item": "fact",
+                "id": "Mill.Terms.HappinessOf(joy_of_one, one)",
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 52,
+                  "column": 3,
+                  "end_line": 52,
+                  "end_column": 36
+                }
+              },
+              {
+                "line": 32,
+                "item": "fact",
+                "id": "Mill.Terms.HappinessOf(joy_of_another, another)",
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 53,
+                  "column": 3,
+                  "end_line": 53,
+                  "end_column": 44
+                }
+              },
+              {
+                "line": 33,
+                "item": "fact",
+                "id": "Mill.Terms.GoodTo(joy_of_one, one)",
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 54,
+                  "column": 3,
+                  "end_line": 54,
+                  "end_column": 31
+                }
+              },
+              {
+                "line": 34,
+                "item": "fact",
+                "id": "Mill.Terms.GoodTo(joy_of_another, another)",
+                "module": "Mill.OwnGoodGranted",
+                "span": {
+                  "line": 55,
+                  "column": 3,
+                  "end_line": 55,
+                  "end_column": 39
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "claim": "Mill.Argument.happiness_is_end",
+      "outcome": "unresolved",
+      "settled_by": null,
+      "reason": "Nobody has offered any evidence.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Mill.Argument.each_own_good",
+          "role": "claim",
+          "standing": "claimed"
+        },
+        {
+          "name": "Mill.Argument.general_good",
+          "role": "claim",
+          "standing": "claimed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "Mill.Additions.analogy_carries",
+        "Mill.Additions.desire_yields_good",
+        "Mill.Argument.sight",
+        "Mill.Argument.hearing",
+        "Mill.Argument.unacknowledged_unconvincing",
+        "Mill.Argument.only_reason",
+        "Mill.Argument.each_desires_own"
+      ],
+      "evidence": []
+    },
+    {
+      "claim": "Mill.Argument.happiness_is_criterion",
+      "outcome": "unresolved",
+      "settled_by": null,
+      "reason": "Nobody has offered any evidence.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Mill.Argument.happiness_is_end",
+          "role": "claim",
+          "standing": "claimed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "Mill.Additions.analogy_carries",
+        "Mill.Additions.desire_yields_good",
+        "Mill.Argument.sight",
+        "Mill.Argument.hearing",
+        "Mill.Argument.unacknowledged_unconvincing",
+        "Mill.Argument.only_reason",
+        "Mill.Argument.each_desires_own"
+      ],
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+typed module Marcus.Terms
+
+edition Long
+  work "Marcus Aurelius, Thoughts"
+  translator "George Long"
+  passage "passage.txt"
+
+type Thing
+  note "One type for people, faculties, laws, communities, bodily parts and sources. Whether there is a law, a community or a source is left to predicates."
+
+subject mankind: Thing
+  source "we" at 257..259 in Long "IV.4"
+  source "the whole human race" at 456..476 in Long "IV.4"
+  note "`We` and `the whole human race` are read as the same, taken collectively."
+
+subject intellect: Thing
+  source "our intellectual part" at 3..24 in Long "IV.4"
+  source "our very intellectual faculty" at 556..585 in Long "IV.4"
+  note "`Intellectual part` and `intellectual faculty` are read as one thing."
+
+subject reason: Thing
+  source "the reason also, in respect of which we are rational beings" at 36..95 in Long "IV.4"
+  source "reasoning faculty" at 590..607 in Long "IV.4"
+  note "The reason by which we are rational is read as the later reasoning faculty."
+
+subject command_reason: Thing
+  source "the reason which commands us what to do, and what not to do" at 138..197 in Long "IV.4"
+  note "Kept apart from `reason`, because the passage moves from one to the other by an `if`."
+
+subject law_capacity: Thing
+  source "our capacity for law" at 612..632 in Long "IV.4"
+
+subject earthly_part: Thing
+  source "my earthly part" at 665..680 in Long "IV.4"
+
+subject watery_part: Thing
+  source "that which is watery" at 730..750 in Long "IV.4"
+
+subject fiery_part: Thing
+  source "that which is hot and fiery" at 777..804 in Long "IV.4"
+
+primitive Common(x: Thing)
+  source "common" at 100..106 in Long "IV.4"
+  note "Shared by all of us."
+
+primitive Law(x: Thing)
+  source "law" at 232..235 in Long "IV.4"
+
+primitive FellowCitizens(x: Thing)
+  source "fellow-citizens" at 264..279 in Long "IV.4"
+  note "Said of a body of people taken together: its members are citizens with one another."
+
+primitive MemberOf(member: Thing, community: Thing)
+  source "members" at 303..310 in Long "IV.4"
+
+primitive PoliticalCommunity(x: Thing)
+  source "political community" at 319..338 in Long "IV.4"
+  note "`State` in the passage is read as the same thing."
+
+primitive IsTheWorld(x: Thing)
+  source "the world" at 355..364 in Long "IV.4"
+  note "A predicate, since the logic has no identity with which to say that a community is the world."
+
+primitive ComesFrom(x: Thing, origin: Thing)
+  source "comes from some source" at 953..975 in Long "IV.4"
+
+primitive Arises(x: Thing)
+  source "comes out of" at 844..856 in Long "IV.4"
+  note "Comes to be, without saying from what."
+
+primitive ReturnsToNothing(x: Thing)
+  source "returns to non-existence" at 896..920 in Long "IV.4"
+
+primitive Earth(x: Thing)
+  source "certain earth" at 711..724 in Long "IV.4"
+
+primitive Element(x: Thing)
+  source "element" at 764..771 in Long "IV.4"

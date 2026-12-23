@@ -1,0 +1,11 @@
+typed module Berkeley.Additions
+import Berkeley.Terms
+
+commitment sensing_is_perceiving: every x: Thing, PerceivedBySense(x) implies Perceived(x)
+  note "Needed to join the first question to the second. It is trivial if `perceive` has one sense throughout. It is disputable if we perceive houses by sense only by way of ideas, while the second question concerns what is immediately before the mind."
+
+commitment distinct_is_separable: every x: Thing, DistinctExistence(x) implies CanExistUnperceived(x)
+  note "Needed to join the opinion, which speaks of an existence distinct from being perceived, to the third question, which speaks of existing unperceived. One could hold that the two are distinct and yet never found apart."
+
+commitment some_sensible_object: some x: Thing, SensibleObject(x)
+  note "Needed because the opinion, read as a universal statement, would be true if there were no sensible objects. The passage seems to take for granted that there are houses, mountains and rivers."

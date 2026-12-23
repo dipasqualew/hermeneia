@@ -1,0 +1,337 @@
+## Files
+
+### Hao.Terms.hn
+
+```hn
+typed module Hao.Terms
+import Std.Kinds
+
+edition Giles
+  work "Chuang Tzŭ, chapter XVII, the conversation on the bridge over the Hao"
+  translator "Herbert A. Giles"
+  passage "passage.txt"
+
+subject chuang_tzu: Creature
+  source "Chuang Tzŭ" at 0..10 in Giles "paragraph 1"
+
+subject hui_tzu: Creature
+  source "Hui Tzŭ" at 15..22 in Giles "paragraph 1"
+
+primitive Minnow(x: Creature)
+  source "the minnows" at 102..113 in Giles "paragraph 1"
+  note "One of the minnows that Chuang Tzŭ points to from the bridge."
+
+primitive DartingAbout(x: Creature)
+  source "darting about" at 118..131 in Giles "paragraph 1"
+
+primitive HasFishPleasure(x: Creature)
+  source "the pleasure of fishes" at 141..163 in Giles "paragraph 1"
+  note "The creature has the pleasure that is proper to fishes."
+
+primitive Fish(x: Creature)
+  source "a fish" at 182..188 in Giles "paragraph 2"
+
+primitive SameAs(x: Creature, y: Creature)
+  source "being I" at 297..304 in Giles "paragraph 3"
+  note "The first is the second. The logic has no identity, so this is an ordinary predicate and none of the laws of identity come with it."
+
+primitive CanKnowFishPleasure(x: Creature)
+  source "how can you possibly know in what consists the pleasure of fishes?" at 215..281 in Giles "paragraph 2"
+  source "cannot know in what consists the pleasure of fishes" at 473..524 in Giles "paragraph 4"
+  note "The creature can know in what consists the pleasure of fishes. The `can` is kept inside the predicate, because the logic has no operator for possibility."
+
+primitive CanKnowIgnorance(knower: Creature, other: Creature)
+  source "how can you know that I do not know?" at 329..365 in Giles "paragraph 3"
+  note "The first can know that the second does not know in what consists the pleasure of fishes."
+
+primitive CanKnowWhatKnown(knower: Creature, other: Creature)
+  source "cannot know what you know" at 390..415 in Giles "paragraph 4"
+  note "The first can know what the second knows. This is wider than knowing that the second does not know one particular thing, so it is kept apart from CanKnowIgnorance."
+
+primitive AskedHowPossible(asker: Creature, asked: Creature)
+  source "how can you possibly know in what consists the pleasure of fishes?" at 215..281 in Giles "paragraph 2"
+  note "The first asked the second how he can possibly know in what consists the pleasure of fishes. This is the question as Hui Tzŭ words it, a challenge that need not grant any knowledge."
+
+primitive AskedHowKnew(asker: Creature, asked: Creature)
+  source "asked me how I knew in what consists the pleasure of fishes" at 595..654 in Giles "paragraph 5"
+  note "The first asked the second how he knew in what consists the pleasure of fishes. This is the question as Chuang Tzŭ reports it, which can be heard as asking for the manner or source of a knowledge already granted. It is not connected with AskedHowPossible."
+
+primitive KnewThatKnew(knower: Creature, other: Creature)
+  source "you knew I knew" at 686..701 in Giles "paragraph 5"
+  note "The first knew that the second knew in what consists the pleasure of fishes. That the second did know is not built in, although the ordinary sense of `knew` implies it."
+
+primitive KnewFromFeelings(x: Creature)
+  source "I knew it from my own feelings on this bridge" at 703..748 in Giles "paragraph 5"
+  note "The creature knew in what consists the pleasure of fishes, from its own feelings on the bridge."
+```
+
+### Hao.Argument.hn
+
+```hn
+typed module Hao.Argument
+import Std.Kinds
+import Hao.Terms
+
+premise minnows_are_darting: some x: Creature, Minnow(x) and DartingAbout(x)
+  source "See how the minnows are darting about!" at 94..132 in Giles "paragraph 1"
+  note "Said by Chuang Tzŭ. The plural is reduced to `at least one`."
+
+premise darting_is_pleasure: every x: Creature, Minnow(x) and DartingAbout(x) implies HasFishPleasure(x)
+  source "That is the pleasure of fishes." at 133..164 in Giles "paragraph 1"
+  note "Said by Chuang Tzŭ, without argument. `That` is read as the darting about of these minnows. It could also identify the pleasure with the darting, which the logic cannot say without identity. Hui Tzŭ does not deny it. He questions whether Chuang Tzŭ can know it."
+
+premise chuang_is_no_fish: not Fish(chuang_tzu)
+  source "You not being a fish yourself" at 168..197 in Giles "paragraph 2"
+  source "you, not being a fish" at 450..471 in Giles "paragraph 4"
+  note "Said by Hui Tzŭ, and not disputed by Chuang Tzŭ."
+
+claim chuang_cannot_know: not CanKnowFishPleasure(chuang_tzu)
+  source "how can you possibly know in what consists the pleasure of fishes?" at 215..281 in Giles "paragraph 2"
+  from chuang_is_no_fish
+  note "Hui Tzŭ's move. It has the form of a question, but he gives a reason with it and later states the same content as something that follows, so it is read as rhetorical. Read as a sincere question, it would claim nothing."
+
+premise hui_is_not_chuang: not SameAs(hui_tzu, chuang_tzu)
+  source "you not being I" at 289..304 in Giles "paragraph 3"
+  source "I, not being you" at 372..388 in Giles "paragraph 4"
+  note "Said by Chuang Tzŭ and repeated by Hui Tzŭ."
+
+claim hui_cannot_know_that: not CanKnowIgnorance(hui_tzu, chuang_tzu)
+  source "how can you know that I do not know?" at 329..365 in Giles "paragraph 3"
+  from hui_is_not_chuang
+  note "Chuang Tzŭ's retort, also a rhetorical question with a reason. He turns the form of Hui Tzŭ's move against him, and need not accept that form himself. It says that Hui Tzŭ cannot know the conclusion of his first move, not that the conclusion is false."
+
+claim same_holds_for_fish: not CanKnowWhatKnown(hui_tzu, chuang_tzu) implies not CanKnowFishPleasure(chuang_tzu)
+  source "If I, not being you, cannot know what you know" at 369..415 in Giles "paragraph 4"
+  source "it follows that you, not being a fish, cannot know in what consists the pleasure of fishes." at 434..525 in Giles "paragraph 4"
+  from hui_is_not_chuang, chuang_is_no_fish
+  note "Hui Tzŭ's reply. He claims a conditional, so its condition is not recorded as something he asserts. The two phrases with `not being` are read as the grounds. The condition takes up Chuang Tzŭ's retort but widens it, from knowing that he does not know to knowing what he knows."
+
+premise hui_asked_how_possible: AskedHowPossible(hui_tzu, chuang_tzu)
+  source "how can you possibly know in what consists the pleasure of fishes?" at 215..281 in Giles "paragraph 2"
+  note "The narrator reports that Hui Tzŭ asked this. The premise records the asking, not an answer. No claim cites it. It stands here for comparison with Chuang Tzŭ's report of the question."
+
+premise hui_asked_how_he_knew: AskedHowKnew(hui_tzu, chuang_tzu)
+  source "You asked me how I knew in what consists the pleasure of fishes." at 591..655 in Giles "paragraph 5"
+  note "Asserted by Chuang Tzŭ as a report of the original question. Hui Tzŭ's own words were `how can you possibly know`, so the report may change the question."
+
+claim hui_knew_he_knew: KnewThatKnew(hui_tzu, chuang_tzu)
+  source "Your very question shows that you knew I knew." at 656..702 in Giles "paragraph 5"
+  from hui_asked_how_he_knew
+  note "Chuang Tzŭ's last move. `Shows` marks the inference. The ground is the question as he has just reported it."
+
+premise chuang_knew_by_feeling: KnewFromFeelings(chuang_tzu)
+  source "I knew it from my own feelings on this bridge." at 703..749 in Giles "paragraph 5"
+  note "Asserted by Chuang Tzŭ as the answer to the question how he knew. He gives no argument that feelings of his own can yield this knowledge."
+```
+
+### Hao.Additions.hn
+
+```hn
+typed module Hao.Additions
+import Std.Kinds
+import Hao.Terms
+
+commitment only_fish_can_know: every x: Creature, not Fish(x) implies not CanKnowFishPleasure(x)
+  note "Needed for Hui Tzŭ's first move, which goes from not being a fish to not being able to know. The passage never states it. It is the general form of that move, so anyone who doubts the move will doubt this too."
+
+commitment only_oneself_can_know: every x: Creature, every y: Creature, not SameAs(x, y) implies not CanKnowIgnorance(x, y)
+  note "Needed for Chuang Tzŭ's retort, which goes from not being someone to not being able to know that he does not know. It is the general form of the retort. Chuang Tzŭ may be using it only because Hui Tzŭ's own move invites it."
+
+commitment asking_how_grants_knowledge: every x: Creature, every y: Creature, AskedHowKnew(x, y) implies KnewThatKnew(x, y)
+  note "Needed for Chuang Tzŭ's last move. It is the general form of that move, and a strong assumption: whoever asks how someone knew may only suppose that he knew, or may be challenging it."
+```
+
+### Hao.AsWritten.hn
+
+```hn
+typed module Hao.AsWritten
+import Std.Kinds
+import Hao.Terms
+import Hao.Argument
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume minnows_are_darting
+assume darting_is_pleasure
+assume chuang_is_no_fish
+assume hui_is_not_chuang
+assume hui_asked_how_possible
+assume hui_asked_how_he_knew
+assume chuang_knew_by_feeling
+
+countermodel knower_who_is_no_fish of chuang_cannot_know
+  note "Chuang Tzŭ is no fish and can know the pleasure of fishes all the same."
+  thing chuang: Creature
+  denotes chuang_tzu, chuang
+  fact CanKnowFishPleasure(chuang)
+
+countermodel knower_of_another of hui_cannot_know_that
+  note "Hui Tzŭ is not Chuang Tzŭ and can know that Chuang Tzŭ does not know."
+  thing chuang: Creature
+  thing hui: Creature
+  denotes chuang_tzu, chuang
+  denotes hui_tzu, hui
+  fact SameAs(chuang, chuang)
+  fact SameAs(hui, hui)
+  fact CanKnowIgnorance(hui, chuang)
+
+countermodel men_closed_fish_open of same_holds_for_fish
+  note "Hui Tzŭ cannot know what Chuang Tzŭ knows, but Chuang Tzŭ, who is no fish, can know the pleasure of fishes. The two cases come apart."
+  thing chuang: Creature
+  thing hui: Creature
+  denotes chuang_tzu, chuang
+  denotes hui_tzu, hui
+  fact SameAs(chuang, chuang)
+  fact SameAs(hui, hui)
+  fact CanKnowFishPleasure(chuang)
+
+countermodel asked_without_knowing of hui_knew_he_knew
+  note "Hui Tzŭ asked how Chuang Tzŭ knew, without knowing that he knew."
+  thing chuang: Creature
+  thing hui: Creature
+  denotes chuang_tzu, chuang
+  denotes hui_tzu, hui
+  fact AskedHowKnew(hui, chuang)
+```
+
+### Hao.WithFishStandard.hn
+
+```hn
+typed module Hao.WithFishStandard
+import Std.Kinds
+import Hao.Terms
+import Hao.Argument
+import Hao.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume minnows_are_darting
+assume darting_is_pleasure
+assume chuang_is_no_fish
+assume hui_is_not_chuang
+assume hui_asked_how_possible
+assume hui_asked_how_he_knew
+assume chuang_knew_by_feeling
+assume only_fish_can_know
+
+derivation by_fish_standard of chuang_cannot_know
+  adds only_fish_can_know
+  step standard: every x: Creature, not Fish(x) implies not CanKnowFishPleasure(x) by ground only_fish_can_know
+  step for_chuang: not Fish(chuang_tzu) implies not CanKnowFishPleasure(chuang_tzu) by everyElim standard with chuang_tzu
+  step no_fish: not Fish(chuang_tzu) by ground chuang_is_no_fish
+  step cannot_know: not CanKnowFishPleasure(chuang_tzu) by impliesElim for_chuang, no_fish
+```
+
+### Hao.WithSelfStandard.hn
+
+```hn
+typed module Hao.WithSelfStandard
+import Std.Kinds
+import Hao.Terms
+import Hao.Argument
+import Hao.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume minnows_are_darting
+assume darting_is_pleasure
+assume chuang_is_no_fish
+assume hui_is_not_chuang
+assume hui_asked_how_possible
+assume hui_asked_how_he_knew
+assume chuang_knew_by_feeling
+assume only_oneself_can_know
+
+derivation by_self_standard of hui_cannot_know_that
+  adds only_oneself_can_know
+  step standard: every x: Creature, every y: Creature, not SameAs(x, y) implies not CanKnowIgnorance(x, y) by ground only_oneself_can_know
+  step for_hui: every y: Creature, not SameAs(hui_tzu, y) implies not CanKnowIgnorance(hui_tzu, y) by everyElim standard with hui_tzu
+  step for_both: not SameAs(hui_tzu, chuang_tzu) implies not CanKnowIgnorance(hui_tzu, chuang_tzu) by everyElim for_hui with chuang_tzu
+  step not_same: not SameAs(hui_tzu, chuang_tzu) by ground hui_is_not_chuang
+  step cannot_know: not CanKnowIgnorance(hui_tzu, chuang_tzu) by impliesElim for_both, not_same
+```
+
+### Hao.WithQuestionStandard.hn
+
+```hn
+typed module Hao.WithQuestionStandard
+import Std.Kinds
+import Hao.Terms
+import Hao.Argument
+import Hao.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume minnows_are_darting
+assume darting_is_pleasure
+assume chuang_is_no_fish
+assume hui_is_not_chuang
+assume hui_asked_how_possible
+assume hui_asked_how_he_knew
+assume chuang_knew_by_feeling
+assume asking_how_grants_knowledge
+
+derivation by_the_question of hui_knew_he_knew
+  adds asking_how_grants_knowledge
+  step standard: every x: Creature, every y: Creature, AskedHowKnew(x, y) implies KnewThatKnew(x, y) by ground asking_how_grants_knowledge
+  step for_hui: every y: Creature, AskedHowKnew(hui_tzu, y) implies KnewThatKnew(hui_tzu, y) by everyElim standard with hui_tzu
+  step for_both: AskedHowKnew(hui_tzu, chuang_tzu) implies KnewThatKnew(hui_tzu, chuang_tzu) by everyElim for_hui with chuang_tzu
+  step asked: AskedHowKnew(hui_tzu, chuang_tzu) by ground hui_asked_how_he_knew
+  step knew: KnewThatKnew(hui_tzu, chuang_tzu) by impliesElim for_both, asked
+```
+
+## Entry modules
+
+Every entry module assumes the seven premises of `Hao.Argument`. They differ in what they add:
+
+- `Hao.AsWritten.hn` adds nothing. It offers a countermodel for each of the four claims.
+- `Hao.WithFishStandard.hn` adds `only_fish_can_know` and derives `chuang_cannot_know`.
+- `Hao.WithSelfStandard.hn` adds `only_oneself_can_know` and derives `hui_cannot_know_that`.
+- `Hao.WithQuestionStandard.hn` adds `asking_how_grants_knowledge` and derives `hui_knew_he_knew`.
+
+In the last three, the claims not named are left without evidence and should be reported as `unresolved`.
+
+## Notes
+
+- **Nothing has been run.** I had no tools here, so the modules have not been compiled or verified.
+- **Spans need checking.** I counted them by hand, taking `ŭ` as one character, one empty line (two line breaks) between paragraphs, and no text before the first `Chuang`. Run `check-sources` on them.
+- **Rhetorical questions.** `chuang_cannot_know` and `hui_cannot_know_that` are questions in the passage. I read them as claims because each comes with a reason.
+- **The shifted question.** Hui Tzŭ asks “how can you possibly know”, and Chuang Tzŭ reports this as “how I knew”. These are two unconnected predicates. The last move rests on the report, so its derivation does not show that the original question granted anything.
+- **Hui Tzŭ's conditional.** `same_holds_for_fish` has a countermodel as written. With `only_fish_can_know` it would follow in full classical logic, but deriving it needs a rule for introducing `implies`, which is not enabled. I left it open there.
+- **An alternative reading of that conditional.** Its condition could be the whole inference “not being you, therefore cannot know what you know”. I took “not being you” and “not being a fish” as grounds instead.
+- **The additions are strong.** Each commitment is the general form of the move it supports. The derivations show what each move takes for granted, not that it is right.
+- **What the retort shows.** Chuang Tzŭ's retort, even if granted, does not make Hui Tzŭ's first conclusion false. It concerns only whether Hui Tzŭ can know it.
+- **What the logic could not express.** It has no identity, so `SameAs` is an ordinary predicate. It has no possibility, so “can know” is a predicate of its own. Knowledge is not an operator either, so “knew that he knew” does not yield “he knew”, and the clash between `chuang_cannot_know` and `chuang_knew_by_feeling` is not formally visible.
+- **Premises that no claim cites.** The two opening remarks about the minnows, the original wording of the question and the closing answer are recorded because the passage asserts or reports them.

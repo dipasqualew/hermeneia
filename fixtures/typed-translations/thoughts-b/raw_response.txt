@@ -1,0 +1,482 @@
+## Files
+
+### Marcus.Terms.hn
+
+```hn
+typed module Marcus.Terms
+
+edition Long
+  work "Marcus Aurelius, Thoughts"
+  translator "George Long"
+  passage "passage.txt"
+
+type Thing
+  note "One type for people, faculties, laws, communities, bodily parts and sources. Whether there is a law, a community or a source is left to predicates."
+
+subject mankind: Thing
+  source "we" at 257..259 in Long "IV.4"
+  source "the whole human race" at 456..476 in Long "IV.4"
+  note "`We` and `the whole human race` are read as the same, taken collectively."
+
+subject intellect: Thing
+  source "our intellectual part" at 3..24 in Long "IV.4"
+  source "our very intellectual faculty" at 556..585 in Long "IV.4"
+  note "`Intellectual part` and `intellectual faculty` are read as one thing."
+
+subject reason: Thing
+  source "the reason also, in respect of which we are rational beings" at 36..95 in Long "IV.4"
+  source "reasoning faculty" at 590..607 in Long "IV.4"
+  note "The reason by which we are rational is read as the later reasoning faculty."
+
+subject command_reason: Thing
+  source "the reason which commands us what to do, and what not to do" at 138..197 in Long "IV.4"
+  note "Kept apart from `reason`, because the passage moves from one to the other by an `if`."
+
+subject law_capacity: Thing
+  source "our capacity for law" at 612..632 in Long "IV.4"
+
+subject earthly_part: Thing
+  source "my earthly part" at 665..680 in Long "IV.4"
+
+subject watery_part: Thing
+  source "that which is watery" at 730..750 in Long "IV.4"
+
+subject fiery_part: Thing
+  source "that which is hot and fiery" at 777..804 in Long "IV.4"
+
+primitive Common(x: Thing)
+  source "common" at 100..106 in Long "IV.4"
+  note "Shared by all of us."
+
+primitive Law(x: Thing)
+  source "law" at 232..235 in Long "IV.4"
+
+primitive FellowCitizens(x: Thing)
+  source "fellow-citizens" at 264..279 in Long "IV.4"
+  note "Said of a body of people taken together: its members are citizens with one another."
+
+primitive MemberOf(member: Thing, community: Thing)
+  source "members" at 303..310 in Long "IV.4"
+
+primitive PoliticalCommunity(x: Thing)
+  source "political community" at 319..338 in Long "IV.4"
+  note "`State` in the passage is read as the same thing."
+
+primitive IsTheWorld(x: Thing)
+  source "the world" at 355..364 in Long "IV.4"
+  note "A predicate, since the logic has no identity with which to say that a community is the world."
+
+primitive ComesFrom(x: Thing, origin: Thing)
+  source "comes from some source" at 953..975 in Long "IV.4"
+
+primitive Arises(x: Thing)
+  source "comes out of" at 844..856 in Long "IV.4"
+  note "Comes to be, without saying from what."
+
+primitive ReturnsToNothing(x: Thing)
+  source "returns to non-existence" at 896..920 in Long "IV.4"
+
+primitive Earth(x: Thing)
+  source "certain earth" at 711..724 in Long "IV.4"
+
+primitive Element(x: Thing)
+  source "element" at 764..771 in Long "IV.4"
+```
+
+### Marcus.Argument.hn
+
+```hn
+typed module Marcus.Argument
+import Marcus.Terms
+
+premise reason_common_if_intellect: Common(intellect) implies Common(reason)
+  source "If our intellectual part is common, the reason also, in respect of which we are rational beings, is common" at 0..106 in Long "IV.4"
+
+premise command_common_if_reason: Common(reason) implies Common(command_reason)
+  source "if this is so, common also is the reason which commands us what to do, and what not to do" at 108..197 in Long "IV.4"
+
+premise law_if_command: Common(command_reason) implies some l: Thing, Law(l) and Common(l)
+  source "if this is so, there is a common law also" at 199..240 in Long "IV.4"
+
+premise citizens_if_law: (some l: Thing, Law(l) and Common(l)) implies FellowCitizens(mankind)
+  source "if this is so, we are fellow-citizens" at 242..279 in Long "IV.4"
+
+premise members_if_citizens: FellowCitizens(mankind) implies some c: Thing, PoliticalCommunity(c) and MemberOf(mankind, c)
+  source "if this is so, we are members of some political community" at 281..338 in Long "IV.4"
+
+premise no_other_community: every c: Thing, PoliticalCommunity(c) and MemberOf(mankind, c) implies IsTheWorld(c)
+  source "For of what other common political community will any one say that the whole human race are members?" at 389..489 in Long "IV.4"
+  note "A rhetorical question, offered as a reason. Read as the author's denial that the whole race belongs to any political community other than the world. `Common` is taken to be expressed by the membership of the whole race."
+
+claim world_if_members: (some c: Thing, PoliticalCommunity(c) and MemberOf(mankind, c)) implies some w: Thing, IsTheWorld(w) and PoliticalCommunity(w)
+  source "if this is so, the world is in a manner a state" at 340..387 in Long "IV.4"
+  from no_other_community
+  note "The last link of the chain, which alone is given a reason (`For`). Left open: proving a conditional needs a rule that the selected logic does not list."
+
+claim world_is_state: some w: Thing, IsTheWorld(w) and PoliticalCommunity(w)
+  source "the world is in a manner a state" at 355..387 in Long "IV.4"
+  from reason_common_if_intellect, command_common_if_reason, law_if_command, citizens_if_law, members_if_citizens, no_other_community
+  note "The end of the chain. The passage words it under an `if`, then relies on it outright in `from this common political community`. `In a manner` is not expressed."
+
+premise earthly_from_earth: some e: Thing, Earth(e) and ComesFrom(earthly_part, e)
+  source "my earthly part is a portion given to me from certain earth" at 665..724 in Long "IV.4"
+
+premise watery_from_element: some e: Thing, Element(e) and ComesFrom(watery_part, e)
+  source "that which is watery from another element" at 730..771 in Long "IV.4"
+
+premise nothing_from_nothing: every x: Thing, Arises(x) implies some s: Thing, ComesFrom(x, s)
+  source "nothing comes out of that which is nothing" at 836..878 in Long "IV.4"
+  note "Read as: whatever comes to be comes from something. It does not say that any particular thing came to be."
+
+premise nothing_to_nothing: not some x: Thing, ReturnsToNothing(x)
+  source "nothing also returns to non-existence" at 883..920 in Long "IV.4"
+  note "Stated alongside the other principle. No move in the passage uses it."
+
+claim fiery_has_source: some s: Thing, ComesFrom(fiery_part, s)
+  source "that which is hot and fiery from some peculiar source" at 777..830 in Long "IV.4"
+  from nothing_from_nothing
+  note "The parenthesis beginning `for` is read as a reason for this clause."
+
+claim intellect_has_source: some s: Thing, ComesFrom(intellect, s)
+  source "so also the intellectual part comes from some source" at 923..975 in Long "IV.4"
+  from earthly_from_earth, watery_from_element, fiery_has_source, nothing_from_nothing
+  note "An argument from likeness (`as ... so also`). The principle in the parenthesis is taken to be offered for this too."
+
+premise no_other_source: every s: Thing, ((ComesFrom(intellect, s) implies IsTheWorld(s) and PoliticalCommunity(s)) and (ComesFrom(reason, s) implies IsTheWorld(s) and PoliticalCommunity(s))) and (ComesFrom(law_capacity, s) implies IsTheWorld(s) and PoliticalCommunity(s))
+  source "or whence do they come?" at 634..657 in Long "IV.4"
+  note "A rhetorical question, read as a denial that these three come from anywhere but the world community. It does not by itself say that they come from anywhere. It is nearly as strong as the claim it supports."
+
+claim faculties_from_state: some w: Thing, (((IsTheWorld(w) and PoliticalCommunity(w)) and ComesFrom(intellect, w)) and ComesFrom(reason, w)) and ComesFrom(law_capacity, w)
+  source "And from thence, from this common political community, comes also our very intellectual faculty and reasoning faculty and our capacity for law" at 490..632 in Long "IV.4"
+  from world_is_state, no_other_source, intellect_has_source
+```
+
+### Marcus.Additions.hn
+
+```hn
+typed module Marcus.Additions
+import Marcus.Terms
+
+commitment intellect_is_common: Common(intellect)
+  note "The chain begins with `If`, and this passage never asserts its antecedent. The later reliance on the world community needs it."
+
+commitment fiery_arises: Arises(fiery_part)
+  note "The principle that nothing comes from nothing applies only to what comes to be. With that principle, this is enough for the claim about the fiery part."
+
+commitment intellect_arises: Arises(intellect)
+  note "The likeness to the bodily parts takes it that the intellect also came to be. With the principle, this is enough for the claim that it has a source, so it carries the whole weight of that move."
+
+commitment faculties_share_source: every s: Thing, ComesFrom(intellect, s) implies ComesFrom(reason, s) and ComesFrom(law_capacity, s)
+  note "The passage argues for a source of the intellectual part only, but concludes about the reasoning faculty and the capacity for law as well."
+```
+
+### Marcus.AsWritten.hn
+
+```hn
+typed module Marcus.AsWritten
+import Marcus.Terms
+import Marcus.Argument
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume reason_common_if_intellect
+assume command_common_if_reason
+assume law_if_command
+assume citizens_if_law
+assume members_if_citizens
+assume no_other_community
+assume earthly_from_earth
+assume watery_from_element
+assume nothing_from_nothing
+assume nothing_to_nothing
+assume no_other_source
+
+countermodel nothing_shared of world_is_state
+  note "The intellect is not common, so each link of the chain holds without anything following."
+  thing people: Thing
+  thing mind: Thing
+  thing reasoning: Thing
+  thing ruling: Thing
+  denotes mankind, people
+  denotes intellect, mind
+  denotes reason, reasoning
+  denotes command_reason, ruling
+
+countermodel fire_never_arose of fiery_has_source
+  note "The fiery part never came to be, so the principle says nothing about it."
+  thing heat: Thing
+  denotes fiery_part, heat
+
+countermodel mind_never_arose of intellect_has_source
+  note "The bodily parts come to be from their sources. The intellect never came to be and has none."
+  thing clay: Thing
+  thing moisture: Thing
+  thing heat: Thing
+  thing mind: Thing
+  thing soil: Thing
+  thing sea: Thing
+  thing fire: Thing
+  denotes earthly_part, clay
+  denotes watery_part, moisture
+  denotes fiery_part, heat
+  denotes intellect, mind
+  fact Arises(clay)
+  fact Arises(moisture)
+  fact Arises(heat)
+  fact Earth(soil)
+  fact Element(sea)
+  fact ComesFrom(clay, soil)
+  fact ComesFrom(moisture, sea)
+  fact ComesFrom(heat, fire)
+
+countermodel only_mind_from_city of faculties_from_state
+  note "The intellect comes from the world community. Reason and the capacity for law come from nowhere."
+  thing city: Thing
+  thing mind: Thing
+  thing reasoning: Thing
+  thing aptitude: Thing
+  denotes intellect, mind
+  denotes reason, reasoning
+  denotes law_capacity, aptitude
+  fact IsTheWorld(city)
+  fact PoliticalCommunity(city)
+  fact ComesFrom(mind, city)
+```
+
+### Marcus.SeparateFaculties.hn
+
+```hn
+typed module Marcus.SeparateFaculties
+import Marcus.Terms
+import Marcus.Argument
+import Marcus.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume reason_common_if_intellect
+assume command_common_if_reason
+assume law_if_command
+assume citizens_if_law
+assume members_if_citizens
+assume no_other_community
+assume earthly_from_earth
+assume watery_from_element
+assume nothing_from_nothing
+assume nothing_to_nothing
+assume no_other_source
+assume intellect_is_common
+assume fiery_arises
+assume intellect_arises
+
+derivation by_chain of world_is_state
+  adds intellect_is_common
+  witness c0: Thing
+  step first: Common(intellect) implies Common(reason) by ground reason_common_if_intellect
+  step mind: Common(intellect) by ground intellect_is_common
+  step reasoned: Common(reason) by impliesElim first, mind
+  step second: Common(reason) implies Common(command_reason) by ground command_common_if_reason
+  step commanded: Common(command_reason) by impliesElim second, reasoned
+  step third: Common(command_reason) implies some l: Thing, Law(l) and Common(l) by ground law_if_command
+  step lawful: some l: Thing, Law(l) and Common(l) by impliesElim third, commanded
+  step fourth: (some l: Thing, Law(l) and Common(l)) implies FellowCitizens(mankind) by ground citizens_if_law
+  step citizens: FellowCitizens(mankind) by impliesElim fourth, lawful
+  step fifth: FellowCitizens(mankind) implies some c: Thing, PoliticalCommunity(c) and MemberOf(mankind, c) by ground members_if_citizens
+  step members: some c: Thing, PoliticalCommunity(c) and MemberOf(mankind, c) by impliesElim fifth, citizens
+  step one: PoliticalCommunity(c0) and MemberOf(mankind, c0) by suppose
+  step no_other: every c: Thing, PoliticalCommunity(c) and MemberOf(mankind, c) implies IsTheWorld(c) by ground no_other_community
+  step for_one: PoliticalCommunity(c0) and MemberOf(mankind, c0) implies IsTheWorld(c0) by everyElim no_other with c0
+  step is_world: IsTheWorld(c0) by impliesElim for_one, one
+  step is_community: PoliticalCommunity(c0) by andElimLeft one
+  step both: IsTheWorld(c0) and PoliticalCommunity(c0) by andIntro is_world, is_community
+  step found: some w: Thing, IsTheWorld(w) and PoliticalCommunity(w) by someIntro both with c0
+  step state: some w: Thing, IsTheWorld(w) and PoliticalCommunity(w) by someElim members, one, found with c0
+
+derivation fire_by_principle of fiery_has_source
+  adds fiery_arises
+  step principle: every x: Thing, Arises(x) implies some s: Thing, ComesFrom(x, s) by ground nothing_from_nothing
+  step arose: Arises(fiery_part) by ground fiery_arises
+  step if_arose: Arises(fiery_part) implies some s: Thing, ComesFrom(fiery_part, s) by everyElim principle with fiery_part
+  step sourced: some s: Thing, ComesFrom(fiery_part, s) by impliesElim if_arose, arose
+
+derivation mind_by_principle of intellect_has_source
+  adds intellect_arises
+  step principle: every x: Thing, Arises(x) implies some s: Thing, ComesFrom(x, s) by ground nothing_from_nothing
+  step arose: Arises(intellect) by ground intellect_arises
+  step if_arose: Arises(intellect) implies some s: Thing, ComesFrom(intellect, s) by everyElim principle with intellect
+  step sourced: some s: Thing, ComesFrom(intellect, s) by impliesElim if_arose, arose
+
+countermodel reason_unsourced of faculties_from_state
+  adds reason_common_if_intellect, command_common_if_reason, law_if_command, citizens_if_law, members_if_citizens, no_other_community, earthly_from_earth, watery_from_element, nothing_from_nothing, intellect_is_common, fiery_arises, intellect_arises
+  note "The intellect comes from the world community. Reason and the capacity for law never came to be and have no source."
+  thing people: Thing
+  thing mind: Thing
+  thing reasoning: Thing
+  thing ruling: Thing
+  thing aptitude: Thing
+  thing city: Thing
+  thing statute: Thing
+  thing clay: Thing
+  thing moisture: Thing
+  thing heat: Thing
+  thing soil: Thing
+  thing sea: Thing
+  thing fire: Thing
+  denotes mankind, people
+  denotes intellect, mind
+  denotes reason, reasoning
+  denotes command_reason, ruling
+  denotes law_capacity, aptitude
+  denotes earthly_part, clay
+  denotes watery_part, moisture
+  denotes fiery_part, heat
+  fact Common(mind)
+  fact Common(reasoning)
+  fact Common(ruling)
+  fact Law(statute)
+  fact Common(statute)
+  fact FellowCitizens(people)
+  fact PoliticalCommunity(city)
+  fact MemberOf(people, city)
+  fact IsTheWorld(city)
+  fact Arises(mind)
+  fact ComesFrom(mind, city)
+  fact Arises(clay)
+  fact Arises(moisture)
+  fact Arises(heat)
+  fact Earth(soil)
+  fact Element(sea)
+  fact ComesFrom(clay, soil)
+  fact ComesFrom(moisture, sea)
+  fact ComesFrom(heat, fire)
+```
+
+### Marcus.WithAdditions.hn
+
+```hn
+typed module Marcus.WithAdditions
+import Marcus.Terms
+import Marcus.Argument
+import Marcus.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume reason_common_if_intellect
+assume command_common_if_reason
+assume law_if_command
+assume citizens_if_law
+assume members_if_citizens
+assume no_other_community
+assume earthly_from_earth
+assume watery_from_element
+assume nothing_from_nothing
+assume nothing_to_nothing
+assume no_other_source
+assume intellect_is_common
+assume fiery_arises
+assume intellect_arises
+assume faculties_share_source
+
+derivation by_chain of world_is_state
+  adds intellect_is_common
+  witness c0: Thing
+  step first: Common(intellect) implies Common(reason) by ground reason_common_if_intellect
+  step mind: Common(intellect) by ground intellect_is_common
+  step reasoned: Common(reason) by impliesElim first, mind
+  step second: Common(reason) implies Common(command_reason) by ground command_common_if_reason
+  step commanded: Common(command_reason) by impliesElim second, reasoned
+  step third: Common(command_reason) implies some l: Thing, Law(l) and Common(l) by ground law_if_command
+  step lawful: some l: Thing, Law(l) and Common(l) by impliesElim third, commanded
+  step fourth: (some l: Thing, Law(l) and Common(l)) implies FellowCitizens(mankind) by ground citizens_if_law
+  step citizens: FellowCitizens(mankind) by impliesElim fourth, lawful
+  step fifth: FellowCitizens(mankind) implies some c: Thing, PoliticalCommunity(c) and MemberOf(mankind, c) by ground members_if_citizens
+  step members: some c: Thing, PoliticalCommunity(c) and MemberOf(mankind, c) by impliesElim fifth, citizens
+  step one: PoliticalCommunity(c0) and MemberOf(mankind, c0) by suppose
+  step no_other: every c: Thing, PoliticalCommunity(c) and MemberOf(mankind, c) implies IsTheWorld(c) by ground no_other_community
+  step for_one: PoliticalCommunity(c0) and MemberOf(mankind, c0) implies IsTheWorld(c0) by everyElim no_other with c0
+  step is_world: IsTheWorld(c0) by impliesElim for_one, one
+  step is_community: PoliticalCommunity(c0) by andElimLeft one
+  step both: IsTheWorld(c0) and PoliticalCommunity(c0) by andIntro is_world, is_community
+  step found: some w: Thing, IsTheWorld(w) and PoliticalCommunity(w) by someIntro both with c0
+  step state: some w: Thing, IsTheWorld(w) and PoliticalCommunity(w) by someElim members, one, found with c0
+
+derivation fire_by_principle of fiery_has_source
+  adds fiery_arises
+  step principle: every x: Thing, Arises(x) implies some s: Thing, ComesFrom(x, s) by ground nothing_from_nothing
+  step arose: Arises(fiery_part) by ground fiery_arises
+  step if_arose: Arises(fiery_part) implies some s: Thing, ComesFrom(fiery_part, s) by everyElim principle with fiery_part
+  step sourced: some s: Thing, ComesFrom(fiery_part, s) by impliesElim if_arose, arose
+
+derivation mind_by_principle of intellect_has_source
+  adds intellect_arises
+  step principle: every x: Thing, Arises(x) implies some s: Thing, ComesFrom(x, s) by ground nothing_from_nothing
+  step arose: Arises(intellect) by ground intellect_arises
+  step if_arose: Arises(intellect) implies some s: Thing, ComesFrom(intellect, s) by everyElim principle with intellect
+  step sourced: some s: Thing, ComesFrom(intellect, s) by impliesElim if_arose, arose
+
+derivation by_common_source of faculties_from_state
+  adds faculties_share_source
+  witness s0: Thing
+  step has: some s: Thing, ComesFrom(intellect, s) by ground intellect_has_source
+  step origin: ComesFrom(intellect, s0) by suppose
+  step only: every s: Thing, ((ComesFrom(intellect, s) implies IsTheWorld(s) and PoliticalCommunity(s)) and (ComesFrom(reason, s) implies IsTheWorld(s) and PoliticalCommunity(s))) and (ComesFrom(law_capacity, s) implies IsTheWorld(s) and PoliticalCommunity(s)) by ground no_other_source
+  step only_here: ((ComesFrom(intellect, s0) implies IsTheWorld(s0) and PoliticalCommunity(s0)) and (ComesFrom(reason, s0) implies IsTheWorld(s0) and PoliticalCommunity(s0))) and (ComesFrom(law_capacity, s0) implies IsTheWorld(s0) and PoliticalCommunity(s0)) by everyElim only with s0
+  step first_two: (ComesFrom(intellect, s0) implies IsTheWorld(s0) and PoliticalCommunity(s0)) and (ComesFrom(reason, s0) implies IsTheWorld(s0) and PoliticalCommunity(s0)) by andElimLeft only_here
+  step for_mind: ComesFrom(intellect, s0) implies IsTheWorld(s0) and PoliticalCommunity(s0) by andElimLeft first_two
+  step city: IsTheWorld(s0) and PoliticalCommunity(s0) by impliesElim for_mind, origin
+  step share: every s: Thing, ComesFrom(intellect, s) implies ComesFrom(reason, s) and ComesFrom(law_capacity, s) by ground faculties_share_source
+  step share_here: ComesFrom(intellect, s0) implies ComesFrom(reason, s0) and ComesFrom(law_capacity, s0) by everyElim share with s0
+  step others: ComesFrom(reason, s0) and ComesFrom(law_capacity, s0) by impliesElim share_here, origin
+  step from_reason: ComesFrom(reason, s0) by andElimLeft others
+  step from_law: ComesFrom(law_capacity, s0) by andElimRight others
+  step join_mind: (IsTheWorld(s0) and PoliticalCommunity(s0)) and ComesFrom(intellect, s0) by andIntro city, origin
+  step join_reason: ((IsTheWorld(s0) and PoliticalCommunity(s0)) and ComesFrom(intellect, s0)) and ComesFrom(reason, s0) by andIntro join_mind, from_reason
+  step join_law: (((IsTheWorld(s0) and PoliticalCommunity(s0)) and ComesFrom(intellect, s0)) and ComesFrom(reason, s0)) and ComesFrom(law_capacity, s0) by andIntro join_reason, from_law
+  step found: some w: Thing, (((IsTheWorld(w) and PoliticalCommunity(w)) and ComesFrom(intellect, w)) and ComesFrom(reason, w)) and ComesFrom(law_capacity, w) by someIntro join_law with s0
+  step all_from: some w: Thing, (((IsTheWorld(w) and PoliticalCommunity(w)) and ComesFrom(intellect, w)) and ComesFrom(reason, w)) and ComesFrom(law_capacity, w) by someElim has, origin, found with s0
+```
+
+## Entry modules
+
+- **`Marcus.AsWritten.hn`** assumes the premises only. It offers countermodels for `world_is_state`, `fiery_has_source`, `intellect_has_source` and `faculties_from_state`.
+- **`Marcus.SeparateFaculties.hn`** also assumes `intellect_is_common`, `fiery_arises` and `intellect_arises`. It derives the first three of those claims and offers a countermodel for `faculties_from_state`.
+- **`Marcus.WithAdditions.hn`** also assumes `faculties_share_source`. It derives all four claims.
+
+`world_if_members` is left unresolved in all three. These are the intended results; I have not run the compiler or Lean.
+
+## Notes
+
+- **Spans** were counted by hand and need checking with `hermeneia check-sources`.
+- **The opening "If":** the passage never asserts that the intellectual part is common. Without that addition, the chain does not deliver a world state.
+- **Conditional conclusion:** `world_if_members` needs conditional proof, which is not among the listed rules. I did not declare a separate claim for the whole chain, from "intellect is common" to "world is a state", which would need the same rule.
+- **Rhetorical questions:** both are read as premises. The second, "whence do they come?", comes close to assuming what it supports. Someone who reads it as only a challenge should remove it as a ground.
+- **"From thence":** `world_is_state` is listed as a ground of `faculties_from_state` because the passage gives it. The derivation does not use it, since `no_other_source` already says that any source is the world community.
+- **The analogy:** "as … so also" has no rule of its own. The bodily parts do no work in the derivation of `intellect_has_source`, which rests on the general principle and `intellect_arises`.
+- **Parenthesis:** I attached "for nothing comes out of that which is nothing" to the fiery part, and also to the intellect. It could instead be read as supporting all the bodily parts.
+- **Lost in the logic:**
+  - "In a manner" is not expressed.
+  - There is no identity, so "the world" is a predicate, and nothing says that there is only one world.
+  - "Can come from nowhere else" is flattened to what the sources in fact are, with no necessity.

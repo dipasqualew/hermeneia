@@ -1,0 +1,32 @@
+typed module Hao.WithSelfStandard
+import Std.Kinds
+import Hao.Terms
+import Hao.Argument
+import Hao.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume minnows_are_darting
+assume darting_is_pleasure
+assume chuang_is_no_fish
+assume hui_is_not_chuang
+assume hui_asked_how_possible
+assume hui_asked_how_he_knew
+assume chuang_knew_by_feeling
+assume only_oneself_can_know
+
+derivation by_self_standard of hui_cannot_know_that
+  adds only_oneself_can_know
+  step standard: every x: Creature, every y: Creature, not SameAs(x, y) implies not CanKnowIgnorance(x, y) by ground only_oneself_can_know
+  step for_hui: every y: Creature, not SameAs(hui_tzu, y) implies not CanKnowIgnorance(hui_tzu, y) by everyElim standard with hui_tzu
+  step for_both: not SameAs(hui_tzu, chuang_tzu) implies not CanKnowIgnorance(hui_tzu, chuang_tzu) by everyElim for_hui with chuang_tzu
+  step not_same: not SameAs(hui_tzu, chuang_tzu) by ground hui_is_not_chuang
+  step cannot_know: not CanKnowIgnorance(hui_tzu, chuang_tzu) by impliesElim for_both, not_same

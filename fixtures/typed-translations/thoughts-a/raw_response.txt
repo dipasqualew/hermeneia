@@ -1,0 +1,521 @@
+## Files
+
+### MarcusIV4.Terms.hn
+
+```hn
+typed module MarcusIV4.Terms
+
+edition Long
+  work "Marcus Aurelius, Thoughts"
+  translator "George Long"
+  passage "passage.txt"
+
+type Human
+  source "we" at 73..75 in Long "book IV, section 4, sentence 1"
+  source "the whole human race" at 456..476 in Long "book IV, section 4, sentence 2"
+  note "The passage moves from `we` to `the whole human race`. Read as the same people throughout. If `we` were a narrower group, the move to the world would have a further gap."
+
+type Thing
+  note "Everything that is not treated as a person: parts and faculties, laws, communities, elements, sources and the world."
+
+subject intellectual_part: Thing
+  source "our intellectual part" at 3..24 in Long "book IV, section 4, sentence 1"
+  source "our very intellectual faculty" at 556..585 in Long "book IV, section 4, sentence 3"
+  note "The intellectual part and the intellectual faculty are read as one thing. `Our` could also mean that each of us has a separate one."
+
+subject reasoning_faculty: Thing
+  source "the reason also, in respect of which we are rational beings" at 36..95 in Long "book IV, section 4, sentence 1"
+  source "reasoning faculty" at 590..607 in Long "book IV, section 4, sentence 3"
+  note "The reason that makes us rational and the reasoning faculty are read as one thing."
+
+subject commanding_reason: Thing
+  source "the reason which commands us what to do, and what not to do" at 138..197 in Long "book IV, section 4, sentence 1"
+  note "Kept apart from the reasoning faculty, because the passage makes a step from one to the other."
+
+subject capacity_for_law: Thing
+  source "our capacity for law" at 612..632 in Long "book IV, section 4, sentence 3"
+
+subject earthly_part: Thing
+  source "my earthly part" at 665..680 in Long "book IV, section 4, sentence 4"
+
+subject watery_part: Thing
+  source "that which is watery" at 730..750 in Long "book IV, section 4, sentence 4"
+
+subject fiery_part: Thing
+  source "that which is hot and fiery" at 777..804 in Long "book IV, section 4, sentence 4"
+
+primitive Common(x: Thing)
+  source "common" at 28..34 in Long "book IV, section 4, sentence 1"
+  note "Common to all of us. Ambiguous: one thing that we all share, or a thing of the same kind in each of us. One predicate is used for every step, as the passage uses one word. The first step is easier on the second reading, the step to one common law on the first."
+
+primitive Law(x: Thing)
+  source "law" at 232..235 in Long "book IV, section 4, sentence 1"
+
+primitive FellowCitizens(x: Human, y: Human)
+  source "fellow-citizens" at 264..279 in Long "book IV, section 4, sentence 1"
+
+primitive PoliticalCommunity(x: Thing)
+  source "political community" at 319..338 in Long "book IV, section 4, sentence 1"
+
+primitive MemberOf(member: Human, community: Thing)
+  source "members of" at 303..313 in Long "book IV, section 4, sentence 1"
+  note "The member comes first, then the community."
+
+primitive World(x: Thing)
+  source "the world" at 355..364 in Long "book IV, section 4, sentence 1"
+  note "Says that x is the world. A predicate and not a subject, because the passage speaks of a community other than the world and the language has no identity. That there is only one world is not expressed."
+
+primitive InAMannerAState(x: Thing)
+  source "in a manner a state" at 368..387 in Long "book IV, section 4, sentence 1"
+  note "The qualification `in a manner` is kept inside the predicate. It is not equated with being a political community, since the passage uses different words."
+
+primitive ComesFrom(x: Thing, origin: Thing)
+  source "comes from" at 953..963 in Long "book IV, section 4, sentence 4"
+  note "What comes is first, then its source. Also used for `a portion given to me from`, so the ideas of a portion and of a gift are lost."
+
+primitive Earth(x: Thing)
+  source "certain earth" at 711..724 in Long "book IV, section 4, sentence 4"
+
+primitive Element(x: Thing)
+  source "element" at 764..771 in Long "book IV, section 4, sentence 4"
+
+primitive PeculiarTo(origin: Thing, x: Thing)
+  source "some peculiar source" at 810..830 in Long "book IV, section 4, sentence 4"
+  note "The source is one that belongs specially to x. `Peculiar` is read as `its own`, not as `strange`."
+
+primitive IsNothing(x: Thing)
+  source "that which is nothing" at 857..878 in Long "book IV, section 4, sentence 4"
+  note "Follows the wording, which speaks of that which is nothing as if it could be a source."
+
+primitive ReturnsTo(x: Thing, end: Thing)
+  source "returns to" at 896..906 in Long "book IV, section 4, sentence 4"
+```
+
+### MarcusIV4.Argument.hn
+
+```hn
+typed module MarcusIV4.Argument
+import MarcusIV4.Terms
+
+premise intellect_to_reason: Common(intellectual_part) implies Common(reasoning_faculty)
+  source "If our intellectual part is common, the reason also, in respect of which we are rational beings, is common" at 0..106 in Long "book IV, section 4, sentence 1"
+  note "Only the conditional is asserted. The passage does not say outright that the intellectual part is common."
+
+premise reason_to_command: Common(reasoning_faculty) implies Common(commanding_reason)
+  source "if this is so, common also is the reason which commands us what to do, and what not to do" at 108..197 in Long "book IV, section 4, sentence 1"
+  note "`This` is read here and below as the consequent of the step just before."
+
+premise command_to_law: Common(commanding_reason) implies some l: Thing, Law(l) and Common(l)
+  source "if this is so, there is a common law also" at 199..240 in Long "book IV, section 4, sentence 1"
+
+premise law_to_citizens: (some l: Thing, Law(l) and Common(l)) implies every x: Human, every y: Human, FellowCitizens(x, y)
+  source "if this is so, we are fellow-citizens" at 242..279 in Long "book IV, section 4, sentence 1"
+  note "Read as saying that any two of us are fellow-citizens. The formula also pairs each person with himself, because distinctness cannot be expressed."
+
+premise citizens_to_members: (every x: Human, every y: Human, FellowCitizens(x, y)) implies some c: Thing, PoliticalCommunity(c) and (every x: Human, MemberOf(x, c))
+  source "if this is so, we are members of some political community" at 281..338 in Long "book IV, section 4, sentence 1"
+  note "Read as one community to which all of us belong, as `common political community` in the next sentence suggests. The other reading is that each of us belongs to some community, perhaps a different one."
+
+premise no_other_community: every c: Thing, PoliticalCommunity(c) and (every x: Human, MemberOf(x, c)) implies World(c)
+  source "For of what other common political community will any one say that the whole human race are members?" at 389..489 in Long "book IV, section 4, sentence 2"
+  note "A rhetorical question. Marcus offers it as a reason, with `For`, and expects the answer `none`, so that answer is taken as granted. It is read as being about what is so, not about what people will say. Stated as `only the world`. The form `there is no other` is classically equivalent, but using it would need double negation elimination, which is not enabled."
+
+claim chain: Common(intellectual_part) implies some w: Thing, World(w) and InAMannerAState(w)
+  source "If our intellectual part is common" at 0..34 in Long "book IV, section 4, sentence 1"
+  source "if this is so, the world is in a manner a state." at 340..388 in Long "book IV, section 4, sentence 1"
+  from intellect_to_reason, reason_to_command, command_to_law, law_to_citizens, citizens_to_members, no_other_community
+  note "The chain taken strictly, with its first `if` kept. Even with the commitment community_is_state it cannot be derived here, because no enabled rule concludes a conditional from a supposition."
+
+claim world_is_state: some w: Thing, World(w) and InAMannerAState(w)
+  source "the world is in a manner a state" at 355..387 in Long "book IV, section 4, sentence 1"
+  from intellect_to_reason, reason_to_command, command_to_law, law_to_citizens, citizens_to_members, no_other_community
+  note "The end of the chain without its first `if`. The words `this common political community` in sentence 3 treat it as established."
+
+premise earthly_from_earth: some e: Thing, Earth(e) and ComesFrom(earthly_part, e)
+  source "my earthly part is a portion given to me from certain earth" at 665..724 in Long "book IV, section 4, sentence 4"
+
+premise watery_from_element: some e: Thing, Element(e) and not Earth(e) and ComesFrom(watery_part, e)
+  source "that which is watery from another element" at 730..771 in Long "book IV, section 4, sentence 4"
+  note "`Another` is read as an element other than earth."
+
+premise fiery_from_source: some s: Thing, PeculiarTo(s, fiery_part) and ComesFrom(fiery_part, s)
+  source "that which is hot and fiery from some peculiar source" at 777..830 in Long "book IV, section 4, sentence 4"
+
+premise nothing_from_nothing: every x: Thing, every s: Thing, IsNothing(s) implies not ComesFrom(x, s)
+  source "nothing comes out of that which is nothing" at 836..878 in Long "book IV, section 4, sentence 4"
+  note "Read by its wording: what is nothing is never a source. The other reading is that everything has a source. That is stronger and is declared as the commitment everything_has_source."
+
+premise nothing_to_nothing: every x: Thing, every s: Thing, IsNothing(s) implies not ReturnsTo(x, s)
+  source "nothing also returns to non-existence" at 883..920 in Long "book IV, section 4, sentence 4"
+  note "Added in the passage as a parallel, with `as`. No claim cites it."
+
+claim intellect_has_source: some s: Thing, ComesFrom(intellectual_part, s)
+  source "so also the intellectual part comes from some source." at 923..976 in Long "book IV, section 4, sentence 4"
+  from earthly_from_earth, watery_from_element, fiery_from_source, nothing_from_nothing
+  note "An argument from analogy, marked by `as` and `so also`. The parenthesis about nothing is read as a reason for this claim as well as for the three comparisons."
+
+claim faculties_from_community: some c: Thing, PoliticalCommunity(c) and (every x: Human, MemberOf(x, c)) and ComesFrom(intellectual_part, c) and ComesFrom(reasoning_faculty, c) and ComesFrom(capacity_for_law, c)
+  source "And from thence, from this common political community, comes also our very intellectual faculty and reasoning faculty and our capacity for law; or whence do they come?" at 490..657 in Long "book IV, section 4, sentence 3"
+  from world_is_state, intellect_has_source
+  note "`This` points back to the world as a state, and the next sentence, with `For`, gives the reason. The closing question is a challenge to name another source. It is not counted as a premise, because the answer it invites is nearly the claim itself."
+```
+
+### MarcusIV4.Additions.hn
+
+```hn
+typed module MarcusIV4.Additions
+import MarcusIV4.Terms
+
+commitment intellect_is_common: Common(intellectual_part)
+  note "Needed to drop the first `if` of the chain. The passage only supposes it, though it goes on as if it were granted."
+
+commitment community_is_state: every c: Thing, PoliticalCommunity(c) implies InAMannerAState(c)
+  note "Needed to pass from the word `community` to the word `state`. The passage seems to treat it as obvious."
+
+commitment everything_has_source: every x: Thing, some s: Thing, ComesFrom(x, s)
+  note "The stronger reading of `nothing comes out of that which is nothing`. The claim intellect_has_source is a single instance of it. It covers everything of the type Thing, the world included, which is more than the analogy needs."
+```
+
+### MarcusIV4.AsWritten.hn
+
+```hn
+typed module MarcusIV4.AsWritten
+import MarcusIV4.Terms
+import MarcusIV4.Argument
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume intellect_to_reason
+assume reason_to_command
+assume command_to_law
+assume law_to_citizens
+assume citizens_to_members
+assume no_other_community
+assume earthly_from_earth
+assume watery_from_element
+assume fiery_from_source
+assume nothing_from_nothing
+assume nothing_to_nothing
+
+countermodel community_but_no_state of chain
+  note "Every step of the chain holds and the world is a political community of all, but it is not in a manner a state."
+  thing person: Human
+  thing mind: Thing
+  thing thinking: Thing
+  thing command: Thing
+  thing code: Thing
+  thing cosmos: Thing
+  denotes intellectual_part, mind
+  denotes reasoning_faculty, thinking
+  denotes commanding_reason, command
+  fact Common(mind)
+  fact Common(thinking)
+  fact Common(command)
+  fact Common(code)
+  fact Law(code)
+  fact FellowCitizens(person, person)
+  fact PoliticalCommunity(cosmos)
+  fact MemberOf(person, cosmos)
+  fact World(cosmos)
+
+countermodel nothing_common of world_is_state
+  note "The intellectual part is not common, so the chain never starts."
+  thing person: Human
+  thing mind: Thing
+  thing thinking: Thing
+  thing command: Thing
+  thing cosmos: Thing
+  denotes intellectual_part, mind
+  denotes reasoning_faculty, thinking
+  denotes commanding_reason, command
+  fact World(cosmos)
+
+countermodel mind_without_source of intellect_has_source
+  note "The three bodily parts have their sources and nothing comes from what is nothing, but the intellectual part has no source at all."
+  thing mind: Thing
+  thing flesh: Thing
+  thing moisture: Thing
+  thing heat: Thing
+  thing clay: Thing
+  thing sea: Thing
+  thing sun: Thing
+  denotes intellectual_part, mind
+  denotes earthly_part, flesh
+  denotes watery_part, moisture
+  denotes fiery_part, heat
+  fact Earth(clay)
+  fact ComesFrom(flesh, clay)
+  fact Element(sea)
+  fact ComesFrom(moisture, sea)
+  fact PeculiarTo(sun, heat)
+  fact ComesFrom(heat, sun)
+
+countermodel mind_from_elsewhere of faculties_from_community
+  note "The world is a state and a community of all, and the intellectual part has a source, but that source is something else."
+  thing person: Human
+  thing mind: Thing
+  thing thinking: Thing
+  thing lawfulness: Thing
+  thing cosmos: Thing
+  thing aether: Thing
+  denotes intellectual_part, mind
+  denotes reasoning_faculty, thinking
+  denotes capacity_for_law, lawfulness
+  fact World(cosmos)
+  fact InAMannerAState(cosmos)
+  fact PoliticalCommunity(cosmos)
+  fact MemberOf(person, cosmos)
+  fact ComesFrom(mind, aether)
+```
+
+### MarcusIV4.WithCommonIntellect.hn
+
+```hn
+typed module MarcusIV4.WithCommonIntellect
+import MarcusIV4.Terms
+import MarcusIV4.Argument
+import MarcusIV4.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume intellect_to_reason
+assume reason_to_command
+assume command_to_law
+assume law_to_citizens
+assume citizens_to_members
+assume no_other_community
+assume earthly_from_earth
+assume watery_from_element
+assume fiery_from_source
+assume nothing_from_nothing
+assume nothing_to_nothing
+assume intellect_is_common
+
+countermodel still_no_state of world_is_state
+  adds intellect_is_common
+  note "The intellectual part is common and the chain runs to a community of all, which is the world. It is still not in a manner a state."
+  thing person: Human
+  thing mind: Thing
+  thing thinking: Thing
+  thing command: Thing
+  thing code: Thing
+  thing cosmos: Thing
+  denotes intellectual_part, mind
+  denotes reasoning_faculty, thinking
+  denotes commanding_reason, command
+  fact Common(mind)
+  fact Common(thinking)
+  fact Common(command)
+  fact Common(code)
+  fact Law(code)
+  fact FellowCitizens(person, person)
+  fact PoliticalCommunity(cosmos)
+  fact MemberOf(person, cosmos)
+  fact World(cosmos)
+```
+
+### MarcusIV4.WithStateBridge.hn
+
+```hn
+typed module MarcusIV4.WithStateBridge
+import MarcusIV4.Terms
+import MarcusIV4.Argument
+import MarcusIV4.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume intellect_to_reason
+assume reason_to_command
+assume command_to_law
+assume law_to_citizens
+assume citizens_to_members
+assume no_other_community
+assume earthly_from_earth
+assume watery_from_element
+assume fiery_from_source
+assume nothing_from_nothing
+assume nothing_to_nothing
+assume community_is_state
+
+countermodel chain_never_starts of world_is_state
+  adds community_is_state
+  note "Any political community would be in a manner a state, but the intellectual part is not common and there is no such community."
+  thing person: Human
+  thing mind: Thing
+  thing thinking: Thing
+  thing command: Thing
+  thing cosmos: Thing
+  denotes intellectual_part, mind
+  denotes reasoning_faculty, thinking
+  denotes commanding_reason, command
+  fact World(cosmos)
+```
+
+### MarcusIV4.WithCommonIntellectAndState.hn
+
+```hn
+typed module MarcusIV4.WithCommonIntellectAndState
+import MarcusIV4.Terms
+import MarcusIV4.Argument
+import MarcusIV4.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume intellect_to_reason
+assume reason_to_command
+assume command_to_law
+assume law_to_citizens
+assume citizens_to_members
+assume no_other_community
+assume earthly_from_earth
+assume watery_from_element
+assume fiery_from_source
+assume nothing_from_nothing
+assume nothing_to_nothing
+assume intellect_is_common
+assume community_is_state
+
+derivation down_the_chain of world_is_state
+  adds intellect_is_common, community_is_state
+  witness city: Thing
+  step mind: Common(intellectual_part) by ground intellect_is_common
+  step to_reason: Common(intellectual_part) implies Common(reasoning_faculty) by ground intellect_to_reason
+  step thinking: Common(reasoning_faculty) by impliesElim to_reason, mind
+  step to_command: Common(reasoning_faculty) implies Common(commanding_reason) by ground reason_to_command
+  step command: Common(commanding_reason) by impliesElim to_command, thinking
+  step to_law: Common(commanding_reason) implies some l: Thing, Law(l) and Common(l) by ground command_to_law
+  step shared_law: some l: Thing, Law(l) and Common(l) by impliesElim to_law, command
+  step to_citizens: (some l: Thing, Law(l) and Common(l)) implies every x: Human, every y: Human, FellowCitizens(x, y) by ground law_to_citizens
+  step citizens: every x: Human, every y: Human, FellowCitizens(x, y) by impliesElim to_citizens, shared_law
+  step to_members: (every x: Human, every y: Human, FellowCitizens(x, y)) implies some c: Thing, PoliticalCommunity(c) and (every x: Human, MemberOf(x, c)) by ground citizens_to_members
+  step members: some c: Thing, PoliticalCommunity(c) and (every x: Human, MemberOf(x, c)) by impliesElim to_members, citizens
+  step here: PoliticalCommunity(city) and (every x: Human, MemberOf(x, city)) by suppose
+  step only_world: every c: Thing, PoliticalCommunity(c) and (every x: Human, MemberOf(x, c)) implies World(c) by ground no_other_community
+  step if_here: PoliticalCommunity(city) and (every x: Human, MemberOf(x, city)) implies World(city) by everyElim only_world with city
+  step is_world: World(city) by impliesElim if_here, here
+  step political: PoliticalCommunity(city) by andElimLeft here
+  step as_state: every c: Thing, PoliticalCommunity(c) implies InAMannerAState(c) by ground community_is_state
+  step if_political: PoliticalCommunity(city) implies InAMannerAState(city) by everyElim as_state with city
+  step is_state: InAMannerAState(city) by impliesElim if_political, political
+  step both: World(city) and InAMannerAState(city) by andIntro is_world, is_state
+  step found: some w: Thing, World(w) and InAMannerAState(w) by someIntro both with city
+  step world_state: some w: Thing, World(w) and InAMannerAState(w) by someElim members, here, found with city
+```
+
+### MarcusIV4.WithSources.hn
+
+```hn
+typed module MarcusIV4.WithSources
+import MarcusIV4.Terms
+import MarcusIV4.Argument
+import MarcusIV4.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume intellect_to_reason
+assume reason_to_command
+assume command_to_law
+assume law_to_citizens
+assume citizens_to_members
+assume no_other_community
+assume earthly_from_earth
+assume watery_from_element
+assume fiery_from_source
+assume nothing_from_nothing
+assume nothing_to_nothing
+assume everything_has_source
+
+derivation by_general_rule of intellect_has_source
+  adds everything_has_source
+  step all: every x: Thing, some s: Thing, ComesFrom(x, s) by ground everything_has_source
+  step mind: some s: Thing, ComesFrom(intellectual_part, s) by everyElim all with intellectual_part
+
+countermodel all_from_elsewhere of faculties_from_community
+  adds everything_has_source
+  note "Everything has a source, and the world is a state and a community of all, but nothing has the world as its source."
+  thing person: Human
+  thing mind: Thing
+  thing thinking: Thing
+  thing lawfulness: Thing
+  thing cosmos: Thing
+  thing aether: Thing
+  denotes intellectual_part, mind
+  denotes reasoning_faculty, thinking
+  denotes capacity_for_law, lawfulness
+  fact World(cosmos)
+  fact InAMannerAState(cosmos)
+  fact PoliticalCommunity(cosmos)
+  fact MemberOf(person, cosmos)
+  fact ComesFrom(mind, aether)
+  fact ComesFrom(thinking, aether)
+  fact ComesFrom(lawfulness, aether)
+  fact ComesFrom(cosmos, aether)
+  fact ComesFrom(aether, aether)
+```
+
+## Entry modules
+
+Every entry module assumes all eleven premises of the passage. They differ in the commitments they add. I have not run the compiler, so the outcomes below are what I expect, not results.
+
+- `MarcusIV4.AsWritten.hn` adds nothing. It offers a countermodel for each of the four claims.
+- `MarcusIV4.WithCommonIntellect.hn` adds `intellect_is_common`. It offers a countermodel for `world_is_state`.
+- `MarcusIV4.WithStateBridge.hn` adds `community_is_state`. It offers a countermodel for `world_is_state` and leaves `chain` open.
+- `MarcusIV4.WithCommonIntellectAndState.hn` adds `intellect_is_common` and `community_is_state`. It offers a derivation of `world_is_state`.
+- `MarcusIV4.WithSources.hn` adds `everything_has_source`. It offers a derivation of `intellect_has_source` and a countermodel for `faculties_from_community`.
+
+A claim not mentioned for a module has no evidence there and should be reported as `unresolved`.
+
+## Notes
+
+- **Spans:** I counted them by hand, without running code. Check them with `check-sources`.
+- **The first “if”:** The passage never asserts that the intellectual part is common. I recorded both the conditional result (`chain`) and the detached one (`world_is_state`), because sentence 3 speaks as if the second were settled.
+- **Claim left open:** `chain` follows in meaning once `community_is_state` is added. Deriving it needs a rule that introduces a conditional, which is not enabled.
+- **Community and state:** The passage moves from “political community” to “in a manner a state”. I kept two predicates and made the link a commitment. If you read them as the same, that gap disappears.
+- **“Common”:** It can mean one thing shared by all, or the same kind of thing in each. I used one predicate throughout, so a possible shift of meaning within the chain is noted but not tested.
+- **“We”:** I read it as the whole human race from the start.
+- **“Some political community”:** I read it as one community for all of us, not possibly a different one for each.
+- **The two questions:** “Of what other…” is a premise, because it is offered as a reason and its expected answer is clear. “Or whence do they come?” is not, because its implied answer is nearly the claim itself.
+- **“Nothing comes out of that which is nothing”:** Read literally, it does not say that everything has a source. The stronger reading is the commitment `everything_has_source`, which contains `intellect_has_source` as an instance.
+- **Origin of the faculties:** I found no modest addition that yields `faculties_from_community`. The stated reason concerns only the intellectual part and says only that it has some source. An addition naming the community as the source of all three would be about as strong as the claim.
+- **Not expressed:** The logic has no identity, so “other” is handled with the predicate `World`, and the uniqueness of the world is lost. The force of the analogy (“as… so also”) and the idea of a portion being given are also lost.
+- **Supplied senses:** I used none of the `Std` modules, since kinship and ownership play no part here and the passage speaks only of human beings.

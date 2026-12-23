@@ -1,0 +1,40 @@
+typed module MarcusIV4.WithStateBridge
+import MarcusIV4.Terms
+import MarcusIV4.Argument
+import MarcusIV4.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume intellect_to_reason
+assume reason_to_command
+assume command_to_law
+assume law_to_citizens
+assume citizens_to_members
+assume no_other_community
+assume earthly_from_earth
+assume watery_from_element
+assume fiery_from_source
+assume nothing_from_nothing
+assume nothing_to_nothing
+assume community_is_state
+
+countermodel chain_never_starts of world_is_state
+  adds community_is_state
+  note "Any political community would be in a manner a state, but the intellectual part is not common and there is no such community."
+  thing person: Human
+  thing mind: Thing
+  thing thinking: Thing
+  thing command: Thing
+  thing cosmos: Thing
+  denotes intellectual_part, mind
+  denotes reasoning_faculty, thinking
+  denotes commanding_reason, command
+  fact World(cosmos)

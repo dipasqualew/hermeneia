@@ -1,0 +1,2659 @@
+{
+  "status": "checked",
+  "lean": "leanprover/lean4:v4.37.1",
+  "entry": "MarcusIV4.WithCommonIntellect",
+  "hermeneutic": "classical",
+  "enabled_rules": [
+    "andIntro",
+    "impliesElim",
+    "everyElim",
+    "someIntro",
+    "someElim",
+    "andElimLeft",
+    "andElimRight",
+    "notIntro"
+  ],
+  "assumed": [
+    "MarcusIV4.Additions.intellect_is_common",
+    "MarcusIV4.Argument.intellect_to_reason",
+    "MarcusIV4.Argument.reason_to_command",
+    "MarcusIV4.Argument.command_to_law",
+    "MarcusIV4.Argument.law_to_citizens",
+    "MarcusIV4.Argument.citizens_to_members",
+    "MarcusIV4.Argument.no_other_community",
+    "MarcusIV4.Argument.earthly_from_earth",
+    "MarcusIV4.Argument.watery_from_element",
+    "MarcusIV4.Argument.fiery_from_source",
+    "MarcusIV4.Argument.nothing_from_nothing",
+    "MarcusIV4.Argument.nothing_to_nothing"
+  ],
+  "modules": [
+    {
+      "name": "MarcusIV4.Terms",
+      "imports": [],
+      "declarations": [
+        {
+          "name": "MarcusIV4.Terms.Long",
+          "role": "edition",
+          "passage": "passage.txt",
+          "translator": "George Long",
+          "work": "Marcus Aurelius, Thoughts",
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 3,
+            "column": 1,
+            "end_line": 6,
+            "end_column": 24
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.Human",
+          "role": "type",
+          "sources": [
+            {
+              "words": "we",
+              "start": 73,
+              "end": 75,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            },
+            {
+              "words": "the whole human race",
+              "start": 456,
+              "end": 476,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 2"
+            }
+          ],
+          "note": "The passage moves from `we` to `the whole human race`. Read as the same people throughout. If `we` were a narrower group, the move to the world would have a further gap.",
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 8,
+            "column": 1,
+            "end_line": 11,
+            "end_column": 179
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.Thing",
+          "role": "type",
+          "note": "Everything that is not treated as a person: parts and faculties, laws, communities, elements, sources and the world.",
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 13,
+            "column": 1,
+            "end_line": 14,
+            "end_column": 126
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.intellectual_part",
+          "role": "subject",
+          "type": "MarcusIV4.Terms.Thing",
+          "sources": [
+            {
+              "words": "our intellectual part",
+              "start": 3,
+              "end": 24,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            },
+            {
+              "words": "our very intellectual faculty",
+              "start": 556,
+              "end": 585,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 3"
+            }
+          ],
+          "note": "The intellectual part and the intellectual faculty are read as one thing. `Our` could also mean that each of us has a separate one.",
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 16,
+            "column": 1,
+            "end_line": 19,
+            "end_column": 141
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.reasoning_faculty",
+          "role": "subject",
+          "type": "MarcusIV4.Terms.Thing",
+          "sources": [
+            {
+              "words": "the reason also, in respect of which we are rational beings",
+              "start": 36,
+              "end": 95,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            },
+            {
+              "words": "reasoning faculty",
+              "start": 590,
+              "end": 607,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 3"
+            }
+          ],
+          "note": "The reason that makes us rational and the reasoning faculty are read as one thing.",
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 21,
+            "column": 1,
+            "end_line": 24,
+            "end_column": 92
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.commanding_reason",
+          "role": "subject",
+          "type": "MarcusIV4.Terms.Thing",
+          "sources": [
+            {
+              "words": "the reason which commands us what to do, and what not to do",
+              "start": 138,
+              "end": 197,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            }
+          ],
+          "note": "Kept apart from the reasoning faculty, because the passage makes a step from one to the other.",
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 26,
+            "column": 1,
+            "end_line": 28,
+            "end_column": 104
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.capacity_for_law",
+          "role": "subject",
+          "type": "MarcusIV4.Terms.Thing",
+          "sources": [
+            {
+              "words": "our capacity for law",
+              "start": 612,
+              "end": 632,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 3"
+            }
+          ],
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 30,
+            "column": 1,
+            "end_line": 31,
+            "end_column": 85
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.earthly_part",
+          "role": "subject",
+          "type": "MarcusIV4.Terms.Thing",
+          "sources": [
+            {
+              "words": "my earthly part",
+              "start": 665,
+              "end": 680,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 4"
+            }
+          ],
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 33,
+            "column": 1,
+            "end_line": 34,
+            "end_column": 80
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.watery_part",
+          "role": "subject",
+          "type": "MarcusIV4.Terms.Thing",
+          "sources": [
+            {
+              "words": "that which is watery",
+              "start": 730,
+              "end": 750,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 4"
+            }
+          ],
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 36,
+            "column": 1,
+            "end_line": 37,
+            "end_column": 85
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.fiery_part",
+          "role": "subject",
+          "type": "MarcusIV4.Terms.Thing",
+          "sources": [
+            {
+              "words": "that which is hot and fiery",
+              "start": 777,
+              "end": 804,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 4"
+            }
+          ],
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 39,
+            "column": 1,
+            "end_line": 40,
+            "end_column": 92
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.Common",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "MarcusIV4.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "common",
+              "start": 28,
+              "end": 34,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            }
+          ],
+          "note": "Common to all of us. Ambiguous: one thing that we all share, or a thing of the same kind in each of us. One predicate is used for every step, as the passage uses one word. The first step is easier on the second reading, the step to one common law on the first.",
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 42,
+            "column": 1,
+            "end_line": 44,
+            "end_column": 270
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.Law",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "MarcusIV4.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "law",
+              "start": 232,
+              "end": 235,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            }
+          ],
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 46,
+            "column": 1,
+            "end_line": 47,
+            "end_column": 68
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.FellowCitizens",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "MarcusIV4.Terms.Human"
+            },
+            {
+              "name": "y",
+              "type": "MarcusIV4.Terms.Human"
+            }
+          ],
+          "sources": [
+            {
+              "words": "fellow-citizens",
+              "start": 264,
+              "end": 279,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            }
+          ],
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 49,
+            "column": 1,
+            "end_line": 50,
+            "end_column": 80
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.PoliticalCommunity",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "MarcusIV4.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "political community",
+              "start": 319,
+              "end": 338,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            }
+          ],
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 52,
+            "column": 1,
+            "end_line": 53,
+            "end_column": 84
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.MemberOf",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "member",
+              "type": "MarcusIV4.Terms.Human"
+            },
+            {
+              "name": "community",
+              "type": "MarcusIV4.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "members of",
+              "start": 303,
+              "end": 313,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            }
+          ],
+          "note": "The member comes first, then the community.",
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 55,
+            "column": 1,
+            "end_line": 57,
+            "end_column": 53
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.World",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "MarcusIV4.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "the world",
+              "start": 355,
+              "end": 364,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            }
+          ],
+          "note": "Says that x is the world. A predicate and not a subject, because the passage speaks of a community other than the world and the language has no identity. That there is only one world is not expressed.",
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 59,
+            "column": 1,
+            "end_line": 61,
+            "end_column": 210
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.InAMannerAState",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "MarcusIV4.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "in a manner a state",
+              "start": 368,
+              "end": 387,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            }
+          ],
+          "note": "The qualification `in a manner` is kept inside the predicate. It is not equated with being a political community, since the passage uses different words.",
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 63,
+            "column": 1,
+            "end_line": 65,
+            "end_column": 163
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.ComesFrom",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "MarcusIV4.Terms.Thing"
+            },
+            {
+              "name": "origin",
+              "type": "MarcusIV4.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "comes from",
+              "start": 953,
+              "end": 963,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 4"
+            }
+          ],
+          "note": "What comes is first, then its source. Also used for `a portion given to me from`, so the ideas of a portion and of a gift are lost.",
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 67,
+            "column": 1,
+            "end_line": 69,
+            "end_column": 141
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.Earth",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "MarcusIV4.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "certain earth",
+              "start": 711,
+              "end": 724,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 4"
+            }
+          ],
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 71,
+            "column": 1,
+            "end_line": 72,
+            "end_column": 78
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.Element",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "MarcusIV4.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "element",
+              "start": 764,
+              "end": 771,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 4"
+            }
+          ],
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 74,
+            "column": 1,
+            "end_line": 75,
+            "end_column": 72
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.PeculiarTo",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "origin",
+              "type": "MarcusIV4.Terms.Thing"
+            },
+            {
+              "name": "x",
+              "type": "MarcusIV4.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "some peculiar source",
+              "start": 810,
+              "end": 830,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 4"
+            }
+          ],
+          "note": "The source is one that belongs specially to x. `Peculiar` is read as `its own`, not as `strange`.",
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 77,
+            "column": 1,
+            "end_line": 79,
+            "end_column": 107
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.IsNothing",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "MarcusIV4.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "that which is nothing",
+              "start": 857,
+              "end": 878,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 4"
+            }
+          ],
+          "note": "Follows the wording, which speaks of that which is nothing as if it could be a source.",
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 81,
+            "column": 1,
+            "end_line": 83,
+            "end_column": 96
+          }
+        },
+        {
+          "name": "MarcusIV4.Terms.ReturnsTo",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "MarcusIV4.Terms.Thing"
+            },
+            {
+              "name": "end",
+              "type": "MarcusIV4.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "returns to",
+              "start": 896,
+              "end": 906,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 4"
+            }
+          ],
+          "module": "MarcusIV4.Terms",
+          "span": {
+            "line": 85,
+            "column": 1,
+            "end_line": 86,
+            "end_column": 75
+          }
+        }
+      ]
+    },
+    {
+      "name": "MarcusIV4.Additions",
+      "imports": [
+        {
+          "name": "MarcusIV4.Terms",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 23
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "MarcusIV4.Additions.intellect_is_common",
+          "role": "commitment",
+          "formula": {
+            "holds": {
+              "predicate": "MarcusIV4.Terms.Common",
+              "args": [
+                {
+                  "subject": "MarcusIV4.Terms.intellectual_part"
+                }
+              ]
+            }
+          },
+          "note": "Needed to drop the first `if` of the chain. The passage only supposes it, though it goes on as if it were granted.",
+          "module": "MarcusIV4.Additions",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 5,
+            "end_column": 124
+          }
+        },
+        {
+          "name": "MarcusIV4.Additions.community_is_state",
+          "role": "commitment",
+          "formula": {
+            "every": {
+              "name": "c",
+              "type": "MarcusIV4.Terms.Thing",
+              "body": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "MarcusIV4.Terms.PoliticalCommunity",
+                      "args": [
+                        {
+                          "variable": "c"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "holds": {
+                      "predicate": "MarcusIV4.Terms.InAMannerAState",
+                      "args": [
+                        {
+                          "variable": "c"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "note": "Needed to pass from the word `community` to the word `state`. The passage seems to treat it as obvious.",
+          "module": "MarcusIV4.Additions",
+          "span": {
+            "line": 7,
+            "column": 1,
+            "end_line": 8,
+            "end_column": 113
+          }
+        },
+        {
+          "name": "MarcusIV4.Additions.everything_has_source",
+          "role": "commitment",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "MarcusIV4.Terms.Thing",
+              "body": {
+                "some": {
+                  "name": "s",
+                  "type": "MarcusIV4.Terms.Thing",
+                  "body": {
+                    "holds": {
+                      "predicate": "MarcusIV4.Terms.ComesFrom",
+                      "args": [
+                        {
+                          "variable": "x"
+                        },
+                        {
+                          "variable": "s"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "note": "The stronger reading of `nothing comes out of that which is nothing`. The claim intellect_has_source is a single instance of it. It covers everything of the type Thing, the world included, which is more than the analogy needs.",
+          "module": "MarcusIV4.Additions",
+          "span": {
+            "line": 10,
+            "column": 1,
+            "end_line": 11,
+            "end_column": 236
+          }
+        }
+      ]
+    },
+    {
+      "name": "MarcusIV4.Argument",
+      "imports": [
+        {
+          "name": "MarcusIV4.Terms",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 23
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "MarcusIV4.Argument.intellect_to_reason",
+          "role": "premise",
+          "formula": {
+            "implies": {
+              "condition": {
+                "holds": {
+                  "predicate": "MarcusIV4.Terms.Common",
+                  "args": [
+                    {
+                      "subject": "MarcusIV4.Terms.intellectual_part"
+                    }
+                  ]
+                }
+              },
+              "result": {
+                "holds": {
+                  "predicate": "MarcusIV4.Terms.Common",
+                  "args": [
+                    {
+                      "subject": "MarcusIV4.Terms.reasoning_faculty"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "If our intellectual part is common, the reason also, in respect of which we are rational beings, is common",
+              "start": 0,
+              "end": 106,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            }
+          ],
+          "note": "Only the conditional is asserted. The passage does not say outright that the intellectual part is common.",
+          "module": "MarcusIV4.Argument",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 6,
+            "end_column": 115
+          }
+        },
+        {
+          "name": "MarcusIV4.Argument.reason_to_command",
+          "role": "premise",
+          "formula": {
+            "implies": {
+              "condition": {
+                "holds": {
+                  "predicate": "MarcusIV4.Terms.Common",
+                  "args": [
+                    {
+                      "subject": "MarcusIV4.Terms.reasoning_faculty"
+                    }
+                  ]
+                }
+              },
+              "result": {
+                "holds": {
+                  "predicate": "MarcusIV4.Terms.Common",
+                  "args": [
+                    {
+                      "subject": "MarcusIV4.Terms.commanding_reason"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "if this is so, common also is the reason which commands us what to do, and what not to do",
+              "start": 108,
+              "end": 197,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            }
+          ],
+          "note": "`This` is read here and below as the consequent of the step just before.",
+          "module": "MarcusIV4.Argument",
+          "span": {
+            "line": 8,
+            "column": 1,
+            "end_line": 10,
+            "end_column": 82
+          }
+        },
+        {
+          "name": "MarcusIV4.Argument.command_to_law",
+          "role": "premise",
+          "formula": {
+            "implies": {
+              "condition": {
+                "holds": {
+                  "predicate": "MarcusIV4.Terms.Common",
+                  "args": [
+                    {
+                      "subject": "MarcusIV4.Terms.commanding_reason"
+                    }
+                  ]
+                }
+              },
+              "result": {
+                "some": {
+                  "name": "l",
+                  "type": "MarcusIV4.Terms.Thing",
+                  "body": {
+                    "and": [
+                      {
+                        "holds": {
+                          "predicate": "MarcusIV4.Terms.Law",
+                          "args": [
+                            {
+                              "variable": "l"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "holds": {
+                          "predicate": "MarcusIV4.Terms.Common",
+                          "args": [
+                            {
+                              "variable": "l"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "if this is so, there is a common law also",
+              "start": 199,
+              "end": 240,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            }
+          ],
+          "module": "MarcusIV4.Argument",
+          "span": {
+            "line": 12,
+            "column": 1,
+            "end_line": 13,
+            "end_column": 106
+          }
+        },
+        {
+          "name": "MarcusIV4.Argument.law_to_citizens",
+          "role": "premise",
+          "formula": {
+            "implies": {
+              "condition": {
+                "some": {
+                  "name": "l",
+                  "type": "MarcusIV4.Terms.Thing",
+                  "body": {
+                    "and": [
+                      {
+                        "holds": {
+                          "predicate": "MarcusIV4.Terms.Law",
+                          "args": [
+                            {
+                              "variable": "l"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "holds": {
+                          "predicate": "MarcusIV4.Terms.Common",
+                          "args": [
+                            {
+                              "variable": "l"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "result": {
+                "every": {
+                  "name": "x",
+                  "type": "MarcusIV4.Terms.Human",
+                  "body": {
+                    "every": {
+                      "name": "y",
+                      "type": "MarcusIV4.Terms.Human",
+                      "body": {
+                        "holds": {
+                          "predicate": "MarcusIV4.Terms.FellowCitizens",
+                          "args": [
+                            {
+                              "variable": "x"
+                            },
+                            {
+                              "variable": "y"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "if this is so, we are fellow-citizens",
+              "start": 242,
+              "end": 279,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            }
+          ],
+          "note": "Read as saying that any two of us are fellow-citizens. The formula also pairs each person with himself, because distinctness cannot be expressed.",
+          "module": "MarcusIV4.Argument",
+          "span": {
+            "line": 15,
+            "column": 1,
+            "end_line": 17,
+            "end_column": 155
+          }
+        },
+        {
+          "name": "MarcusIV4.Argument.citizens_to_members",
+          "role": "premise",
+          "formula": {
+            "implies": {
+              "condition": {
+                "every": {
+                  "name": "x",
+                  "type": "MarcusIV4.Terms.Human",
+                  "body": {
+                    "every": {
+                      "name": "y",
+                      "type": "MarcusIV4.Terms.Human",
+                      "body": {
+                        "holds": {
+                          "predicate": "MarcusIV4.Terms.FellowCitizens",
+                          "args": [
+                            {
+                              "variable": "x"
+                            },
+                            {
+                              "variable": "y"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "result": {
+                "some": {
+                  "name": "c",
+                  "type": "MarcusIV4.Terms.Thing",
+                  "body": {
+                    "and": [
+                      {
+                        "holds": {
+                          "predicate": "MarcusIV4.Terms.PoliticalCommunity",
+                          "args": [
+                            {
+                              "variable": "c"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "every": {
+                          "name": "x",
+                          "type": "MarcusIV4.Terms.Human",
+                          "body": {
+                            "holds": {
+                              "predicate": "MarcusIV4.Terms.MemberOf",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                },
+                                {
+                                  "variable": "c"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "if this is so, we are members of some political community",
+              "start": 281,
+              "end": 338,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            }
+          ],
+          "note": "Read as one community to which all of us belong, as `common political community` in the next sentence suggests. The other reading is that each of us belongs to some community, perhaps a different one.",
+          "module": "MarcusIV4.Argument",
+          "span": {
+            "line": 19,
+            "column": 1,
+            "end_line": 21,
+            "end_column": 210
+          }
+        },
+        {
+          "name": "MarcusIV4.Argument.no_other_community",
+          "role": "premise",
+          "formula": {
+            "every": {
+              "name": "c",
+              "type": "MarcusIV4.Terms.Thing",
+              "body": {
+                "implies": {
+                  "condition": {
+                    "and": [
+                      {
+                        "holds": {
+                          "predicate": "MarcusIV4.Terms.PoliticalCommunity",
+                          "args": [
+                            {
+                              "variable": "c"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "every": {
+                          "name": "x",
+                          "type": "MarcusIV4.Terms.Human",
+                          "body": {
+                            "holds": {
+                              "predicate": "MarcusIV4.Terms.MemberOf",
+                              "args": [
+                                {
+                                  "variable": "x"
+                                },
+                                {
+                                  "variable": "c"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "result": {
+                    "holds": {
+                      "predicate": "MarcusIV4.Terms.World",
+                      "args": [
+                        {
+                          "variable": "c"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "For of what other common political community will any one say that the whole human race are members?",
+              "start": 389,
+              "end": 489,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 2"
+            }
+          ],
+          "note": "A rhetorical question. Marcus offers it as a reason, with `For`, and expects the answer `none`, so that answer is taken as granted. It is read as being about what is so, not about what people will say. Stated as `only the world`. The form `there is no other` is classically equivalent, but using it would need double negation elimination, which is not enabled.",
+          "module": "MarcusIV4.Argument",
+          "span": {
+            "line": 23,
+            "column": 1,
+            "end_line": 25,
+            "end_column": 370
+          }
+        },
+        {
+          "name": "MarcusIV4.Argument.chain",
+          "role": "claim",
+          "formula": {
+            "implies": {
+              "condition": {
+                "holds": {
+                  "predicate": "MarcusIV4.Terms.Common",
+                  "args": [
+                    {
+                      "subject": "MarcusIV4.Terms.intellectual_part"
+                    }
+                  ]
+                }
+              },
+              "result": {
+                "some": {
+                  "name": "w",
+                  "type": "MarcusIV4.Terms.Thing",
+                  "body": {
+                    "and": [
+                      {
+                        "holds": {
+                          "predicate": "MarcusIV4.Terms.World",
+                          "args": [
+                            {
+                              "variable": "w"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "holds": {
+                          "predicate": "MarcusIV4.Terms.InAMannerAState",
+                          "args": [
+                            {
+                              "variable": "w"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "from": [
+            {
+              "name": "MarcusIV4.Argument.intellect_to_reason",
+              "span": {
+                "line": 30,
+                "column": 3,
+                "end_line": 30,
+                "end_column": 120
+              }
+            },
+            {
+              "name": "MarcusIV4.Argument.reason_to_command",
+              "span": {
+                "line": 30,
+                "column": 3,
+                "end_line": 30,
+                "end_column": 120
+              }
+            },
+            {
+              "name": "MarcusIV4.Argument.command_to_law",
+              "span": {
+                "line": 30,
+                "column": 3,
+                "end_line": 30,
+                "end_column": 120
+              }
+            },
+            {
+              "name": "MarcusIV4.Argument.law_to_citizens",
+              "span": {
+                "line": 30,
+                "column": 3,
+                "end_line": 30,
+                "end_column": 120
+              }
+            },
+            {
+              "name": "MarcusIV4.Argument.citizens_to_members",
+              "span": {
+                "line": 30,
+                "column": 3,
+                "end_line": 30,
+                "end_column": 120
+              }
+            },
+            {
+              "name": "MarcusIV4.Argument.no_other_community",
+              "span": {
+                "line": 30,
+                "column": 3,
+                "end_line": 30,
+                "end_column": 120
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "If our intellectual part is common",
+              "start": 0,
+              "end": 34,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            },
+            {
+              "words": "if this is so, the world is in a manner a state.",
+              "start": 340,
+              "end": 388,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            }
+          ],
+          "note": "The chain taken strictly, with its first `if` kept. Even with the commitment community_is_state it cannot be derived here, because no enabled rule concludes a conditional from a supposition.",
+          "module": "MarcusIV4.Argument",
+          "span": {
+            "line": 27,
+            "column": 1,
+            "end_line": 31,
+            "end_column": 200
+          }
+        },
+        {
+          "name": "MarcusIV4.Argument.world_is_state",
+          "role": "claim",
+          "formula": {
+            "some": {
+              "name": "w",
+              "type": "MarcusIV4.Terms.Thing",
+              "body": {
+                "and": [
+                  {
+                    "holds": {
+                      "predicate": "MarcusIV4.Terms.World",
+                      "args": [
+                        {
+                          "variable": "w"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "holds": {
+                      "predicate": "MarcusIV4.Terms.InAMannerAState",
+                      "args": [
+                        {
+                          "variable": "w"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "from": [
+            {
+              "name": "MarcusIV4.Argument.intellect_to_reason",
+              "span": {
+                "line": 35,
+                "column": 3,
+                "end_line": 35,
+                "end_column": 120
+              }
+            },
+            {
+              "name": "MarcusIV4.Argument.reason_to_command",
+              "span": {
+                "line": 35,
+                "column": 3,
+                "end_line": 35,
+                "end_column": 120
+              }
+            },
+            {
+              "name": "MarcusIV4.Argument.command_to_law",
+              "span": {
+                "line": 35,
+                "column": 3,
+                "end_line": 35,
+                "end_column": 120
+              }
+            },
+            {
+              "name": "MarcusIV4.Argument.law_to_citizens",
+              "span": {
+                "line": 35,
+                "column": 3,
+                "end_line": 35,
+                "end_column": 120
+              }
+            },
+            {
+              "name": "MarcusIV4.Argument.citizens_to_members",
+              "span": {
+                "line": 35,
+                "column": 3,
+                "end_line": 35,
+                "end_column": 120
+              }
+            },
+            {
+              "name": "MarcusIV4.Argument.no_other_community",
+              "span": {
+                "line": 35,
+                "column": 3,
+                "end_line": 35,
+                "end_column": 120
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "the world is in a manner a state",
+              "start": 355,
+              "end": 387,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 1"
+            }
+          ],
+          "note": "The end of the chain without its first `if`. The words `this common political community` in sentence 3 treat it as established.",
+          "module": "MarcusIV4.Argument",
+          "span": {
+            "line": 33,
+            "column": 1,
+            "end_line": 36,
+            "end_column": 137
+          }
+        },
+        {
+          "name": "MarcusIV4.Argument.earthly_from_earth",
+          "role": "premise",
+          "formula": {
+            "some": {
+              "name": "e",
+              "type": "MarcusIV4.Terms.Thing",
+              "body": {
+                "and": [
+                  {
+                    "holds": {
+                      "predicate": "MarcusIV4.Terms.Earth",
+                      "args": [
+                        {
+                          "variable": "e"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "holds": {
+                      "predicate": "MarcusIV4.Terms.ComesFrom",
+                      "args": [
+                        {
+                          "subject": "MarcusIV4.Terms.earthly_part"
+                        },
+                        {
+                          "variable": "e"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "my earthly part is a portion given to me from certain earth",
+              "start": 665,
+              "end": 724,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 4"
+            }
+          ],
+          "module": "MarcusIV4.Argument",
+          "span": {
+            "line": 38,
+            "column": 1,
+            "end_line": 39,
+            "end_column": 124
+          }
+        },
+        {
+          "name": "MarcusIV4.Argument.watery_from_element",
+          "role": "premise",
+          "formula": {
+            "some": {
+              "name": "e",
+              "type": "MarcusIV4.Terms.Thing",
+              "body": {
+                "and": [
+                  {
+                    "and": [
+                      {
+                        "holds": {
+                          "predicate": "MarcusIV4.Terms.Element",
+                          "args": [
+                            {
+                              "variable": "e"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "not": {
+                          "holds": {
+                            "predicate": "MarcusIV4.Terms.Earth",
+                            "args": [
+                              {
+                                "variable": "e"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "holds": {
+                      "predicate": "MarcusIV4.Terms.ComesFrom",
+                      "args": [
+                        {
+                          "subject": "MarcusIV4.Terms.watery_part"
+                        },
+                        {
+                          "variable": "e"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "that which is watery from another element",
+              "start": 730,
+              "end": 771,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 4"
+            }
+          ],
+          "note": "`Another` is read as an element other than earth.",
+          "module": "MarcusIV4.Argument",
+          "span": {
+            "line": 41,
+            "column": 1,
+            "end_line": 43,
+            "end_column": 59
+          }
+        },
+        {
+          "name": "MarcusIV4.Argument.fiery_from_source",
+          "role": "premise",
+          "formula": {
+            "some": {
+              "name": "s",
+              "type": "MarcusIV4.Terms.Thing",
+              "body": {
+                "and": [
+                  {
+                    "holds": {
+                      "predicate": "MarcusIV4.Terms.PeculiarTo",
+                      "args": [
+                        {
+                          "variable": "s"
+                        },
+                        {
+                          "subject": "MarcusIV4.Terms.fiery_part"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "holds": {
+                      "predicate": "MarcusIV4.Terms.ComesFrom",
+                      "args": [
+                        {
+                          "subject": "MarcusIV4.Terms.fiery_part"
+                        },
+                        {
+                          "variable": "s"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "that which is hot and fiery from some peculiar source",
+              "start": 777,
+              "end": 830,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 4"
+            }
+          ],
+          "module": "MarcusIV4.Argument",
+          "span": {
+            "line": 45,
+            "column": 1,
+            "end_line": 46,
+            "end_column": 118
+          }
+        },
+        {
+          "name": "MarcusIV4.Argument.nothing_from_nothing",
+          "role": "premise",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "MarcusIV4.Terms.Thing",
+              "body": {
+                "every": {
+                  "name": "s",
+                  "type": "MarcusIV4.Terms.Thing",
+                  "body": {
+                    "implies": {
+                      "condition": {
+                        "holds": {
+                          "predicate": "MarcusIV4.Terms.IsNothing",
+                          "args": [
+                            {
+                              "variable": "s"
+                            }
+                          ]
+                        }
+                      },
+                      "result": {
+                        "not": {
+                          "holds": {
+                            "predicate": "MarcusIV4.Terms.ComesFrom",
+                            "args": [
+                              {
+                                "variable": "x"
+                              },
+                              {
+                                "variable": "s"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "nothing comes out of that which is nothing",
+              "start": 836,
+              "end": 878,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 4"
+            }
+          ],
+          "note": "Read by its wording: what is nothing is never a source. The other reading is that everything has a source. That is stronger and is declared as the commitment everything_has_source.",
+          "module": "MarcusIV4.Argument",
+          "span": {
+            "line": 48,
+            "column": 1,
+            "end_line": 50,
+            "end_column": 190
+          }
+        },
+        {
+          "name": "MarcusIV4.Argument.nothing_to_nothing",
+          "role": "premise",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "MarcusIV4.Terms.Thing",
+              "body": {
+                "every": {
+                  "name": "s",
+                  "type": "MarcusIV4.Terms.Thing",
+                  "body": {
+                    "implies": {
+                      "condition": {
+                        "holds": {
+                          "predicate": "MarcusIV4.Terms.IsNothing",
+                          "args": [
+                            {
+                              "variable": "s"
+                            }
+                          ]
+                        }
+                      },
+                      "result": {
+                        "not": {
+                          "holds": {
+                            "predicate": "MarcusIV4.Terms.ReturnsTo",
+                            "args": [
+                              {
+                                "variable": "x"
+                              },
+                              {
+                                "variable": "s"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "nothing also returns to non-existence",
+              "start": 883,
+              "end": 920,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 4"
+            }
+          ],
+          "note": "Added in the passage as a parallel, with `as`. No claim cites it.",
+          "module": "MarcusIV4.Argument",
+          "span": {
+            "line": 52,
+            "column": 1,
+            "end_line": 54,
+            "end_column": 75
+          }
+        },
+        {
+          "name": "MarcusIV4.Argument.intellect_has_source",
+          "role": "claim",
+          "formula": {
+            "some": {
+              "name": "s",
+              "type": "MarcusIV4.Terms.Thing",
+              "body": {
+                "holds": {
+                  "predicate": "MarcusIV4.Terms.ComesFrom",
+                  "args": [
+                    {
+                      "subject": "MarcusIV4.Terms.intellectual_part"
+                    },
+                    {
+                      "variable": "s"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "from": [
+            {
+              "name": "MarcusIV4.Argument.earthly_from_earth",
+              "span": {
+                "line": 58,
+                "column": 3,
+                "end_line": 58,
+                "end_column": 88
+              }
+            },
+            {
+              "name": "MarcusIV4.Argument.watery_from_element",
+              "span": {
+                "line": 58,
+                "column": 3,
+                "end_line": 58,
+                "end_column": 88
+              }
+            },
+            {
+              "name": "MarcusIV4.Argument.fiery_from_source",
+              "span": {
+                "line": 58,
+                "column": 3,
+                "end_line": 58,
+                "end_column": 88
+              }
+            },
+            {
+              "name": "MarcusIV4.Argument.nothing_from_nothing",
+              "span": {
+                "line": 58,
+                "column": 3,
+                "end_line": 58,
+                "end_column": 88
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "so also the intellectual part comes from some source.",
+              "start": 923,
+              "end": 976,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 4"
+            }
+          ],
+          "note": "An argument from analogy, marked by `as` and `so also`. The parenthesis about nothing is read as a reason for this claim as well as for the three comparisons.",
+          "module": "MarcusIV4.Argument",
+          "span": {
+            "line": 56,
+            "column": 1,
+            "end_line": 59,
+            "end_column": 168
+          }
+        },
+        {
+          "name": "MarcusIV4.Argument.faculties_from_community",
+          "role": "claim",
+          "formula": {
+            "some": {
+              "name": "c",
+              "type": "MarcusIV4.Terms.Thing",
+              "body": {
+                "and": [
+                  {
+                    "and": [
+                      {
+                        "and": [
+                          {
+                            "and": [
+                              {
+                                "holds": {
+                                  "predicate": "MarcusIV4.Terms.PoliticalCommunity",
+                                  "args": [
+                                    {
+                                      "variable": "c"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "every": {
+                                  "name": "x",
+                                  "type": "MarcusIV4.Terms.Human",
+                                  "body": {
+                                    "holds": {
+                                      "predicate": "MarcusIV4.Terms.MemberOf",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        },
+                                        {
+                                          "variable": "c"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "holds": {
+                              "predicate": "MarcusIV4.Terms.ComesFrom",
+                              "args": [
+                                {
+                                  "subject": "MarcusIV4.Terms.intellectual_part"
+                                },
+                                {
+                                  "variable": "c"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "holds": {
+                          "predicate": "MarcusIV4.Terms.ComesFrom",
+                          "args": [
+                            {
+                              "subject": "MarcusIV4.Terms.reasoning_faculty"
+                            },
+                            {
+                              "variable": "c"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "holds": {
+                      "predicate": "MarcusIV4.Terms.ComesFrom",
+                      "args": [
+                        {
+                          "subject": "MarcusIV4.Terms.capacity_for_law"
+                        },
+                        {
+                          "variable": "c"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "from": [
+            {
+              "name": "MarcusIV4.Argument.world_is_state",
+              "span": {
+                "line": 63,
+                "column": 3,
+                "end_line": 63,
+                "end_column": 44
+              }
+            },
+            {
+              "name": "MarcusIV4.Argument.intellect_has_source",
+              "span": {
+                "line": 63,
+                "column": 3,
+                "end_line": 63,
+                "end_column": 44
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "And from thence, from this common political community, comes also our very intellectual faculty and reasoning faculty and our capacity for law; or whence do they come?",
+              "start": 490,
+              "end": 657,
+              "edition": "MarcusIV4.Terms.Long",
+              "locator": "book IV, section 4, sentence 3"
+            }
+          ],
+          "note": "`This` points back to the world as a state, and the next sentence, with `For`, gives the reason. The closing question is a challenge to name another source. It is not counted as a premise, because the answer it invites is nearly the claim itself.",
+          "module": "MarcusIV4.Argument",
+          "span": {
+            "line": 61,
+            "column": 1,
+            "end_line": 64,
+            "end_column": 256
+          }
+        }
+      ]
+    },
+    {
+      "name": "MarcusIV4.WithCommonIntellect",
+      "imports": [
+        {
+          "name": "MarcusIV4.Terms",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 23
+          }
+        },
+        {
+          "name": "MarcusIV4.Argument",
+          "span": {
+            "line": 3,
+            "column": 1,
+            "end_line": 3,
+            "end_column": 26
+          }
+        },
+        {
+          "name": "MarcusIV4.Additions",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 4,
+            "end_column": 27
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "MarcusIV4.WithCommonIntellect.still_no_state",
+          "role": "countermodel",
+          "of": "MarcusIV4.Argument.world_is_state",
+          "adds": [
+            {
+              "name": "MarcusIV4.Additions.intellect_is_common",
+              "span": {
+                "line": 30,
+                "column": 3,
+                "end_line": 30,
+                "end_column": 27
+              }
+            }
+          ],
+          "things": [
+            {
+              "name": "person",
+              "type": "MarcusIV4.Terms.Human"
+            },
+            {
+              "name": "mind",
+              "type": "MarcusIV4.Terms.Thing"
+            },
+            {
+              "name": "thinking",
+              "type": "MarcusIV4.Terms.Thing"
+            },
+            {
+              "name": "command",
+              "type": "MarcusIV4.Terms.Thing"
+            },
+            {
+              "name": "code",
+              "type": "MarcusIV4.Terms.Thing"
+            },
+            {
+              "name": "cosmos",
+              "type": "MarcusIV4.Terms.Thing"
+            }
+          ],
+          "denotations": [
+            {
+              "subject": "MarcusIV4.Terms.intellectual_part",
+              "thing": "mind",
+              "span": {
+                "line": 38,
+                "column": 3,
+                "end_line": 38,
+                "end_column": 34
+              }
+            },
+            {
+              "subject": "MarcusIV4.Terms.reasoning_faculty",
+              "thing": "thinking",
+              "span": {
+                "line": 39,
+                "column": 3,
+                "end_line": 39,
+                "end_column": 38
+              }
+            },
+            {
+              "subject": "MarcusIV4.Terms.commanding_reason",
+              "thing": "command",
+              "span": {
+                "line": 40,
+                "column": 3,
+                "end_line": 40,
+                "end_column": 37
+              }
+            }
+          ],
+          "facts": [
+            {
+              "predicate": "MarcusIV4.Terms.Common",
+              "things": [
+                "mind"
+              ],
+              "span": {
+                "line": 41,
+                "column": 3,
+                "end_line": 41,
+                "end_column": 20
+              }
+            },
+            {
+              "predicate": "MarcusIV4.Terms.Common",
+              "things": [
+                "thinking"
+              ],
+              "span": {
+                "line": 42,
+                "column": 3,
+                "end_line": 42,
+                "end_column": 24
+              }
+            },
+            {
+              "predicate": "MarcusIV4.Terms.Common",
+              "things": [
+                "command"
+              ],
+              "span": {
+                "line": 43,
+                "column": 3,
+                "end_line": 43,
+                "end_column": 23
+              }
+            },
+            {
+              "predicate": "MarcusIV4.Terms.Common",
+              "things": [
+                "code"
+              ],
+              "span": {
+                "line": 44,
+                "column": 3,
+                "end_line": 44,
+                "end_column": 20
+              }
+            },
+            {
+              "predicate": "MarcusIV4.Terms.Law",
+              "things": [
+                "code"
+              ],
+              "span": {
+                "line": 45,
+                "column": 3,
+                "end_line": 45,
+                "end_column": 17
+              }
+            },
+            {
+              "predicate": "MarcusIV4.Terms.FellowCitizens",
+              "things": [
+                "person",
+                "person"
+              ],
+              "span": {
+                "line": 46,
+                "column": 3,
+                "end_line": 46,
+                "end_column": 38
+              }
+            },
+            {
+              "predicate": "MarcusIV4.Terms.PoliticalCommunity",
+              "things": [
+                "cosmos"
+              ],
+              "span": {
+                "line": 47,
+                "column": 3,
+                "end_line": 47,
+                "end_column": 34
+              }
+            },
+            {
+              "predicate": "MarcusIV4.Terms.MemberOf",
+              "things": [
+                "person",
+                "cosmos"
+              ],
+              "span": {
+                "line": 48,
+                "column": 3,
+                "end_line": 48,
+                "end_column": 32
+              }
+            },
+            {
+              "predicate": "MarcusIV4.Terms.World",
+              "things": [
+                "cosmos"
+              ],
+              "span": {
+                "line": 49,
+                "column": 3,
+                "end_line": 49,
+                "end_column": 21
+              }
+            }
+          ],
+          "note": "The intellectual part is common and the chain runs to a community of all, which is the world. It is still not in a manner a state.",
+          "module": "MarcusIV4.WithCommonIntellect",
+          "span": {
+            "line": 29,
+            "column": 1,
+            "end_line": 49,
+            "end_column": 21
+          }
+        }
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "claim": "MarcusIV4.Argument.chain",
+      "outcome": "unresolved",
+      "settled_by": null,
+      "reason": "Nobody has offered any evidence.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "MarcusIV4.Argument.intellect_to_reason",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "MarcusIV4.Argument.reason_to_command",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "MarcusIV4.Argument.command_to_law",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "MarcusIV4.Argument.law_to_citizens",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "MarcusIV4.Argument.citizens_to_members",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "MarcusIV4.Argument.no_other_community",
+          "role": "premise",
+          "standing": "assumed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "MarcusIV4.Additions.intellect_is_common",
+        "MarcusIV4.Argument.earthly_from_earth",
+        "MarcusIV4.Argument.watery_from_element",
+        "MarcusIV4.Argument.fiery_from_source",
+        "MarcusIV4.Argument.nothing_from_nothing",
+        "MarcusIV4.Argument.nothing_to_nothing"
+      ],
+      "evidence": []
+    },
+    {
+      "claim": "MarcusIV4.Argument.world_is_state",
+      "outcome": "unwarranted_in_scope",
+      "settled_by": "MarcusIV4.WithCommonIntellect.still_no_state",
+      "reason": "In the countermodel every ground in the scope is true and the claim is false. No derivation leads from those grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "MarcusIV4.Argument.intellect_to_reason",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "MarcusIV4.Argument.reason_to_command",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "MarcusIV4.Argument.command_to_law",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "MarcusIV4.Argument.law_to_citizens",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "MarcusIV4.Argument.citizens_to_members",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "MarcusIV4.Argument.no_other_community",
+          "role": "premise",
+          "standing": "assumed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "MarcusIV4.Argument.earthly_from_earth",
+        "MarcusIV4.Argument.watery_from_element",
+        "MarcusIV4.Argument.fiery_from_source",
+        "MarcusIV4.Argument.nothing_from_nothing",
+        "MarcusIV4.Argument.nothing_to_nothing"
+      ],
+      "evidence": [
+        {
+          "name": "MarcusIV4.WithCommonIntellect.still_no_state",
+          "role": "countermodel",
+          "adds": [
+            {
+              "name": "MarcusIV4.Additions.intellect_is_common",
+              "role": "commitment",
+              "standing": "assumed"
+            }
+          ],
+          "result": "accepted",
+          "scope": [
+            "MarcusIV4.Argument.intellect_to_reason",
+            "MarcusIV4.Argument.reason_to_command",
+            "MarcusIV4.Argument.command_to_law",
+            "MarcusIV4.Argument.law_to_citizens",
+            "MarcusIV4.Argument.citizens_to_members",
+            "MarcusIV4.Argument.no_other_community",
+            "MarcusIV4.Additions.intellect_is_common"
+          ],
+          "not_assumed": [],
+          "not_verified": [],
+          "restate_target": [],
+          "definitions": [],
+          "obligation": {
+            "file": "1-MarcusIV4.WithCommonIntellect.still_no_state.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "MarcusIV4.Argument.intellect_to_reason",
+                "module": "MarcusIV4.Argument",
+                "span": {
+                  "line": 4,
+                  "column": 1,
+                  "end_line": 6,
+                  "end_column": 115
+                },
+                "sources": [
+                  {
+                    "words": "If our intellectual part is common, the reason also, in respect of which we are rational beings, is common",
+                    "start": 0,
+                    "end": 106,
+                    "edition": "MarcusIV4.Terms.Long",
+                    "locator": "book IV, section 4, sentence 1"
+                  }
+                ]
+              },
+              {
+                "line": 15,
+                "item": "ground",
+                "id": "MarcusIV4.Argument.reason_to_command",
+                "module": "MarcusIV4.Argument",
+                "span": {
+                  "line": 8,
+                  "column": 1,
+                  "end_line": 10,
+                  "end_column": 82
+                },
+                "sources": [
+                  {
+                    "words": "if this is so, common also is the reason which commands us what to do, and what not to do",
+                    "start": 108,
+                    "end": 197,
+                    "edition": "MarcusIV4.Terms.Long",
+                    "locator": "book IV, section 4, sentence 1"
+                  }
+                ]
+              },
+              {
+                "line": 17,
+                "item": "ground",
+                "id": "MarcusIV4.Argument.command_to_law",
+                "module": "MarcusIV4.Argument",
+                "span": {
+                  "line": 12,
+                  "column": 1,
+                  "end_line": 13,
+                  "end_column": 106
+                },
+                "sources": [
+                  {
+                    "words": "if this is so, there is a common law also",
+                    "start": 199,
+                    "end": 240,
+                    "edition": "MarcusIV4.Terms.Long",
+                    "locator": "book IV, section 4, sentence 1"
+                  }
+                ]
+              },
+              {
+                "line": 19,
+                "item": "ground",
+                "id": "MarcusIV4.Argument.law_to_citizens",
+                "module": "MarcusIV4.Argument",
+                "span": {
+                  "line": 15,
+                  "column": 1,
+                  "end_line": 17,
+                  "end_column": 155
+                },
+                "sources": [
+                  {
+                    "words": "if this is so, we are fellow-citizens",
+                    "start": 242,
+                    "end": 279,
+                    "edition": "MarcusIV4.Terms.Long",
+                    "locator": "book IV, section 4, sentence 1"
+                  }
+                ]
+              },
+              {
+                "line": 21,
+                "item": "ground",
+                "id": "MarcusIV4.Argument.citizens_to_members",
+                "module": "MarcusIV4.Argument",
+                "span": {
+                  "line": 19,
+                  "column": 1,
+                  "end_line": 21,
+                  "end_column": 210
+                },
+                "sources": [
+                  {
+                    "words": "if this is so, we are members of some political community",
+                    "start": 281,
+                    "end": 338,
+                    "edition": "MarcusIV4.Terms.Long",
+                    "locator": "book IV, section 4, sentence 1"
+                  }
+                ]
+              },
+              {
+                "line": 23,
+                "item": "ground",
+                "id": "MarcusIV4.Argument.no_other_community",
+                "module": "MarcusIV4.Argument",
+                "span": {
+                  "line": 23,
+                  "column": 1,
+                  "end_line": 25,
+                  "end_column": 370
+                },
+                "sources": [
+                  {
+                    "words": "For of what other common political community will any one say that the whole human race are members?",
+                    "start": 389,
+                    "end": 489,
+                    "edition": "MarcusIV4.Terms.Long",
+                    "locator": "book IV, section 4, sentence 2"
+                  }
+                ]
+              },
+              {
+                "line": 25,
+                "item": "ground",
+                "id": "MarcusIV4.Additions.intellect_is_common",
+                "module": "MarcusIV4.Additions",
+                "span": {
+                  "line": 4,
+                  "column": 1,
+                  "end_line": 5,
+                  "end_column": 124
+                }
+              },
+              {
+                "line": 29,
+                "item": "target",
+                "id": "MarcusIV4.Argument.world_is_state",
+                "module": "MarcusIV4.Argument",
+                "span": {
+                  "line": 33,
+                  "column": 1,
+                  "end_line": 36,
+                  "end_column": 137
+                },
+                "sources": [
+                  {
+                    "words": "the world is in a manner a state",
+                    "start": 355,
+                    "end": 387,
+                    "edition": "MarcusIV4.Terms.Long",
+                    "locator": "book IV, section 4, sentence 1"
+                  }
+                ]
+              },
+              {
+                "line": 33,
+                "item": "thing",
+                "id": "person",
+                "module": "MarcusIV4.WithCommonIntellect",
+                "span": {
+                  "line": 29,
+                  "column": 1,
+                  "end_line": 49,
+                  "end_column": 21
+                }
+              },
+              {
+                "line": 34,
+                "item": "thing",
+                "id": "mind, thinking, command, code, cosmos",
+                "module": "MarcusIV4.WithCommonIntellect",
+                "span": {
+                  "line": 29,
+                  "column": 1,
+                  "end_line": 49,
+                  "end_column": 21
+                }
+              },
+              {
+                "line": 37,
+                "item": "denotation",
+                "id": "MarcusIV4.Terms.intellectual_part",
+                "module": "MarcusIV4.WithCommonIntellect",
+                "span": {
+                  "line": 38,
+                  "column": 3,
+                  "end_line": 38,
+                  "end_column": 34
+                }
+              },
+              {
+                "line": 38,
+                "item": "denotation",
+                "id": "MarcusIV4.Terms.reasoning_faculty",
+                "module": "MarcusIV4.WithCommonIntellect",
+                "span": {
+                  "line": 39,
+                  "column": 3,
+                  "end_line": 39,
+                  "end_column": 38
+                }
+              },
+              {
+                "line": 39,
+                "item": "denotation",
+                "id": "MarcusIV4.Terms.commanding_reason",
+                "module": "MarcusIV4.WithCommonIntellect",
+                "span": {
+                  "line": 40,
+                  "column": 3,
+                  "end_line": 40,
+                  "end_column": 37
+                }
+              },
+              {
+                "line": 42,
+                "item": "fact",
+                "id": "MarcusIV4.Terms.Common(mind)",
+                "module": "MarcusIV4.WithCommonIntellect",
+                "span": {
+                  "line": 41,
+                  "column": 3,
+                  "end_line": 41,
+                  "end_column": 20
+                }
+              },
+              {
+                "line": 43,
+                "item": "fact",
+                "id": "MarcusIV4.Terms.Common(thinking)",
+                "module": "MarcusIV4.WithCommonIntellect",
+                "span": {
+                  "line": 42,
+                  "column": 3,
+                  "end_line": 42,
+                  "end_column": 24
+                }
+              },
+              {
+                "line": 44,
+                "item": "fact",
+                "id": "MarcusIV4.Terms.Common(command)",
+                "module": "MarcusIV4.WithCommonIntellect",
+                "span": {
+                  "line": 43,
+                  "column": 3,
+                  "end_line": 43,
+                  "end_column": 23
+                }
+              },
+              {
+                "line": 45,
+                "item": "fact",
+                "id": "MarcusIV4.Terms.Common(code)",
+                "module": "MarcusIV4.WithCommonIntellect",
+                "span": {
+                  "line": 44,
+                  "column": 3,
+                  "end_line": 44,
+                  "end_column": 20
+                }
+              },
+              {
+                "line": 46,
+                "item": "fact",
+                "id": "MarcusIV4.Terms.Law(code)",
+                "module": "MarcusIV4.WithCommonIntellect",
+                "span": {
+                  "line": 45,
+                  "column": 3,
+                  "end_line": 45,
+                  "end_column": 17
+                }
+              },
+              {
+                "line": 47,
+                "item": "fact",
+                "id": "MarcusIV4.Terms.FellowCitizens(person, person)",
+                "module": "MarcusIV4.WithCommonIntellect",
+                "span": {
+                  "line": 46,
+                  "column": 3,
+                  "end_line": 46,
+                  "end_column": 38
+                }
+              },
+              {
+                "line": 48,
+                "item": "fact",
+                "id": "MarcusIV4.Terms.PoliticalCommunity(cosmos)",
+                "module": "MarcusIV4.WithCommonIntellect",
+                "span": {
+                  "line": 47,
+                  "column": 3,
+                  "end_line": 47,
+                  "end_column": 34
+                }
+              },
+              {
+                "line": 49,
+                "item": "fact",
+                "id": "MarcusIV4.Terms.MemberOf(person, cosmos)",
+                "module": "MarcusIV4.WithCommonIntellect",
+                "span": {
+                  "line": 48,
+                  "column": 3,
+                  "end_line": 48,
+                  "end_column": 32
+                }
+              },
+              {
+                "line": 50,
+                "item": "fact",
+                "id": "MarcusIV4.Terms.World(cosmos)",
+                "module": "MarcusIV4.WithCommonIntellect",
+                "span": {
+                  "line": 49,
+                  "column": 3,
+                  "end_line": 49,
+                  "end_column": 21
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "claim": "MarcusIV4.Argument.intellect_has_source",
+      "outcome": "unresolved",
+      "settled_by": null,
+      "reason": "Nobody has offered any evidence.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "MarcusIV4.Argument.earthly_from_earth",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "MarcusIV4.Argument.watery_from_element",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "MarcusIV4.Argument.fiery_from_source",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "MarcusIV4.Argument.nothing_from_nothing",
+          "role": "premise",
+          "standing": "assumed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "MarcusIV4.Additions.intellect_is_common",
+        "MarcusIV4.Argument.intellect_to_reason",
+        "MarcusIV4.Argument.reason_to_command",
+        "MarcusIV4.Argument.command_to_law",
+        "MarcusIV4.Argument.law_to_citizens",
+        "MarcusIV4.Argument.citizens_to_members",
+        "MarcusIV4.Argument.no_other_community",
+        "MarcusIV4.Argument.nothing_to_nothing"
+      ],
+      "evidence": []
+    },
+    {
+      "claim": "MarcusIV4.Argument.faculties_from_community",
+      "outcome": "unresolved",
+      "settled_by": null,
+      "reason": "Nobody has offered any evidence.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "MarcusIV4.Argument.world_is_state",
+          "role": "claim",
+          "standing": "claimed"
+        },
+        {
+          "name": "MarcusIV4.Argument.intellect_has_source",
+          "role": "claim",
+          "standing": "claimed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "MarcusIV4.Additions.intellect_is_common",
+        "MarcusIV4.Argument.intellect_to_reason",
+        "MarcusIV4.Argument.reason_to_command",
+        "MarcusIV4.Argument.command_to_law",
+        "MarcusIV4.Argument.law_to_citizens",
+        "MarcusIV4.Argument.citizens_to_members",
+        "MarcusIV4.Argument.no_other_community",
+        "MarcusIV4.Argument.earthly_from_earth",
+        "MarcusIV4.Argument.watery_from_element",
+        "MarcusIV4.Argument.fiery_from_source",
+        "MarcusIV4.Argument.nothing_from_nothing",
+        "MarcusIV4.Argument.nothing_to_nothing"
+      ],
+      "evidence": []
+    }
+  ]
+}

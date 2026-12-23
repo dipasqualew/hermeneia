@@ -1,0 +1,14 @@
+typed module Marcus.Additions
+import Marcus.Terms
+
+commitment intellect_is_common: Common(intellect)
+  note "The chain begins with `If`, and this passage never asserts its antecedent. The later reliance on the world community needs it."
+
+commitment fiery_arises: Arises(fiery_part)
+  note "The principle that nothing comes from nothing applies only to what comes to be. With that principle, this is enough for the claim about the fiery part."
+
+commitment intellect_arises: Arises(intellect)
+  note "The likeness to the bodily parts takes it that the intellect also came to be. With the principle, this is enough for the claim that it has a source, so it carries the whole weight of that move."
+
+commitment faculties_share_source: every s: Thing, ComesFrom(intellect, s) implies ComesFrom(reason, s) and ComesFrom(law_capacity, s)
+  note "The passage argues for a source of the intellectual part only, but concludes about the reasoning faculty and the capacity for law as well."

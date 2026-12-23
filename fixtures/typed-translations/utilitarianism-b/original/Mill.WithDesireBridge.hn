@@ -1,0 +1,45 @@
+typed module Mill.WithDesireBridge
+import Mill.Terms
+import Mill.Argument
+import Mill.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume sight_only_proof
+assume hearing_only_proof
+assume end_must_be_acknowledged
+assume each_desires_own
+assume attainable_believed
+assume desired_is_good
+
+# own_good gets no evidence here: proving it needs rules that are not enabled.
+
+countermodel still_each_but_not_all of general_good
+  adds attainable_believed, desired_is_good
+  note "Both additions hold and so does own_good, yet the general happiness is not a good to the aggregate."
+  thing everyones: Thing
+  thing hers: Thing
+  thing his: Thing
+  thing ann: Someone
+  thing bo: Someone
+  thing together: Someone
+  denotes general_happiness, everyones
+  denotes aggregate, together
+  fact IsPerson(ann)
+  fact IsPerson(bo)
+  fact HappinessOf(hers, ann)
+  fact HappinessOf(his, bo)
+  fact BelievesAttainable(ann, hers)
+  fact BelievesAttainable(bo, his)
+  fact Desires(ann, hers)
+  fact Desires(bo, his)
+  fact GoodTo(hers, ann)
+  fact GoodTo(his, bo)

@@ -1,0 +1,20 @@
+typed module Berkeley.Argument
+import Berkeley.Terms
+
+premise objects_are_sensed: every x: Thing, SensibleObject(x) implies PerceivedBySense(x)
+  source "what are the fore-mentioned objects but the things we perceive by sense?" at 461..533 in Principles "part I, section 4"
+  note "A rhetorical question, read as Berkeley's own assertion. Only the direction from sensible object to thing perceived by sense is recorded."
+
+premise only_ideas_sensed: every x: Thing, PerceivedBySense(x) implies OurIdeas(x)
+  source "what do we PERCEIVE BESIDES OUR OWN IDEAS OR SENSATIONS?" at 538..594 in Principles "part I, section 4"
+  note "A rhetorical question, read as the assertion that we perceive nothing besides our own ideas or sensations."
+
+premise ideas_not_unperceived: every x: Thing, OurIdeas(x) implies not CanExistUnperceived(x)
+  source "is it not plainly repugnant that any one of these, or any combination of them, should exist unperceived?" at 599..703 in Principles "part I, section 4"
+  note "A rhetorical question, read as an assertion. `Repugnant` means contradictory. The impossibility is carried by the predicate, since the logic has no operator for it."
+
+claim opinion_is_contradictory: not (every x: Thing, SensibleObject(x) implies CanExistUnperceived(x))
+  source "whoever shall find in his heart to call it in question may, if I mistake not, perceive it to involve a manifest contradiction." at 329..455 in Principles "part I, section 4"
+  source "houses, mountains, rivers, and in a word all sensible objects, have an existence, natural or real, distinct from their being perceived by the understanding" at 63..218 in Principles "part I, section 4"
+  from objects_are_sensed, only_ideas_sensed, ideas_not_unperceived
+  note "The second quotation is the opinion that `it` refers to. Berkeley reports it as prevailing amongst men and rejects it, so it is no premise. That it involves a contradiction is recorded as its denial. `For` marks the three questions as the grounds."

@@ -1,0 +1,55 @@
+typed module Mill.OwnGoodGranted
+import Mill.Terms
+import Mill.Argument
+import Mill.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume sight
+assume hearing
+assume unacknowledged_unconvincing
+assume only_reason
+assume each_desires_own
+assume analogy_carries
+assume desire_yields_good
+
+derivation by_analogy of desire_is_evidence
+  adds analogy_carries
+  step seen: every x: Item, Object(x) implies (ShownVisible(x) implies PeopleSee(x)) and (PeopleSee(x) implies ShownVisible(x)) by ground sight
+  step heard: every x: Item, Sound(x) implies (ShownAudible(x) implies PeopleHear(x)) and (PeopleHear(x) implies ShownAudible(x)) by ground hearing
+  step both: (every x: Item, Object(x) implies (ShownVisible(x) implies PeopleSee(x)) and (PeopleSee(x) implies ShownVisible(x))) and (every x: Item, Sound(x) implies (ShownAudible(x) implies PeopleHear(x)) and (PeopleHear(x) implies ShownAudible(x))) by andIntro seen, heard
+  step carries: (every x: Item, Object(x) implies (ShownVisible(x) implies PeopleSee(x)) and (PeopleSee(x) implies ShownVisible(x))) and (every x: Item, Sound(x) implies (ShownAudible(x) implies PeopleHear(x)) and (PeopleHear(x) implies ShownAudible(x))) implies (every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x))) by ground analogy_carries
+  step desired: every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x)) by impliesElim carries, both
+
+derivation by_desire of each_own_good
+  adds desire_yields_good
+  step principle: every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x)) by ground desire_is_evidence
+  step wanted: every p: Party, every h: Item, (Person(p) and HappinessOf(h, p)) and BelievesAttainable(p, h) implies Desires(p, h) by ground each_desires_own
+  step both: (every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x))) and (every p: Party, every h: Item, (Person(p) and HappinessOf(h, p)) and BelievesAttainable(p, h) implies Desires(p, h)) by andIntro principle, wanted
+  step yields: (every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x))) and (every p: Party, every h: Item, (Person(p) and HappinessOf(h, p)) and BelievesAttainable(p, h) implies Desires(p, h)) implies (every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p)) by ground desire_yields_good
+  step own: every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p) by impliesElim yields, both
+
+countermodel still_not_all of general_good
+  note "Even with the good of each person granted, the general happiness need not be a good to all persons together."
+  thing one: Party
+  thing another: Party
+  thing everyone: Party
+  thing joy_of_one: Item
+  thing joy_of_another: Item
+  thing total: Item
+  denotes general_happiness, total
+  denotes aggregate, everyone
+  fact Person(one)
+  fact Person(another)
+  fact HappinessOf(joy_of_one, one)
+  fact HappinessOf(joy_of_another, another)
+  fact GoodTo(joy_of_one, one)
+  fact GoodTo(joy_of_another, another)

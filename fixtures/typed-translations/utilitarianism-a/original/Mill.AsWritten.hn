@@ -1,0 +1,78 @@
+typed module Mill.AsWritten
+import Mill.Terms
+import Mill.Argument
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume sight
+assume hearing
+assume unacknowledged_unconvincing
+assume only_reason
+assume each_desires_own
+
+countermodel desire_differs of desire_is_evidence
+  note "Someone sees a thing and desires it. The seeing proves it visible, but the desire is no evidence that it is desirable."
+  thing someone: Party
+  thing trinket: Item
+  fact Person(someone)
+  fact Object(trinket)
+  fact Sees(someone, trinket)
+  fact ShownVisible(trinket)
+  fact Desires(someone, trinket)
+
+countermodel desired_not_good of each_own_good
+  note "Someone desires his own happiness and there is evidence that it is desirable, yet it is not a good to him."
+  thing someone: Party
+  thing own: Item
+  fact Person(someone)
+  fact HappinessOf(own, someone)
+  fact BelievesAttainable(someone, own)
+  fact Desires(someone, own)
+  fact ShownDesirable(own)
+
+countermodel each_but_not_all of general_good
+  note "Each of two persons has a happiness that is a good to that person. The general happiness is not a good to the two together."
+  thing one: Party
+  thing another: Party
+  thing everyone: Party
+  thing joy_of_one: Item
+  thing joy_of_another: Item
+  thing total: Item
+  denotes general_happiness, total
+  denotes aggregate, everyone
+  fact Person(one)
+  fact Person(another)
+  fact HappinessOf(joy_of_one, one)
+  fact HappinessOf(joy_of_another, another)
+  fact GoodTo(joy_of_one, one)
+  fact GoodTo(joy_of_another, another)
+
+countermodel good_but_no_end of happiness_is_end
+  note "Both parts of `happiness is a good` hold, but happiness is not an end of conduct."
+  thing someone: Party
+  thing everyone: Party
+  thing own: Item
+  thing total: Item
+  thing kind: Item
+  denotes general_happiness, total
+  denotes aggregate, everyone
+  denotes happiness, kind
+  fact Person(someone)
+  fact HappinessOf(own, someone)
+  fact GoodTo(own, someone)
+  fact GoodTo(total, everyone)
+
+countermodel end_but_no_criterion of happiness_is_criterion
+  note "Happiness is an end of conduct and not a criterion of morality."
+  thing someone: Party
+  thing kind: Item
+  denotes happiness, kind
+  fact EndOfConduct(kind)

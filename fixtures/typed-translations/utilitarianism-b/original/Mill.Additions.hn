@@ -1,0 +1,20 @@
+typed module Mill.Additions
+import Mill.Terms
+
+commitment attainable_believed: every p: Someone, every h: Thing, IsPerson(p) and HappinessOf(h, p) implies BelievesAttainable(p, h)
+  note "The fact offered is that people desire their happiness so far as they believe it attainable. The conclusion has no such limit."
+
+commitment desired_is_good: every p: Someone, every x: Thing, IsPerson(p) and Desires(p, x) implies GoodTo(x, p)
+  note "The passage says that desire is the sole evidence of desirability. It does not say that what a person desires is a good to that person. This is stronger than what own_good needs, since it covers everything that anyone desires."
+
+commitment own_good_granted: every p: Someone, every h: Thing, IsPerson(p) and HappinessOf(h, p) implies GoodTo(h, p)
+  note "This is the claim own_good itself, word for word. It is here only so that the later moves can be tried with that conclusion granted. It is no support for own_good."
+
+commitment goods_add_up: (every p: Someone, every h: Thing, IsPerson(p) and HappinessOf(h, p) implies GoodTo(h, p)) implies GoodTo(general_happiness, aggregate)
+  note "Needed to pass from each person's good to the good of the aggregate. Once own_good is granted, this is as strong as the claim general_good."
+
+commitment goods_are_ends: every x: Thing, GoodTo(x, aggregate) implies EndOfConduct(x)
+  note "The passage does not say that a good to the aggregate is an end of conduct."
+
+commitment ends_are_criteria: every x: Thing, EndOfConduct(x) implies CriterionOfMorality(x)
+  note "Mill writes 'consequently' but does not say in this passage why an end of conduct is a criterion of morality."

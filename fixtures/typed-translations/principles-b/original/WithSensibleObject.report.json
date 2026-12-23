@@ -1,0 +1,1608 @@
+{
+  "status": "checked",
+  "lean": "leanprover/lean4:v4.37.1",
+  "entry": "Berkeley.WithSensibleObject",
+  "hermeneutic": "classical",
+  "enabled_rules": [
+    "andIntro",
+    "impliesElim",
+    "everyElim",
+    "someIntro",
+    "someElim",
+    "andElimLeft",
+    "andElimRight",
+    "notIntro"
+  ],
+  "assumed": [
+    "Berkeley.Additions.some_sensible_object",
+    "Berkeley.Argument.objects_are_sensed",
+    "Berkeley.Argument.only_ideas_sensed",
+    "Berkeley.Argument.ideas_not_unperceived"
+  ],
+  "modules": [
+    {
+      "name": "Berkeley.Terms",
+      "imports": [],
+      "declarations": [
+        {
+          "name": "Berkeley.Terms.Principles",
+          "role": "edition",
+          "passage": "passage.txt",
+          "work": "George Berkeley, A Treatise Concerning the Principles of Human Knowledge, part I",
+          "module": "Berkeley.Terms",
+          "span": {
+            "line": 3,
+            "column": 1,
+            "end_line": 5,
+            "end_column": 24
+          }
+        },
+        {
+          "name": "Berkeley.Terms.Thing",
+          "role": "type",
+          "note": "Anything that can be spoken of as an object: houses, mountains, rivers, ideas, sensations and combinations of them.",
+          "module": "Berkeley.Terms",
+          "span": {
+            "line": 7,
+            "column": 1,
+            "end_line": 8,
+            "end_column": 125
+          }
+        },
+        {
+          "name": "Berkeley.Terms.SensibleObject",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "all sensible objects",
+              "start": 104,
+              "end": 124,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "The class that the reported opinion is about, with houses, mountains and rivers as examples.",
+          "module": "Berkeley.Terms",
+          "span": {
+            "line": 10,
+            "column": 1,
+            "end_line": 12,
+            "end_column": 102
+          }
+        },
+        {
+          "name": "Berkeley.Terms.PerceivedBySense",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "the things we perceive by sense",
+              "start": 501,
+              "end": 532,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "The second question says only `perceive`. It is read as perceiving by sense, as in the question before it. The wider reading, any perceiving at all, would make that premise stronger.",
+          "module": "Berkeley.Terms",
+          "span": {
+            "line": 14,
+            "column": 1,
+            "end_line": 16,
+            "end_column": 192
+          }
+        },
+        {
+          "name": "Berkeley.Terms.OurIdeas",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "OUR OWN IDEAS OR SENSATIONS",
+              "start": 566,
+              "end": 593,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            },
+            {
+              "words": "any combination of them",
+              "start": 653,
+              "end": 676,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "x is nothing besides our own ideas or sensations: it is one of them or a combination of them. `Ideas` and `sensations` are read as naming the same things. A combination is counted as nothing besides what it combines, which is how the second and third questions are read together.",
+          "module": "Berkeley.Terms",
+          "span": {
+            "line": 18,
+            "column": 1,
+            "end_line": 21,
+            "end_column": 289
+          }
+        },
+        {
+          "name": "Berkeley.Terms.CanExistUnperceived",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "distinct from their being perceived",
+              "start": 162,
+              "end": 197,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            },
+            {
+              "words": "exist unperceived",
+              "start": 685,
+              "end": 702,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "An existence distinct from being perceived is read as the possibility of existing unperceived. The other reading, that existing and being perceived are merely not the same thing, even if they always go together, is not the one the third question denies.",
+          "module": "Berkeley.Terms",
+          "span": {
+            "line": 23,
+            "column": 1,
+            "end_line": 26,
+            "end_column": 263
+          }
+        }
+      ]
+    },
+    {
+      "name": "Berkeley.Additions",
+      "imports": [
+        {
+          "name": "Berkeley.Terms",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 22
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Berkeley.Additions.some_sensible_object",
+          "role": "commitment",
+          "formula": {
+            "some": {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing",
+              "body": {
+                "holds": {
+                  "predicate": "Berkeley.Terms.SensibleObject",
+                  "args": [
+                    {
+                      "variable": "x"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "note": "The opinion speaks of all sensible objects, and such a statement holds trivially if there are none. Denying it needs at least one. The passage names houses, mountains and rivers inside the reported opinion but does not itself assert that there is a sensible object. This is much weaker than the claim.",
+          "module": "Berkeley.Additions",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 5,
+            "end_column": 311
+          }
+        }
+      ]
+    },
+    {
+      "name": "Berkeley.Argument",
+      "imports": [
+        {
+          "name": "Berkeley.Terms",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 22
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Berkeley.Argument.objects_are_sensed",
+          "role": "premise",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing",
+              "body": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.SensibleObject",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.PerceivedBySense",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "what are the fore-mentioned objects but the things we perceive by sense?",
+              "start": 461,
+              "end": 533,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "A rhetorical question, read as Berkeley's own assertion. Only the direction from sensible object to thing perceived by sense is recorded.",
+          "module": "Berkeley.Argument",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 6,
+            "end_column": 147
+          }
+        },
+        {
+          "name": "Berkeley.Argument.only_ideas_sensed",
+          "role": "premise",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing",
+              "body": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.PerceivedBySense",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.OurIdeas",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "what do we PERCEIVE BESIDES OUR OWN IDEAS OR SENSATIONS?",
+              "start": 538,
+              "end": 594,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "A rhetorical question, read as the assertion that we perceive nothing besides our own ideas or sensations.",
+          "module": "Berkeley.Argument",
+          "span": {
+            "line": 8,
+            "column": 1,
+            "end_line": 10,
+            "end_column": 116
+          }
+        },
+        {
+          "name": "Berkeley.Argument.ideas_not_unperceived",
+          "role": "premise",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing",
+              "body": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.OurIdeas",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "not": {
+                      "holds": {
+                        "predicate": "Berkeley.Terms.CanExistUnperceived",
+                        "args": [
+                          {
+                            "variable": "x"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "is it not plainly repugnant that any one of these, or any combination of them, should exist unperceived?",
+              "start": 599,
+              "end": 703,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "A rhetorical question, read as an assertion. `Repugnant` means contradictory. The impossibility is carried by the predicate, since the logic has no operator for it.",
+          "module": "Berkeley.Argument",
+          "span": {
+            "line": 12,
+            "column": 1,
+            "end_line": 14,
+            "end_column": 174
+          }
+        },
+        {
+          "name": "Berkeley.Argument.opinion_is_contradictory",
+          "role": "claim",
+          "formula": {
+            "not": {
+              "every": {
+                "name": "x",
+                "type": "Berkeley.Terms.Thing",
+                "body": {
+                  "implies": {
+                    "condition": {
+                      "holds": {
+                        "predicate": "Berkeley.Terms.SensibleObject",
+                        "args": [
+                          {
+                            "variable": "x"
+                          }
+                        ]
+                      }
+                    },
+                    "result": {
+                      "holds": {
+                        "predicate": "Berkeley.Terms.CanExistUnperceived",
+                        "args": [
+                          {
+                            "variable": "x"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "from": [
+            {
+              "name": "Berkeley.Argument.objects_are_sensed",
+              "span": {
+                "line": 19,
+                "column": 3,
+                "end_line": 19,
+                "end_column": 68
+              }
+            },
+            {
+              "name": "Berkeley.Argument.only_ideas_sensed",
+              "span": {
+                "line": 19,
+                "column": 3,
+                "end_line": 19,
+                "end_column": 68
+              }
+            },
+            {
+              "name": "Berkeley.Argument.ideas_not_unperceived",
+              "span": {
+                "line": 19,
+                "column": 3,
+                "end_line": 19,
+                "end_column": 68
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "whoever shall find in his heart to call it in question may, if I mistake not, perceive it to involve a manifest contradiction.",
+              "start": 329,
+              "end": 455,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            },
+            {
+              "words": "houses, mountains, rivers, and in a word all sensible objects, have an existence, natural or real, distinct from their being perceived by the understanding",
+              "start": 63,
+              "end": 218,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "The second quotation is the opinion that `it` refers to. Berkeley reports it as prevailing amongst men and rejects it, so it is no premise. That it involves a contradiction is recorded as its denial. `For` marks the three questions as the grounds.",
+          "module": "Berkeley.Argument",
+          "span": {
+            "line": 16,
+            "column": 1,
+            "end_line": 20,
+            "end_column": 257
+          }
+        }
+      ]
+    },
+    {
+      "name": "Berkeley.WithSensibleObject",
+      "imports": [
+        {
+          "name": "Berkeley.Terms",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 22
+          }
+        },
+        {
+          "name": "Berkeley.Argument",
+          "span": {
+            "line": 3,
+            "column": 1,
+            "end_line": 3,
+            "end_column": 25
+          }
+        },
+        {
+          "name": "Berkeley.Additions",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 4,
+            "end_column": 26
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Berkeley.WithSensibleObject.by_reduction",
+          "role": "derivation",
+          "of": "Berkeley.Argument.opinion_is_contradictory",
+          "adds": [
+            {
+              "name": "Berkeley.Additions.some_sensible_object",
+              "span": {
+                "line": 22,
+                "column": 3,
+                "end_line": 22,
+                "end_column": 28
+              }
+            }
+          ],
+          "witnesses": [
+            {
+              "name": "w",
+              "type": "Berkeley.Terms.Thing"
+            }
+          ],
+          "steps": [
+            {
+              "id": "all_sensed",
+              "concludes": {
+                "every": {
+                  "name": "x",
+                  "type": "Berkeley.Terms.Thing",
+                  "body": {
+                    "implies": {
+                      "condition": {
+                        "holds": {
+                          "predicate": "Berkeley.Terms.SensibleObject",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      },
+                      "result": {
+                        "holds": {
+                          "predicate": "Berkeley.Terms.PerceivedBySense",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "ground",
+                "ground": "Berkeley.Argument.objects_are_sensed"
+              },
+              "span": {
+                "line": 24,
+                "column": 3,
+                "end_line": 24,
+                "end_column": 110
+              }
+            },
+            {
+              "id": "all_ideas",
+              "concludes": {
+                "every": {
+                  "name": "x",
+                  "type": "Berkeley.Terms.Thing",
+                  "body": {
+                    "implies": {
+                      "condition": {
+                        "holds": {
+                          "predicate": "Berkeley.Terms.PerceivedBySense",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      },
+                      "result": {
+                        "holds": {
+                          "predicate": "Berkeley.Terms.OurIdeas",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "ground",
+                "ground": "Berkeley.Argument.only_ideas_sensed"
+              },
+              "span": {
+                "line": 25,
+                "column": 3,
+                "end_line": 25,
+                "end_column": 102
+              }
+            },
+            {
+              "id": "all_perceived",
+              "concludes": {
+                "every": {
+                  "name": "x",
+                  "type": "Berkeley.Terms.Thing",
+                  "body": {
+                    "implies": {
+                      "condition": {
+                        "holds": {
+                          "predicate": "Berkeley.Terms.OurIdeas",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      },
+                      "result": {
+                        "not": {
+                          "holds": {
+                            "predicate": "Berkeley.Terms.CanExistUnperceived",
+                            "args": [
+                              {
+                                "variable": "x"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "ground",
+                "ground": "Berkeley.Argument.ideas_not_unperceived"
+              },
+              "span": {
+                "line": 26,
+                "column": 3,
+                "end_line": 26,
+                "end_column": 117
+              }
+            },
+            {
+              "id": "exists",
+              "concludes": {
+                "some": {
+                  "name": "x",
+                  "type": "Berkeley.Terms.Thing",
+                  "body": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.SensibleObject",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "ground",
+                "ground": "Berkeley.Additions.some_sensible_object"
+              },
+              "span": {
+                "line": 27,
+                "column": 3,
+                "end_line": 27,
+                "end_column": 79
+              }
+            },
+            {
+              "id": "opinion",
+              "concludes": {
+                "every": {
+                  "name": "x",
+                  "type": "Berkeley.Terms.Thing",
+                  "body": {
+                    "implies": {
+                      "condition": {
+                        "holds": {
+                          "predicate": "Berkeley.Terms.SensibleObject",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      },
+                      "result": {
+                        "holds": {
+                          "predicate": "Berkeley.Terms.CanExistUnperceived",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "suppose"
+              },
+              "span": {
+                "line": 28,
+                "column": 3,
+                "end_line": 28,
+                "end_column": 92
+              }
+            },
+            {
+              "id": "there",
+              "concludes": {
+                "holds": {
+                  "predicate": "Berkeley.Terms.SensibleObject",
+                  "args": [
+                    {
+                      "witness": "w"
+                    }
+                  ]
+                }
+              },
+              "reason": {
+                "by": "suppose"
+              },
+              "span": {
+                "line": 29,
+                "column": 3,
+                "end_line": 29,
+                "end_column": 43
+              }
+            },
+            {
+              "id": "if_sensible",
+              "concludes": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.SensibleObject",
+                      "args": [
+                        {
+                          "witness": "w"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.PerceivedBySense",
+                      "args": [
+                        {
+                          "witness": "w"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "rule",
+                "rule": "everyElim",
+                "steps": [
+                  "all_sensed"
+                ],
+                "subject": {
+                  "witness": "w"
+                }
+              },
+              "span": {
+                "line": 30,
+                "column": 3,
+                "end_line": 30,
+                "end_column": 97
+              }
+            },
+            {
+              "id": "sensed",
+              "concludes": {
+                "holds": {
+                  "predicate": "Berkeley.Terms.PerceivedBySense",
+                  "args": [
+                    {
+                      "witness": "w"
+                    }
+                  ]
+                }
+              },
+              "reason": {
+                "by": "rule",
+                "rule": "impliesElim",
+                "steps": [
+                  "if_sensible",
+                  "there"
+                ]
+              },
+              "span": {
+                "line": 31,
+                "column": 3,
+                "end_line": 31,
+                "end_column": 69
+              }
+            },
+            {
+              "id": "if_sensed",
+              "concludes": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.PerceivedBySense",
+                      "args": [
+                        {
+                          "witness": "w"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.OurIdeas",
+                      "args": [
+                        {
+                          "witness": "w"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "rule",
+                "rule": "everyElim",
+                "steps": [
+                  "all_ideas"
+                ],
+                "subject": {
+                  "witness": "w"
+                }
+              },
+              "span": {
+                "line": 32,
+                "column": 3,
+                "end_line": 32,
+                "end_column": 88
+              }
+            },
+            {
+              "id": "idea",
+              "concludes": {
+                "holds": {
+                  "predicate": "Berkeley.Terms.OurIdeas",
+                  "args": [
+                    {
+                      "witness": "w"
+                    }
+                  ]
+                }
+              },
+              "reason": {
+                "by": "rule",
+                "rule": "impliesElim",
+                "steps": [
+                  "if_sensed",
+                  "sensed"
+                ]
+              },
+              "span": {
+                "line": 33,
+                "column": 3,
+                "end_line": 33,
+                "end_column": 58
+              }
+            },
+            {
+              "id": "if_idea",
+              "concludes": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.OurIdeas",
+                      "args": [
+                        {
+                          "witness": "w"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "not": {
+                      "holds": {
+                        "predicate": "Berkeley.Terms.CanExistUnperceived",
+                        "args": [
+                          {
+                            "witness": "w"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "rule",
+                "rule": "everyElim",
+                "steps": [
+                  "all_perceived"
+                ],
+                "subject": {
+                  "witness": "w"
+                }
+              },
+              "span": {
+                "line": 34,
+                "column": 3,
+                "end_line": 34,
+                "end_column": 97
+              }
+            },
+            {
+              "id": "cannot",
+              "concludes": {
+                "not": {
+                  "holds": {
+                    "predicate": "Berkeley.Terms.CanExistUnperceived",
+                    "args": [
+                      {
+                        "witness": "w"
+                      }
+                    ]
+                  }
+                }
+              },
+              "reason": {
+                "by": "rule",
+                "rule": "impliesElim",
+                "steps": [
+                  "if_idea",
+                  "idea"
+                ]
+              },
+              "span": {
+                "line": 35,
+                "column": 3,
+                "end_line": 35,
+                "end_column": 71
+              }
+            },
+            {
+              "id": "if_opinion",
+              "concludes": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.SensibleObject",
+                      "args": [
+                        {
+                          "witness": "w"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.CanExistUnperceived",
+                      "args": [
+                        {
+                          "witness": "w"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "rule",
+                "rule": "everyElim",
+                "steps": [
+                  "opinion"
+                ],
+                "subject": {
+                  "witness": "w"
+                }
+              },
+              "span": {
+                "line": 36,
+                "column": 3,
+                "end_line": 36,
+                "end_column": 96
+              }
+            },
+            {
+              "id": "can",
+              "concludes": {
+                "holds": {
+                  "predicate": "Berkeley.Terms.CanExistUnperceived",
+                  "args": [
+                    {
+                      "witness": "w"
+                    }
+                  ]
+                }
+              },
+              "reason": {
+                "by": "rule",
+                "rule": "impliesElim",
+                "steps": [
+                  "if_opinion",
+                  "there"
+                ]
+              },
+              "span": {
+                "line": 37,
+                "column": 3,
+                "end_line": 37,
+                "end_column": 68
+              }
+            },
+            {
+              "id": "refuted",
+              "concludes": {
+                "not": {
+                  "every": {
+                    "name": "x",
+                    "type": "Berkeley.Terms.Thing",
+                    "body": {
+                      "implies": {
+                        "condition": {
+                          "holds": {
+                            "predicate": "Berkeley.Terms.SensibleObject",
+                            "args": [
+                              {
+                                "variable": "x"
+                              }
+                            ]
+                          }
+                        },
+                        "result": {
+                          "holds": {
+                            "predicate": "Berkeley.Terms.CanExistUnperceived",
+                            "args": [
+                              {
+                                "variable": "x"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "rule",
+                "rule": "notIntro",
+                "steps": [
+                  "opinion",
+                  "can",
+                  "cannot"
+                ]
+              },
+              "span": {
+                "line": 38,
+                "column": 3,
+                "end_line": 38,
+                "end_column": 120
+              }
+            },
+            {
+              "id": "result",
+              "concludes": {
+                "not": {
+                  "every": {
+                    "name": "x",
+                    "type": "Berkeley.Terms.Thing",
+                    "body": {
+                      "implies": {
+                        "condition": {
+                          "holds": {
+                            "predicate": "Berkeley.Terms.SensibleObject",
+                            "args": [
+                              {
+                                "variable": "x"
+                              }
+                            ]
+                          }
+                        },
+                        "result": {
+                          "holds": {
+                            "predicate": "Berkeley.Terms.CanExistUnperceived",
+                            "args": [
+                              {
+                                "variable": "x"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "rule",
+                "rule": "someElim",
+                "steps": [
+                  "exists",
+                  "there",
+                  "refuted"
+                ],
+                "subject": {
+                  "witness": "w"
+                }
+              },
+              "span": {
+                "line": 39,
+                "column": 3,
+                "end_line": 39,
+                "end_column": 128
+              }
+            }
+          ],
+          "module": "Berkeley.WithSensibleObject",
+          "span": {
+            "line": 21,
+            "column": 1,
+            "end_line": 39,
+            "end_column": 128
+          }
+        }
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "claim": "Berkeley.Argument.opinion_is_contradictory",
+      "outcome": "verified",
+      "settled_by": "Berkeley.WithSensibleObject.by_reduction",
+      "reason": "The enabled rules lead from the cited grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Berkeley.Argument.objects_are_sensed",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "Berkeley.Argument.only_ideas_sensed",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "Berkeley.Argument.ideas_not_unperceived",
+          "role": "premise",
+          "standing": "assumed"
+        }
+      ],
+      "rests_on": [
+        "Berkeley.Argument.objects_are_sensed",
+        "Berkeley.Argument.only_ideas_sensed",
+        "Berkeley.Argument.ideas_not_unperceived",
+        "Berkeley.Additions.some_sensible_object"
+      ],
+      "not_considered": [],
+      "evidence": [
+        {
+          "name": "Berkeley.WithSensibleObject.by_reduction",
+          "role": "derivation",
+          "adds": [
+            {
+              "name": "Berkeley.Additions.some_sensible_object",
+              "role": "commitment",
+              "standing": "assumed"
+            }
+          ],
+          "result": "accepted",
+          "used": [
+            {
+              "ground": "Berkeley.Argument.objects_are_sensed",
+              "cited_by": [
+                "all_sensed"
+              ],
+              "consumed_by": [
+                "if_sensible"
+              ]
+            },
+            {
+              "ground": "Berkeley.Argument.only_ideas_sensed",
+              "cited_by": [
+                "all_ideas"
+              ],
+              "consumed_by": [
+                "if_sensed"
+              ]
+            },
+            {
+              "ground": "Berkeley.Argument.ideas_not_unperceived",
+              "cited_by": [
+                "all_perceived"
+              ],
+              "consumed_by": [
+                "if_idea"
+              ]
+            },
+            {
+              "ground": "Berkeley.Additions.some_sensible_object",
+              "cited_by": [
+                "exists"
+              ],
+              "consumed_by": [
+                "result"
+              ]
+            }
+          ],
+          "rules": [
+            "impliesElim",
+            "everyElim",
+            "someElim",
+            "notIntro"
+          ],
+          "scope": [
+            "Berkeley.Argument.objects_are_sensed",
+            "Berkeley.Argument.only_ideas_sensed",
+            "Berkeley.Argument.ideas_not_unperceived",
+            "Berkeley.Additions.some_sensible_object"
+          ],
+          "not_assumed": [],
+          "not_verified": [],
+          "restate_target": [],
+          "definitions": [],
+          "obligation": {
+            "file": "1-Berkeley.WithSensibleObject.by_reduction.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "Berkeley.Argument.objects_are_sensed",
+                "module": "Berkeley.Argument",
+                "span": {
+                  "line": 4,
+                  "column": 1,
+                  "end_line": 6,
+                  "end_column": 147
+                },
+                "sources": [
+                  {
+                    "words": "what are the fore-mentioned objects but the things we perceive by sense?",
+                    "start": 461,
+                    "end": 533,
+                    "edition": "Berkeley.Terms.Principles",
+                    "locator": "part I, section 4"
+                  }
+                ]
+              },
+              {
+                "line": 15,
+                "item": "ground",
+                "id": "Berkeley.Argument.only_ideas_sensed",
+                "module": "Berkeley.Argument",
+                "span": {
+                  "line": 8,
+                  "column": 1,
+                  "end_line": 10,
+                  "end_column": 116
+                },
+                "sources": [
+                  {
+                    "words": "what do we PERCEIVE BESIDES OUR OWN IDEAS OR SENSATIONS?",
+                    "start": 538,
+                    "end": 594,
+                    "edition": "Berkeley.Terms.Principles",
+                    "locator": "part I, section 4"
+                  }
+                ]
+              },
+              {
+                "line": 17,
+                "item": "ground",
+                "id": "Berkeley.Argument.ideas_not_unperceived",
+                "module": "Berkeley.Argument",
+                "span": {
+                  "line": 12,
+                  "column": 1,
+                  "end_line": 14,
+                  "end_column": 174
+                },
+                "sources": [
+                  {
+                    "words": "is it not plainly repugnant that any one of these, or any combination of them, should exist unperceived?",
+                    "start": 599,
+                    "end": 703,
+                    "edition": "Berkeley.Terms.Principles",
+                    "locator": "part I, section 4"
+                  }
+                ]
+              },
+              {
+                "line": 19,
+                "item": "ground",
+                "id": "Berkeley.Additions.some_sensible_object",
+                "module": "Berkeley.Additions",
+                "span": {
+                  "line": 4,
+                  "column": 1,
+                  "end_line": 5,
+                  "end_column": 311
+                }
+              },
+              {
+                "line": 23,
+                "item": "target",
+                "id": "Berkeley.Argument.opinion_is_contradictory",
+                "module": "Berkeley.Argument",
+                "span": {
+                  "line": 16,
+                  "column": 1,
+                  "end_line": 20,
+                  "end_column": 257
+                },
+                "sources": [
+                  {
+                    "words": "whoever shall find in his heart to call it in question may, if I mistake not, perceive it to involve a manifest contradiction.",
+                    "start": 329,
+                    "end": 455,
+                    "edition": "Berkeley.Terms.Principles",
+                    "locator": "part I, section 4"
+                  },
+                  {
+                    "words": "houses, mountains, rivers, and in a word all sensible objects, have an existence, natural or real, distinct from their being perceived by the understanding",
+                    "start": 63,
+                    "end": 218,
+                    "edition": "Berkeley.Terms.Principles",
+                    "locator": "part I, section 4"
+                  }
+                ]
+              },
+              {
+                "line": 26,
+                "item": "step",
+                "id": "all_sensed",
+                "cites": [
+                  "Berkeley.Argument.objects_are_sensed"
+                ],
+                "module": "Berkeley.WithSensibleObject",
+                "span": {
+                  "line": 24,
+                  "column": 3,
+                  "end_line": 24,
+                  "end_column": 110
+                }
+              },
+              {
+                "line": 27,
+                "item": "step",
+                "id": "all_ideas",
+                "cites": [
+                  "Berkeley.Argument.only_ideas_sensed"
+                ],
+                "module": "Berkeley.WithSensibleObject",
+                "span": {
+                  "line": 25,
+                  "column": 3,
+                  "end_line": 25,
+                  "end_column": 102
+                }
+              },
+              {
+                "line": 28,
+                "item": "step",
+                "id": "all_perceived",
+                "cites": [
+                  "Berkeley.Argument.ideas_not_unperceived"
+                ],
+                "module": "Berkeley.WithSensibleObject",
+                "span": {
+                  "line": 26,
+                  "column": 3,
+                  "end_line": 26,
+                  "end_column": 117
+                }
+              },
+              {
+                "line": 29,
+                "item": "step",
+                "id": "exists",
+                "cites": [
+                  "Berkeley.Additions.some_sensible_object"
+                ],
+                "module": "Berkeley.WithSensibleObject",
+                "span": {
+                  "line": 27,
+                  "column": 3,
+                  "end_line": 27,
+                  "end_column": 79
+                }
+              },
+              {
+                "line": 30,
+                "item": "step",
+                "id": "opinion",
+                "module": "Berkeley.WithSensibleObject",
+                "span": {
+                  "line": 28,
+                  "column": 3,
+                  "end_line": 28,
+                  "end_column": 92
+                }
+              },
+              {
+                "line": 31,
+                "item": "step",
+                "id": "there",
+                "module": "Berkeley.WithSensibleObject",
+                "span": {
+                  "line": 29,
+                  "column": 3,
+                  "end_line": 29,
+                  "end_column": 43
+                }
+              },
+              {
+                "line": 32,
+                "item": "step",
+                "id": "if_sensible",
+                "cites": [
+                  "all_sensed"
+                ],
+                "module": "Berkeley.WithSensibleObject",
+                "span": {
+                  "line": 30,
+                  "column": 3,
+                  "end_line": 30,
+                  "end_column": 97
+                }
+              },
+              {
+                "line": 33,
+                "item": "step",
+                "id": "sensed",
+                "cites": [
+                  "if_sensible",
+                  "there"
+                ],
+                "module": "Berkeley.WithSensibleObject",
+                "span": {
+                  "line": 31,
+                  "column": 3,
+                  "end_line": 31,
+                  "end_column": 69
+                }
+              },
+              {
+                "line": 34,
+                "item": "step",
+                "id": "if_sensed",
+                "cites": [
+                  "all_ideas"
+                ],
+                "module": "Berkeley.WithSensibleObject",
+                "span": {
+                  "line": 32,
+                  "column": 3,
+                  "end_line": 32,
+                  "end_column": 88
+                }
+              },
+              {
+                "line": 35,
+                "item": "step",
+                "id": "idea",
+                "cites": [
+                  "if_sensed",
+                  "sensed"
+                ],
+                "module": "Berkeley.WithSensibleObject",
+                "span": {
+                  "line": 33,
+                  "column": 3,
+                  "end_line": 33,
+                  "end_column": 58
+                }
+              },
+              {
+                "line": 36,
+                "item": "step",
+                "id": "if_idea",
+                "cites": [
+                  "all_perceived"
+                ],
+                "module": "Berkeley.WithSensibleObject",
+                "span": {
+                  "line": 34,
+                  "column": 3,
+                  "end_line": 34,
+                  "end_column": 97
+                }
+              },
+              {
+                "line": 37,
+                "item": "step",
+                "id": "cannot",
+                "cites": [
+                  "if_idea",
+                  "idea"
+                ],
+                "module": "Berkeley.WithSensibleObject",
+                "span": {
+                  "line": 35,
+                  "column": 3,
+                  "end_line": 35,
+                  "end_column": 71
+                }
+              },
+              {
+                "line": 38,
+                "item": "step",
+                "id": "if_opinion",
+                "cites": [
+                  "opinion"
+                ],
+                "module": "Berkeley.WithSensibleObject",
+                "span": {
+                  "line": 36,
+                  "column": 3,
+                  "end_line": 36,
+                  "end_column": 96
+                }
+              },
+              {
+                "line": 39,
+                "item": "step",
+                "id": "can",
+                "cites": [
+                  "if_opinion",
+                  "there"
+                ],
+                "module": "Berkeley.WithSensibleObject",
+                "span": {
+                  "line": 37,
+                  "column": 3,
+                  "end_line": 37,
+                  "end_column": 68
+                }
+              },
+              {
+                "line": 40,
+                "item": "step",
+                "id": "refuted",
+                "cites": [
+                  "opinion",
+                  "can",
+                  "cannot"
+                ],
+                "module": "Berkeley.WithSensibleObject",
+                "span": {
+                  "line": 38,
+                  "column": 3,
+                  "end_line": 38,
+                  "end_column": 120
+                }
+              },
+              {
+                "line": 41,
+                "item": "step",
+                "id": "result",
+                "cites": [
+                  "exists",
+                  "there",
+                  "refuted"
+                ],
+                "module": "Berkeley.WithSensibleObject",
+                "span": {
+                  "line": 39,
+                  "column": 3,
+                  "end_line": 39,
+                  "end_column": 128
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

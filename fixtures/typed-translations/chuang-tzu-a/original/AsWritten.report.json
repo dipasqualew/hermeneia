@@ -1,0 +1,1953 @@
+{
+  "status": "checked",
+  "lean": "leanprover/lean4:v4.37.1",
+  "entry": "Hao.AsWritten",
+  "hermeneutic": "classical",
+  "enabled_rules": [
+    "andIntro",
+    "impliesElim",
+    "everyElim",
+    "someIntro",
+    "someElim",
+    "andElimLeft",
+    "andElimRight",
+    "notIntro"
+  ],
+  "assumed": [
+    "Hao.Argument.minnows_are_darting",
+    "Hao.Argument.darting_is_pleasure",
+    "Hao.Argument.chuang_is_no_fish",
+    "Hao.Argument.hui_is_not_chuang",
+    "Hao.Argument.hui_asked_how_possible",
+    "Hao.Argument.hui_asked_how_he_knew",
+    "Hao.Argument.chuang_knew_by_feeling"
+  ],
+  "modules": [
+    {
+      "name": "Std.Kinds",
+      "imports": [],
+      "declarations": [
+        {
+          "name": "Std.Kinds.Creature",
+          "role": "type",
+          "note": "People and other animals alike. One type for all, so that a word such as `father` can be tried on any of them without a type error.",
+          "module": "Std.Kinds",
+          "span": {
+            "line": 3,
+            "column": 1,
+            "end_line": 4,
+            "end_column": 141
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hao.Terms",
+      "imports": [
+        {
+          "name": "Std.Kinds",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 17
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Hao.Terms.Giles",
+          "role": "edition",
+          "passage": "passage.txt",
+          "translator": "Herbert A. Giles",
+          "work": "Chuang Tzŭ, chapter XVII, the conversation on the bridge over the Hao",
+          "module": "Hao.Terms",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 7,
+            "end_column": 24
+          }
+        },
+        {
+          "name": "Hao.Terms.chuang_tzu",
+          "role": "subject",
+          "type": "Std.Kinds.Creature",
+          "sources": [
+            {
+              "words": "Chuang Tzŭ",
+              "start": 0,
+              "end": 10,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 1"
+            }
+          ],
+          "module": "Hao.Terms",
+          "span": {
+            "line": 9,
+            "column": 1,
+            "end_line": 10,
+            "end_column": 54
+          }
+        },
+        {
+          "name": "Hao.Terms.hui_tzu",
+          "role": "subject",
+          "type": "Std.Kinds.Creature",
+          "sources": [
+            {
+              "words": "Hui Tzŭ",
+              "start": 15,
+              "end": 22,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 1"
+            }
+          ],
+          "module": "Hao.Terms",
+          "span": {
+            "line": 12,
+            "column": 1,
+            "end_line": 13,
+            "end_column": 52
+          }
+        },
+        {
+          "name": "Hao.Terms.Minnow",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "sources": [
+            {
+              "words": "the minnows",
+              "start": 102,
+              "end": 113,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 1"
+            }
+          ],
+          "note": "One of the minnows that Chuang Tzŭ points to from the bridge.",
+          "module": "Hao.Terms",
+          "span": {
+            "line": 15,
+            "column": 1,
+            "end_line": 17,
+            "end_column": 71
+          }
+        },
+        {
+          "name": "Hao.Terms.DartingAbout",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "sources": [
+            {
+              "words": "darting about",
+              "start": 118,
+              "end": 131,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 1"
+            }
+          ],
+          "module": "Hao.Terms",
+          "span": {
+            "line": 19,
+            "column": 1,
+            "end_line": 20,
+            "end_column": 60
+          }
+        },
+        {
+          "name": "Hao.Terms.HasFishPleasure",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "sources": [
+            {
+              "words": "the pleasure of fishes",
+              "start": 141,
+              "end": 163,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 1"
+            }
+          ],
+          "note": "The creature has the pleasure that is proper to fishes.",
+          "module": "Hao.Terms",
+          "span": {
+            "line": 22,
+            "column": 1,
+            "end_line": 24,
+            "end_column": 65
+          }
+        },
+        {
+          "name": "Hao.Terms.Fish",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "sources": [
+            {
+              "words": "a fish",
+              "start": 182,
+              "end": 188,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 2"
+            }
+          ],
+          "module": "Hao.Terms",
+          "span": {
+            "line": 26,
+            "column": 1,
+            "end_line": 27,
+            "end_column": 53
+          }
+        },
+        {
+          "name": "Hao.Terms.SameAs",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Std.Kinds.Creature"
+            },
+            {
+              "name": "y",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "sources": [
+            {
+              "words": "being I",
+              "start": 297,
+              "end": 304,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 3"
+            }
+          ],
+          "note": "The first is the second. The logic has no identity, so this is an ordinary predicate and none of the laws of identity come with it.",
+          "module": "Hao.Terms",
+          "span": {
+            "line": 29,
+            "column": 1,
+            "end_line": 31,
+            "end_column": 141
+          }
+        },
+        {
+          "name": "Hao.Terms.CanKnowFishPleasure",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "sources": [
+            {
+              "words": "how can you possibly know in what consists the pleasure of fishes?",
+              "start": 215,
+              "end": 281,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 2"
+            },
+            {
+              "words": "cannot know in what consists the pleasure of fishes",
+              "start": 473,
+              "end": 524,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 4"
+            }
+          ],
+          "note": "The creature can know in what consists the pleasure of fishes. The `can` is kept inside the predicate, because the logic has no operator for possibility.",
+          "module": "Hao.Terms",
+          "span": {
+            "line": 33,
+            "column": 1,
+            "end_line": 36,
+            "end_column": 163
+          }
+        },
+        {
+          "name": "Hao.Terms.CanKnowIgnorance",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "knower",
+              "type": "Std.Kinds.Creature"
+            },
+            {
+              "name": "other",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "sources": [
+            {
+              "words": "how can you know that I do not know?",
+              "start": 329,
+              "end": 365,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 3"
+            }
+          ],
+          "note": "The first can know that the second does not know in what consists the pleasure of fishes.",
+          "module": "Hao.Terms",
+          "span": {
+            "line": 38,
+            "column": 1,
+            "end_line": 40,
+            "end_column": 99
+          }
+        },
+        {
+          "name": "Hao.Terms.CanKnowWhatKnown",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "knower",
+              "type": "Std.Kinds.Creature"
+            },
+            {
+              "name": "other",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "sources": [
+            {
+              "words": "cannot know what you know",
+              "start": 390,
+              "end": 415,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 4"
+            }
+          ],
+          "note": "The first can know what the second knows. This is wider than knowing that the second does not know one particular thing, so it is kept apart from CanKnowIgnorance.",
+          "module": "Hao.Terms",
+          "span": {
+            "line": 42,
+            "column": 1,
+            "end_line": 44,
+            "end_column": 173
+          }
+        },
+        {
+          "name": "Hao.Terms.AskedHowPossible",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "asker",
+              "type": "Std.Kinds.Creature"
+            },
+            {
+              "name": "asked",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "sources": [
+            {
+              "words": "how can you possibly know in what consists the pleasure of fishes?",
+              "start": 215,
+              "end": 281,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 2"
+            }
+          ],
+          "note": "The first asked the second how he can possibly know in what consists the pleasure of fishes. This is the question as Hui Tzŭ words it, a challenge that need not grant any knowledge.",
+          "module": "Hao.Terms",
+          "span": {
+            "line": 46,
+            "column": 1,
+            "end_line": 48,
+            "end_column": 191
+          }
+        },
+        {
+          "name": "Hao.Terms.AskedHowKnew",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "asker",
+              "type": "Std.Kinds.Creature"
+            },
+            {
+              "name": "asked",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "sources": [
+            {
+              "words": "asked me how I knew in what consists the pleasure of fishes",
+              "start": 595,
+              "end": 654,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 5"
+            }
+          ],
+          "note": "The first asked the second how he knew in what consists the pleasure of fishes. This is the question as Chuang Tzŭ reports it, which can be heard as asking for the manner or source of a knowledge already granted. It is not connected with AskedHowPossible.",
+          "module": "Hao.Terms",
+          "span": {
+            "line": 50,
+            "column": 1,
+            "end_line": 52,
+            "end_column": 265
+          }
+        },
+        {
+          "name": "Hao.Terms.KnewThatKnew",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "knower",
+              "type": "Std.Kinds.Creature"
+            },
+            {
+              "name": "other",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "sources": [
+            {
+              "words": "you knew I knew",
+              "start": 686,
+              "end": 701,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 5"
+            }
+          ],
+          "note": "The first knew that the second knew in what consists the pleasure of fishes. That the second did know is not built in, although the ordinary sense of `knew` implies it.",
+          "module": "Hao.Terms",
+          "span": {
+            "line": 54,
+            "column": 1,
+            "end_line": 56,
+            "end_column": 178
+          }
+        },
+        {
+          "name": "Hao.Terms.KnewFromFeelings",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "sources": [
+            {
+              "words": "I knew it from my own feelings on this bridge",
+              "start": 703,
+              "end": 748,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 5"
+            }
+          ],
+          "note": "The creature knew in what consists the pleasure of fishes, from its own feelings on the bridge.",
+          "module": "Hao.Terms",
+          "span": {
+            "line": 58,
+            "column": 1,
+            "end_line": 60,
+            "end_column": 105
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hao.Argument",
+      "imports": [
+        {
+          "name": "Std.Kinds",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 17
+          }
+        },
+        {
+          "name": "Hao.Terms",
+          "span": {
+            "line": 3,
+            "column": 1,
+            "end_line": 3,
+            "end_column": 17
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Hao.Argument.minnows_are_darting",
+          "role": "premise",
+          "formula": {
+            "some": {
+              "name": "x",
+              "type": "Std.Kinds.Creature",
+              "body": {
+                "and": [
+                  {
+                    "holds": {
+                      "predicate": "Hao.Terms.Minnow",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "holds": {
+                      "predicate": "Hao.Terms.DartingAbout",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "See how the minnows are darting about!",
+              "start": 94,
+              "end": 132,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 1"
+            }
+          ],
+          "note": "Said by Chuang Tzŭ. The plural is reduced to `at least one`.",
+          "module": "Hao.Argument",
+          "span": {
+            "line": 5,
+            "column": 1,
+            "end_line": 7,
+            "end_column": 70
+          }
+        },
+        {
+          "name": "Hao.Argument.darting_is_pleasure",
+          "role": "premise",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "Std.Kinds.Creature",
+              "body": {
+                "implies": {
+                  "condition": {
+                    "and": [
+                      {
+                        "holds": {
+                          "predicate": "Hao.Terms.Minnow",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "holds": {
+                          "predicate": "Hao.Terms.DartingAbout",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "result": {
+                    "holds": {
+                      "predicate": "Hao.Terms.HasFishPleasure",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "That is the pleasure of fishes.",
+              "start": 133,
+              "end": 164,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 1"
+            }
+          ],
+          "note": "Said by Chuang Tzŭ, without argument. `That` is read as the darting about of these minnows. It could also identify the pleasure with the darting, which the logic cannot say without identity. Hui Tzŭ does not deny it. He questions whether Chuang Tzŭ can know it.",
+          "module": "Hao.Argument",
+          "span": {
+            "line": 9,
+            "column": 1,
+            "end_line": 11,
+            "end_column": 271
+          }
+        },
+        {
+          "name": "Hao.Argument.chuang_is_no_fish",
+          "role": "premise",
+          "formula": {
+            "not": {
+              "holds": {
+                "predicate": "Hao.Terms.Fish",
+                "args": [
+                  {
+                    "subject": "Hao.Terms.chuang_tzu"
+                  }
+                ]
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "You not being a fish yourself",
+              "start": 168,
+              "end": 197,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 2"
+            },
+            {
+              "words": "you, not being a fish",
+              "start": 450,
+              "end": 471,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 4"
+            }
+          ],
+          "note": "Said by Hui Tzŭ, and not disputed by Chuang Tzŭ.",
+          "module": "Hao.Argument",
+          "span": {
+            "line": 13,
+            "column": 1,
+            "end_line": 16,
+            "end_column": 58
+          }
+        },
+        {
+          "name": "Hao.Argument.chuang_cannot_know",
+          "role": "claim",
+          "formula": {
+            "not": {
+              "holds": {
+                "predicate": "Hao.Terms.CanKnowFishPleasure",
+                "args": [
+                  {
+                    "subject": "Hao.Terms.chuang_tzu"
+                  }
+                ]
+              }
+            }
+          },
+          "from": [
+            {
+              "name": "Hao.Argument.chuang_is_no_fish",
+              "span": {
+                "line": 20,
+                "column": 3,
+                "end_line": 20,
+                "end_column": 25
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "how can you possibly know in what consists the pleasure of fishes?",
+              "start": 215,
+              "end": 281,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 2"
+            }
+          ],
+          "note": "Hui Tzŭ's move. It has the form of a question, but he gives a reason with it and later states the same content as something that follows, so it is read as rhetorical. Read as a sincere question, it would claim nothing.",
+          "module": "Hao.Argument",
+          "span": {
+            "line": 18,
+            "column": 1,
+            "end_line": 21,
+            "end_column": 228
+          }
+        },
+        {
+          "name": "Hao.Argument.hui_is_not_chuang",
+          "role": "premise",
+          "formula": {
+            "not": {
+              "holds": {
+                "predicate": "Hao.Terms.SameAs",
+                "args": [
+                  {
+                    "subject": "Hao.Terms.hui_tzu"
+                  },
+                  {
+                    "subject": "Hao.Terms.chuang_tzu"
+                  }
+                ]
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "you not being I",
+              "start": 289,
+              "end": 304,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 3"
+            },
+            {
+              "words": "I, not being you",
+              "start": 372,
+              "end": 388,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 4"
+            }
+          ],
+          "note": "Said by Chuang Tzŭ and repeated by Hui Tzŭ.",
+          "module": "Hao.Argument",
+          "span": {
+            "line": 23,
+            "column": 1,
+            "end_line": 26,
+            "end_column": 53
+          }
+        },
+        {
+          "name": "Hao.Argument.hui_cannot_know_that",
+          "role": "claim",
+          "formula": {
+            "not": {
+              "holds": {
+                "predicate": "Hao.Terms.CanKnowIgnorance",
+                "args": [
+                  {
+                    "subject": "Hao.Terms.hui_tzu"
+                  },
+                  {
+                    "subject": "Hao.Terms.chuang_tzu"
+                  }
+                ]
+              }
+            }
+          },
+          "from": [
+            {
+              "name": "Hao.Argument.hui_is_not_chuang",
+              "span": {
+                "line": 30,
+                "column": 3,
+                "end_line": 30,
+                "end_column": 25
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "how can you know that I do not know?",
+              "start": 329,
+              "end": 365,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 3"
+            }
+          ],
+          "note": "Chuang Tzŭ's retort, also a rhetorical question with a reason. He turns the form of Hui Tzŭ's move against him, and need not accept that form himself. It says that Hui Tzŭ cannot know the conclusion of his first move, not that the conclusion is false.",
+          "module": "Hao.Argument",
+          "span": {
+            "line": 28,
+            "column": 1,
+            "end_line": 31,
+            "end_column": 261
+          }
+        },
+        {
+          "name": "Hao.Argument.same_holds_for_fish",
+          "role": "claim",
+          "formula": {
+            "implies": {
+              "condition": {
+                "not": {
+                  "holds": {
+                    "predicate": "Hao.Terms.CanKnowWhatKnown",
+                    "args": [
+                      {
+                        "subject": "Hao.Terms.hui_tzu"
+                      },
+                      {
+                        "subject": "Hao.Terms.chuang_tzu"
+                      }
+                    ]
+                  }
+                }
+              },
+              "result": {
+                "not": {
+                  "holds": {
+                    "predicate": "Hao.Terms.CanKnowFishPleasure",
+                    "args": [
+                      {
+                        "subject": "Hao.Terms.chuang_tzu"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "from": [
+            {
+              "name": "Hao.Argument.hui_is_not_chuang",
+              "span": {
+                "line": 36,
+                "column": 3,
+                "end_line": 36,
+                "end_column": 44
+              }
+            },
+            {
+              "name": "Hao.Argument.chuang_is_no_fish",
+              "span": {
+                "line": 36,
+                "column": 3,
+                "end_line": 36,
+                "end_column": 44
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "If I, not being you, cannot know what you know",
+              "start": 369,
+              "end": 415,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 4"
+            },
+            {
+              "words": "it follows that you, not being a fish, cannot know in what consists the pleasure of fishes.",
+              "start": 434,
+              "end": 525,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 4"
+            }
+          ],
+          "note": "Hui Tzŭ's reply. He claims a conditional, so its condition is not recorded as something he asserts. The two phrases with `not being` are read as the grounds. The condition takes up Chuang Tzŭ's retort but widens it, from knowing that he does not know to knowing what he knows.",
+          "module": "Hao.Argument",
+          "span": {
+            "line": 33,
+            "column": 1,
+            "end_line": 37,
+            "end_column": 286
+          }
+        },
+        {
+          "name": "Hao.Argument.hui_asked_how_possible",
+          "role": "premise",
+          "formula": {
+            "holds": {
+              "predicate": "Hao.Terms.AskedHowPossible",
+              "args": [
+                {
+                  "subject": "Hao.Terms.hui_tzu"
+                },
+                {
+                  "subject": "Hao.Terms.chuang_tzu"
+                }
+              ]
+            }
+          },
+          "sources": [
+            {
+              "words": "how can you possibly know in what consists the pleasure of fishes?",
+              "start": 215,
+              "end": 281,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 2"
+            }
+          ],
+          "note": "The narrator reports that Hui Tzŭ asked this. The premise records the asking, not an answer. No claim cites it. It stands here for comparison with Chuang Tzŭ's report of the question.",
+          "module": "Hao.Argument",
+          "span": {
+            "line": 39,
+            "column": 1,
+            "end_line": 41,
+            "end_column": 193
+          }
+        },
+        {
+          "name": "Hao.Argument.hui_asked_how_he_knew",
+          "role": "premise",
+          "formula": {
+            "holds": {
+              "predicate": "Hao.Terms.AskedHowKnew",
+              "args": [
+                {
+                  "subject": "Hao.Terms.hui_tzu"
+                },
+                {
+                  "subject": "Hao.Terms.chuang_tzu"
+                }
+              ]
+            }
+          },
+          "sources": [
+            {
+              "words": "You asked me how I knew in what consists the pleasure of fishes.",
+              "start": 591,
+              "end": 655,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 5"
+            }
+          ],
+          "note": "Asserted by Chuang Tzŭ as a report of the original question. Hui Tzŭ's own words were `how can you possibly know`, so the report may change the question.",
+          "module": "Hao.Argument",
+          "span": {
+            "line": 43,
+            "column": 1,
+            "end_line": 45,
+            "end_column": 163
+          }
+        },
+        {
+          "name": "Hao.Argument.hui_knew_he_knew",
+          "role": "claim",
+          "formula": {
+            "holds": {
+              "predicate": "Hao.Terms.KnewThatKnew",
+              "args": [
+                {
+                  "subject": "Hao.Terms.hui_tzu"
+                },
+                {
+                  "subject": "Hao.Terms.chuang_tzu"
+                }
+              ]
+            }
+          },
+          "from": [
+            {
+              "name": "Hao.Argument.hui_asked_how_he_knew",
+              "span": {
+                "line": 49,
+                "column": 3,
+                "end_line": 49,
+                "end_column": 29
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "Your very question shows that you knew I knew.",
+              "start": 656,
+              "end": 702,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 5"
+            }
+          ],
+          "note": "Chuang Tzŭ's last move. `Shows` marks the inference. The ground is the question as he has just reported it.",
+          "module": "Hao.Argument",
+          "span": {
+            "line": 47,
+            "column": 1,
+            "end_line": 50,
+            "end_column": 117
+          }
+        },
+        {
+          "name": "Hao.Argument.chuang_knew_by_feeling",
+          "role": "premise",
+          "formula": {
+            "holds": {
+              "predicate": "Hao.Terms.KnewFromFeelings",
+              "args": [
+                {
+                  "subject": "Hao.Terms.chuang_tzu"
+                }
+              ]
+            }
+          },
+          "sources": [
+            {
+              "words": "I knew it from my own feelings on this bridge.",
+              "start": 703,
+              "end": 749,
+              "edition": "Hao.Terms.Giles",
+              "locator": "paragraph 5"
+            }
+          ],
+          "note": "Asserted by Chuang Tzŭ as the answer to the question how he knew. He gives no argument that feelings of his own can yield this knowledge.",
+          "module": "Hao.Argument",
+          "span": {
+            "line": 52,
+            "column": 1,
+            "end_line": 54,
+            "end_column": 147
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hao.AsWritten",
+      "imports": [
+        {
+          "name": "Std.Kinds",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 17
+          }
+        },
+        {
+          "name": "Hao.Terms",
+          "span": {
+            "line": 3,
+            "column": 1,
+            "end_line": 3,
+            "end_column": 17
+          }
+        },
+        {
+          "name": "Hao.Argument",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 4,
+            "end_column": 20
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Hao.AsWritten.knower_who_is_no_fish",
+          "role": "countermodel",
+          "of": "Hao.Argument.chuang_cannot_know",
+          "adds": [],
+          "things": [
+            {
+              "name": "chuang",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "denotations": [
+            {
+              "subject": "Hao.Terms.chuang_tzu",
+              "thing": "chuang",
+              "span": {
+                "line": 27,
+                "column": 3,
+                "end_line": 27,
+                "end_column": 29
+              }
+            }
+          ],
+          "facts": [
+            {
+              "predicate": "Hao.Terms.CanKnowFishPleasure",
+              "things": [
+                "chuang"
+              ],
+              "span": {
+                "line": 28,
+                "column": 3,
+                "end_line": 28,
+                "end_column": 35
+              }
+            }
+          ],
+          "note": "Chuang Tzŭ is no fish and can know the pleasure of fishes all the same.",
+          "module": "Hao.AsWritten",
+          "span": {
+            "line": 24,
+            "column": 1,
+            "end_line": 28,
+            "end_column": 35
+          }
+        },
+        {
+          "name": "Hao.AsWritten.knower_of_another",
+          "role": "countermodel",
+          "of": "Hao.Argument.hui_cannot_know_that",
+          "adds": [],
+          "things": [
+            {
+              "name": "chuang",
+              "type": "Std.Kinds.Creature"
+            },
+            {
+              "name": "hui",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "denotations": [
+            {
+              "subject": "Hao.Terms.chuang_tzu",
+              "thing": "chuang",
+              "span": {
+                "line": 34,
+                "column": 3,
+                "end_line": 34,
+                "end_column": 29
+              }
+            },
+            {
+              "subject": "Hao.Terms.hui_tzu",
+              "thing": "hui",
+              "span": {
+                "line": 35,
+                "column": 3,
+                "end_line": 35,
+                "end_column": 23
+              }
+            }
+          ],
+          "facts": [
+            {
+              "predicate": "Hao.Terms.SameAs",
+              "things": [
+                "chuang",
+                "chuang"
+              ],
+              "span": {
+                "line": 36,
+                "column": 3,
+                "end_line": 36,
+                "end_column": 30
+              }
+            },
+            {
+              "predicate": "Hao.Terms.SameAs",
+              "things": [
+                "hui",
+                "hui"
+              ],
+              "span": {
+                "line": 37,
+                "column": 3,
+                "end_line": 37,
+                "end_column": 24
+              }
+            },
+            {
+              "predicate": "Hao.Terms.CanKnowIgnorance",
+              "things": [
+                "hui",
+                "chuang"
+              ],
+              "span": {
+                "line": 38,
+                "column": 3,
+                "end_line": 38,
+                "end_column": 37
+              }
+            }
+          ],
+          "note": "Hui Tzŭ is not Chuang Tzŭ and can know that Chuang Tzŭ does not know.",
+          "module": "Hao.AsWritten",
+          "span": {
+            "line": 30,
+            "column": 1,
+            "end_line": 38,
+            "end_column": 37
+          }
+        },
+        {
+          "name": "Hao.AsWritten.men_closed_fish_open",
+          "role": "countermodel",
+          "of": "Hao.Argument.same_holds_for_fish",
+          "adds": [],
+          "things": [
+            {
+              "name": "chuang",
+              "type": "Std.Kinds.Creature"
+            },
+            {
+              "name": "hui",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "denotations": [
+            {
+              "subject": "Hao.Terms.chuang_tzu",
+              "thing": "chuang",
+              "span": {
+                "line": 44,
+                "column": 3,
+                "end_line": 44,
+                "end_column": 29
+              }
+            },
+            {
+              "subject": "Hao.Terms.hui_tzu",
+              "thing": "hui",
+              "span": {
+                "line": 45,
+                "column": 3,
+                "end_line": 45,
+                "end_column": 23
+              }
+            }
+          ],
+          "facts": [
+            {
+              "predicate": "Hao.Terms.SameAs",
+              "things": [
+                "chuang",
+                "chuang"
+              ],
+              "span": {
+                "line": 46,
+                "column": 3,
+                "end_line": 46,
+                "end_column": 30
+              }
+            },
+            {
+              "predicate": "Hao.Terms.SameAs",
+              "things": [
+                "hui",
+                "hui"
+              ],
+              "span": {
+                "line": 47,
+                "column": 3,
+                "end_line": 47,
+                "end_column": 24
+              }
+            },
+            {
+              "predicate": "Hao.Terms.CanKnowFishPleasure",
+              "things": [
+                "chuang"
+              ],
+              "span": {
+                "line": 48,
+                "column": 3,
+                "end_line": 48,
+                "end_column": 35
+              }
+            }
+          ],
+          "note": "Hui Tzŭ cannot know what Chuang Tzŭ knows, but Chuang Tzŭ, who is no fish, can know the pleasure of fishes. The two cases come apart.",
+          "module": "Hao.AsWritten",
+          "span": {
+            "line": 40,
+            "column": 1,
+            "end_line": 48,
+            "end_column": 35
+          }
+        },
+        {
+          "name": "Hao.AsWritten.asked_without_knowing",
+          "role": "countermodel",
+          "of": "Hao.Argument.hui_knew_he_knew",
+          "adds": [],
+          "things": [
+            {
+              "name": "chuang",
+              "type": "Std.Kinds.Creature"
+            },
+            {
+              "name": "hui",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "denotations": [
+            {
+              "subject": "Hao.Terms.chuang_tzu",
+              "thing": "chuang",
+              "span": {
+                "line": 54,
+                "column": 3,
+                "end_line": 54,
+                "end_column": 29
+              }
+            },
+            {
+              "subject": "Hao.Terms.hui_tzu",
+              "thing": "hui",
+              "span": {
+                "line": 55,
+                "column": 3,
+                "end_line": 55,
+                "end_column": 23
+              }
+            }
+          ],
+          "facts": [
+            {
+              "predicate": "Hao.Terms.AskedHowKnew",
+              "things": [
+                "hui",
+                "chuang"
+              ],
+              "span": {
+                "line": 56,
+                "column": 3,
+                "end_line": 56,
+                "end_column": 33
+              }
+            }
+          ],
+          "note": "Hui Tzŭ asked how Chuang Tzŭ knew, without knowing that he knew.",
+          "module": "Hao.AsWritten",
+          "span": {
+            "line": 50,
+            "column": 1,
+            "end_line": 56,
+            "end_column": 33
+          }
+        }
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "claim": "Hao.Argument.chuang_cannot_know",
+      "outcome": "unwarranted_in_scope",
+      "settled_by": "Hao.AsWritten.knower_who_is_no_fish",
+      "reason": "In the countermodel every ground in the scope is true and the claim is false. No derivation leads from those grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Hao.Argument.chuang_is_no_fish",
+          "role": "premise",
+          "standing": "assumed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "Hao.Argument.minnows_are_darting",
+        "Hao.Argument.darting_is_pleasure",
+        "Hao.Argument.hui_is_not_chuang",
+        "Hao.Argument.hui_asked_how_possible",
+        "Hao.Argument.hui_asked_how_he_knew",
+        "Hao.Argument.chuang_knew_by_feeling"
+      ],
+      "evidence": [
+        {
+          "name": "Hao.AsWritten.knower_who_is_no_fish",
+          "role": "countermodel",
+          "adds": [],
+          "result": "accepted",
+          "scope": [
+            "Hao.Argument.chuang_is_no_fish"
+          ],
+          "not_assumed": [],
+          "not_verified": [],
+          "restate_target": [],
+          "definitions": [],
+          "obligation": {
+            "file": "1-Hao.AsWritten.knower_who_is_no_fish.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "Hao.Argument.chuang_is_no_fish",
+                "module": "Hao.Argument",
+                "span": {
+                  "line": 13,
+                  "column": 1,
+                  "end_line": 16,
+                  "end_column": 58
+                },
+                "sources": [
+                  {
+                    "words": "You not being a fish yourself",
+                    "start": 168,
+                    "end": 197,
+                    "edition": "Hao.Terms.Giles",
+                    "locator": "paragraph 2"
+                  },
+                  {
+                    "words": "you, not being a fish",
+                    "start": 450,
+                    "end": 471,
+                    "edition": "Hao.Terms.Giles",
+                    "locator": "paragraph 4"
+                  }
+                ]
+              },
+              {
+                "line": 17,
+                "item": "target",
+                "id": "Hao.Argument.chuang_cannot_know",
+                "module": "Hao.Argument",
+                "span": {
+                  "line": 18,
+                  "column": 1,
+                  "end_line": 21,
+                  "end_column": 228
+                },
+                "sources": [
+                  {
+                    "words": "how can you possibly know in what consists the pleasure of fishes?",
+                    "start": 215,
+                    "end": 281,
+                    "edition": "Hao.Terms.Giles",
+                    "locator": "paragraph 2"
+                  }
+                ]
+              },
+              {
+                "line": 21,
+                "item": "thing",
+                "id": "chuang",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 24,
+                  "column": 1,
+                  "end_line": 28,
+                  "end_column": 35
+                }
+              },
+              {
+                "line": 24,
+                "item": "denotation",
+                "id": "Hao.Terms.chuang_tzu",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 27,
+                  "column": 3,
+                  "end_line": 27,
+                  "end_column": 29
+                }
+              },
+              {
+                "line": 27,
+                "item": "fact",
+                "id": "Hao.Terms.CanKnowFishPleasure(chuang)",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 28,
+                  "column": 3,
+                  "end_line": 28,
+                  "end_column": 35
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "claim": "Hao.Argument.hui_cannot_know_that",
+      "outcome": "unwarranted_in_scope",
+      "settled_by": "Hao.AsWritten.knower_of_another",
+      "reason": "In the countermodel every ground in the scope is true and the claim is false. No derivation leads from those grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Hao.Argument.hui_is_not_chuang",
+          "role": "premise",
+          "standing": "assumed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "Hao.Argument.minnows_are_darting",
+        "Hao.Argument.darting_is_pleasure",
+        "Hao.Argument.chuang_is_no_fish",
+        "Hao.Argument.hui_asked_how_possible",
+        "Hao.Argument.hui_asked_how_he_knew",
+        "Hao.Argument.chuang_knew_by_feeling"
+      ],
+      "evidence": [
+        {
+          "name": "Hao.AsWritten.knower_of_another",
+          "role": "countermodel",
+          "adds": [],
+          "result": "accepted",
+          "scope": [
+            "Hao.Argument.hui_is_not_chuang"
+          ],
+          "not_assumed": [],
+          "not_verified": [],
+          "restate_target": [],
+          "definitions": [],
+          "obligation": {
+            "file": "2-Hao.AsWritten.knower_of_another.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "Hao.Argument.hui_is_not_chuang",
+                "module": "Hao.Argument",
+                "span": {
+                  "line": 23,
+                  "column": 1,
+                  "end_line": 26,
+                  "end_column": 53
+                },
+                "sources": [
+                  {
+                    "words": "you not being I",
+                    "start": 289,
+                    "end": 304,
+                    "edition": "Hao.Terms.Giles",
+                    "locator": "paragraph 3"
+                  },
+                  {
+                    "words": "I, not being you",
+                    "start": 372,
+                    "end": 388,
+                    "edition": "Hao.Terms.Giles",
+                    "locator": "paragraph 4"
+                  }
+                ]
+              },
+              {
+                "line": 17,
+                "item": "target",
+                "id": "Hao.Argument.hui_cannot_know_that",
+                "module": "Hao.Argument",
+                "span": {
+                  "line": 28,
+                  "column": 1,
+                  "end_line": 31,
+                  "end_column": 261
+                },
+                "sources": [
+                  {
+                    "words": "how can you know that I do not know?",
+                    "start": 329,
+                    "end": 365,
+                    "edition": "Hao.Terms.Giles",
+                    "locator": "paragraph 3"
+                  }
+                ]
+              },
+              {
+                "line": 21,
+                "item": "thing",
+                "id": "chuang, hui",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 30,
+                  "column": 1,
+                  "end_line": 38,
+                  "end_column": 37
+                }
+              },
+              {
+                "line": 24,
+                "item": "denotation",
+                "id": "Hao.Terms.chuang_tzu",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 34,
+                  "column": 3,
+                  "end_line": 34,
+                  "end_column": 29
+                }
+              },
+              {
+                "line": 25,
+                "item": "denotation",
+                "id": "Hao.Terms.hui_tzu",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 35,
+                  "column": 3,
+                  "end_line": 35,
+                  "end_column": 23
+                }
+              },
+              {
+                "line": 28,
+                "item": "fact",
+                "id": "Hao.Terms.SameAs(chuang, chuang)",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 36,
+                  "column": 3,
+                  "end_line": 36,
+                  "end_column": 30
+                }
+              },
+              {
+                "line": 29,
+                "item": "fact",
+                "id": "Hao.Terms.SameAs(hui, hui)",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 37,
+                  "column": 3,
+                  "end_line": 37,
+                  "end_column": 24
+                }
+              },
+              {
+                "line": 30,
+                "item": "fact",
+                "id": "Hao.Terms.CanKnowIgnorance(hui, chuang)",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 38,
+                  "column": 3,
+                  "end_line": 38,
+                  "end_column": 37
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "claim": "Hao.Argument.same_holds_for_fish",
+      "outcome": "unwarranted_in_scope",
+      "settled_by": "Hao.AsWritten.men_closed_fish_open",
+      "reason": "In the countermodel every ground in the scope is true and the claim is false. No derivation leads from those grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Hao.Argument.hui_is_not_chuang",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "Hao.Argument.chuang_is_no_fish",
+          "role": "premise",
+          "standing": "assumed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "Hao.Argument.minnows_are_darting",
+        "Hao.Argument.darting_is_pleasure",
+        "Hao.Argument.hui_asked_how_possible",
+        "Hao.Argument.hui_asked_how_he_knew",
+        "Hao.Argument.chuang_knew_by_feeling"
+      ],
+      "evidence": [
+        {
+          "name": "Hao.AsWritten.men_closed_fish_open",
+          "role": "countermodel",
+          "adds": [],
+          "result": "accepted",
+          "scope": [
+            "Hao.Argument.hui_is_not_chuang",
+            "Hao.Argument.chuang_is_no_fish"
+          ],
+          "not_assumed": [],
+          "not_verified": [],
+          "restate_target": [],
+          "definitions": [],
+          "obligation": {
+            "file": "3-Hao.AsWritten.men_closed_fish_open.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "Hao.Argument.hui_is_not_chuang",
+                "module": "Hao.Argument",
+                "span": {
+                  "line": 23,
+                  "column": 1,
+                  "end_line": 26,
+                  "end_column": 53
+                },
+                "sources": [
+                  {
+                    "words": "you not being I",
+                    "start": 289,
+                    "end": 304,
+                    "edition": "Hao.Terms.Giles",
+                    "locator": "paragraph 3"
+                  },
+                  {
+                    "words": "I, not being you",
+                    "start": 372,
+                    "end": 388,
+                    "edition": "Hao.Terms.Giles",
+                    "locator": "paragraph 4"
+                  }
+                ]
+              },
+              {
+                "line": 15,
+                "item": "ground",
+                "id": "Hao.Argument.chuang_is_no_fish",
+                "module": "Hao.Argument",
+                "span": {
+                  "line": 13,
+                  "column": 1,
+                  "end_line": 16,
+                  "end_column": 58
+                },
+                "sources": [
+                  {
+                    "words": "You not being a fish yourself",
+                    "start": 168,
+                    "end": 197,
+                    "edition": "Hao.Terms.Giles",
+                    "locator": "paragraph 2"
+                  },
+                  {
+                    "words": "you, not being a fish",
+                    "start": 450,
+                    "end": 471,
+                    "edition": "Hao.Terms.Giles",
+                    "locator": "paragraph 4"
+                  }
+                ]
+              },
+              {
+                "line": 19,
+                "item": "target",
+                "id": "Hao.Argument.same_holds_for_fish",
+                "module": "Hao.Argument",
+                "span": {
+                  "line": 33,
+                  "column": 1,
+                  "end_line": 37,
+                  "end_column": 286
+                },
+                "sources": [
+                  {
+                    "words": "If I, not being you, cannot know what you know",
+                    "start": 369,
+                    "end": 415,
+                    "edition": "Hao.Terms.Giles",
+                    "locator": "paragraph 4"
+                  },
+                  {
+                    "words": "it follows that you, not being a fish, cannot know in what consists the pleasure of fishes.",
+                    "start": 434,
+                    "end": 525,
+                    "edition": "Hao.Terms.Giles",
+                    "locator": "paragraph 4"
+                  }
+                ]
+              },
+              {
+                "line": 23,
+                "item": "thing",
+                "id": "chuang, hui",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 40,
+                  "column": 1,
+                  "end_line": 48,
+                  "end_column": 35
+                }
+              },
+              {
+                "line": 26,
+                "item": "denotation",
+                "id": "Hao.Terms.chuang_tzu",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 44,
+                  "column": 3,
+                  "end_line": 44,
+                  "end_column": 29
+                }
+              },
+              {
+                "line": 27,
+                "item": "denotation",
+                "id": "Hao.Terms.hui_tzu",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 45,
+                  "column": 3,
+                  "end_line": 45,
+                  "end_column": 23
+                }
+              },
+              {
+                "line": 30,
+                "item": "fact",
+                "id": "Hao.Terms.SameAs(chuang, chuang)",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 46,
+                  "column": 3,
+                  "end_line": 46,
+                  "end_column": 30
+                }
+              },
+              {
+                "line": 31,
+                "item": "fact",
+                "id": "Hao.Terms.SameAs(hui, hui)",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 47,
+                  "column": 3,
+                  "end_line": 47,
+                  "end_column": 24
+                }
+              },
+              {
+                "line": 32,
+                "item": "fact",
+                "id": "Hao.Terms.CanKnowFishPleasure(chuang)",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 48,
+                  "column": 3,
+                  "end_line": 48,
+                  "end_column": 35
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "claim": "Hao.Argument.hui_knew_he_knew",
+      "outcome": "unwarranted_in_scope",
+      "settled_by": "Hao.AsWritten.asked_without_knowing",
+      "reason": "In the countermodel every ground in the scope is true and the claim is false. No derivation leads from those grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Hao.Argument.hui_asked_how_he_knew",
+          "role": "premise",
+          "standing": "assumed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "Hao.Argument.minnows_are_darting",
+        "Hao.Argument.darting_is_pleasure",
+        "Hao.Argument.chuang_is_no_fish",
+        "Hao.Argument.hui_is_not_chuang",
+        "Hao.Argument.hui_asked_how_possible",
+        "Hao.Argument.chuang_knew_by_feeling"
+      ],
+      "evidence": [
+        {
+          "name": "Hao.AsWritten.asked_without_knowing",
+          "role": "countermodel",
+          "adds": [],
+          "result": "accepted",
+          "scope": [
+            "Hao.Argument.hui_asked_how_he_knew"
+          ],
+          "not_assumed": [],
+          "not_verified": [],
+          "restate_target": [],
+          "definitions": [],
+          "obligation": {
+            "file": "4-Hao.AsWritten.asked_without_knowing.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "Hao.Argument.hui_asked_how_he_knew",
+                "module": "Hao.Argument",
+                "span": {
+                  "line": 43,
+                  "column": 1,
+                  "end_line": 45,
+                  "end_column": 163
+                },
+                "sources": [
+                  {
+                    "words": "You asked me how I knew in what consists the pleasure of fishes.",
+                    "start": 591,
+                    "end": 655,
+                    "edition": "Hao.Terms.Giles",
+                    "locator": "paragraph 5"
+                  }
+                ]
+              },
+              {
+                "line": 17,
+                "item": "target",
+                "id": "Hao.Argument.hui_knew_he_knew",
+                "module": "Hao.Argument",
+                "span": {
+                  "line": 47,
+                  "column": 1,
+                  "end_line": 50,
+                  "end_column": 117
+                },
+                "sources": [
+                  {
+                    "words": "Your very question shows that you knew I knew.",
+                    "start": 656,
+                    "end": 702,
+                    "edition": "Hao.Terms.Giles",
+                    "locator": "paragraph 5"
+                  }
+                ]
+              },
+              {
+                "line": 21,
+                "item": "thing",
+                "id": "chuang, hui",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 50,
+                  "column": 1,
+                  "end_line": 56,
+                  "end_column": 33
+                }
+              },
+              {
+                "line": 24,
+                "item": "denotation",
+                "id": "Hao.Terms.chuang_tzu",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 54,
+                  "column": 3,
+                  "end_line": 54,
+                  "end_column": 29
+                }
+              },
+              {
+                "line": 25,
+                "item": "denotation",
+                "id": "Hao.Terms.hui_tzu",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 55,
+                  "column": 3,
+                  "end_line": 55,
+                  "end_column": 23
+                }
+              },
+              {
+                "line": 28,
+                "item": "fact",
+                "id": "Hao.Terms.AskedHowKnew(hui, chuang)",
+                "module": "Hao.AsWritten",
+                "span": {
+                  "line": 56,
+                  "column": 3,
+                  "end_line": 56,
+                  "end_column": 33
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

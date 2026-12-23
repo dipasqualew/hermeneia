@@ -1,0 +1,424 @@
+## Files
+
+### Mill.Terms.hn
+
+```hn
+typed module Mill.Terms
+
+edition Utilitarianism
+  work "John Stuart Mill, Utilitarianism"
+  passage "passage.txt"
+
+type Thing
+  note "Whatever can be seen, heard, desired or called a good: objects, sounds, happiness."
+
+type Someone
+  note "Whoever something can be a good to: a single person, or the aggregate of all persons. IsPerson marks the single persons."
+
+subject general_happiness: Thing
+  source "the general happiness" at 554..575 in Utilitarianism "ch. IV, para. 3, sentence 5"
+  note "Also read as 'the end which the utilitarian doctrine proposes to itself' (sentence 4) and as 'Happiness' in the last sentence. The passage does not say so in either place."
+
+subject aggregate: Someone
+  source "the aggregate of all persons" at 941..969 in Utilitarianism "ch. IV, para. 3, sentence 6"
+  note "Not assumed to be a person, or to desire anything."
+
+primitive IsPerson(s: Someone)
+
+primitive ProvedVisible(x: Thing)
+  source "is visible" at 53..63 in Utilitarianism "ch. IV, para. 3, sentence 1"
+  note "There is a proof that x is visible. This is not the same predicate as x being visible."
+
+primitive Seen(x: Thing)
+  source "people actually see it" at 73..95 in Utilitarianism "ch. IV, para. 3, sentence 1"
+
+primitive ProvedAudible(x: Thing)
+  source "is audible" at 125..135 in Utilitarianism "ch. IV, para. 3, sentence 2"
+  note "There is a proof that x is audible."
+
+primitive Heard(x: Thing)
+  source "people hear it" at 145..159 in Utilitarianism "ch. IV, para. 3, sentence 2"
+
+primitive ProvedDesirable(x: Thing)
+  source "is desirable" at 295..307 in Utilitarianism "ch. IV, para. 3, sentence 3"
+  note "There is evidence that x is desirable. Nothing here says that such evidence makes x desirable."
+
+primitive Desirable(x: Thing)
+  note "Read as worthy to be desired, the sense that the conclusion about a good needs. The other reading is 'able to be desired', which the comparison with 'visible' and 'audible' suggests."
+
+primitive Desires(who: Someone, what: Thing)
+
+define Desired(x: Thing) := some p: Someone, IsPerson(p) and Desires(p, x)
+  source "people do actually desire it" at 317..345 in Utilitarianism "ch. IV, para. 3, sentence 3"
+  note "The plural 'people' is read as at least one person."
+
+primitive HappinessOf(happiness: Thing, person: Someone)
+
+primitive BelievesAttainable(who: Someone, what: Thing)
+
+primitive GoodTo(good: Thing, to: Someone)
+  source "is a good to that person" at 867..891 in Utilitarianism "ch. IV, para. 3, sentence 6"
+  note "Kept apart from Desirable. The passage moves between the two words without saying that they are the same."
+
+primitive AcknowledgedAsEnd(x: Thing)
+  source "acknowledged to be an end" at 445..470 in Utilitarianism "ch. IV, para. 3, sentence 4"
+  note "Acknowledged in theory and in practice."
+
+primitive CouldBeConvincedIsEnd(who: Someone, what: Thing)
+
+primitive EndOfConduct(x: Thing)
+  source "one of the ends of conduct" at 1007..1033 in Utilitarianism "ch. IV, para. 3, sentence 7"
+
+primitive CriterionOfMorality(x: Thing)
+  source "one of the criteria of morality" at 1052..1083 in Utilitarianism "ch. IV, para. 3, sentence 7"
+```
+
+### Mill.Argument.hn
+
+```hn
+typed module Mill.Argument
+import Mill.Terms
+
+premise sight_only_proof: every x: Thing, (ProvedVisible(x) implies Seen(x)) and (Seen(x) implies ProvedVisible(x))
+  source "The only proof capable of being given that an object is visible, is that people actually see it." at 0..96 in Utilitarianism "ch. IV, para. 3, sentence 1"
+  note "'The only proof ... is' is read both ways: seeing is a proof, and there is no other."
+
+premise hearing_only_proof: every x: Thing, (ProvedAudible(x) implies Heard(x)) and (Heard(x) implies ProvedAudible(x))
+  source "The only proof that a sound is audible, is that people hear it" at 97..159 in Utilitarianism "ch. IV, para. 3, sentence 2"
+  note "The words 'and so of the other sources of our experience' generalise over sources. That generalisation is not formalised."
+
+claim desire_only_evidence: every x: Thing, (ProvedDesirable(x) implies Desired(x)) and (Desired(x) implies ProvedDesirable(x))
+  source "In like manner, I apprehend, the sole evidence it is possible to produce that anything is desirable, is that people do actually desire it." at 208..346 in Utilitarianism "ch. IV, para. 3, sentence 3"
+  from sight_only_proof, hearing_only_proof
+  note "'In like manner' offers the cases of sight and hearing as a reason, by analogy. It could instead be read as a bare assertion that they only illustrate. 'I apprehend' marks it as Mill's own view."
+
+premise end_must_be_acknowledged: not AcknowledgedAsEnd(general_happiness) implies (every p: Someone, IsPerson(p) implies not CouldBeConvincedIsEnd(p, general_happiness))
+  source "If the end which the utilitarian doctrine proposes to itself were not, in theory and in practice, acknowledged to be an end, nothing could ever convince any person that it was so." at 347..526 in Utilitarianism "ch. IV, para. 3, sentence 4"
+  note "Asserted without argument. No later move cites it explicitly."
+
+premise each_desires_own: every p: Someone, every h: Thing, IsPerson(p) and HappinessOf(h, p) and BelievesAttainable(p, h) implies Desires(p, h)
+  source "each person, so far as he believes it to be attainable, desires his own happiness" at 602..683 in Utilitarianism "ch. IV, para. 3, sentence 5"
+  source "This, however, being a fact" at 685..712 in Utilitarianism "ch. IV, para. 3, sentence 6"
+  note "'So far as' is read as a condition. It could also be a matter of degree."
+
+claim general_desirable: Desirable(general_happiness)
+  source "No reason can be given why the general happiness is desirable" at 527..588 in Utilitarianism "ch. IV, para. 3, sentence 5"
+  from each_desires_own
+  note "The sentence gives one reason and says that there is no other. Only the giving of the reason is recorded here; 'no other reason' is not formalised."
+
+claim own_good: every p: Someone, every h: Thing, IsPerson(p) and HappinessOf(h, p) implies GoodTo(h, p)
+  source "that happiness is a good" at 812..836 in Utilitarianism "ch. IV, para. 3, sentence 6"
+  source "that each person's happiness is a good to that person" at 838..891 in Utilitarianism "ch. IV, para. 3, sentence 6"
+  from desire_only_evidence, each_desires_own
+  note "Mill says that we have all the proof of this that the case admits of and that can be required. The claim records what is said to be proved. 'Happiness is a good' is read as spelled out by this claim and general_good. The condition about belief in attainability is gone from the conclusion."
+
+claim general_good: GoodTo(general_happiness, aggregate)
+  source "and the general happiness, therefore, a good to the aggregate of all persons." at 893..970 in Utilitarianism "ch. IV, para. 3, sentence 6"
+  from own_good, each_desires_own
+  note "'Therefore' draws this from what was just said about each person."
+
+claim happiness_an_end: EndOfConduct(general_happiness)
+  source "Happiness has made out its title as one of the ends of conduct" at 971..1033 in Utilitarianism "ch. IV, para. 3, sentence 7"
+  from own_good, general_good
+  note "'Happiness' is read as the general happiness. It could mean happiness at large, including each person's own."
+
+claim criterion_of_morality: CriterionOfMorality(general_happiness)
+  source "and consequently one of the criteria of morality." at 1035..1084 in Utilitarianism "ch. IV, para. 3, sentence 7"
+  from happiness_an_end
+```
+
+### Mill.Additions.hn
+
+```hn
+typed module Mill.Additions
+import Mill.Terms
+
+commitment attainable_believed: every p: Someone, every h: Thing, IsPerson(p) and HappinessOf(h, p) implies BelievesAttainable(p, h)
+  note "The fact offered is that people desire their happiness so far as they believe it attainable. The conclusion has no such limit."
+
+commitment desired_is_good: every p: Someone, every x: Thing, IsPerson(p) and Desires(p, x) implies GoodTo(x, p)
+  note "The passage says that desire is the sole evidence of desirability. It does not say that what a person desires is a good to that person. This is stronger than what own_good needs, since it covers everything that anyone desires."
+
+commitment own_good_granted: every p: Someone, every h: Thing, IsPerson(p) and HappinessOf(h, p) implies GoodTo(h, p)
+  note "This is the claim own_good itself, word for word. It is here only so that the later moves can be tried with that conclusion granted. It is no support for own_good."
+
+commitment goods_add_up: (every p: Someone, every h: Thing, IsPerson(p) and HappinessOf(h, p) implies GoodTo(h, p)) implies GoodTo(general_happiness, aggregate)
+  note "Needed to pass from each person's good to the good of the aggregate. Once own_good is granted, this is as strong as the claim general_good."
+
+commitment goods_are_ends: every x: Thing, GoodTo(x, aggregate) implies EndOfConduct(x)
+  note "The passage does not say that a good to the aggregate is an end of conduct."
+
+commitment ends_are_criteria: every x: Thing, EndOfConduct(x) implies CriterionOfMorality(x)
+  note "Mill writes 'consequently' but does not say in this passage why an end of conduct is a criterion of morality."
+```
+
+### Mill.AsWritten.hn
+
+```hn
+typed module Mill.AsWritten
+import Mill.Terms
+import Mill.Argument
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume sight_only_proof
+assume hearing_only_proof
+assume end_must_be_acknowledged
+assume each_desires_own
+
+countermodel analogy_does_not_carry of desire_only_evidence
+  note "Sight and hearing work as the passage says, but something is desired and there is no evidence that it is desirable."
+  thing lamp: Thing
+  thing bell: Thing
+  thing prize: Thing
+  thing ann: Someone
+  fact Seen(lamp)
+  fact ProvedVisible(lamp)
+  fact Heard(bell)
+  fact ProvedAudible(bell)
+  fact IsPerson(ann)
+  fact Desires(ann, prize)
+
+countermodel only_own_desired of general_desirable
+  note "Each person desires their own happiness, and the general happiness is not desirable."
+  thing everyones: Thing
+  thing hers: Thing
+  thing ann: Someone
+  denotes general_happiness, everyones
+  fact IsPerson(ann)
+  fact HappinessOf(hers, ann)
+  fact BelievesAttainable(ann, hers)
+  fact Desires(ann, hers)
+
+countermodel desired_not_good of own_good
+  note "Ann desires her happiness and that is evidence that it is desirable, but it is not a good to her."
+  thing hers: Thing
+  thing ann: Someone
+  fact IsPerson(ann)
+  fact HappinessOf(hers, ann)
+  fact BelievesAttainable(ann, hers)
+  fact Desires(ann, hers)
+  fact ProvedDesirable(hers)
+
+countermodel each_but_not_all of general_good
+  note "Each person's happiness is a good to that person, and the general happiness is not a good to the aggregate."
+  thing everyones: Thing
+  thing hers: Thing
+  thing his: Thing
+  thing ann: Someone
+  thing bo: Someone
+  thing together: Someone
+  denotes general_happiness, everyones
+  denotes aggregate, together
+  fact IsPerson(ann)
+  fact IsPerson(bo)
+  fact HappinessOf(hers, ann)
+  fact HappinessOf(his, bo)
+  fact BelievesAttainable(ann, hers)
+  fact BelievesAttainable(bo, his)
+  fact Desires(ann, hers)
+  fact Desires(bo, his)
+  fact GoodTo(hers, ann)
+  fact GoodTo(his, bo)
+
+countermodel good_but_no_end of happiness_an_end
+  note "Both goods hold, and the general happiness is not an end of conduct."
+  thing everyones: Thing
+  thing hers: Thing
+  thing ann: Someone
+  thing together: Someone
+  denotes general_happiness, everyones
+  denotes aggregate, together
+  fact IsPerson(ann)
+  fact HappinessOf(hers, ann)
+  fact GoodTo(hers, ann)
+  fact GoodTo(everyones, together)
+
+countermodel end_but_no_criterion of criterion_of_morality
+  note "The general happiness is an end of conduct and not a criterion of morality."
+  thing everyones: Thing
+  thing ann: Someone
+  denotes general_happiness, everyones
+  fact EndOfConduct(everyones)
+```
+
+### Mill.DesireWithoutBelief.hn
+
+```hn
+typed module Mill.DesireWithoutBelief
+import Mill.Terms
+import Mill.Argument
+import Mill.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume sight_only_proof
+assume hearing_only_proof
+assume end_must_be_acknowledged
+assume each_desires_own
+assume desired_is_good
+
+countermodel thinks_it_out_of_reach of own_good
+  adds desired_is_good
+  note "Ann does not believe that her happiness is attainable, so she is not said to desire it, and it need not be a good to her."
+  thing hers: Thing
+  thing ann: Someone
+  fact IsPerson(ann)
+  fact HappinessOf(hers, ann)
+```
+
+### Mill.WithDesireBridge.hn
+
+```hn
+typed module Mill.WithDesireBridge
+import Mill.Terms
+import Mill.Argument
+import Mill.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume sight_only_proof
+assume hearing_only_proof
+assume end_must_be_acknowledged
+assume each_desires_own
+assume attainable_believed
+assume desired_is_good
+
+# own_good gets no evidence here: proving it needs rules that are not enabled.
+
+countermodel still_each_but_not_all of general_good
+  adds attainable_believed, desired_is_good
+  note "Both additions hold and so does own_good, yet the general happiness is not a good to the aggregate."
+  thing everyones: Thing
+  thing hers: Thing
+  thing his: Thing
+  thing ann: Someone
+  thing bo: Someone
+  thing together: Someone
+  denotes general_happiness, everyones
+  denotes aggregate, together
+  fact IsPerson(ann)
+  fact IsPerson(bo)
+  fact HappinessOf(hers, ann)
+  fact HappinessOf(his, bo)
+  fact BelievesAttainable(ann, hers)
+  fact BelievesAttainable(bo, his)
+  fact Desires(ann, hers)
+  fact Desires(bo, his)
+  fact GoodTo(hers, ann)
+  fact GoodTo(his, bo)
+```
+
+### Mill.OwnGoodGranted.hn
+
+```hn
+typed module Mill.OwnGoodGranted
+import Mill.Terms
+import Mill.Argument
+import Mill.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume sight_only_proof
+assume hearing_only_proof
+assume end_must_be_acknowledged
+assume each_desires_own
+assume own_good_granted
+assume goods_add_up
+assume goods_are_ends
+assume ends_are_criteria
+
+derivation granted of own_good
+  adds own_good_granted
+  note "This only repeats an addition that is identical to the claim."
+  step own: every p: Someone, every h: Thing, IsPerson(p) and HappinessOf(h, p) implies GoodTo(h, p) by ground own_good_granted
+
+derivation by_adding_up of general_good
+  adds goods_add_up
+  step own: every p: Someone, every h: Thing, IsPerson(p) and HappinessOf(h, p) implies GoodTo(h, p) by ground own_good
+  step sum: (every p: Someone, every h: Thing, IsPerson(p) and HappinessOf(h, p) implies GoodTo(h, p)) implies GoodTo(general_happiness, aggregate) by ground goods_add_up
+  step good: GoodTo(general_happiness, aggregate) by impliesElim sum, own
+
+derivation good_is_end of happiness_an_end
+  adds goods_are_ends
+  step good: GoodTo(general_happiness, aggregate) by ground general_good
+  step all: every x: Thing, GoodTo(x, aggregate) implies EndOfConduct(x) by ground goods_are_ends
+  step this: GoodTo(general_happiness, aggregate) implies EndOfConduct(general_happiness) by everyElim all with general_happiness
+  step end: EndOfConduct(general_happiness) by impliesElim this, good
+
+derivation end_is_criterion of criterion_of_morality
+  adds ends_are_criteria
+  step end: EndOfConduct(general_happiness) by ground happiness_an_end
+  step all: every x: Thing, EndOfConduct(x) implies CriterionOfMorality(x) by ground ends_are_criteria
+  step this: EndOfConduct(general_happiness) implies CriterionOfMorality(general_happiness) by everyElim all with general_happiness
+  step criterion: CriterionOfMorality(general_happiness) by impliesElim this, end
+```
+
+## Entry modules
+
+All four assume the premises `sight_only_proof`, `hearing_only_proof`, `end_must_be_acknowledged` and `each_desires_own`.
+
+- **`Mill.AsWritten.hn`** adds nothing. It offers a countermodel for each of the six claims.
+- **`Mill.DesireWithoutBelief.hn`** also assumes `desired_is_good`. It offers a countermodel for `own_good`.
+- **`Mill.WithDesireBridge.hn`** also assumes `attainable_believed` and `desired_is_good`. It offers a countermodel for `general_good`.
+- **`Mill.OwnGoodGranted.hn`** also assumes `own_good_granted`, `goods_add_up`, `goods_are_ends` and `ends_are_criteria`. It offers derivations for `own_good`, `general_good`, `happiness_an_end` and `criterion_of_morality`.
+
+## Notes
+
+**Checks still needed**
+- I have not run the resolver or the verifier.
+- I counted the spans by hand, so check them with `check-sources`.
+
+**Limits of the selected logic**
+- There is no rule for proving a "every" or an "if … then" statement.
+- By ordinary first-order reasoning, `own_good` follows from `each_desires_own`, `attainable_believed` and `desired_is_good`. It cannot be derived with the listed rules, so it is left open in `Mill.WithDesireBridge`. This is a limit of the rule list, not a gap found in Mill.
+- The `verified` result expected for `own_good` in `Mill.OwnGoodGranted` comes only from assuming the claim itself. The later results there are conditional on that.
+
+**Main doubtful readings**
+- **"Desirable":** I read it as "worthy to be desired". The comparison with "visible" suggests "able to be desired". The two are not declared as separate connected senses, so check this choice first.
+- **Evidence and truth:** `ProvedDesirable` (there is evidence) is kept apart from `Desirable`. Nothing connects them.
+- **The evidence principle is idle:** `desired_is_good` goes straight from desire to good, so `desire_only_evidence` does no work towards `own_good`.
+- **Analogy:** `desire_only_evidence` is recorded as a claim drawn from sight and hearing. If you read it as a premise, its countermodel no longer applies.
+- **Happiness:** reading the utilitarian end and the final "Happiness" as the general happiness is my interpretation.
+
+**Claims left open**
+- `general_desirable` has a countermodel only in `Mill.AsWritten`. I offered no addition for it, because the obvious one would simply restate the move.
+- `desire_only_evidence` also has no supporting addition.
+
+**Not expressed**
+- "Only reason" in sentence 5.
+- "All the proof which … it is possible to require".
+- "And so of the other sources of our experience".
+- The force of "can", "possible" and "could", which is folded into predicate names.

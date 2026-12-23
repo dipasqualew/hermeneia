@@ -1,0 +1,99 @@
+typed module Mill.Terms
+
+edition Utilitarianism
+  work "John Stuart Mill, Utilitarianism, chapter IV, third paragraph"
+  passage "passage.txt"
+
+type Item
+  note "Whatever may be seen, heard, desired or called a good or an end: objects, sounds and happiness alike."
+
+type Party
+  note "Whatever something can be a good to: single persons and the aggregate of all persons alike. One type for both, so that `a good to` can be said of each in the same sense."
+
+subject happiness: Item
+  source "Happiness" at 971..980 in Utilitarianism "chapter IV, paragraph 3, sentence 7"
+  note "Happiness as such, without saying whose. It could also be read as the general happiness. The two are kept apart because the passage names them differently."
+
+subject general_happiness: Item
+  source "the general happiness" at 554..575 in Utilitarianism "chapter IV, paragraph 3, sentence 5"
+  note "The passage does not say how it is made up of the happiness of each person, so nothing here connects them."
+
+subject aggregate: Party
+  source "the aggregate of all persons" at 941..969 in Utilitarianism "chapter IV, paragraph 3, sentence 6"
+  note "Treated as one party. Whether it is itself a person is left open."
+
+subject utilitarian_end: Item
+  source "the end which the utilitarian doctrine proposes to itself" at 350..407 in Utilitarianism "chapter IV, paragraph 3, sentence 4"
+  note "Presumably happiness, but this paragraph does not say so."
+
+primitive Person(p: Party)
+  source "each person" at 602..613 in Utilitarianism "chapter IV, paragraph 3, sentence 5"
+
+primitive Object(x: Item)
+  source "an object" at 43..52 in Utilitarianism "chapter IV, paragraph 3, sentence 1"
+
+primitive Sound(x: Item)
+  source "a sound" at 117..124 in Utilitarianism "chapter IV, paragraph 3, sentence 2"
+
+primitive Sees(p: Party, x: Item)
+  source "people actually see it" at 73..95 in Utilitarianism "chapter IV, paragraph 3, sentence 1"
+
+primitive Hears(p: Party, x: Item)
+  source "people hear it" at 145..159 in Utilitarianism "chapter IV, paragraph 3, sentence 2"
+
+primitive Desires(p: Party, x: Item)
+  source "people do actually desire it" at 317..345 in Utilitarianism "chapter IV, paragraph 3, sentence 3"
+
+define PeopleSee(x: Item) := some p: Party, Person(p) and Sees(p, x)
+  note "`People` is read as at least one person. It could mean people in general."
+
+define PeopleHear(x: Item) := some p: Party, Person(p) and Hears(p, x)
+  note "`People` is read as at least one person, as with seeing."
+
+define PeopleDesire(x: Item) := some p: Party, Person(p) and Desires(p, x)
+  note "`People` is read as at least one person, as with seeing."
+
+primitive ShownVisible(x: Item)
+  source "The only proof capable of being given that an object is visible" at 0..63 in Utilitarianism "chapter IV, paragraph 3, sentence 1"
+  note "Proof can be given that x is visible. This speaks of proof and does not by itself say that x is visible."
+
+primitive ShownAudible(x: Item)
+  source "The only proof that a sound is audible" at 97..135 in Utilitarianism "chapter IV, paragraph 3, sentence 2"
+  note "Proof can be given that x is audible."
+
+primitive ShownDesirable(x: Item)
+  source "the sole evidence it is possible to produce that anything is desirable" at 237..307 in Utilitarianism "chapter IV, paragraph 3, sentence 3"
+  note "Evidence can be produced that x is desirable. `Desirable` is ambiguous: worth desiring, or able to be desired. Read as the first, since the passage goes on to speak of a good. The parallel with `visible` and `audible` suits the second."
+
+primitive HappinessOf(h: Item, p: Party)
+  source "his own happiness" at 666..683 in Utilitarianism "chapter IV, paragraph 3, sentence 5"
+  note "h is the happiness of p. The happiness comes first, then the one whose it is."
+
+primitive BelievesAttainable(p: Party, x: Item)
+  source "so far as he believes it to be attainable" at 615..656 in Utilitarianism "chapter IV, paragraph 3, sentence 5"
+  note "`So far as` may mark a degree. It is read as a plain condition."
+
+primitive GoodTo(x: Item, q: Party)
+  source "a good to that person" at 870..891 in Utilitarianism "chapter IV, paragraph 3, sentence 6"
+  source "a good to the aggregate of all persons" at 931..969 in Utilitarianism "chapter IV, paragraph 3, sentence 6"
+  note "One predicate for both phrases, because the passage uses the same words. It may be doubted that something is a good to an aggregate in the sense in which it is a good to a person."
+
+primitive AcknowledgedInTheory(x: Item)
+  source "in theory and in practice, acknowledged to be an end" at 418..470 in Utilitarianism "chapter IV, paragraph 3, sentence 4"
+  note "Acknowledged in theory to be an end. The passage does not say by whom."
+
+primitive AcknowledgedInPractice(x: Item)
+  source "in theory and in practice, acknowledged to be an end" at 418..470 in Utilitarianism "chapter IV, paragraph 3, sentence 4"
+  note "Acknowledged in practice to be an end. The passage does not say by whom."
+
+primitive CanBeConvinced(p: Party, x: Item)
+  source "nothing could ever convince any person that it was so" at 472..525 in Utilitarianism "chapter IV, paragraph 3, sentence 4"
+  note "Something could convince p that x is an end. The possibility is inside the predicate, since the logic has no operator for it."
+
+primitive EndOfConduct(x: Item)
+  source "one of the ends of conduct" at 1007..1033 in Utilitarianism "chapter IV, paragraph 3, sentence 7"
+  note "One end among possibly several. The passage does not say here that it is the only one."
+
+primitive CriterionOfMorality(x: Item)
+  source "one of the criteria of morality" at 1052..1083 in Utilitarianism "chapter IV, paragraph 3, sentence 7"
+  note "One criterion among possibly several."

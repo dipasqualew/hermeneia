@@ -1,0 +1,685 @@
+{
+  "status": "passed",
+  "entry": "Hao.WithFishStandard",
+  "editions": [
+    {
+      "name": "Hao.Terms.Giles",
+      "status": "read",
+      "file": "fixtures/blind-trial/chuang-tzu/passage.txt",
+      "length": 751
+    }
+  ],
+  "quotations": [
+    {
+      "declaration": "Hao.Terms.chuang_tzu",
+      "role": "subject",
+      "words": "Chuang Tzŭ",
+      "start": 0,
+      "end": 10,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 1",
+      "occurrences": [
+        {
+          "start": 0,
+          "end": 10
+        },
+        {
+          "start": 316,
+          "end": 326
+        },
+        {
+          "start": 551,
+          "end": 561
+        }
+      ],
+      "module": "Hao.Terms",
+      "span": {
+        "line": 10,
+        "column": 3,
+        "end_line": 10,
+        "end_column": 54
+      }
+    },
+    {
+      "declaration": "Hao.Terms.hui_tzu",
+      "role": "subject",
+      "words": "Hui Tzŭ",
+      "start": 15,
+      "end": 22,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 1",
+      "occurrences": [
+        {
+          "start": 15,
+          "end": 22
+        },
+        {
+          "start": 205,
+          "end": 212
+        },
+        {
+          "start": 424,
+          "end": 431
+        }
+      ],
+      "module": "Hao.Terms",
+      "span": {
+        "line": 13,
+        "column": 3,
+        "end_line": 13,
+        "end_column": 52
+      }
+    },
+    {
+      "declaration": "Hao.Terms.Minnow",
+      "role": "primitive",
+      "words": "the minnows",
+      "start": 102,
+      "end": 113,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 1",
+      "occurrences": [
+        {
+          "start": 102,
+          "end": 113
+        }
+      ],
+      "module": "Hao.Terms",
+      "span": {
+        "line": 16,
+        "column": 3,
+        "end_line": 16,
+        "end_column": 58
+      }
+    },
+    {
+      "declaration": "Hao.Terms.DartingAbout",
+      "role": "primitive",
+      "words": "darting about",
+      "start": 118,
+      "end": 131,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 1",
+      "occurrences": [
+        {
+          "start": 118,
+          "end": 131
+        }
+      ],
+      "module": "Hao.Terms",
+      "span": {
+        "line": 20,
+        "column": 3,
+        "end_line": 20,
+        "end_column": 60
+      }
+    },
+    {
+      "declaration": "Hao.Terms.HasFishPleasure",
+      "role": "primitive",
+      "words": "the pleasure of fishes",
+      "start": 141,
+      "end": 163,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 1",
+      "occurrences": [
+        {
+          "start": 141,
+          "end": 163
+        },
+        {
+          "start": 258,
+          "end": 280
+        },
+        {
+          "start": 502,
+          "end": 524
+        },
+        {
+          "start": 632,
+          "end": 654
+        }
+      ],
+      "module": "Hao.Terms",
+      "span": {
+        "line": 23,
+        "column": 3,
+        "end_line": 23,
+        "end_column": 69
+      }
+    },
+    {
+      "declaration": "Hao.Terms.Fish",
+      "role": "primitive",
+      "words": "a fish",
+      "start": 182,
+      "end": 188,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 2",
+      "occurrences": [
+        {
+          "start": 182,
+          "end": 188
+        },
+        {
+          "start": 465,
+          "end": 471
+        }
+      ],
+      "module": "Hao.Terms",
+      "span": {
+        "line": 27,
+        "column": 3,
+        "end_line": 27,
+        "end_column": 53
+      }
+    },
+    {
+      "declaration": "Hao.Terms.SameAs",
+      "role": "primitive",
+      "words": "being I",
+      "start": 297,
+      "end": 304,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 3",
+      "occurrences": [
+        {
+          "start": 297,
+          "end": 304
+        }
+      ],
+      "module": "Hao.Terms",
+      "span": {
+        "line": 30,
+        "column": 3,
+        "end_line": 30,
+        "end_column": 54
+      }
+    },
+    {
+      "declaration": "Hao.Terms.CanKnowFishPleasure",
+      "role": "primitive",
+      "words": "how can you possibly know in what consists the pleasure of fishes?",
+      "start": 215,
+      "end": 281,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 2",
+      "occurrences": [
+        {
+          "start": 215,
+          "end": 281
+        }
+      ],
+      "module": "Hao.Terms",
+      "span": {
+        "line": 34,
+        "column": 3,
+        "end_line": 34,
+        "end_column": 113
+      }
+    },
+    {
+      "declaration": "Hao.Terms.CanKnowFishPleasure",
+      "role": "primitive",
+      "words": "cannot know in what consists the pleasure of fishes",
+      "start": 473,
+      "end": 524,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 4",
+      "occurrences": [
+        {
+          "start": 473,
+          "end": 524
+        }
+      ],
+      "module": "Hao.Terms",
+      "span": {
+        "line": 35,
+        "column": 3,
+        "end_line": 35,
+        "end_column": 98
+      }
+    },
+    {
+      "declaration": "Hao.Terms.CanKnowIgnorance",
+      "role": "primitive",
+      "words": "how can you know that I do not know?",
+      "start": 329,
+      "end": 365,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 3",
+      "occurrences": [
+        {
+          "start": 329,
+          "end": 365
+        }
+      ],
+      "module": "Hao.Terms",
+      "span": {
+        "line": 39,
+        "column": 3,
+        "end_line": 39,
+        "end_column": 83
+      }
+    },
+    {
+      "declaration": "Hao.Terms.CanKnowWhatKnown",
+      "role": "primitive",
+      "words": "cannot know what you know",
+      "start": 390,
+      "end": 415,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 4",
+      "occurrences": [
+        {
+          "start": 390,
+          "end": 415
+        }
+      ],
+      "module": "Hao.Terms",
+      "span": {
+        "line": 43,
+        "column": 3,
+        "end_line": 43,
+        "end_column": 72
+      }
+    },
+    {
+      "declaration": "Hao.Terms.AskedHowPossible",
+      "role": "primitive",
+      "words": "how can you possibly know in what consists the pleasure of fishes?",
+      "start": 215,
+      "end": 281,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 2",
+      "occurrences": [
+        {
+          "start": 215,
+          "end": 281
+        }
+      ],
+      "module": "Hao.Terms",
+      "span": {
+        "line": 47,
+        "column": 3,
+        "end_line": 47,
+        "end_column": 113
+      }
+    },
+    {
+      "declaration": "Hao.Terms.AskedHowKnew",
+      "role": "primitive",
+      "words": "asked me how I knew in what consists the pleasure of fishes",
+      "start": 595,
+      "end": 654,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 5",
+      "occurrences": [
+        {
+          "start": 595,
+          "end": 654
+        }
+      ],
+      "module": "Hao.Terms",
+      "span": {
+        "line": 51,
+        "column": 3,
+        "end_line": 51,
+        "end_column": 106
+      }
+    },
+    {
+      "declaration": "Hao.Terms.KnewThatKnew",
+      "role": "primitive",
+      "words": "you knew I knew",
+      "start": 686,
+      "end": 701,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 5",
+      "occurrences": [
+        {
+          "start": 686,
+          "end": 701
+        }
+      ],
+      "module": "Hao.Terms",
+      "span": {
+        "line": 55,
+        "column": 3,
+        "end_line": 55,
+        "end_column": 62
+      }
+    },
+    {
+      "declaration": "Hao.Terms.KnewFromFeelings",
+      "role": "primitive",
+      "words": "I knew it from my own feelings on this bridge",
+      "start": 703,
+      "end": 748,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 5",
+      "occurrences": [
+        {
+          "start": 703,
+          "end": 748
+        }
+      ],
+      "module": "Hao.Terms",
+      "span": {
+        "line": 59,
+        "column": 3,
+        "end_line": 59,
+        "end_column": 92
+      }
+    },
+    {
+      "declaration": "Hao.Argument.minnows_are_darting",
+      "role": "premise",
+      "words": "See how the minnows are darting about!",
+      "start": 94,
+      "end": 132,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 1",
+      "occurrences": [
+        {
+          "start": 94,
+          "end": 132
+        }
+      ],
+      "module": "Hao.Argument",
+      "span": {
+        "line": 6,
+        "column": 3,
+        "end_line": 6,
+        "end_column": 84
+      }
+    },
+    {
+      "declaration": "Hao.Argument.darting_is_pleasure",
+      "role": "premise",
+      "words": "That is the pleasure of fishes.",
+      "start": 133,
+      "end": 164,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 1",
+      "occurrences": [
+        {
+          "start": 133,
+          "end": 164
+        }
+      ],
+      "module": "Hao.Argument",
+      "span": {
+        "line": 10,
+        "column": 3,
+        "end_line": 10,
+        "end_column": 78
+      }
+    },
+    {
+      "declaration": "Hao.Argument.chuang_is_no_fish",
+      "role": "premise",
+      "words": "You not being a fish yourself",
+      "start": 168,
+      "end": 197,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 2",
+      "occurrences": [
+        {
+          "start": 168,
+          "end": 197
+        }
+      ],
+      "module": "Hao.Argument",
+      "span": {
+        "line": 14,
+        "column": 3,
+        "end_line": 14,
+        "end_column": 76
+      }
+    },
+    {
+      "declaration": "Hao.Argument.chuang_is_no_fish",
+      "role": "premise",
+      "words": "you, not being a fish",
+      "start": 450,
+      "end": 471,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 4",
+      "occurrences": [
+        {
+          "start": 450,
+          "end": 471
+        }
+      ],
+      "module": "Hao.Argument",
+      "span": {
+        "line": 15,
+        "column": 3,
+        "end_line": 15,
+        "end_column": 68
+      }
+    },
+    {
+      "declaration": "Hao.Argument.chuang_cannot_know",
+      "role": "claim",
+      "words": "how can you possibly know in what consists the pleasure of fishes?",
+      "start": 215,
+      "end": 281,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 2",
+      "occurrences": [
+        {
+          "start": 215,
+          "end": 281
+        }
+      ],
+      "module": "Hao.Argument",
+      "span": {
+        "line": 19,
+        "column": 3,
+        "end_line": 19,
+        "end_column": 113
+      }
+    },
+    {
+      "declaration": "Hao.Argument.hui_is_not_chuang",
+      "role": "premise",
+      "words": "you not being I",
+      "start": 289,
+      "end": 304,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 3",
+      "occurrences": [
+        {
+          "start": 289,
+          "end": 304
+        }
+      ],
+      "module": "Hao.Argument",
+      "span": {
+        "line": 24,
+        "column": 3,
+        "end_line": 24,
+        "end_column": 62
+      }
+    },
+    {
+      "declaration": "Hao.Argument.hui_is_not_chuang",
+      "role": "premise",
+      "words": "I, not being you",
+      "start": 372,
+      "end": 388,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 4",
+      "occurrences": [
+        {
+          "start": 372,
+          "end": 388
+        }
+      ],
+      "module": "Hao.Argument",
+      "span": {
+        "line": 25,
+        "column": 3,
+        "end_line": 25,
+        "end_column": 63
+      }
+    },
+    {
+      "declaration": "Hao.Argument.hui_cannot_know_that",
+      "role": "claim",
+      "words": "how can you know that I do not know?",
+      "start": 329,
+      "end": 365,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 3",
+      "occurrences": [
+        {
+          "start": 329,
+          "end": 365
+        }
+      ],
+      "module": "Hao.Argument",
+      "span": {
+        "line": 29,
+        "column": 3,
+        "end_line": 29,
+        "end_column": 83
+      }
+    },
+    {
+      "declaration": "Hao.Argument.same_holds_for_fish",
+      "role": "claim",
+      "words": "If I, not being you, cannot know what you know",
+      "start": 369,
+      "end": 415,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 4",
+      "occurrences": [
+        {
+          "start": 369,
+          "end": 415
+        }
+      ],
+      "module": "Hao.Argument",
+      "span": {
+        "line": 34,
+        "column": 3,
+        "end_line": 34,
+        "end_column": 93
+      }
+    },
+    {
+      "declaration": "Hao.Argument.same_holds_for_fish",
+      "role": "claim",
+      "words": "it follows that you, not being a fish, cannot know in what consists the pleasure of fishes.",
+      "start": 434,
+      "end": 525,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 4",
+      "occurrences": [
+        {
+          "start": 434,
+          "end": 525
+        }
+      ],
+      "module": "Hao.Argument",
+      "span": {
+        "line": 35,
+        "column": 3,
+        "end_line": 35,
+        "end_column": 138
+      }
+    },
+    {
+      "declaration": "Hao.Argument.hui_asked_how_possible",
+      "role": "premise",
+      "words": "how can you possibly know in what consists the pleasure of fishes?",
+      "start": 215,
+      "end": 281,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 2",
+      "occurrences": [
+        {
+          "start": 215,
+          "end": 281
+        }
+      ],
+      "module": "Hao.Argument",
+      "span": {
+        "line": 40,
+        "column": 3,
+        "end_line": 40,
+        "end_column": 113
+      }
+    },
+    {
+      "declaration": "Hao.Argument.hui_asked_how_he_knew",
+      "role": "premise",
+      "words": "You asked me how I knew in what consists the pleasure of fishes.",
+      "start": 591,
+      "end": 655,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 5",
+      "occurrences": [
+        {
+          "start": 591,
+          "end": 655
+        }
+      ],
+      "module": "Hao.Argument",
+      "span": {
+        "line": 44,
+        "column": 3,
+        "end_line": 44,
+        "end_column": 111
+      }
+    },
+    {
+      "declaration": "Hao.Argument.hui_knew_he_knew",
+      "role": "claim",
+      "words": "Your very question shows that you knew I knew.",
+      "start": 656,
+      "end": 702,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 5",
+      "occurrences": [
+        {
+          "start": 656,
+          "end": 702
+        }
+      ],
+      "module": "Hao.Argument",
+      "span": {
+        "line": 48,
+        "column": 3,
+        "end_line": 48,
+        "end_column": 93
+      }
+    },
+    {
+      "declaration": "Hao.Argument.chuang_knew_by_feeling",
+      "role": "premise",
+      "words": "I knew it from my own feelings on this bridge.",
+      "start": 703,
+      "end": 749,
+      "edition": "Hao.Terms.Giles",
+      "locator": "paragraph 5",
+      "occurrences": [
+        {
+          "start": 703,
+          "end": 749
+        }
+      ],
+      "module": "Hao.Argument",
+      "span": {
+        "line": 53,
+        "column": 3,
+        "end_line": 53,
+        "end_column": 93
+      }
+    }
+  ],
+  "defects": []
+}

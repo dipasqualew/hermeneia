@@ -1,0 +1,49 @@
+typed module Berkeley.WithAllAdditions
+import Berkeley.Terms
+import Berkeley.Argument
+import Berkeley.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume objects_are_sensed
+assume only_ideas_perceived
+assume no_idea_unperceived
+assume no_combination_unperceived
+assume sensing_is_perceiving
+assume distinct_is_separable
+assume some_sensible_object
+
+derivation by_any_object of opinion_is_contradictory
+  adds sensing_is_perceiving, distinct_is_separable, some_sensible_object
+  note "Supposes the opinion, takes any sensible object and reaches a contradiction about it."
+  witness w: Thing
+  step exists_one: some x: Thing, SensibleObject(x) by ground some_sensible_object
+  step all_sensed: every x: Thing, SensibleObject(x) implies PerceivedBySense(x) by ground objects_are_sensed
+  step all_sensing: every x: Thing, PerceivedBySense(x) implies Perceived(x) by ground sensing_is_perceiving
+  step all_ideas: every x: Thing, Perceived(x) implies IdeaOrSensation(x) by ground only_ideas_perceived
+  step all_repugnant: every x: Thing, IdeaOrSensation(x) implies not CanExistUnperceived(x) by ground no_idea_unperceived
+  step all_separable: every x: Thing, DistinctExistence(x) implies CanExistUnperceived(x) by ground distinct_is_separable
+  step w_object: SensibleObject(w) by suppose
+  step opinion: every x: Thing, SensibleObject(x) implies DistinctExistence(x) by suppose
+  step if_object_sensed: SensibleObject(w) implies PerceivedBySense(w) by everyElim all_sensed with w
+  step w_sensed: PerceivedBySense(w) by impliesElim if_object_sensed, w_object
+  step if_sensed_perceived: PerceivedBySense(w) implies Perceived(w) by everyElim all_sensing with w
+  step w_perceived: Perceived(w) by impliesElim if_sensed_perceived, w_sensed
+  step if_perceived_idea: Perceived(w) implies IdeaOrSensation(w) by everyElim all_ideas with w
+  step w_idea: IdeaOrSensation(w) by impliesElim if_perceived_idea, w_perceived
+  step if_idea_cannot: IdeaOrSensation(w) implies not CanExistUnperceived(w) by everyElim all_repugnant with w
+  step w_cannot: not CanExistUnperceived(w) by impliesElim if_idea_cannot, w_idea
+  step if_object_distinct: SensibleObject(w) implies DistinctExistence(w) by everyElim opinion with w
+  step w_distinct: DistinctExistence(w) by impliesElim if_object_distinct, w_object
+  step if_distinct_can: DistinctExistence(w) implies CanExistUnperceived(w) by everyElim all_separable with w
+  step w_can: CanExistUnperceived(w) by impliesElim if_distinct_can, w_distinct
+  step denied: not (every x: Thing, SensibleObject(x) implies DistinctExistence(x)) by notIntro opinion, w_can, w_cannot
+  step concluded: not (every x: Thing, SensibleObject(x) implies DistinctExistence(x)) by someElim exists_one, w_object, denied with w

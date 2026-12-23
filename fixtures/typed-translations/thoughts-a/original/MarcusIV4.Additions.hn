@@ -1,0 +1,11 @@
+typed module MarcusIV4.Additions
+import MarcusIV4.Terms
+
+commitment intellect_is_common: Common(intellectual_part)
+  note "Needed to drop the first `if` of the chain. The passage only supposes it, though it goes on as if it were granted."
+
+commitment community_is_state: every c: Thing, PoliticalCommunity(c) implies InAMannerAState(c)
+  note "Needed to pass from the word `community` to the word `state`. The passage seems to treat it as obvious."
+
+commitment everything_has_source: every x: Thing, some s: Thing, ComesFrom(x, s)
+  note "The stronger reading of `nothing comes out of that which is nothing`. The claim intellect_has_source is a single instance of it. It covers everything of the type Thing, the world included, which is more than the analogy needs."

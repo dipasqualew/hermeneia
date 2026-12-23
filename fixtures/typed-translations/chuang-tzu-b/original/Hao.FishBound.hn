@@ -1,0 +1,44 @@
+typed module Hao.FishBound
+import Std.Kinds
+import Hao.Terms
+import Hao.Argument
+import Hao.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume chuang_not_fish
+assume hui_not_chuang
+assume hui_asked
+assume non_fish_shut_out
+
+derivation by_kind of chuang_cannot_know
+  adds non_fish_shut_out
+  step all: every x: Creature, not Fish(x) implies not CanKnowFishPleasure(x) by ground non_fish_shut_out
+  step for_chuang: not Fish(chuang) implies not CanKnowFishPleasure(chuang) by everyElim all with chuang
+  step no_fish: not Fish(chuang) by ground chuang_not_fish
+  step cannot: not CanKnowFishPleasure(chuang) by impliesElim for_chuang, no_fish
+
+countermodel fish_rule_is_not_person_rule of hui_cannot_know
+  adds non_fish_shut_out
+  note "Non-fish cannot know the pleasure of fishes, but Hui can still know what Chuang knows."
+  thing h: Creature
+  thing c: Creature
+  denotes hui, h
+  denotes chuang, c
+  fact CanKnowWhatKnows(h, c)
+
+countermodel question_without_concession of hui_knew_chuang_knew
+  adds non_fish_shut_out
+  thing h: Creature
+  thing c: Creature
+  denotes hui, h
+  denotes chuang, c
+  fact AskedHowKnew(h, c)

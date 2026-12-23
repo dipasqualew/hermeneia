@@ -1,0 +1,63 @@
+typed module Marcus.Argument
+import Marcus.Terms
+
+premise reason_common_if_intellect: Common(intellect) implies Common(reason)
+  source "If our intellectual part is common, the reason also, in respect of which we are rational beings, is common" at 0..106 in Long "IV.4"
+
+premise command_common_if_reason: Common(reason) implies Common(command_reason)
+  source "if this is so, common also is the reason which commands us what to do, and what not to do" at 108..197 in Long "IV.4"
+
+premise law_if_command: Common(command_reason) implies some l: Thing, Law(l) and Common(l)
+  source "if this is so, there is a common law also" at 199..240 in Long "IV.4"
+
+premise citizens_if_law: (some l: Thing, Law(l) and Common(l)) implies FellowCitizens(mankind)
+  source "if this is so, we are fellow-citizens" at 242..279 in Long "IV.4"
+
+premise members_if_citizens: FellowCitizens(mankind) implies some c: Thing, PoliticalCommunity(c) and MemberOf(mankind, c)
+  source "if this is so, we are members of some political community" at 281..338 in Long "IV.4"
+
+premise no_other_community: every c: Thing, PoliticalCommunity(c) and MemberOf(mankind, c) implies IsTheWorld(c)
+  source "For of what other common political community will any one say that the whole human race are members?" at 389..489 in Long "IV.4"
+  note "A rhetorical question, offered as a reason. Read as the author's denial that the whole race belongs to any political community other than the world. `Common` is taken to be expressed by the membership of the whole race."
+
+claim world_if_members: (some c: Thing, PoliticalCommunity(c) and MemberOf(mankind, c)) implies some w: Thing, IsTheWorld(w) and PoliticalCommunity(w)
+  source "if this is so, the world is in a manner a state" at 340..387 in Long "IV.4"
+  from no_other_community
+  note "The last link of the chain, which alone is given a reason (`For`). Left open: proving a conditional needs a rule that the selected logic does not list."
+
+claim world_is_state: some w: Thing, IsTheWorld(w) and PoliticalCommunity(w)
+  source "the world is in a manner a state" at 355..387 in Long "IV.4"
+  from reason_common_if_intellect, command_common_if_reason, law_if_command, citizens_if_law, members_if_citizens, no_other_community
+  note "The end of the chain. The passage words it under an `if`, then relies on it outright in `from this common political community`. `In a manner` is not expressed."
+
+premise earthly_from_earth: some e: Thing, Earth(e) and ComesFrom(earthly_part, e)
+  source "my earthly part is a portion given to me from certain earth" at 665..724 in Long "IV.4"
+
+premise watery_from_element: some e: Thing, Element(e) and ComesFrom(watery_part, e)
+  source "that which is watery from another element" at 730..771 in Long "IV.4"
+
+premise nothing_from_nothing: every x: Thing, Arises(x) implies some s: Thing, ComesFrom(x, s)
+  source "nothing comes out of that which is nothing" at 836..878 in Long "IV.4"
+  note "Read as: whatever comes to be comes from something. It does not say that any particular thing came to be."
+
+premise nothing_to_nothing: not some x: Thing, ReturnsToNothing(x)
+  source "nothing also returns to non-existence" at 883..920 in Long "IV.4"
+  note "Stated alongside the other principle. No move in the passage uses it."
+
+claim fiery_has_source: some s: Thing, ComesFrom(fiery_part, s)
+  source "that which is hot and fiery from some peculiar source" at 777..830 in Long "IV.4"
+  from nothing_from_nothing
+  note "The parenthesis beginning `for` is read as a reason for this clause."
+
+claim intellect_has_source: some s: Thing, ComesFrom(intellect, s)
+  source "so also the intellectual part comes from some source" at 923..975 in Long "IV.4"
+  from earthly_from_earth, watery_from_element, fiery_has_source, nothing_from_nothing
+  note "An argument from likeness (`as ... so also`). The principle in the parenthesis is taken to be offered for this too."
+
+premise no_other_source: every s: Thing, ((ComesFrom(intellect, s) implies IsTheWorld(s) and PoliticalCommunity(s)) and (ComesFrom(reason, s) implies IsTheWorld(s) and PoliticalCommunity(s))) and (ComesFrom(law_capacity, s) implies IsTheWorld(s) and PoliticalCommunity(s))
+  source "or whence do they come?" at 634..657 in Long "IV.4"
+  note "A rhetorical question, read as a denial that these three come from anywhere but the world community. It does not by itself say that they come from anywhere. It is nearly as strong as the claim it supports."
+
+claim faculties_from_state: some w: Thing, (((IsTheWorld(w) and PoliticalCommunity(w)) and ComesFrom(intellect, w)) and ComesFrom(reason, w)) and ComesFrom(law_capacity, w)
+  source "And from thence, from this common political community, comes also our very intellectual faculty and reasoning faculty and our capacity for law" at 490..632 in Long "IV.4"
+  from world_is_state, no_other_source, intellect_has_source

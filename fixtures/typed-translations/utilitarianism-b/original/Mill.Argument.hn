@@ -1,0 +1,49 @@
+typed module Mill.Argument
+import Mill.Terms
+
+premise sight_only_proof: every x: Thing, (ProvedVisible(x) implies Seen(x)) and (Seen(x) implies ProvedVisible(x))
+  source "The only proof capable of being given that an object is visible, is that people actually see it." at 0..96 in Utilitarianism "ch. IV, para. 3, sentence 1"
+  note "'The only proof ... is' is read both ways: seeing is a proof, and there is no other."
+
+premise hearing_only_proof: every x: Thing, (ProvedAudible(x) implies Heard(x)) and (Heard(x) implies ProvedAudible(x))
+  source "The only proof that a sound is audible, is that people hear it" at 97..159 in Utilitarianism "ch. IV, para. 3, sentence 2"
+  note "The words 'and so of the other sources of our experience' generalise over sources. That generalisation is not formalised."
+
+claim desire_only_evidence: every x: Thing, (ProvedDesirable(x) implies Desired(x)) and (Desired(x) implies ProvedDesirable(x))
+  source "In like manner, I apprehend, the sole evidence it is possible to produce that anything is desirable, is that people do actually desire it." at 208..346 in Utilitarianism "ch. IV, para. 3, sentence 3"
+  from sight_only_proof, hearing_only_proof
+  note "'In like manner' offers the cases of sight and hearing as a reason, by analogy. It could instead be read as a bare assertion that they only illustrate. 'I apprehend' marks it as Mill's own view."
+
+premise end_must_be_acknowledged: not AcknowledgedAsEnd(general_happiness) implies (every p: Someone, IsPerson(p) implies not CouldBeConvincedIsEnd(p, general_happiness))
+  source "If the end which the utilitarian doctrine proposes to itself were not, in theory and in practice, acknowledged to be an end, nothing could ever convince any person that it was so." at 347..526 in Utilitarianism "ch. IV, para. 3, sentence 4"
+  note "Asserted without argument. No later move cites it explicitly."
+
+premise each_desires_own: every p: Someone, every h: Thing, IsPerson(p) and HappinessOf(h, p) and BelievesAttainable(p, h) implies Desires(p, h)
+  source "each person, so far as he believes it to be attainable, desires his own happiness" at 602..683 in Utilitarianism "ch. IV, para. 3, sentence 5"
+  source "This, however, being a fact" at 685..712 in Utilitarianism "ch. IV, para. 3, sentence 6"
+  note "'So far as' is read as a condition. It could also be a matter of degree."
+
+claim general_desirable: Desirable(general_happiness)
+  source "No reason can be given why the general happiness is desirable" at 527..588 in Utilitarianism "ch. IV, para. 3, sentence 5"
+  from each_desires_own
+  note "The sentence gives one reason and says that there is no other. Only the giving of the reason is recorded here; 'no other reason' is not formalised."
+
+claim own_good: every p: Someone, every h: Thing, IsPerson(p) and HappinessOf(h, p) implies GoodTo(h, p)
+  source "that happiness is a good" at 812..836 in Utilitarianism "ch. IV, para. 3, sentence 6"
+  source "that each person's happiness is a good to that person" at 838..891 in Utilitarianism "ch. IV, para. 3, sentence 6"
+  from desire_only_evidence, each_desires_own
+  note "Mill says that we have all the proof of this that the case admits of and that can be required. The claim records what is said to be proved. 'Happiness is a good' is read as spelled out by this claim and general_good. The condition about belief in attainability is gone from the conclusion."
+
+claim general_good: GoodTo(general_happiness, aggregate)
+  source "and the general happiness, therefore, a good to the aggregate of all persons." at 893..970 in Utilitarianism "ch. IV, para. 3, sentence 6"
+  from own_good, each_desires_own
+  note "'Therefore' draws this from what was just said about each person."
+
+claim happiness_an_end: EndOfConduct(general_happiness)
+  source "Happiness has made out its title as one of the ends of conduct" at 971..1033 in Utilitarianism "ch. IV, para. 3, sentence 7"
+  from own_good, general_good
+  note "'Happiness' is read as the general happiness. It could mean happiness at large, including each person's own."
+
+claim criterion_of_morality: CriterionOfMorality(general_happiness)
+  source "and consequently one of the criteria of morality." at 1035..1084 in Utilitarianism "ch. IV, para. 3, sentence 7"
+  from happiness_an_end

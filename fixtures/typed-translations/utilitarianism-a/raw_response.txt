@@ -1,0 +1,418 @@
+## Files
+
+### Mill.Terms.hn
+
+```hn
+typed module Mill.Terms
+
+edition Utilitarianism
+  work "John Stuart Mill, Utilitarianism, chapter IV, third paragraph"
+  passage "passage.txt"
+
+type Item
+  note "Whatever may be seen, heard, desired or called a good or an end: objects, sounds and happiness alike."
+
+type Party
+  note "Whatever something can be a good to: single persons and the aggregate of all persons alike. One type for both, so that `a good to` can be said of each in the same sense."
+
+subject happiness: Item
+  source "Happiness" at 971..980 in Utilitarianism "chapter IV, paragraph 3, sentence 7"
+  note "Happiness as such, without saying whose. It could also be read as the general happiness. The two are kept apart because the passage names them differently."
+
+subject general_happiness: Item
+  source "the general happiness" at 554..575 in Utilitarianism "chapter IV, paragraph 3, sentence 5"
+  note "The passage does not say how it is made up of the happiness of each person, so nothing here connects them."
+
+subject aggregate: Party
+  source "the aggregate of all persons" at 941..969 in Utilitarianism "chapter IV, paragraph 3, sentence 6"
+  note "Treated as one party. Whether it is itself a person is left open."
+
+subject utilitarian_end: Item
+  source "the end which the utilitarian doctrine proposes to itself" at 350..407 in Utilitarianism "chapter IV, paragraph 3, sentence 4"
+  note "Presumably happiness, but this paragraph does not say so."
+
+primitive Person(p: Party)
+  source "each person" at 602..613 in Utilitarianism "chapter IV, paragraph 3, sentence 5"
+
+primitive Object(x: Item)
+  source "an object" at 43..52 in Utilitarianism "chapter IV, paragraph 3, sentence 1"
+
+primitive Sound(x: Item)
+  source "a sound" at 117..124 in Utilitarianism "chapter IV, paragraph 3, sentence 2"
+
+primitive Sees(p: Party, x: Item)
+  source "people actually see it" at 73..95 in Utilitarianism "chapter IV, paragraph 3, sentence 1"
+
+primitive Hears(p: Party, x: Item)
+  source "people hear it" at 145..159 in Utilitarianism "chapter IV, paragraph 3, sentence 2"
+
+primitive Desires(p: Party, x: Item)
+  source "people do actually desire it" at 317..345 in Utilitarianism "chapter IV, paragraph 3, sentence 3"
+
+define PeopleSee(x: Item) := some p: Party, Person(p) and Sees(p, x)
+  note "`People` is read as at least one person. It could mean people in general."
+
+define PeopleHear(x: Item) := some p: Party, Person(p) and Hears(p, x)
+  note "`People` is read as at least one person, as with seeing."
+
+define PeopleDesire(x: Item) := some p: Party, Person(p) and Desires(p, x)
+  note "`People` is read as at least one person, as with seeing."
+
+primitive ShownVisible(x: Item)
+  source "The only proof capable of being given that an object is visible" at 0..63 in Utilitarianism "chapter IV, paragraph 3, sentence 1"
+  note "Proof can be given that x is visible. This speaks of proof and does not by itself say that x is visible."
+
+primitive ShownAudible(x: Item)
+  source "The only proof that a sound is audible" at 97..135 in Utilitarianism "chapter IV, paragraph 3, sentence 2"
+  note "Proof can be given that x is audible."
+
+primitive ShownDesirable(x: Item)
+  source "the sole evidence it is possible to produce that anything is desirable" at 237..307 in Utilitarianism "chapter IV, paragraph 3, sentence 3"
+  note "Evidence can be produced that x is desirable. `Desirable` is ambiguous: worth desiring, or able to be desired. Read as the first, since the passage goes on to speak of a good. The parallel with `visible` and `audible` suits the second."
+
+primitive HappinessOf(h: Item, p: Party)
+  source "his own happiness" at 666..683 in Utilitarianism "chapter IV, paragraph 3, sentence 5"
+  note "h is the happiness of p. The happiness comes first, then the one whose it is."
+
+primitive BelievesAttainable(p: Party, x: Item)
+  source "so far as he believes it to be attainable" at 615..656 in Utilitarianism "chapter IV, paragraph 3, sentence 5"
+  note "`So far as` may mark a degree. It is read as a plain condition."
+
+primitive GoodTo(x: Item, q: Party)
+  source "a good to that person" at 870..891 in Utilitarianism "chapter IV, paragraph 3, sentence 6"
+  source "a good to the aggregate of all persons" at 931..969 in Utilitarianism "chapter IV, paragraph 3, sentence 6"
+  note "One predicate for both phrases, because the passage uses the same words. It may be doubted that something is a good to an aggregate in the sense in which it is a good to a person."
+
+primitive AcknowledgedInTheory(x: Item)
+  source "in theory and in practice, acknowledged to be an end" at 418..470 in Utilitarianism "chapter IV, paragraph 3, sentence 4"
+  note "Acknowledged in theory to be an end. The passage does not say by whom."
+
+primitive AcknowledgedInPractice(x: Item)
+  source "in theory and in practice, acknowledged to be an end" at 418..470 in Utilitarianism "chapter IV, paragraph 3, sentence 4"
+  note "Acknowledged in practice to be an end. The passage does not say by whom."
+
+primitive CanBeConvinced(p: Party, x: Item)
+  source "nothing could ever convince any person that it was so" at 472..525 in Utilitarianism "chapter IV, paragraph 3, sentence 4"
+  note "Something could convince p that x is an end. The possibility is inside the predicate, since the logic has no operator for it."
+
+primitive EndOfConduct(x: Item)
+  source "one of the ends of conduct" at 1007..1033 in Utilitarianism "chapter IV, paragraph 3, sentence 7"
+  note "One end among possibly several. The passage does not say here that it is the only one."
+
+primitive CriterionOfMorality(x: Item)
+  source "one of the criteria of morality" at 1052..1083 in Utilitarianism "chapter IV, paragraph 3, sentence 7"
+  note "One criterion among possibly several."
+```
+
+### Mill.Argument.hn
+
+```hn
+typed module Mill.Argument
+import Mill.Terms
+
+premise sight: every x: Item, Object(x) implies (ShownVisible(x) implies PeopleSee(x)) and (PeopleSee(x) implies ShownVisible(x))
+  source "The only proof capable of being given that an object is visible, is that people actually see it." at 0..96 in Utilitarianism "chapter IV, paragraph 3, sentence 1"
+  note "`The only proof is` is read as saying two things: there is no proof without people seeing it, and their seeing it is proof."
+
+premise hearing: every x: Item, Sound(x) implies (ShownAudible(x) implies PeopleHear(x)) and (PeopleHear(x) implies ShownAudible(x))
+  source "The only proof that a sound is audible, is that people hear it" at 97..159 in Utilitarianism "chapter IV, paragraph 3, sentence 2"
+  note "Read in the same two parts as the sentence on sight. The words after it extend the point to the other sources of our experience, which are not named and are left out."
+
+claim desire_is_evidence: every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x))
+  source "In like manner, I apprehend, the sole evidence it is possible to produce that anything is desirable, is that people do actually desire it." at 208..346 in Utilitarianism "chapter IV, paragraph 3, sentence 3"
+  from sight, hearing
+  note "`In like manner` is read as offering sight and hearing in support, so this is a move by analogy. It could instead be a premise that Mill asserts for himself, with `I apprehend`, and only illustrates by them."
+
+premise unacknowledged_unconvincing: not (AcknowledgedInTheory(utilitarian_end) and AcknowledgedInPractice(utilitarian_end)) implies not (some p: Party, Person(p) and CanBeConvinced(p, utilitarian_end))
+  source "If the end which the utilitarian doctrine proposes to itself were not, in theory and in practice, acknowledged to be an end, nothing could ever convince any person that it was so." at 347..526 in Utilitarianism "chapter IV, paragraph 3, sentence 4"
+  note "A counterfactual, recorded as a plain conditional. No later move cites it."
+
+premise only_reason: ShownDesirable(general_happiness) implies (every p: Party, every h: Item, (Person(p) and HappinessOf(h, p)) and BelievesAttainable(p, h) implies Desires(p, h))
+  source "No reason can be given why the general happiness is desirable, except that each person, so far as he believes it to be attainable, desires his own happiness." at 527..684 in Utilitarianism "chapter IV, paragraph 3, sentence 5"
+  note "Recorded as an exclusion only: without this fact there is no reason. The words also suggest that the fact is a reason, which is not recorded. The desire named is for one's own happiness, not for the general happiness."
+
+premise each_desires_own: every p: Party, every h: Item, (Person(p) and HappinessOf(h, p)) and BelievesAttainable(p, h) implies Desires(p, h)
+  source "each person, so far as he believes it to be attainable, desires his own happiness" at 602..683 in Utilitarianism "chapter IV, paragraph 3, sentence 5"
+  source "This, however, being a fact" at 685..712 in Utilitarianism "chapter IV, paragraph 3, sentence 6"
+  note "The second quotation asserts what the first only mentions. `It` is read as his own happiness. It could also be the general happiness."
+
+claim each_own_good: every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p)
+  source "each person's happiness is a good to that person" at 843..891 in Utilitarianism "chapter IV, paragraph 3, sentence 6"
+  source "happiness is a good" at 817..836 in Utilitarianism "chapter IV, paragraph 3, sentence 6"
+  from desire_is_evidence, each_desires_own
+  note "The colon is read as spelling out `happiness is a good` in two parts, of which this is the first. The condition that he believes it attainable has dropped out. `This being a fact` cites the desire; the principle about evidence is taken to be what makes it proof."
+
+claim general_good: GoodTo(general_happiness, aggregate)
+  source "the general happiness, therefore, a good to the aggregate of all persons" at 897..969 in Utilitarianism "chapter IV, paragraph 3, sentence 6"
+  from each_own_good
+  note "`Therefore` marks that this is drawn from the clause before."
+
+claim happiness_is_end: EndOfConduct(happiness)
+  source "Happiness has made out its title as one of the ends of conduct" at 971..1033 in Utilitarianism "chapter IV, paragraph 3, sentence 7"
+  from each_own_good, general_good
+  note "`Has made out its title` is read as drawing on the two parts of `happiness is a good`."
+
+claim happiness_is_criterion: CriterionOfMorality(happiness)
+  source "and consequently one of the criteria of morality" at 1035..1083 in Utilitarianism "chapter IV, paragraph 3, sentence 7"
+  from happiness_is_end
+  note "`Consequently` marks that this is drawn from its being an end of conduct."
+```
+
+### Mill.Additions.hn
+
+```hn
+typed module Mill.Additions
+import Mill.Terms
+
+commitment analogy_carries: (every x: Item, Object(x) implies (ShownVisible(x) implies PeopleSee(x)) and (PeopleSee(x) implies ShownVisible(x))) and (every x: Item, Sound(x) implies (ShownAudible(x) implies PeopleHear(x)) and (PeopleHear(x) implies ShownAudible(x))) implies (every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x)))
+  note "Needed because nothing said about sight and hearing reaches desire. It says that the analogy holds. Given the two premises, it is as strong as the claim itself."
+
+commitment desire_yields_good: (every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x))) and (every p: Party, every h: Item, (Person(p) and HappinessOf(h, p)) and BelievesAttainable(p, h) implies Desires(p, h)) implies (every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p))
+  note "Needed because no premise mentions a good. Given its grounds, it is as strong as the claim itself. It packs together three thoughts: what can be shown desirable is desirable, what is desirable and desired by someone is a good to that person, and each person believes his own happiness attainable."
+
+commitment goods_add_up: (every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p)) implies GoodTo(general_happiness, aggregate)
+  note "Needed to pass from each person to all persons together. Given its ground, it is as strong as the claim itself."
+
+commitment goods_give_title: (every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p)) and GoodTo(general_happiness, aggregate) implies EndOfConduct(happiness)
+  note "Needed to pass from being a good to someone to being an end of conduct. Given its grounds, it is as strong as the claim itself."
+
+commitment ends_are_criteria: every x: Item, EndOfConduct(x) implies CriterionOfMorality(x)
+  note "Needed because this paragraph does not say how ends of conduct bear on morality. It is general, so it says more than the claim requires."
+```
+
+### Mill.AsWritten.hn
+
+```hn
+typed module Mill.AsWritten
+import Mill.Terms
+import Mill.Argument
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume sight
+assume hearing
+assume unacknowledged_unconvincing
+assume only_reason
+assume each_desires_own
+
+countermodel desire_differs of desire_is_evidence
+  note "Someone sees a thing and desires it. The seeing proves it visible, but the desire is no evidence that it is desirable."
+  thing someone: Party
+  thing trinket: Item
+  fact Person(someone)
+  fact Object(trinket)
+  fact Sees(someone, trinket)
+  fact ShownVisible(trinket)
+  fact Desires(someone, trinket)
+
+countermodel desired_not_good of each_own_good
+  note "Someone desires his own happiness and there is evidence that it is desirable, yet it is not a good to him."
+  thing someone: Party
+  thing own: Item
+  fact Person(someone)
+  fact HappinessOf(own, someone)
+  fact BelievesAttainable(someone, own)
+  fact Desires(someone, own)
+  fact ShownDesirable(own)
+
+countermodel each_but_not_all of general_good
+  note "Each of two persons has a happiness that is a good to that person. The general happiness is not a good to the two together."
+  thing one: Party
+  thing another: Party
+  thing everyone: Party
+  thing joy_of_one: Item
+  thing joy_of_another: Item
+  thing total: Item
+  denotes general_happiness, total
+  denotes aggregate, everyone
+  fact Person(one)
+  fact Person(another)
+  fact HappinessOf(joy_of_one, one)
+  fact HappinessOf(joy_of_another, another)
+  fact GoodTo(joy_of_one, one)
+  fact GoodTo(joy_of_another, another)
+
+countermodel good_but_no_end of happiness_is_end
+  note "Both parts of `happiness is a good` hold, but happiness is not an end of conduct."
+  thing someone: Party
+  thing everyone: Party
+  thing own: Item
+  thing total: Item
+  thing kind: Item
+  denotes general_happiness, total
+  denotes aggregate, everyone
+  denotes happiness, kind
+  fact Person(someone)
+  fact HappinessOf(own, someone)
+  fact GoodTo(own, someone)
+  fact GoodTo(total, everyone)
+
+countermodel end_but_no_criterion of happiness_is_criterion
+  note "Happiness is an end of conduct and not a criterion of morality."
+  thing someone: Party
+  thing kind: Item
+  denotes happiness, kind
+  fact EndOfConduct(kind)
+```
+
+### Mill.OwnGoodGranted.hn
+
+```hn
+typed module Mill.OwnGoodGranted
+import Mill.Terms
+import Mill.Argument
+import Mill.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume sight
+assume hearing
+assume unacknowledged_unconvincing
+assume only_reason
+assume each_desires_own
+assume analogy_carries
+assume desire_yields_good
+
+derivation by_analogy of desire_is_evidence
+  adds analogy_carries
+  step seen: every x: Item, Object(x) implies (ShownVisible(x) implies PeopleSee(x)) and (PeopleSee(x) implies ShownVisible(x)) by ground sight
+  step heard: every x: Item, Sound(x) implies (ShownAudible(x) implies PeopleHear(x)) and (PeopleHear(x) implies ShownAudible(x)) by ground hearing
+  step both: (every x: Item, Object(x) implies (ShownVisible(x) implies PeopleSee(x)) and (PeopleSee(x) implies ShownVisible(x))) and (every x: Item, Sound(x) implies (ShownAudible(x) implies PeopleHear(x)) and (PeopleHear(x) implies ShownAudible(x))) by andIntro seen, heard
+  step carries: (every x: Item, Object(x) implies (ShownVisible(x) implies PeopleSee(x)) and (PeopleSee(x) implies ShownVisible(x))) and (every x: Item, Sound(x) implies (ShownAudible(x) implies PeopleHear(x)) and (PeopleHear(x) implies ShownAudible(x))) implies (every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x))) by ground analogy_carries
+  step desired: every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x)) by impliesElim carries, both
+
+derivation by_desire of each_own_good
+  adds desire_yields_good
+  step principle: every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x)) by ground desire_is_evidence
+  step wanted: every p: Party, every h: Item, (Person(p) and HappinessOf(h, p)) and BelievesAttainable(p, h) implies Desires(p, h) by ground each_desires_own
+  step both: (every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x))) and (every p: Party, every h: Item, (Person(p) and HappinessOf(h, p)) and BelievesAttainable(p, h) implies Desires(p, h)) by andIntro principle, wanted
+  step yields: (every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x))) and (every p: Party, every h: Item, (Person(p) and HappinessOf(h, p)) and BelievesAttainable(p, h) implies Desires(p, h)) implies (every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p)) by ground desire_yields_good
+  step own: every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p) by impliesElim yields, both
+
+countermodel still_not_all of general_good
+  note "Even with the good of each person granted, the general happiness need not be a good to all persons together."
+  thing one: Party
+  thing another: Party
+  thing everyone: Party
+  thing joy_of_one: Item
+  thing joy_of_another: Item
+  thing total: Item
+  denotes general_happiness, total
+  denotes aggregate, everyone
+  fact Person(one)
+  fact Person(another)
+  fact HappinessOf(joy_of_one, one)
+  fact HappinessOf(joy_of_another, another)
+  fact GoodTo(joy_of_one, one)
+  fact GoodTo(joy_of_another, another)
+```
+
+### Mill.WithAllAdditions.hn
+
+```hn
+typed module Mill.WithAllAdditions
+import Mill.Terms
+import Mill.Argument
+import Mill.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume sight
+assume hearing
+assume unacknowledged_unconvincing
+assume only_reason
+assume each_desires_own
+assume analogy_carries
+assume desire_yields_good
+assume goods_add_up
+assume goods_give_title
+assume ends_are_criteria
+
+derivation by_analogy of desire_is_evidence
+  adds analogy_carries
+  step seen: every x: Item, Object(x) implies (ShownVisible(x) implies PeopleSee(x)) and (PeopleSee(x) implies ShownVisible(x)) by ground sight
+  step heard: every x: Item, Sound(x) implies (ShownAudible(x) implies PeopleHear(x)) and (PeopleHear(x) implies ShownAudible(x)) by ground hearing
+  step both: (every x: Item, Object(x) implies (ShownVisible(x) implies PeopleSee(x)) and (PeopleSee(x) implies ShownVisible(x))) and (every x: Item, Sound(x) implies (ShownAudible(x) implies PeopleHear(x)) and (PeopleHear(x) implies ShownAudible(x))) by andIntro seen, heard
+  step carries: (every x: Item, Object(x) implies (ShownVisible(x) implies PeopleSee(x)) and (PeopleSee(x) implies ShownVisible(x))) and (every x: Item, Sound(x) implies (ShownAudible(x) implies PeopleHear(x)) and (PeopleHear(x) implies ShownAudible(x))) implies (every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x))) by ground analogy_carries
+  step desired: every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x)) by impliesElim carries, both
+
+derivation by_desire of each_own_good
+  adds desire_yields_good
+  step principle: every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x)) by ground desire_is_evidence
+  step wanted: every p: Party, every h: Item, (Person(p) and HappinessOf(h, p)) and BelievesAttainable(p, h) implies Desires(p, h) by ground each_desires_own
+  step both: (every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x))) and (every p: Party, every h: Item, (Person(p) and HappinessOf(h, p)) and BelievesAttainable(p, h) implies Desires(p, h)) by andIntro principle, wanted
+  step yields: (every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x))) and (every p: Party, every h: Item, (Person(p) and HappinessOf(h, p)) and BelievesAttainable(p, h) implies Desires(p, h)) implies (every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p)) by ground desire_yields_good
+  step own: every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p) by impliesElim yields, both
+
+derivation by_adding_up of general_good
+  adds goods_add_up
+  step own: every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p) by ground each_own_good
+  step adding: (every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p)) implies GoodTo(general_happiness, aggregate) by ground goods_add_up
+  step all: GoodTo(general_happiness, aggregate) by impliesElim adding, own
+
+derivation by_title of happiness_is_end
+  adds goods_give_title
+  step own: every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p) by ground each_own_good
+  step all: GoodTo(general_happiness, aggregate) by ground general_good
+  step both: (every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p)) and GoodTo(general_happiness, aggregate) by andIntro own, all
+  step title: (every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p)) and GoodTo(general_happiness, aggregate) implies EndOfConduct(happiness) by ground goods_give_title
+  step is_end: EndOfConduct(happiness) by impliesElim title, both
+
+derivation by_rule of happiness_is_criterion
+  adds ends_are_criteria
+  step rule: every x: Item, EndOfConduct(x) implies CriterionOfMorality(x) by ground ends_are_criteria
+  step if_end: EndOfConduct(happiness) implies CriterionOfMorality(happiness) by everyElim rule with happiness
+  step is_end: EndOfConduct(happiness) by ground happiness_is_end
+  step is_criterion: CriterionOfMorality(happiness) by impliesElim if_end, is_end
+```
+
+## Entry modules
+
+Each file assumes all five premises. I have not run any of them, so the results below are what I expect.
+
+- **`Mill.AsWritten.hn`** assumes nothing else. It offers a countermodel to each of the five claims.
+- **`Mill.OwnGoodGranted.hn`** also assumes `analogy_carries` and `desire_yields_good`. It derives `desire_is_evidence` and `each_own_good`, and offers a countermodel to `general_good`. The last two claims have no evidence there and should be reported as `unresolved`.
+- **`Mill.WithAllAdditions.hn`** also assumes all five commitments. It derives every claim.
+
+## Notes
+
+- **Spans:** I counted them by hand. Please check them with `check-sources`.
+- **Strength of the additions:** All the commitments except `ends_are_criteria` simply say that the grounds of a move yield its conclusion. The derivations therefore show where something is missing, not that Mill's moves are sound.
+- **Missing rules:** `desire_yields_good` could be split into the three thoughts named in its note. `each_own_good` would then follow in ordinary classical logic, but only with rules for introducing `every` and `implies`, which are not listed. I therefore kept it as one commitment.
+- **Analogy or premise:** I read “In like manner, I apprehend” as an argument from sight and hearing. If you read it as a bare assertion, `desire_is_evidence` becomes a premise and `analogy_carries` is not needed.
+- **“Desirable”:** I read it as worth desiring. The parallel with “visible” suggests able to be desired.
+- **“The only proof”:** I read it as saying both that nothing else is proof and that this is proof. For “No reason … except” I recorded only the first part.
+- **Whose desire, and for what:** Sentence 3 asks whether people desire the thing itself. Sentence 5 supports the general happiness by each person's desire for his own. The passage does not explain the shift.
+- **Dropped condition:** “So far as he believes it to be attainable” limits the desire but does not appear in the conclusion about each person's good.
+- **“Happiness is a good”:** I took the colon as spelling this out in two parts, so it has no claim of its own.
+- **Unused premises:** No claim cites `unacknowledged_unconvincing` or `only_reason`. The paragraph does not say that the utilitarian end is happiness.
+- **Not expressed:**
+  - Mill says that this is all the proof “the case admits of” and all “it is possible to require”. He may therefore not be claiming strict entailment, and a countermodel shows only that the conclusion does not strictly follow.
+  - The counterfactual and the possibility in sentence 4 are flattened.
+  - “So far as” loses any sense of degree.
+  - “The other sources of our experience” are left out.
+  - How the general happiness is made up of individual happiness is not represented.

@@ -1,0 +1,64 @@
+typed module MarcusIV4.Argument
+import MarcusIV4.Terms
+
+premise intellect_to_reason: Common(intellectual_part) implies Common(reasoning_faculty)
+  source "If our intellectual part is common, the reason also, in respect of which we are rational beings, is common" at 0..106 in Long "book IV, section 4, sentence 1"
+  note "Only the conditional is asserted. The passage does not say outright that the intellectual part is common."
+
+premise reason_to_command: Common(reasoning_faculty) implies Common(commanding_reason)
+  source "if this is so, common also is the reason which commands us what to do, and what not to do" at 108..197 in Long "book IV, section 4, sentence 1"
+  note "`This` is read here and below as the consequent of the step just before."
+
+premise command_to_law: Common(commanding_reason) implies some l: Thing, Law(l) and Common(l)
+  source "if this is so, there is a common law also" at 199..240 in Long "book IV, section 4, sentence 1"
+
+premise law_to_citizens: (some l: Thing, Law(l) and Common(l)) implies every x: Human, every y: Human, FellowCitizens(x, y)
+  source "if this is so, we are fellow-citizens" at 242..279 in Long "book IV, section 4, sentence 1"
+  note "Read as saying that any two of us are fellow-citizens. The formula also pairs each person with himself, because distinctness cannot be expressed."
+
+premise citizens_to_members: (every x: Human, every y: Human, FellowCitizens(x, y)) implies some c: Thing, PoliticalCommunity(c) and (every x: Human, MemberOf(x, c))
+  source "if this is so, we are members of some political community" at 281..338 in Long "book IV, section 4, sentence 1"
+  note "Read as one community to which all of us belong, as `common political community` in the next sentence suggests. The other reading is that each of us belongs to some community, perhaps a different one."
+
+premise no_other_community: every c: Thing, PoliticalCommunity(c) and (every x: Human, MemberOf(x, c)) implies World(c)
+  source "For of what other common political community will any one say that the whole human race are members?" at 389..489 in Long "book IV, section 4, sentence 2"
+  note "A rhetorical question. Marcus offers it as a reason, with `For`, and expects the answer `none`, so that answer is taken as granted. It is read as being about what is so, not about what people will say. Stated as `only the world`. The form `there is no other` is classically equivalent, but using it would need double negation elimination, which is not enabled."
+
+claim chain: Common(intellectual_part) implies some w: Thing, World(w) and InAMannerAState(w)
+  source "If our intellectual part is common" at 0..34 in Long "book IV, section 4, sentence 1"
+  source "if this is so, the world is in a manner a state." at 340..388 in Long "book IV, section 4, sentence 1"
+  from intellect_to_reason, reason_to_command, command_to_law, law_to_citizens, citizens_to_members, no_other_community
+  note "The chain taken strictly, with its first `if` kept. Even with the commitment community_is_state it cannot be derived here, because no enabled rule concludes a conditional from a supposition."
+
+claim world_is_state: some w: Thing, World(w) and InAMannerAState(w)
+  source "the world is in a manner a state" at 355..387 in Long "book IV, section 4, sentence 1"
+  from intellect_to_reason, reason_to_command, command_to_law, law_to_citizens, citizens_to_members, no_other_community
+  note "The end of the chain without its first `if`. The words `this common political community` in sentence 3 treat it as established."
+
+premise earthly_from_earth: some e: Thing, Earth(e) and ComesFrom(earthly_part, e)
+  source "my earthly part is a portion given to me from certain earth" at 665..724 in Long "book IV, section 4, sentence 4"
+
+premise watery_from_element: some e: Thing, Element(e) and not Earth(e) and ComesFrom(watery_part, e)
+  source "that which is watery from another element" at 730..771 in Long "book IV, section 4, sentence 4"
+  note "`Another` is read as an element other than earth."
+
+premise fiery_from_source: some s: Thing, PeculiarTo(s, fiery_part) and ComesFrom(fiery_part, s)
+  source "that which is hot and fiery from some peculiar source" at 777..830 in Long "book IV, section 4, sentence 4"
+
+premise nothing_from_nothing: every x: Thing, every s: Thing, IsNothing(s) implies not ComesFrom(x, s)
+  source "nothing comes out of that which is nothing" at 836..878 in Long "book IV, section 4, sentence 4"
+  note "Read by its wording: what is nothing is never a source. The other reading is that everything has a source. That is stronger and is declared as the commitment everything_has_source."
+
+premise nothing_to_nothing: every x: Thing, every s: Thing, IsNothing(s) implies not ReturnsTo(x, s)
+  source "nothing also returns to non-existence" at 883..920 in Long "book IV, section 4, sentence 4"
+  note "Added in the passage as a parallel, with `as`. No claim cites it."
+
+claim intellect_has_source: some s: Thing, ComesFrom(intellectual_part, s)
+  source "so also the intellectual part comes from some source." at 923..976 in Long "book IV, section 4, sentence 4"
+  from earthly_from_earth, watery_from_element, fiery_from_source, nothing_from_nothing
+  note "An argument from analogy, marked by `as` and `so also`. The parenthesis about nothing is read as a reason for this claim as well as for the three comparisons."
+
+claim faculties_from_community: some c: Thing, PoliticalCommunity(c) and (every x: Human, MemberOf(x, c)) and ComesFrom(intellectual_part, c) and ComesFrom(reasoning_faculty, c) and ComesFrom(capacity_for_law, c)
+  source "And from thence, from this common political community, comes also our very intellectual faculty and reasoning faculty and our capacity for law; or whence do they come?" at 490..657 in Long "book IV, section 4, sentence 3"
+  from world_is_state, intellect_has_source
+  note "`This` points back to the world as a state, and the next sentence, with `For`, gives the reason. The closing question is a challenge to name another source. It is not counted as a premise, because the answer it invites is nearly the claim itself."

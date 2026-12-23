@@ -1,0 +1,13 @@
+Translator: B
+Model requested: claude-sonnet-5-6
+Models used: claude-sonnet-5-6
+Client: claude -p, 2.1.357 (Claude Code)
+Started: 2026-12-23T15:20:17Z
+Options: --effort high --safe-mode --tools "" --no-session-persistence --output-format json
+System prompt: You are a helpful assistant.
+Temperature and any context added by the client: unknown
+Message: ../../blind-trial/utilitarianism/message.md, whole
+Session: new, in an empty directory
+Turns: 1, no follow-up
+Stop reason: end_turn
+Output tokens: 29223

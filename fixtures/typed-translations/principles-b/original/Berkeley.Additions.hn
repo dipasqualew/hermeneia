@@ -1,0 +1,5 @@
+typed module Berkeley.Additions
+import Berkeley.Terms
+
+commitment some_sensible_object: some x: Thing, SensibleObject(x)
+  note "The opinion speaks of all sensible objects, and such a statement holds trivially if there are none. Denying it needs at least one. The passage names houses, mountains and rivers inside the reported opinion but does not itself assert that there is a sensible object. This is much weaker than the claim."

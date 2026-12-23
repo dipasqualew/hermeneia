@@ -1,0 +1,1109 @@
+{
+  "status": "checked",
+  "lean": "leanprover/lean4:v4.37.1",
+  "entry": "Berkeley.WithoutSeparability",
+  "hermeneutic": "classical",
+  "enabled_rules": [
+    "andIntro",
+    "impliesElim",
+    "everyElim",
+    "someIntro",
+    "someElim",
+    "andElimLeft",
+    "andElimRight",
+    "notIntro"
+  ],
+  "assumed": [
+    "Berkeley.Additions.sensing_is_perceiving",
+    "Berkeley.Additions.some_sensible_object",
+    "Berkeley.Argument.objects_are_sensed",
+    "Berkeley.Argument.only_ideas_perceived",
+    "Berkeley.Argument.no_idea_unperceived",
+    "Berkeley.Argument.no_combination_unperceived"
+  ],
+  "modules": [
+    {
+      "name": "Berkeley.Terms",
+      "imports": [],
+      "declarations": [
+        {
+          "name": "Berkeley.Terms.Principles",
+          "role": "edition",
+          "passage": "passage.txt",
+          "work": "George Berkeley, A Treatise Concerning the Principles of Human Knowledge",
+          "module": "Berkeley.Terms",
+          "span": {
+            "line": 3,
+            "column": 1,
+            "end_line": 5,
+            "end_column": 24
+          }
+        },
+        {
+          "name": "Berkeley.Terms.Thing",
+          "role": "type",
+          "note": "Whatever can be spoken of here: houses, mountains and rivers as well as ideas, sensations and combinations of them. One type for all, so that it stays a substantive question whether a house is an idea.",
+          "module": "Berkeley.Terms",
+          "span": {
+            "line": 7,
+            "column": 1,
+            "end_line": 8,
+            "end_column": 211
+          }
+        },
+        {
+          "name": "Berkeley.Terms.SensibleObject",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "all sensible objects",
+              "start": 104,
+              "end": 124,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "Houses, mountains, rivers and the like. Kept apart from PerceivedBySense, because the passage offers the link between the two as a step of its argument.",
+          "module": "Berkeley.Terms",
+          "span": {
+            "line": 10,
+            "column": 1,
+            "end_line": 12,
+            "end_column": 162
+          }
+        },
+        {
+          "name": "Berkeley.Terms.DistinctExistence",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "have an existence, natural or real, distinct from their being perceived by the understanding",
+              "start": 126,
+              "end": 218,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "What the prevailing opinion ascribes to sensible objects. It may mean that their existing is something other than their being perceived, or that they can exist without being perceived. Read as the first. The second is CanExistUnperceived.",
+          "module": "Berkeley.Terms",
+          "span": {
+            "line": 14,
+            "column": 1,
+            "end_line": 16,
+            "end_column": 248
+          }
+        },
+        {
+          "name": "Berkeley.Terms.PerceivedBySense",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "the things we perceive by sense",
+              "start": 501,
+              "end": 532,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "Perceived by sense by us, in the ordinary way in which one sees a house. Who `we` are, and whether being perceivable would be enough, is left open.",
+          "module": "Berkeley.Terms",
+          "span": {
+            "line": 18,
+            "column": 1,
+            "end_line": 20,
+            "end_column": 157
+          }
+        },
+        {
+          "name": "Berkeley.Terms.Perceived",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "we PERCEIVE",
+              "start": 546,
+              "end": 557,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "The unqualified `perceive` of the second question. It may be the same as perceiving by sense or a wider notion that includes it, or it may mean only what is immediately before the mind. Kept apart from PerceivedBySense because the argument may turn on this.",
+          "module": "Berkeley.Terms",
+          "span": {
+            "line": 22,
+            "column": 1,
+            "end_line": 24,
+            "end_column": 267
+          }
+        },
+        {
+          "name": "Berkeley.Terms.IdeaOrSensation",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "OUR OWN IDEAS OR SENSATIONS",
+              "start": 566,
+              "end": 593,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "One predicate for the whole phrase, since the logic has no `or` and the passage treats the two alike. Whose ideas they are is not expressed.",
+          "module": "Berkeley.Terms",
+          "span": {
+            "line": 26,
+            "column": 1,
+            "end_line": 28,
+            "end_column": 150
+          }
+        },
+        {
+          "name": "Berkeley.Terms.CombinationOfIdeas",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "any combination of them",
+              "start": 653,
+              "end": 676,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "Something composed of several ideas or sensations.",
+          "module": "Berkeley.Terms",
+          "span": {
+            "line": 30,
+            "column": 1,
+            "end_line": 32,
+            "end_column": 60
+          }
+        },
+        {
+          "name": "Berkeley.Terms.CanExistUnperceived",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "exist unperceived",
+              "start": 685,
+              "end": 702,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "That x exists unperceived involves no repugnancy. The possibility is packed into the predicate, because the logic has no operator for it. The passage does not say by whom a thing would have to be unperceived.",
+          "module": "Berkeley.Terms",
+          "span": {
+            "line": 34,
+            "column": 1,
+            "end_line": 36,
+            "end_column": 218
+          }
+        }
+      ]
+    },
+    {
+      "name": "Berkeley.Additions",
+      "imports": [
+        {
+          "name": "Berkeley.Terms",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 22
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Berkeley.Additions.sensing_is_perceiving",
+          "role": "commitment",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing",
+              "body": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.PerceivedBySense",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.Perceived",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "note": "Needed to join the first question to the second. It is trivial if `perceive` has one sense throughout. It is disputable if we perceive houses by sense only by way of ideas, while the second question concerns what is immediately before the mind.",
+          "module": "Berkeley.Additions",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 5,
+            "end_column": 254
+          }
+        },
+        {
+          "name": "Berkeley.Additions.distinct_is_separable",
+          "role": "commitment",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing",
+              "body": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.DistinctExistence",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.CanExistUnperceived",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "note": "Needed to join the opinion, which speaks of an existence distinct from being perceived, to the third question, which speaks of existing unperceived. One could hold that the two are distinct and yet never found apart.",
+          "module": "Berkeley.Additions",
+          "span": {
+            "line": 7,
+            "column": 1,
+            "end_line": 8,
+            "end_column": 226
+          }
+        },
+        {
+          "name": "Berkeley.Additions.some_sensible_object",
+          "role": "commitment",
+          "formula": {
+            "some": {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing",
+              "body": {
+                "holds": {
+                  "predicate": "Berkeley.Terms.SensibleObject",
+                  "args": [
+                    {
+                      "variable": "x"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "note": "Needed because the opinion, read as a universal statement, would be true if there were no sensible objects. The passage seems to take for granted that there are houses, mountains and rivers.",
+          "module": "Berkeley.Additions",
+          "span": {
+            "line": 10,
+            "column": 1,
+            "end_line": 11,
+            "end_column": 200
+          }
+        }
+      ]
+    },
+    {
+      "name": "Berkeley.Argument",
+      "imports": [
+        {
+          "name": "Berkeley.Terms",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 22
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Berkeley.Argument.objects_are_sensed",
+          "role": "premise",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing",
+              "body": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.SensibleObject",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.PerceivedBySense",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "what are the fore-mentioned objects but the things we perceive by sense?",
+              "start": 461,
+              "end": 533,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "A rhetorical question, which Berkeley asks in his own voice and expects to be granted. It may also say that whatever we perceive by sense is a sensible object. Only the direction that the argument needs is recorded.",
+          "module": "Berkeley.Argument",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 6,
+            "end_column": 225
+          }
+        },
+        {
+          "name": "Berkeley.Argument.only_ideas_perceived",
+          "role": "premise",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing",
+              "body": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.Perceived",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.IdeaOrSensation",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "what do we PERCEIVE BESIDES OUR OWN IDEAS OR SENSATIONS?",
+              "start": 538,
+              "end": 594,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "A rhetorical question with the expected answer `nothing`. Read strictly, everything that we perceive is itself an idea or sensation. A looser reading would also admit combinations of them.",
+          "module": "Berkeley.Argument",
+          "span": {
+            "line": 8,
+            "column": 1,
+            "end_line": 10,
+            "end_column": 198
+          }
+        },
+        {
+          "name": "Berkeley.Argument.no_idea_unperceived",
+          "role": "premise",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing",
+              "body": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.IdeaOrSensation",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "not": {
+                      "holds": {
+                        "predicate": "Berkeley.Terms.CanExistUnperceived",
+                        "args": [
+                          {
+                            "variable": "x"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "is it not plainly repugnant that any one of these, or any combination of them, should exist unperceived?",
+              "start": 599,
+              "end": 703,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "The part about `any one of these`. A rhetorical question with the expected answer `yes`. `Repugnant` is read as `contradictory`, hence impossible.",
+          "module": "Berkeley.Argument",
+          "span": {
+            "line": 12,
+            "column": 1,
+            "end_line": 14,
+            "end_column": 156
+          }
+        },
+        {
+          "name": "Berkeley.Argument.no_combination_unperceived",
+          "role": "premise",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "Berkeley.Terms.Thing",
+              "body": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "Berkeley.Terms.CombinationOfIdeas",
+                      "args": [
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "not": {
+                      "holds": {
+                        "predicate": "Berkeley.Terms.CanExistUnperceived",
+                        "args": [
+                          {
+                            "variable": "x"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "is it not plainly repugnant that any one of these, or any combination of them, should exist unperceived?",
+              "start": 599,
+              "end": 703,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "The part about `any combination of them`, from the same question. It is a premise of its own because the logic has no `or`.",
+          "module": "Berkeley.Argument",
+          "span": {
+            "line": 16,
+            "column": 1,
+            "end_line": 18,
+            "end_column": 133
+          }
+        },
+        {
+          "name": "Berkeley.Argument.opinion_is_contradictory",
+          "role": "claim",
+          "formula": {
+            "not": {
+              "every": {
+                "name": "x",
+                "type": "Berkeley.Terms.Thing",
+                "body": {
+                  "implies": {
+                    "condition": {
+                      "holds": {
+                        "predicate": "Berkeley.Terms.SensibleObject",
+                        "args": [
+                          {
+                            "variable": "x"
+                          }
+                        ]
+                      }
+                    },
+                    "result": {
+                      "holds": {
+                        "predicate": "Berkeley.Terms.DistinctExistence",
+                        "args": [
+                          {
+                            "variable": "x"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "from": [
+            {
+              "name": "Berkeley.Argument.objects_are_sensed",
+              "span": {
+                "line": 23,
+                "column": 3,
+                "end_line": 23,
+                "end_column": 97
+              }
+            },
+            {
+              "name": "Berkeley.Argument.only_ideas_perceived",
+              "span": {
+                "line": 23,
+                "column": 3,
+                "end_line": 23,
+                "end_column": 97
+              }
+            },
+            {
+              "name": "Berkeley.Argument.no_idea_unperceived",
+              "span": {
+                "line": 23,
+                "column": 3,
+                "end_line": 23,
+                "end_column": 97
+              }
+            },
+            {
+              "name": "Berkeley.Argument.no_combination_unperceived",
+              "span": {
+                "line": 23,
+                "column": 3,
+                "end_line": 23,
+                "end_column": 97
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "may, if I mistake not, perceive it to involve a manifest contradiction",
+              "start": 384,
+              "end": 454,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            },
+            {
+              "words": "houses, mountains, rivers, and in a word all sensible objects, have an existence, natural or real, distinct from their being perceived by the understanding",
+              "start": 63,
+              "end": 218,
+              "edition": "Berkeley.Terms.Principles",
+              "locator": "part I, section 4"
+            }
+          ],
+          "note": "The formula inside `not` is the prevailing opinion, which Berkeley reports in order to reject it, so it is no premise. `For` marks the three questions as his reasons. That the opinion involves a contradiction is stronger than that it is false; only its denial can be stated here. Berkeley probably also holds that no sensible object has a distinct existence, but what he says here is that the opinion is contradictory.",
+          "module": "Berkeley.Argument",
+          "span": {
+            "line": 20,
+            "column": 1,
+            "end_line": 24,
+            "end_column": 428
+          }
+        }
+      ]
+    },
+    {
+      "name": "Berkeley.WithoutSeparability",
+      "imports": [
+        {
+          "name": "Berkeley.Terms",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 22
+          }
+        },
+        {
+          "name": "Berkeley.Argument",
+          "span": {
+            "line": 3,
+            "column": 1,
+            "end_line": 3,
+            "end_column": 25
+          }
+        },
+        {
+          "name": "Berkeley.Additions",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 4,
+            "end_column": 26
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Berkeley.WithoutSeparability.distinct_but_inseparable",
+          "role": "countermodel",
+          "of": "Berkeley.Argument.opinion_is_contradictory",
+          "adds": [
+            {
+              "name": "Berkeley.Additions.sensing_is_perceiving",
+              "span": {
+                "line": 24,
+                "column": 3,
+                "end_line": 24,
+                "end_column": 51
+              }
+            },
+            {
+              "name": "Berkeley.Additions.some_sensible_object",
+              "span": {
+                "line": 24,
+                "column": 3,
+                "end_line": 24,
+                "end_column": 51
+              }
+            }
+          ],
+          "things": [
+            {
+              "name": "house",
+              "type": "Berkeley.Terms.Thing"
+            }
+          ],
+          "denotations": [],
+          "facts": [
+            {
+              "predicate": "Berkeley.Terms.SensibleObject",
+              "things": [
+                "house"
+              ],
+              "span": {
+                "line": 27,
+                "column": 3,
+                "end_line": 27,
+                "end_column": 29
+              }
+            },
+            {
+              "predicate": "Berkeley.Terms.PerceivedBySense",
+              "things": [
+                "house"
+              ],
+              "span": {
+                "line": 28,
+                "column": 3,
+                "end_line": 28,
+                "end_column": 31
+              }
+            },
+            {
+              "predicate": "Berkeley.Terms.Perceived",
+              "things": [
+                "house"
+              ],
+              "span": {
+                "line": 29,
+                "column": 3,
+                "end_line": 29,
+                "end_column": 24
+              }
+            },
+            {
+              "predicate": "Berkeley.Terms.IdeaOrSensation",
+              "things": [
+                "house"
+              ],
+              "span": {
+                "line": 30,
+                "column": 3,
+                "end_line": 30,
+                "end_column": 30
+              }
+            },
+            {
+              "predicate": "Berkeley.Terms.DistinctExistence",
+              "things": [
+                "house"
+              ],
+              "span": {
+                "line": 31,
+                "column": 3,
+                "end_line": 31,
+                "end_column": 32
+              }
+            }
+          ],
+          "note": "The house is an idea and cannot exist unperceived, yet its existence is something other than its being perceived.",
+          "module": "Berkeley.WithoutSeparability",
+          "span": {
+            "line": 23,
+            "column": 1,
+            "end_line": 31,
+            "end_column": 32
+          }
+        }
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "claim": "Berkeley.Argument.opinion_is_contradictory",
+      "outcome": "unwarranted_in_scope",
+      "settled_by": "Berkeley.WithoutSeparability.distinct_but_inseparable",
+      "reason": "In the countermodel every ground in the scope is true and the claim is false. No derivation leads from those grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Berkeley.Argument.objects_are_sensed",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "Berkeley.Argument.only_ideas_perceived",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "Berkeley.Argument.no_idea_unperceived",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "Berkeley.Argument.no_combination_unperceived",
+          "role": "premise",
+          "standing": "assumed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [],
+      "evidence": [
+        {
+          "name": "Berkeley.WithoutSeparability.distinct_but_inseparable",
+          "role": "countermodel",
+          "adds": [
+            {
+              "name": "Berkeley.Additions.sensing_is_perceiving",
+              "role": "commitment",
+              "standing": "assumed"
+            },
+            {
+              "name": "Berkeley.Additions.some_sensible_object",
+              "role": "commitment",
+              "standing": "assumed"
+            }
+          ],
+          "result": "accepted",
+          "scope": [
+            "Berkeley.Argument.objects_are_sensed",
+            "Berkeley.Argument.only_ideas_perceived",
+            "Berkeley.Argument.no_idea_unperceived",
+            "Berkeley.Argument.no_combination_unperceived",
+            "Berkeley.Additions.sensing_is_perceiving",
+            "Berkeley.Additions.some_sensible_object"
+          ],
+          "not_assumed": [],
+          "not_verified": [],
+          "restate_target": [],
+          "definitions": [],
+          "obligation": {
+            "file": "1-Berkeley.WithoutSeparability.distinct_but_inseparable.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "Berkeley.Argument.objects_are_sensed",
+                "module": "Berkeley.Argument",
+                "span": {
+                  "line": 4,
+                  "column": 1,
+                  "end_line": 6,
+                  "end_column": 225
+                },
+                "sources": [
+                  {
+                    "words": "what are the fore-mentioned objects but the things we perceive by sense?",
+                    "start": 461,
+                    "end": 533,
+                    "edition": "Berkeley.Terms.Principles",
+                    "locator": "part I, section 4"
+                  }
+                ]
+              },
+              {
+                "line": 15,
+                "item": "ground",
+                "id": "Berkeley.Argument.only_ideas_perceived",
+                "module": "Berkeley.Argument",
+                "span": {
+                  "line": 8,
+                  "column": 1,
+                  "end_line": 10,
+                  "end_column": 198
+                },
+                "sources": [
+                  {
+                    "words": "what do we PERCEIVE BESIDES OUR OWN IDEAS OR SENSATIONS?",
+                    "start": 538,
+                    "end": 594,
+                    "edition": "Berkeley.Terms.Principles",
+                    "locator": "part I, section 4"
+                  }
+                ]
+              },
+              {
+                "line": 17,
+                "item": "ground",
+                "id": "Berkeley.Argument.no_idea_unperceived",
+                "module": "Berkeley.Argument",
+                "span": {
+                  "line": 12,
+                  "column": 1,
+                  "end_line": 14,
+                  "end_column": 156
+                },
+                "sources": [
+                  {
+                    "words": "is it not plainly repugnant that any one of these, or any combination of them, should exist unperceived?",
+                    "start": 599,
+                    "end": 703,
+                    "edition": "Berkeley.Terms.Principles",
+                    "locator": "part I, section 4"
+                  }
+                ]
+              },
+              {
+                "line": 19,
+                "item": "ground",
+                "id": "Berkeley.Argument.no_combination_unperceived",
+                "module": "Berkeley.Argument",
+                "span": {
+                  "line": 16,
+                  "column": 1,
+                  "end_line": 18,
+                  "end_column": 133
+                },
+                "sources": [
+                  {
+                    "words": "is it not plainly repugnant that any one of these, or any combination of them, should exist unperceived?",
+                    "start": 599,
+                    "end": 703,
+                    "edition": "Berkeley.Terms.Principles",
+                    "locator": "part I, section 4"
+                  }
+                ]
+              },
+              {
+                "line": 21,
+                "item": "ground",
+                "id": "Berkeley.Additions.sensing_is_perceiving",
+                "module": "Berkeley.Additions",
+                "span": {
+                  "line": 4,
+                  "column": 1,
+                  "end_line": 5,
+                  "end_column": 254
+                }
+              },
+              {
+                "line": 23,
+                "item": "ground",
+                "id": "Berkeley.Additions.some_sensible_object",
+                "module": "Berkeley.Additions",
+                "span": {
+                  "line": 10,
+                  "column": 1,
+                  "end_line": 11,
+                  "end_column": 200
+                }
+              },
+              {
+                "line": 27,
+                "item": "target",
+                "id": "Berkeley.Argument.opinion_is_contradictory",
+                "module": "Berkeley.Argument",
+                "span": {
+                  "line": 20,
+                  "column": 1,
+                  "end_line": 24,
+                  "end_column": 428
+                },
+                "sources": [
+                  {
+                    "words": "may, if I mistake not, perceive it to involve a manifest contradiction",
+                    "start": 384,
+                    "end": 454,
+                    "edition": "Berkeley.Terms.Principles",
+                    "locator": "part I, section 4"
+                  },
+                  {
+                    "words": "houses, mountains, rivers, and in a word all sensible objects, have an existence, natural or real, distinct from their being perceived by the understanding",
+                    "start": 63,
+                    "end": 218,
+                    "edition": "Berkeley.Terms.Principles",
+                    "locator": "part I, section 4"
+                  }
+                ]
+              },
+              {
+                "line": 31,
+                "item": "thing",
+                "id": "house",
+                "module": "Berkeley.WithoutSeparability",
+                "span": {
+                  "line": 23,
+                  "column": 1,
+                  "end_line": 31,
+                  "end_column": 32
+                }
+              },
+              {
+                "line": 36,
+                "item": "fact",
+                "id": "Berkeley.Terms.SensibleObject(house)",
+                "module": "Berkeley.WithoutSeparability",
+                "span": {
+                  "line": 27,
+                  "column": 3,
+                  "end_line": 27,
+                  "end_column": 29
+                }
+              },
+              {
+                "line": 37,
+                "item": "fact",
+                "id": "Berkeley.Terms.PerceivedBySense(house)",
+                "module": "Berkeley.WithoutSeparability",
+                "span": {
+                  "line": 28,
+                  "column": 3,
+                  "end_line": 28,
+                  "end_column": 31
+                }
+              },
+              {
+                "line": 38,
+                "item": "fact",
+                "id": "Berkeley.Terms.Perceived(house)",
+                "module": "Berkeley.WithoutSeparability",
+                "span": {
+                  "line": 29,
+                  "column": 3,
+                  "end_line": 29,
+                  "end_column": 24
+                }
+              },
+              {
+                "line": 39,
+                "item": "fact",
+                "id": "Berkeley.Terms.IdeaOrSensation(house)",
+                "module": "Berkeley.WithoutSeparability",
+                "span": {
+                  "line": 30,
+                  "column": 3,
+                  "end_line": 30,
+                  "end_column": 30
+                }
+              },
+              {
+                "line": 40,
+                "item": "fact",
+                "id": "Berkeley.Terms.DistinctExistence(house)",
+                "module": "Berkeley.WithoutSeparability",
+                "span": {
+                  "line": 31,
+                  "column": 3,
+                  "end_line": 31,
+                  "end_column": 32
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

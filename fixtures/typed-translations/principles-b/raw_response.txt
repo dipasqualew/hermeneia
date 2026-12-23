@@ -1,0 +1,154 @@
+## Files
+
+### Berkeley.Terms.hn
+
+```hn
+typed module Berkeley.Terms
+
+edition Principles
+  work "George Berkeley, A Treatise Concerning the Principles of Human Knowledge, part I"
+  passage "passage.txt"
+
+type Thing
+  note "Anything that can be spoken of as an object: houses, mountains, rivers, ideas, sensations and combinations of them."
+
+primitive SensibleObject(x: Thing)
+  source "all sensible objects" at 104..124 in Principles "part I, section 4"
+  note "The class that the reported opinion is about, with houses, mountains and rivers as examples."
+
+primitive PerceivedBySense(x: Thing)
+  source "the things we perceive by sense" at 501..532 in Principles "part I, section 4"
+  note "The second question says only `perceive`. It is read as perceiving by sense, as in the question before it. The wider reading, any perceiving at all, would make that premise stronger."
+
+primitive OurIdeas(x: Thing)
+  source "OUR OWN IDEAS OR SENSATIONS" at 566..593 in Principles "part I, section 4"
+  source "any combination of them" at 653..676 in Principles "part I, section 4"
+  note "x is nothing besides our own ideas or sensations: it is one of them or a combination of them. `Ideas` and `sensations` are read as naming the same things. A combination is counted as nothing besides what it combines, which is how the second and third questions are read together."
+
+primitive CanExistUnperceived(x: Thing)
+  source "distinct from their being perceived" at 162..197 in Principles "part I, section 4"
+  source "exist unperceived" at 685..702 in Principles "part I, section 4"
+  note "An existence distinct from being perceived is read as the possibility of existing unperceived. The other reading, that existing and being perceived are merely not the same thing, even if they always go together, is not the one the third question denies."
+```
+
+### Berkeley.Argument.hn
+
+```hn
+typed module Berkeley.Argument
+import Berkeley.Terms
+
+premise objects_are_sensed: every x: Thing, SensibleObject(x) implies PerceivedBySense(x)
+  source "what are the fore-mentioned objects but the things we perceive by sense?" at 461..533 in Principles "part I, section 4"
+  note "A rhetorical question, read as Berkeley's own assertion. Only the direction from sensible object to thing perceived by sense is recorded."
+
+premise only_ideas_sensed: every x: Thing, PerceivedBySense(x) implies OurIdeas(x)
+  source "what do we PERCEIVE BESIDES OUR OWN IDEAS OR SENSATIONS?" at 538..594 in Principles "part I, section 4"
+  note "A rhetorical question, read as the assertion that we perceive nothing besides our own ideas or sensations."
+
+premise ideas_not_unperceived: every x: Thing, OurIdeas(x) implies not CanExistUnperceived(x)
+  source "is it not plainly repugnant that any one of these, or any combination of them, should exist unperceived?" at 599..703 in Principles "part I, section 4"
+  note "A rhetorical question, read as an assertion. `Repugnant` means contradictory. The impossibility is carried by the predicate, since the logic has no operator for it."
+
+claim opinion_is_contradictory: not (every x: Thing, SensibleObject(x) implies CanExistUnperceived(x))
+  source "whoever shall find in his heart to call it in question may, if I mistake not, perceive it to involve a manifest contradiction." at 329..455 in Principles "part I, section 4"
+  source "houses, mountains, rivers, and in a word all sensible objects, have an existence, natural or real, distinct from their being perceived by the understanding" at 63..218 in Principles "part I, section 4"
+  from objects_are_sensed, only_ideas_sensed, ideas_not_unperceived
+  note "The second quotation is the opinion that `it` refers to. Berkeley reports it as prevailing amongst men and rejects it, so it is no premise. That it involves a contradiction is recorded as its denial. `For` marks the three questions as the grounds."
+```
+
+### Berkeley.Additions.hn
+
+```hn
+typed module Berkeley.Additions
+import Berkeley.Terms
+
+commitment some_sensible_object: some x: Thing, SensibleObject(x)
+  note "The opinion speaks of all sensible objects, and such a statement holds trivially if there are none. Denying it needs at least one. The passage names houses, mountains and rivers inside the reported opinion but does not itself assert that there is a sensible object. This is much weaker than the claim."
+```
+
+### Berkeley.AsWritten.hn
+
+```hn
+typed module Berkeley.AsWritten
+import Berkeley.Terms
+import Berkeley.Argument
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume objects_are_sensed
+assume only_ideas_sensed
+assume ideas_not_unperceived
+
+countermodel no_sensible_objects of opinion_is_contradictory
+  note "A world with one thing, which is not a sensible object. All three premises hold, and so does the opinion, because there is no sensible object for it to be wrong about."
+  thing a: Thing
+```
+
+### Berkeley.WithSensibleObject.hn
+
+```hn
+typed module Berkeley.WithSensibleObject
+import Berkeley.Terms
+import Berkeley.Argument
+import Berkeley.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume objects_are_sensed
+assume only_ideas_sensed
+assume ideas_not_unperceived
+assume some_sensible_object
+
+derivation by_reduction of opinion_is_contradictory
+  adds some_sensible_object
+  witness w: Thing
+  step all_sensed: every x: Thing, SensibleObject(x) implies PerceivedBySense(x) by ground objects_are_sensed
+  step all_ideas: every x: Thing, PerceivedBySense(x) implies OurIdeas(x) by ground only_ideas_sensed
+  step all_perceived: every x: Thing, OurIdeas(x) implies not CanExistUnperceived(x) by ground ideas_not_unperceived
+  step exists: some x: Thing, SensibleObject(x) by ground some_sensible_object
+  step opinion: every x: Thing, SensibleObject(x) implies CanExistUnperceived(x) by suppose
+  step there: SensibleObject(w) by suppose
+  step if_sensible: SensibleObject(w) implies PerceivedBySense(w) by everyElim all_sensed with w
+  step sensed: PerceivedBySense(w) by impliesElim if_sensible, there
+  step if_sensed: PerceivedBySense(w) implies OurIdeas(w) by everyElim all_ideas with w
+  step idea: OurIdeas(w) by impliesElim if_sensed, sensed
+  step if_idea: OurIdeas(w) implies not CanExistUnperceived(w) by everyElim all_perceived with w
+  step cannot: not CanExistUnperceived(w) by impliesElim if_idea, idea
+  step if_opinion: SensibleObject(w) implies CanExistUnperceived(w) by everyElim opinion with w
+  step can: CanExistUnperceived(w) by impliesElim if_opinion, there
+  step refuted: not (every x: Thing, SensibleObject(x) implies CanExistUnperceived(x)) by notIntro opinion, can, cannot
+  step result: not (every x: Thing, SensibleObject(x) implies CanExistUnperceived(x)) by someElim exists, there, refuted with w
+```
+
+## Entry modules
+
+- `Berkeley.AsWritten.hn` assumes the three premises: `objects_are_sensed`, `only_ideas_sensed` and `ideas_not_unperceived`. It offers a countermodel.
+- `Berkeley.WithSensibleObject.hn` assumes the three premises and the commitment `some_sensible_object`. It offers a derivation.
+
+## Notes
+
+- **Not yet checked:** I could not run anything. I expect `unwarranted_in_scope` for the first entry module and `verified` for the second.
+- **Spans:** I counted them by hand, assuming single spaces between sentences. Please run `check-sources`.
+- **The gap:** it concerns only whether there is any sensible object. Berkeley would surely grant this, but the passage does not assert it in his own voice.
+- **Form of the conclusion:** "involves a contradiction" is recorded as the denial of the universal opinion. A reading on which no sensible object can exist unperceived would be a stronger, universal conclusion. I did not record it, and the listed rules have no way to introduce "every".
+- **Possibility and necessity are lost:** "manifest contradiction", "repugnant" and "should exist" are modal. `CanExistUnperceived` is one unanalysed predicate, so nothing connects it to whether a thing is actually perceived.
+- **"Distinct from their being perceived":** I read this as "can exist unperceived". If it means something weaker, the argument needs a further commitment linking the two.
+- **"Perceive":** the opinion says "perceived by the understanding", the first question says "perceive by sense" and the second says only "perceive". The two questions are joined by reading both as perceiving by sense.
+- **Ideas and combinations:** one predicate, `OurIdeas`, covers ideas, sensations and combinations of them. This absorbs the two uses of "or".
+- **Not recorded:** whose ideas they are ("our own"), the hedge "if I mistake not" and the remark on how widely the opinion is held.

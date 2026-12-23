@@ -1,0 +1,895 @@
+{
+  "status": "passed",
+  "entry": "Marcus.AsWritten",
+  "editions": [
+    {
+      "name": "Marcus.Terms.Long",
+      "status": "read",
+      "file": "fixtures/blind-trial/thoughts/passage.txt",
+      "length": 977
+    }
+  ],
+  "quotations": [
+    {
+      "declaration": "Marcus.Terms.mankind",
+      "role": "subject",
+      "words": "we",
+      "start": 257,
+      "end": 259,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 73,
+          "end": 75
+        },
+        {
+          "start": 257,
+          "end": 259
+        },
+        {
+          "start": 296,
+          "end": 298
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 12,
+        "column": 3,
+        "end_line": 12,
+        "end_column": 41
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.mankind",
+      "role": "subject",
+      "words": "the whole human race",
+      "start": 456,
+      "end": 476,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 456,
+          "end": 476
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 13,
+        "column": 3,
+        "end_line": 13,
+        "end_column": 59
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.intellect",
+      "role": "subject",
+      "words": "our intellectual part",
+      "start": 3,
+      "end": 24,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 3,
+          "end": 24
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 17,
+        "column": 3,
+        "end_line": 17,
+        "end_column": 57
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.intellect",
+      "role": "subject",
+      "words": "our very intellectual faculty",
+      "start": 556,
+      "end": 585,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 556,
+          "end": 585
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 18,
+        "column": 3,
+        "end_line": 18,
+        "end_column": 68
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.reason",
+      "role": "subject",
+      "words": "the reason also, in respect of which we are rational beings",
+      "start": 36,
+      "end": 95,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 36,
+          "end": 95
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 22,
+        "column": 3,
+        "end_line": 22,
+        "end_column": 96
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.reason",
+      "role": "subject",
+      "words": "reasoning faculty",
+      "start": 590,
+      "end": 607,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 590,
+          "end": 607
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 23,
+        "column": 3,
+        "end_line": 23,
+        "end_column": 56
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.command_reason",
+      "role": "subject",
+      "words": "the reason which commands us what to do, and what not to do",
+      "start": 138,
+      "end": 197,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 138,
+          "end": 197
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 27,
+        "column": 3,
+        "end_line": 27,
+        "end_column": 98
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.law_capacity",
+      "role": "subject",
+      "words": "our capacity for law",
+      "start": 612,
+      "end": 632,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 612,
+          "end": 632
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 31,
+        "column": 3,
+        "end_line": 31,
+        "end_column": 59
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.earthly_part",
+      "role": "subject",
+      "words": "my earthly part",
+      "start": 665,
+      "end": 680,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 665,
+          "end": 680
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 34,
+        "column": 3,
+        "end_line": 34,
+        "end_column": 54
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.watery_part",
+      "role": "subject",
+      "words": "that which is watery",
+      "start": 730,
+      "end": 750,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 730,
+          "end": 750
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 37,
+        "column": 3,
+        "end_line": 37,
+        "end_column": 59
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.fiery_part",
+      "role": "subject",
+      "words": "that which is hot and fiery",
+      "start": 777,
+      "end": 804,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 777,
+          "end": 804
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 40,
+        "column": 3,
+        "end_line": 40,
+        "end_column": 66
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.Common",
+      "role": "primitive",
+      "words": "common",
+      "start": 100,
+      "end": 106,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 28,
+          "end": 34
+        },
+        {
+          "start": 100,
+          "end": 106
+        },
+        {
+          "start": 123,
+          "end": 129
+        },
+        {
+          "start": 225,
+          "end": 231
+        },
+        {
+          "start": 407,
+          "end": 413
+        },
+        {
+          "start": 517,
+          "end": 523
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 43,
+        "column": 3,
+        "end_line": 43,
+        "end_column": 45
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.Law",
+      "role": "primitive",
+      "words": "law",
+      "start": 232,
+      "end": 235,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 232,
+          "end": 235
+        },
+        {
+          "start": 629,
+          "end": 632
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 47,
+        "column": 3,
+        "end_line": 47,
+        "end_column": 42
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.FellowCitizens",
+      "role": "primitive",
+      "words": "fellow-citizens",
+      "start": 264,
+      "end": 279,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 264,
+          "end": 279
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 50,
+        "column": 3,
+        "end_line": 50,
+        "end_column": 54
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.MemberOf",
+      "role": "primitive",
+      "words": "members",
+      "start": 303,
+      "end": 310,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 303,
+          "end": 310
+        },
+        {
+          "start": 481,
+          "end": 488
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 54,
+        "column": 3,
+        "end_line": 54,
+        "end_column": 46
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.PoliticalCommunity",
+      "role": "primitive",
+      "words": "political community",
+      "start": 319,
+      "end": 338,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 319,
+          "end": 338
+        },
+        {
+          "start": 414,
+          "end": 433
+        },
+        {
+          "start": 524,
+          "end": 543
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 57,
+        "column": 3,
+        "end_line": 57,
+        "end_column": 58
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.IsTheWorld",
+      "role": "primitive",
+      "words": "the world",
+      "start": 355,
+      "end": 364,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 355,
+          "end": 364
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 61,
+        "column": 3,
+        "end_line": 61,
+        "end_column": 48
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.ComesFrom",
+      "role": "primitive",
+      "words": "comes from some source",
+      "start": 953,
+      "end": 975,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 953,
+          "end": 975
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 65,
+        "column": 3,
+        "end_line": 65,
+        "end_column": 61
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.Arises",
+      "role": "primitive",
+      "words": "comes out of",
+      "start": 844,
+      "end": 856,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 844,
+          "end": 856
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 68,
+        "column": 3,
+        "end_line": 68,
+        "end_column": 51
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.ReturnsToNothing",
+      "role": "primitive",
+      "words": "returns to non-existence",
+      "start": 896,
+      "end": 920,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 896,
+          "end": 920
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 72,
+        "column": 3,
+        "end_line": 72,
+        "end_column": 63
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.Earth",
+      "role": "primitive",
+      "words": "certain earth",
+      "start": 711,
+      "end": 724,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 711,
+          "end": 724
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 75,
+        "column": 3,
+        "end_line": 75,
+        "end_column": 52
+      }
+    },
+    {
+      "declaration": "Marcus.Terms.Element",
+      "role": "primitive",
+      "words": "element",
+      "start": 764,
+      "end": 771,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 764,
+          "end": 771
+        }
+      ],
+      "module": "Marcus.Terms",
+      "span": {
+        "line": 78,
+        "column": 3,
+        "end_line": 78,
+        "end_column": 46
+      }
+    },
+    {
+      "declaration": "Marcus.Argument.reason_common_if_intellect",
+      "role": "premise",
+      "words": "If our intellectual part is common, the reason also, in respect of which we are rational beings, is common",
+      "start": 0,
+      "end": 106,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 0,
+          "end": 106
+        }
+      ],
+      "module": "Marcus.Argument",
+      "span": {
+        "line": 5,
+        "column": 3,
+        "end_line": 5,
+        "end_column": 143
+      }
+    },
+    {
+      "declaration": "Marcus.Argument.command_common_if_reason",
+      "role": "premise",
+      "words": "if this is so, common also is the reason which commands us what to do, and what not to do",
+      "start": 108,
+      "end": 197,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 108,
+          "end": 197
+        }
+      ],
+      "module": "Marcus.Argument",
+      "span": {
+        "line": 8,
+        "column": 3,
+        "end_line": 8,
+        "end_column": 128
+      }
+    },
+    {
+      "declaration": "Marcus.Argument.law_if_command",
+      "role": "premise",
+      "words": "if this is so, there is a common law also",
+      "start": 199,
+      "end": 240,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 199,
+          "end": 240
+        }
+      ],
+      "module": "Marcus.Argument",
+      "span": {
+        "line": 11,
+        "column": 3,
+        "end_line": 11,
+        "end_column": 80
+      }
+    },
+    {
+      "declaration": "Marcus.Argument.citizens_if_law",
+      "role": "premise",
+      "words": "if this is so, we are fellow-citizens",
+      "start": 242,
+      "end": 279,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 242,
+          "end": 279
+        }
+      ],
+      "module": "Marcus.Argument",
+      "span": {
+        "line": 14,
+        "column": 3,
+        "end_line": 14,
+        "end_column": 76
+      }
+    },
+    {
+      "declaration": "Marcus.Argument.members_if_citizens",
+      "role": "premise",
+      "words": "if this is so, we are members of some political community",
+      "start": 281,
+      "end": 338,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 281,
+          "end": 338
+        }
+      ],
+      "module": "Marcus.Argument",
+      "span": {
+        "line": 17,
+        "column": 3,
+        "end_line": 17,
+        "end_column": 96
+      }
+    },
+    {
+      "declaration": "Marcus.Argument.no_other_community",
+      "role": "premise",
+      "words": "For of what other common political community will any one say that the whole human race are members?",
+      "start": 389,
+      "end": 489,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 389,
+          "end": 489
+        }
+      ],
+      "module": "Marcus.Argument",
+      "span": {
+        "line": 20,
+        "column": 3,
+        "end_line": 20,
+        "end_column": 139
+      }
+    },
+    {
+      "declaration": "Marcus.Argument.world_if_members",
+      "role": "claim",
+      "words": "if this is so, the world is in a manner a state",
+      "start": 340,
+      "end": 387,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 340,
+          "end": 387
+        }
+      ],
+      "module": "Marcus.Argument",
+      "span": {
+        "line": 24,
+        "column": 3,
+        "end_line": 24,
+        "end_column": 86
+      }
+    },
+    {
+      "declaration": "Marcus.Argument.world_is_state",
+      "role": "claim",
+      "words": "the world is in a manner a state",
+      "start": 355,
+      "end": 387,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 355,
+          "end": 387
+        }
+      ],
+      "module": "Marcus.Argument",
+      "span": {
+        "line": 29,
+        "column": 3,
+        "end_line": 29,
+        "end_column": 71
+      }
+    },
+    {
+      "declaration": "Marcus.Argument.earthly_from_earth",
+      "role": "premise",
+      "words": "my earthly part is a portion given to me from certain earth",
+      "start": 665,
+      "end": 724,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 665,
+          "end": 724
+        }
+      ],
+      "module": "Marcus.Argument",
+      "span": {
+        "line": 34,
+        "column": 3,
+        "end_line": 34,
+        "end_column": 98
+      }
+    },
+    {
+      "declaration": "Marcus.Argument.watery_from_element",
+      "role": "premise",
+      "words": "that which is watery from another element",
+      "start": 730,
+      "end": 771,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 730,
+          "end": 771
+        }
+      ],
+      "module": "Marcus.Argument",
+      "span": {
+        "line": 37,
+        "column": 3,
+        "end_line": 37,
+        "end_column": 80
+      }
+    },
+    {
+      "declaration": "Marcus.Argument.nothing_from_nothing",
+      "role": "premise",
+      "words": "nothing comes out of that which is nothing",
+      "start": 836,
+      "end": 878,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 836,
+          "end": 878
+        }
+      ],
+      "module": "Marcus.Argument",
+      "span": {
+        "line": 40,
+        "column": 3,
+        "end_line": 40,
+        "end_column": 81
+      }
+    },
+    {
+      "declaration": "Marcus.Argument.nothing_to_nothing",
+      "role": "premise",
+      "words": "nothing also returns to non-existence",
+      "start": 883,
+      "end": 920,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 883,
+          "end": 920
+        }
+      ],
+      "module": "Marcus.Argument",
+      "span": {
+        "line": 44,
+        "column": 3,
+        "end_line": 44,
+        "end_column": 76
+      }
+    },
+    {
+      "declaration": "Marcus.Argument.fiery_has_source",
+      "role": "claim",
+      "words": "that which is hot and fiery from some peculiar source",
+      "start": 777,
+      "end": 830,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 777,
+          "end": 830
+        }
+      ],
+      "module": "Marcus.Argument",
+      "span": {
+        "line": 48,
+        "column": 3,
+        "end_line": 48,
+        "end_column": 92
+      }
+    },
+    {
+      "declaration": "Marcus.Argument.intellect_has_source",
+      "role": "claim",
+      "words": "so also the intellectual part comes from some source",
+      "start": 923,
+      "end": 975,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 923,
+          "end": 975
+        }
+      ],
+      "module": "Marcus.Argument",
+      "span": {
+        "line": 53,
+        "column": 3,
+        "end_line": 53,
+        "end_column": 91
+      }
+    },
+    {
+      "declaration": "Marcus.Argument.no_other_source",
+      "role": "premise",
+      "words": "or whence do they come?",
+      "start": 634,
+      "end": 657,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 634,
+          "end": 657
+        }
+      ],
+      "module": "Marcus.Argument",
+      "span": {
+        "line": 58,
+        "column": 3,
+        "end_line": 58,
+        "end_column": 62
+      }
+    },
+    {
+      "declaration": "Marcus.Argument.faculties_from_state",
+      "role": "claim",
+      "words": "And from thence, from this common political community, comes also our very intellectual faculty and reasoning faculty and our capacity for law",
+      "start": 490,
+      "end": 632,
+      "edition": "Marcus.Terms.Long",
+      "locator": "IV.4",
+      "occurrences": [
+        {
+          "start": 490,
+          "end": 632
+        }
+      ],
+      "module": "Marcus.Argument",
+      "span": {
+        "line": 62,
+        "column": 3,
+        "end_line": 62,
+        "end_column": 181
+      }
+    }
+  ],
+  "defects": []
+}

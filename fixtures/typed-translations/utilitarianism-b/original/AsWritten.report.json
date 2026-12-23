@@ -1,0 +1,3170 @@
+{
+  "status": "checked",
+  "lean": "leanprover/lean4:v4.37.1",
+  "entry": "Mill.AsWritten",
+  "hermeneutic": "classical",
+  "enabled_rules": [
+    "andIntro",
+    "impliesElim",
+    "everyElim",
+    "someIntro",
+    "someElim",
+    "andElimLeft",
+    "andElimRight",
+    "notIntro"
+  ],
+  "assumed": [
+    "Mill.Argument.sight_only_proof",
+    "Mill.Argument.hearing_only_proof",
+    "Mill.Argument.end_must_be_acknowledged",
+    "Mill.Argument.each_desires_own"
+  ],
+  "modules": [
+    {
+      "name": "Mill.Terms",
+      "imports": [],
+      "declarations": [
+        {
+          "name": "Mill.Terms.Utilitarianism",
+          "role": "edition",
+          "passage": "passage.txt",
+          "work": "John Stuart Mill, Utilitarianism",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 3,
+            "column": 1,
+            "end_line": 5,
+            "end_column": 24
+          }
+        },
+        {
+          "name": "Mill.Terms.Thing",
+          "role": "type",
+          "note": "Whatever can be seen, heard, desired or called a good: objects, sounds, happiness.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 7,
+            "column": 1,
+            "end_line": 8,
+            "end_column": 92
+          }
+        },
+        {
+          "name": "Mill.Terms.Someone",
+          "role": "type",
+          "note": "Whoever something can be a good to: a single person, or the aggregate of all persons. IsPerson marks the single persons.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 10,
+            "column": 1,
+            "end_line": 11,
+            "end_column": 130
+          }
+        },
+        {
+          "name": "Mill.Terms.general_happiness",
+          "role": "subject",
+          "type": "Mill.Terms.Thing",
+          "sources": [
+            {
+              "words": "the general happiness",
+              "start": 554,
+              "end": 575,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 5"
+            }
+          ],
+          "note": "Also read as 'the end which the utilitarian doctrine proposes to itself' (sentence 4) and as 'Happiness' in the last sentence. The passage does not say so in either place.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 13,
+            "column": 1,
+            "end_line": 15,
+            "end_column": 181
+          }
+        },
+        {
+          "name": "Mill.Terms.aggregate",
+          "role": "subject",
+          "type": "Mill.Terms.Someone",
+          "sources": [
+            {
+              "words": "the aggregate of all persons",
+              "start": 941,
+              "end": 969,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 6"
+            }
+          ],
+          "note": "Not assumed to be a person, or to desire anything.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 17,
+            "column": 1,
+            "end_line": 19,
+            "end_column": 60
+          }
+        },
+        {
+          "name": "Mill.Terms.IsPerson",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "s",
+              "type": "Mill.Terms.Someone"
+            }
+          ],
+          "module": "Mill.Terms",
+          "span": {
+            "line": 21,
+            "column": 1,
+            "end_line": 21,
+            "end_column": 31
+          }
+        },
+        {
+          "name": "Mill.Terms.ProvedVisible",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "is visible",
+              "start": 53,
+              "end": 63,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 1"
+            }
+          ],
+          "note": "There is a proof that x is visible. This is not the same predicate as x being visible.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 23,
+            "column": 1,
+            "end_line": 25,
+            "end_column": 96
+          }
+        },
+        {
+          "name": "Mill.Terms.Seen",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "people actually see it",
+              "start": 73,
+              "end": 95,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 1"
+            }
+          ],
+          "module": "Mill.Terms",
+          "span": {
+            "line": 27,
+            "column": 1,
+            "end_line": 28,
+            "end_column": 92
+          }
+        },
+        {
+          "name": "Mill.Terms.ProvedAudible",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "is audible",
+              "start": 125,
+              "end": 135,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 2"
+            }
+          ],
+          "note": "There is a proof that x is audible.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 30,
+            "column": 1,
+            "end_line": 32,
+            "end_column": 45
+          }
+        },
+        {
+          "name": "Mill.Terms.Heard",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "people hear it",
+              "start": 145,
+              "end": 159,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 2"
+            }
+          ],
+          "module": "Mill.Terms",
+          "span": {
+            "line": 34,
+            "column": 1,
+            "end_line": 35,
+            "end_column": 86
+          }
+        },
+        {
+          "name": "Mill.Terms.ProvedDesirable",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "is desirable",
+              "start": 295,
+              "end": 307,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 3"
+            }
+          ],
+          "note": "There is evidence that x is desirable. Nothing here says that such evidence makes x desirable.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 37,
+            "column": 1,
+            "end_line": 39,
+            "end_column": 104
+          }
+        },
+        {
+          "name": "Mill.Terms.Desirable",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Thing"
+            }
+          ],
+          "note": "Read as worthy to be desired, the sense that the conclusion about a good needs. The other reading is 'able to be desired', which the comparison with 'visible' and 'audible' suggests.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 41,
+            "column": 1,
+            "end_line": 42,
+            "end_column": 192
+          }
+        },
+        {
+          "name": "Mill.Terms.Desires",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "who",
+              "type": "Mill.Terms.Someone"
+            },
+            {
+              "name": "what",
+              "type": "Mill.Terms.Thing"
+            }
+          ],
+          "module": "Mill.Terms",
+          "span": {
+            "line": 44,
+            "column": 1,
+            "end_line": 44,
+            "end_column": 45
+          }
+        },
+        {
+          "name": "Mill.Terms.Desired",
+          "role": "definition",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Thing"
+            }
+          ],
+          "formula": {
+            "some": {
+              "name": "p",
+              "type": "Mill.Terms.Someone",
+              "body": {
+                "and": [
+                  {
+                    "holds": {
+                      "predicate": "Mill.Terms.IsPerson",
+                      "args": [
+                        {
+                          "variable": "p"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "holds": {
+                      "predicate": "Mill.Terms.Desires",
+                      "args": [
+                        {
+                          "variable": "p"
+                        },
+                        {
+                          "variable": "x"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "people do actually desire it",
+              "start": 317,
+              "end": 345,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 3"
+            }
+          ],
+          "note": "The plural 'people' is read as at least one person.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 46,
+            "column": 1,
+            "end_line": 48,
+            "end_column": 61
+          }
+        },
+        {
+          "name": "Mill.Terms.HappinessOf",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "happiness",
+              "type": "Mill.Terms.Thing"
+            },
+            {
+              "name": "person",
+              "type": "Mill.Terms.Someone"
+            }
+          ],
+          "module": "Mill.Terms",
+          "span": {
+            "line": 50,
+            "column": 1,
+            "end_line": 50,
+            "end_column": 57
+          }
+        },
+        {
+          "name": "Mill.Terms.BelievesAttainable",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "who",
+              "type": "Mill.Terms.Someone"
+            },
+            {
+              "name": "what",
+              "type": "Mill.Terms.Thing"
+            }
+          ],
+          "module": "Mill.Terms",
+          "span": {
+            "line": 52,
+            "column": 1,
+            "end_line": 52,
+            "end_column": 56
+          }
+        },
+        {
+          "name": "Mill.Terms.GoodTo",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "good",
+              "type": "Mill.Terms.Thing"
+            },
+            {
+              "name": "to",
+              "type": "Mill.Terms.Someone"
+            }
+          ],
+          "sources": [
+            {
+              "words": "is a good to that person",
+              "start": 867,
+              "end": 891,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 6"
+            }
+          ],
+          "note": "Kept apart from Desirable. The passage moves between the two words without saying that they are the same.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 54,
+            "column": 1,
+            "end_line": 56,
+            "end_column": 115
+          }
+        },
+        {
+          "name": "Mill.Terms.AcknowledgedAsEnd",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "acknowledged to be an end",
+              "start": 445,
+              "end": 470,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 4"
+            }
+          ],
+          "note": "Acknowledged in theory and in practice.",
+          "module": "Mill.Terms",
+          "span": {
+            "line": 58,
+            "column": 1,
+            "end_line": 60,
+            "end_column": 49
+          }
+        },
+        {
+          "name": "Mill.Terms.CouldBeConvincedIsEnd",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "who",
+              "type": "Mill.Terms.Someone"
+            },
+            {
+              "name": "what",
+              "type": "Mill.Terms.Thing"
+            }
+          ],
+          "module": "Mill.Terms",
+          "span": {
+            "line": 62,
+            "column": 1,
+            "end_line": 62,
+            "end_column": 59
+          }
+        },
+        {
+          "name": "Mill.Terms.EndOfConduct",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "one of the ends of conduct",
+              "start": 1007,
+              "end": 1033,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 7"
+            }
+          ],
+          "module": "Mill.Terms",
+          "span": {
+            "line": 64,
+            "column": 1,
+            "end_line": 65,
+            "end_column": 100
+          }
+        },
+        {
+          "name": "Mill.Terms.CriterionOfMorality",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Mill.Terms.Thing"
+            }
+          ],
+          "sources": [
+            {
+              "words": "one of the criteria of morality",
+              "start": 1052,
+              "end": 1083,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 7"
+            }
+          ],
+          "module": "Mill.Terms",
+          "span": {
+            "line": 67,
+            "column": 1,
+            "end_line": 68,
+            "end_column": 105
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mill.Argument",
+      "imports": [
+        {
+          "name": "Mill.Terms",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 18
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Mill.Argument.sight_only_proof",
+          "role": "premise",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "Mill.Terms.Thing",
+              "body": {
+                "and": [
+                  {
+                    "implies": {
+                      "condition": {
+                        "holds": {
+                          "predicate": "Mill.Terms.ProvedVisible",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      },
+                      "result": {
+                        "holds": {
+                          "predicate": "Mill.Terms.Seen",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "implies": {
+                      "condition": {
+                        "holds": {
+                          "predicate": "Mill.Terms.Seen",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      },
+                      "result": {
+                        "holds": {
+                          "predicate": "Mill.Terms.ProvedVisible",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "The only proof capable of being given that an object is visible, is that people actually see it.",
+              "start": 0,
+              "end": 96,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 1"
+            }
+          ],
+          "note": "'The only proof ... is' is read both ways: seeing is a proof, and there is no other.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 6,
+            "end_column": 94
+          }
+        },
+        {
+          "name": "Mill.Argument.hearing_only_proof",
+          "role": "premise",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "Mill.Terms.Thing",
+              "body": {
+                "and": [
+                  {
+                    "implies": {
+                      "condition": {
+                        "holds": {
+                          "predicate": "Mill.Terms.ProvedAudible",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      },
+                      "result": {
+                        "holds": {
+                          "predicate": "Mill.Terms.Heard",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "implies": {
+                      "condition": {
+                        "holds": {
+                          "predicate": "Mill.Terms.Heard",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      },
+                      "result": {
+                        "holds": {
+                          "predicate": "Mill.Terms.ProvedAudible",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "The only proof that a sound is audible, is that people hear it",
+              "start": 97,
+              "end": 159,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 2"
+            }
+          ],
+          "note": "The words 'and so of the other sources of our experience' generalise over sources. That generalisation is not formalised.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 8,
+            "column": 1,
+            "end_line": 10,
+            "end_column": 131
+          }
+        },
+        {
+          "name": "Mill.Argument.desire_only_evidence",
+          "role": "claim",
+          "formula": {
+            "every": {
+              "name": "x",
+              "type": "Mill.Terms.Thing",
+              "body": {
+                "and": [
+                  {
+                    "implies": {
+                      "condition": {
+                        "holds": {
+                          "predicate": "Mill.Terms.ProvedDesirable",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      },
+                      "result": {
+                        "holds": {
+                          "predicate": "Mill.Terms.Desired",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "implies": {
+                      "condition": {
+                        "holds": {
+                          "predicate": "Mill.Terms.Desired",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      },
+                      "result": {
+                        "holds": {
+                          "predicate": "Mill.Terms.ProvedDesirable",
+                          "args": [
+                            {
+                              "variable": "x"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "from": [
+            {
+              "name": "Mill.Argument.sight_only_proof",
+              "span": {
+                "line": 14,
+                "column": 3,
+                "end_line": 14,
+                "end_column": 44
+              }
+            },
+            {
+              "name": "Mill.Argument.hearing_only_proof",
+              "span": {
+                "line": 14,
+                "column": 3,
+                "end_line": 14,
+                "end_column": 44
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "In like manner, I apprehend, the sole evidence it is possible to produce that anything is desirable, is that people do actually desire it.",
+              "start": 208,
+              "end": 346,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 3"
+            }
+          ],
+          "note": "'In like manner' offers the cases of sight and hearing as a reason, by analogy. It could instead be read as a bare assertion that they only illustrate. 'I apprehend' marks it as Mill's own view.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 12,
+            "column": 1,
+            "end_line": 15,
+            "end_column": 204
+          }
+        },
+        {
+          "name": "Mill.Argument.end_must_be_acknowledged",
+          "role": "premise",
+          "formula": {
+            "implies": {
+              "condition": {
+                "not": {
+                  "holds": {
+                    "predicate": "Mill.Terms.AcknowledgedAsEnd",
+                    "args": [
+                      {
+                        "subject": "Mill.Terms.general_happiness"
+                      }
+                    ]
+                  }
+                }
+              },
+              "result": {
+                "every": {
+                  "name": "p",
+                  "type": "Mill.Terms.Someone",
+                  "body": {
+                    "implies": {
+                      "condition": {
+                        "holds": {
+                          "predicate": "Mill.Terms.IsPerson",
+                          "args": [
+                            {
+                              "variable": "p"
+                            }
+                          ]
+                        }
+                      },
+                      "result": {
+                        "not": {
+                          "holds": {
+                            "predicate": "Mill.Terms.CouldBeConvincedIsEnd",
+                            "args": [
+                              {
+                                "variable": "p"
+                              },
+                              {
+                                "subject": "Mill.Terms.general_happiness"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "If the end which the utilitarian doctrine proposes to itself were not, in theory and in practice, acknowledged to be an end, nothing could ever convince any person that it was so.",
+              "start": 347,
+              "end": 526,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 4"
+            }
+          ],
+          "note": "Asserted without argument. No later move cites it explicitly.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 17,
+            "column": 1,
+            "end_line": 19,
+            "end_column": 71
+          }
+        },
+        {
+          "name": "Mill.Argument.each_desires_own",
+          "role": "premise",
+          "formula": {
+            "every": {
+              "name": "p",
+              "type": "Mill.Terms.Someone",
+              "body": {
+                "every": {
+                  "name": "h",
+                  "type": "Mill.Terms.Thing",
+                  "body": {
+                    "implies": {
+                      "condition": {
+                        "and": [
+                          {
+                            "and": [
+                              {
+                                "holds": {
+                                  "predicate": "Mill.Terms.IsPerson",
+                                  "args": [
+                                    {
+                                      "variable": "p"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "holds": {
+                                  "predicate": "Mill.Terms.HappinessOf",
+                                  "args": [
+                                    {
+                                      "variable": "h"
+                                    },
+                                    {
+                                      "variable": "p"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "holds": {
+                              "predicate": "Mill.Terms.BelievesAttainable",
+                              "args": [
+                                {
+                                  "variable": "p"
+                                },
+                                {
+                                  "variable": "h"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "result": {
+                        "holds": {
+                          "predicate": "Mill.Terms.Desires",
+                          "args": [
+                            {
+                              "variable": "p"
+                            },
+                            {
+                              "variable": "h"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "each person, so far as he believes it to be attainable, desires his own happiness",
+              "start": 602,
+              "end": 683,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 5"
+            },
+            {
+              "words": "This, however, being a fact",
+              "start": 685,
+              "end": 712,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 6"
+            }
+          ],
+          "note": "'So far as' is read as a condition. It could also be a matter of degree.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 21,
+            "column": 1,
+            "end_line": 24,
+            "end_column": 82
+          }
+        },
+        {
+          "name": "Mill.Argument.general_desirable",
+          "role": "claim",
+          "formula": {
+            "holds": {
+              "predicate": "Mill.Terms.Desirable",
+              "args": [
+                {
+                  "subject": "Mill.Terms.general_happiness"
+                }
+              ]
+            }
+          },
+          "from": [
+            {
+              "name": "Mill.Argument.each_desires_own",
+              "span": {
+                "line": 28,
+                "column": 3,
+                "end_line": 28,
+                "end_column": 24
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "No reason can be given why the general happiness is desirable",
+              "start": 527,
+              "end": 588,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 5"
+            }
+          ],
+          "note": "The sentence gives one reason and says that there is no other. Only the giving of the reason is recorded here; 'no other reason' is not formalised.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 26,
+            "column": 1,
+            "end_line": 29,
+            "end_column": 157
+          }
+        },
+        {
+          "name": "Mill.Argument.own_good",
+          "role": "claim",
+          "formula": {
+            "every": {
+              "name": "p",
+              "type": "Mill.Terms.Someone",
+              "body": {
+                "every": {
+                  "name": "h",
+                  "type": "Mill.Terms.Thing",
+                  "body": {
+                    "implies": {
+                      "condition": {
+                        "and": [
+                          {
+                            "holds": {
+                              "predicate": "Mill.Terms.IsPerson",
+                              "args": [
+                                {
+                                  "variable": "p"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "holds": {
+                              "predicate": "Mill.Terms.HappinessOf",
+                              "args": [
+                                {
+                                  "variable": "h"
+                                },
+                                {
+                                  "variable": "p"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "result": {
+                        "holds": {
+                          "predicate": "Mill.Terms.GoodTo",
+                          "args": [
+                            {
+                              "variable": "h"
+                            },
+                            {
+                              "variable": "p"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "from": [
+            {
+              "name": "Mill.Argument.desire_only_evidence",
+              "span": {
+                "line": 34,
+                "column": 3,
+                "end_line": 34,
+                "end_column": 46
+              }
+            },
+            {
+              "name": "Mill.Argument.each_desires_own",
+              "span": {
+                "line": 34,
+                "column": 3,
+                "end_line": 34,
+                "end_column": 46
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "that happiness is a good",
+              "start": 812,
+              "end": 836,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 6"
+            },
+            {
+              "words": "that each person's happiness is a good to that person",
+              "start": 838,
+              "end": 891,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 6"
+            }
+          ],
+          "note": "Mill says that we have all the proof of this that the case admits of and that can be required. The claim records what is said to be proved. 'Happiness is a good' is read as spelled out by this claim and general_good. The condition about belief in attainability is gone from the conclusion.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 31,
+            "column": 1,
+            "end_line": 35,
+            "end_column": 299
+          }
+        },
+        {
+          "name": "Mill.Argument.general_good",
+          "role": "claim",
+          "formula": {
+            "holds": {
+              "predicate": "Mill.Terms.GoodTo",
+              "args": [
+                {
+                  "subject": "Mill.Terms.general_happiness"
+                },
+                {
+                  "subject": "Mill.Terms.aggregate"
+                }
+              ]
+            }
+          },
+          "from": [
+            {
+              "name": "Mill.Argument.own_good",
+              "span": {
+                "line": 39,
+                "column": 3,
+                "end_line": 39,
+                "end_column": 34
+              }
+            },
+            {
+              "name": "Mill.Argument.each_desires_own",
+              "span": {
+                "line": 39,
+                "column": 3,
+                "end_line": 39,
+                "end_column": 34
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "and the general happiness, therefore, a good to the aggregate of all persons.",
+              "start": 893,
+              "end": 970,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 6"
+            }
+          ],
+          "note": "'Therefore' draws this from what was just said about each person.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 37,
+            "column": 1,
+            "end_line": 40,
+            "end_column": 75
+          }
+        },
+        {
+          "name": "Mill.Argument.happiness_an_end",
+          "role": "claim",
+          "formula": {
+            "holds": {
+              "predicate": "Mill.Terms.EndOfConduct",
+              "args": [
+                {
+                  "subject": "Mill.Terms.general_happiness"
+                }
+              ]
+            }
+          },
+          "from": [
+            {
+              "name": "Mill.Argument.own_good",
+              "span": {
+                "line": 44,
+                "column": 3,
+                "end_line": 44,
+                "end_column": 30
+              }
+            },
+            {
+              "name": "Mill.Argument.general_good",
+              "span": {
+                "line": 44,
+                "column": 3,
+                "end_line": 44,
+                "end_column": 30
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "Happiness has made out its title as one of the ends of conduct",
+              "start": 971,
+              "end": 1033,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 7"
+            }
+          ],
+          "note": "'Happiness' is read as the general happiness. It could mean happiness at large, including each person's own.",
+          "module": "Mill.Argument",
+          "span": {
+            "line": 42,
+            "column": 1,
+            "end_line": 45,
+            "end_column": 118
+          }
+        },
+        {
+          "name": "Mill.Argument.criterion_of_morality",
+          "role": "claim",
+          "formula": {
+            "holds": {
+              "predicate": "Mill.Terms.CriterionOfMorality",
+              "args": [
+                {
+                  "subject": "Mill.Terms.general_happiness"
+                }
+              ]
+            }
+          },
+          "from": [
+            {
+              "name": "Mill.Argument.happiness_an_end",
+              "span": {
+                "line": 49,
+                "column": 3,
+                "end_line": 49,
+                "end_column": 24
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "and consequently one of the criteria of morality.",
+              "start": 1035,
+              "end": 1084,
+              "edition": "Mill.Terms.Utilitarianism",
+              "locator": "ch. IV, para. 3, sentence 7"
+            }
+          ],
+          "module": "Mill.Argument",
+          "span": {
+            "line": 47,
+            "column": 1,
+            "end_line": 49,
+            "end_column": 24
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mill.AsWritten",
+      "imports": [
+        {
+          "name": "Mill.Terms",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 18
+          }
+        },
+        {
+          "name": "Mill.Argument",
+          "span": {
+            "line": 3,
+            "column": 1,
+            "end_line": 3,
+            "end_column": 21
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Mill.AsWritten.analogy_does_not_carry",
+          "role": "countermodel",
+          "of": "Mill.Argument.desire_only_evidence",
+          "adds": [],
+          "things": [
+            {
+              "name": "lamp",
+              "type": "Mill.Terms.Thing"
+            },
+            {
+              "name": "bell",
+              "type": "Mill.Terms.Thing"
+            },
+            {
+              "name": "prize",
+              "type": "Mill.Terms.Thing"
+            },
+            {
+              "name": "ann",
+              "type": "Mill.Terms.Someone"
+            }
+          ],
+          "denotations": [],
+          "facts": [
+            {
+              "predicate": "Mill.Terms.Seen",
+              "things": [
+                "lamp"
+              ],
+              "span": {
+                "line": 26,
+                "column": 3,
+                "end_line": 26,
+                "end_column": 18
+              }
+            },
+            {
+              "predicate": "Mill.Terms.ProvedVisible",
+              "things": [
+                "lamp"
+              ],
+              "span": {
+                "line": 27,
+                "column": 3,
+                "end_line": 27,
+                "end_column": 27
+              }
+            },
+            {
+              "predicate": "Mill.Terms.Heard",
+              "things": [
+                "bell"
+              ],
+              "span": {
+                "line": 28,
+                "column": 3,
+                "end_line": 28,
+                "end_column": 19
+              }
+            },
+            {
+              "predicate": "Mill.Terms.ProvedAudible",
+              "things": [
+                "bell"
+              ],
+              "span": {
+                "line": 29,
+                "column": 3,
+                "end_line": 29,
+                "end_column": 27
+              }
+            },
+            {
+              "predicate": "Mill.Terms.IsPerson",
+              "things": [
+                "ann"
+              ],
+              "span": {
+                "line": 30,
+                "column": 3,
+                "end_line": 30,
+                "end_column": 21
+              }
+            },
+            {
+              "predicate": "Mill.Terms.Desires",
+              "things": [
+                "ann",
+                "prize"
+              ],
+              "span": {
+                "line": 31,
+                "column": 3,
+                "end_line": 31,
+                "end_column": 27
+              }
+            }
+          ],
+          "note": "Sight and hearing work as the passage says, but something is desired and there is no evidence that it is desirable.",
+          "module": "Mill.AsWritten",
+          "span": {
+            "line": 20,
+            "column": 1,
+            "end_line": 31,
+            "end_column": 27
+          }
+        },
+        {
+          "name": "Mill.AsWritten.only_own_desired",
+          "role": "countermodel",
+          "of": "Mill.Argument.general_desirable",
+          "adds": [],
+          "things": [
+            {
+              "name": "everyones",
+              "type": "Mill.Terms.Thing"
+            },
+            {
+              "name": "hers",
+              "type": "Mill.Terms.Thing"
+            },
+            {
+              "name": "ann",
+              "type": "Mill.Terms.Someone"
+            }
+          ],
+          "denotations": [
+            {
+              "subject": "Mill.Terms.general_happiness",
+              "thing": "everyones",
+              "span": {
+                "line": 38,
+                "column": 3,
+                "end_line": 38,
+                "end_column": 39
+              }
+            }
+          ],
+          "facts": [
+            {
+              "predicate": "Mill.Terms.IsPerson",
+              "things": [
+                "ann"
+              ],
+              "span": {
+                "line": 39,
+                "column": 3,
+                "end_line": 39,
+                "end_column": 21
+              }
+            },
+            {
+              "predicate": "Mill.Terms.HappinessOf",
+              "things": [
+                "hers",
+                "ann"
+              ],
+              "span": {
+                "line": 40,
+                "column": 3,
+                "end_line": 40,
+                "end_column": 30
+              }
+            },
+            {
+              "predicate": "Mill.Terms.BelievesAttainable",
+              "things": [
+                "ann",
+                "hers"
+              ],
+              "span": {
+                "line": 41,
+                "column": 3,
+                "end_line": 41,
+                "end_column": 37
+              }
+            },
+            {
+              "predicate": "Mill.Terms.Desires",
+              "things": [
+                "ann",
+                "hers"
+              ],
+              "span": {
+                "line": 42,
+                "column": 3,
+                "end_line": 42,
+                "end_column": 26
+              }
+            }
+          ],
+          "note": "Each person desires their own happiness, and the general happiness is not desirable.",
+          "module": "Mill.AsWritten",
+          "span": {
+            "line": 33,
+            "column": 1,
+            "end_line": 42,
+            "end_column": 26
+          }
+        },
+        {
+          "name": "Mill.AsWritten.desired_not_good",
+          "role": "countermodel",
+          "of": "Mill.Argument.own_good",
+          "adds": [],
+          "things": [
+            {
+              "name": "hers",
+              "type": "Mill.Terms.Thing"
+            },
+            {
+              "name": "ann",
+              "type": "Mill.Terms.Someone"
+            }
+          ],
+          "denotations": [],
+          "facts": [
+            {
+              "predicate": "Mill.Terms.IsPerson",
+              "things": [
+                "ann"
+              ],
+              "span": {
+                "line": 48,
+                "column": 3,
+                "end_line": 48,
+                "end_column": 21
+              }
+            },
+            {
+              "predicate": "Mill.Terms.HappinessOf",
+              "things": [
+                "hers",
+                "ann"
+              ],
+              "span": {
+                "line": 49,
+                "column": 3,
+                "end_line": 49,
+                "end_column": 30
+              }
+            },
+            {
+              "predicate": "Mill.Terms.BelievesAttainable",
+              "things": [
+                "ann",
+                "hers"
+              ],
+              "span": {
+                "line": 50,
+                "column": 3,
+                "end_line": 50,
+                "end_column": 37
+              }
+            },
+            {
+              "predicate": "Mill.Terms.Desires",
+              "things": [
+                "ann",
+                "hers"
+              ],
+              "span": {
+                "line": 51,
+                "column": 3,
+                "end_line": 51,
+                "end_column": 26
+              }
+            },
+            {
+              "predicate": "Mill.Terms.ProvedDesirable",
+              "things": [
+                "hers"
+              ],
+              "span": {
+                "line": 52,
+                "column": 3,
+                "end_line": 52,
+                "end_column": 29
+              }
+            }
+          ],
+          "note": "Ann desires her happiness and that is evidence that it is desirable, but it is not a good to her.",
+          "module": "Mill.AsWritten",
+          "span": {
+            "line": 44,
+            "column": 1,
+            "end_line": 52,
+            "end_column": 29
+          }
+        },
+        {
+          "name": "Mill.AsWritten.each_but_not_all",
+          "role": "countermodel",
+          "of": "Mill.Argument.general_good",
+          "adds": [],
+          "things": [
+            {
+              "name": "everyones",
+              "type": "Mill.Terms.Thing"
+            },
+            {
+              "name": "hers",
+              "type": "Mill.Terms.Thing"
+            },
+            {
+              "name": "his",
+              "type": "Mill.Terms.Thing"
+            },
+            {
+              "name": "ann",
+              "type": "Mill.Terms.Someone"
+            },
+            {
+              "name": "bo",
+              "type": "Mill.Terms.Someone"
+            },
+            {
+              "name": "together",
+              "type": "Mill.Terms.Someone"
+            }
+          ],
+          "denotations": [
+            {
+              "subject": "Mill.Terms.general_happiness",
+              "thing": "everyones",
+              "span": {
+                "line": 62,
+                "column": 3,
+                "end_line": 62,
+                "end_column": 39
+              }
+            },
+            {
+              "subject": "Mill.Terms.aggregate",
+              "thing": "together",
+              "span": {
+                "line": 63,
+                "column": 3,
+                "end_line": 63,
+                "end_column": 30
+              }
+            }
+          ],
+          "facts": [
+            {
+              "predicate": "Mill.Terms.IsPerson",
+              "things": [
+                "ann"
+              ],
+              "span": {
+                "line": 64,
+                "column": 3,
+                "end_line": 64,
+                "end_column": 21
+              }
+            },
+            {
+              "predicate": "Mill.Terms.IsPerson",
+              "things": [
+                "bo"
+              ],
+              "span": {
+                "line": 65,
+                "column": 3,
+                "end_line": 65,
+                "end_column": 20
+              }
+            },
+            {
+              "predicate": "Mill.Terms.HappinessOf",
+              "things": [
+                "hers",
+                "ann"
+              ],
+              "span": {
+                "line": 66,
+                "column": 3,
+                "end_line": 66,
+                "end_column": 30
+              }
+            },
+            {
+              "predicate": "Mill.Terms.HappinessOf",
+              "things": [
+                "his",
+                "bo"
+              ],
+              "span": {
+                "line": 67,
+                "column": 3,
+                "end_line": 67,
+                "end_column": 28
+              }
+            },
+            {
+              "predicate": "Mill.Terms.BelievesAttainable",
+              "things": [
+                "ann",
+                "hers"
+              ],
+              "span": {
+                "line": 68,
+                "column": 3,
+                "end_line": 68,
+                "end_column": 37
+              }
+            },
+            {
+              "predicate": "Mill.Terms.BelievesAttainable",
+              "things": [
+                "bo",
+                "his"
+              ],
+              "span": {
+                "line": 69,
+                "column": 3,
+                "end_line": 69,
+                "end_column": 35
+              }
+            },
+            {
+              "predicate": "Mill.Terms.Desires",
+              "things": [
+                "ann",
+                "hers"
+              ],
+              "span": {
+                "line": 70,
+                "column": 3,
+                "end_line": 70,
+                "end_column": 26
+              }
+            },
+            {
+              "predicate": "Mill.Terms.Desires",
+              "things": [
+                "bo",
+                "his"
+              ],
+              "span": {
+                "line": 71,
+                "column": 3,
+                "end_line": 71,
+                "end_column": 24
+              }
+            },
+            {
+              "predicate": "Mill.Terms.GoodTo",
+              "things": [
+                "hers",
+                "ann"
+              ],
+              "span": {
+                "line": 72,
+                "column": 3,
+                "end_line": 72,
+                "end_column": 25
+              }
+            },
+            {
+              "predicate": "Mill.Terms.GoodTo",
+              "things": [
+                "his",
+                "bo"
+              ],
+              "span": {
+                "line": 73,
+                "column": 3,
+                "end_line": 73,
+                "end_column": 23
+              }
+            }
+          ],
+          "note": "Each person's happiness is a good to that person, and the general happiness is not a good to the aggregate.",
+          "module": "Mill.AsWritten",
+          "span": {
+            "line": 54,
+            "column": 1,
+            "end_line": 73,
+            "end_column": 23
+          }
+        },
+        {
+          "name": "Mill.AsWritten.good_but_no_end",
+          "role": "countermodel",
+          "of": "Mill.Argument.happiness_an_end",
+          "adds": [],
+          "things": [
+            {
+              "name": "everyones",
+              "type": "Mill.Terms.Thing"
+            },
+            {
+              "name": "hers",
+              "type": "Mill.Terms.Thing"
+            },
+            {
+              "name": "ann",
+              "type": "Mill.Terms.Someone"
+            },
+            {
+              "name": "together",
+              "type": "Mill.Terms.Someone"
+            }
+          ],
+          "denotations": [
+            {
+              "subject": "Mill.Terms.general_happiness",
+              "thing": "everyones",
+              "span": {
+                "line": 81,
+                "column": 3,
+                "end_line": 81,
+                "end_column": 39
+              }
+            },
+            {
+              "subject": "Mill.Terms.aggregate",
+              "thing": "together",
+              "span": {
+                "line": 82,
+                "column": 3,
+                "end_line": 82,
+                "end_column": 30
+              }
+            }
+          ],
+          "facts": [
+            {
+              "predicate": "Mill.Terms.IsPerson",
+              "things": [
+                "ann"
+              ],
+              "span": {
+                "line": 83,
+                "column": 3,
+                "end_line": 83,
+                "end_column": 21
+              }
+            },
+            {
+              "predicate": "Mill.Terms.HappinessOf",
+              "things": [
+                "hers",
+                "ann"
+              ],
+              "span": {
+                "line": 84,
+                "column": 3,
+                "end_line": 84,
+                "end_column": 30
+              }
+            },
+            {
+              "predicate": "Mill.Terms.GoodTo",
+              "things": [
+                "hers",
+                "ann"
+              ],
+              "span": {
+                "line": 85,
+                "column": 3,
+                "end_line": 85,
+                "end_column": 25
+              }
+            },
+            {
+              "predicate": "Mill.Terms.GoodTo",
+              "things": [
+                "everyones",
+                "together"
+              ],
+              "span": {
+                "line": 86,
+                "column": 3,
+                "end_line": 86,
+                "end_column": 35
+              }
+            }
+          ],
+          "note": "Both goods hold, and the general happiness is not an end of conduct.",
+          "module": "Mill.AsWritten",
+          "span": {
+            "line": 75,
+            "column": 1,
+            "end_line": 86,
+            "end_column": 35
+          }
+        },
+        {
+          "name": "Mill.AsWritten.end_but_no_criterion",
+          "role": "countermodel",
+          "of": "Mill.Argument.criterion_of_morality",
+          "adds": [],
+          "things": [
+            {
+              "name": "everyones",
+              "type": "Mill.Terms.Thing"
+            },
+            {
+              "name": "ann",
+              "type": "Mill.Terms.Someone"
+            }
+          ],
+          "denotations": [
+            {
+              "subject": "Mill.Terms.general_happiness",
+              "thing": "everyones",
+              "span": {
+                "line": 92,
+                "column": 3,
+                "end_line": 92,
+                "end_column": 39
+              }
+            }
+          ],
+          "facts": [
+            {
+              "predicate": "Mill.Terms.EndOfConduct",
+              "things": [
+                "everyones"
+              ],
+              "span": {
+                "line": 93,
+                "column": 3,
+                "end_line": 93,
+                "end_column": 31
+              }
+            }
+          ],
+          "note": "The general happiness is an end of conduct and not a criterion of morality.",
+          "module": "Mill.AsWritten",
+          "span": {
+            "line": 88,
+            "column": 1,
+            "end_line": 93,
+            "end_column": 31
+          }
+        }
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "claim": "Mill.Argument.desire_only_evidence",
+      "outcome": "unwarranted_in_scope",
+      "settled_by": "Mill.AsWritten.analogy_does_not_carry",
+      "reason": "In the countermodel every ground in the scope is true and the claim is false. No derivation leads from those grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Mill.Argument.sight_only_proof",
+          "role": "premise",
+          "standing": "assumed"
+        },
+        {
+          "name": "Mill.Argument.hearing_only_proof",
+          "role": "premise",
+          "standing": "assumed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "Mill.Argument.end_must_be_acknowledged",
+        "Mill.Argument.each_desires_own"
+      ],
+      "evidence": [
+        {
+          "name": "Mill.AsWritten.analogy_does_not_carry",
+          "role": "countermodel",
+          "adds": [],
+          "result": "accepted",
+          "scope": [
+            "Mill.Argument.sight_only_proof",
+            "Mill.Argument.hearing_only_proof"
+          ],
+          "not_assumed": [],
+          "not_verified": [],
+          "restate_target": [],
+          "definitions": [
+            "Mill.Terms.Desired"
+          ],
+          "obligation": {
+            "file": "1-Mill.AsWritten.analogy_does_not_carry.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "Mill.Argument.sight_only_proof",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 4,
+                  "column": 1,
+                  "end_line": 6,
+                  "end_column": 94
+                },
+                "sources": [
+                  {
+                    "words": "The only proof capable of being given that an object is visible, is that people actually see it.",
+                    "start": 0,
+                    "end": 96,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 1"
+                  }
+                ]
+              },
+              {
+                "line": 15,
+                "item": "ground",
+                "id": "Mill.Argument.hearing_only_proof",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 8,
+                  "column": 1,
+                  "end_line": 10,
+                  "end_column": 131
+                },
+                "sources": [
+                  {
+                    "words": "The only proof that a sound is audible, is that people hear it",
+                    "start": 97,
+                    "end": 159,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 2"
+                  }
+                ]
+              },
+              {
+                "line": 19,
+                "item": "target",
+                "id": "Mill.Argument.desire_only_evidence",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 12,
+                  "column": 1,
+                  "end_line": 15,
+                  "end_column": 204
+                },
+                "sources": [
+                  {
+                    "words": "In like manner, I apprehend, the sole evidence it is possible to produce that anything is desirable, is that people do actually desire it.",
+                    "start": 208,
+                    "end": 346,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 3"
+                  }
+                ]
+              },
+              {
+                "line": 23,
+                "item": "thing",
+                "id": "ann",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 20,
+                  "column": 1,
+                  "end_line": 31,
+                  "end_column": 27
+                }
+              },
+              {
+                "line": 24,
+                "item": "thing",
+                "id": "lamp, bell, prize",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 20,
+                  "column": 1,
+                  "end_line": 31,
+                  "end_column": 27
+                }
+              },
+              {
+                "line": 29,
+                "item": "fact",
+                "id": "Mill.Terms.Seen(lamp)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 26,
+                  "column": 3,
+                  "end_line": 26,
+                  "end_column": 18
+                }
+              },
+              {
+                "line": 30,
+                "item": "fact",
+                "id": "Mill.Terms.ProvedVisible(lamp)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 27,
+                  "column": 3,
+                  "end_line": 27,
+                  "end_column": 27
+                }
+              },
+              {
+                "line": 31,
+                "item": "fact",
+                "id": "Mill.Terms.Heard(bell)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 28,
+                  "column": 3,
+                  "end_line": 28,
+                  "end_column": 19
+                }
+              },
+              {
+                "line": 32,
+                "item": "fact",
+                "id": "Mill.Terms.ProvedAudible(bell)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 29,
+                  "column": 3,
+                  "end_line": 29,
+                  "end_column": 27
+                }
+              },
+              {
+                "line": 33,
+                "item": "fact",
+                "id": "Mill.Terms.IsPerson(ann)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 30,
+                  "column": 3,
+                  "end_line": 30,
+                  "end_column": 21
+                }
+              },
+              {
+                "line": 34,
+                "item": "fact",
+                "id": "Mill.Terms.Desires(ann, prize)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 31,
+                  "column": 3,
+                  "end_line": 31,
+                  "end_column": 27
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "claim": "Mill.Argument.general_desirable",
+      "outcome": "unwarranted_in_scope",
+      "settled_by": "Mill.AsWritten.only_own_desired",
+      "reason": "In the countermodel every ground in the scope is true and the claim is false. No derivation leads from those grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Mill.Argument.each_desires_own",
+          "role": "premise",
+          "standing": "assumed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "Mill.Argument.sight_only_proof",
+        "Mill.Argument.hearing_only_proof",
+        "Mill.Argument.end_must_be_acknowledged"
+      ],
+      "evidence": [
+        {
+          "name": "Mill.AsWritten.only_own_desired",
+          "role": "countermodel",
+          "adds": [],
+          "result": "accepted",
+          "scope": [
+            "Mill.Argument.each_desires_own"
+          ],
+          "not_assumed": [],
+          "not_verified": [],
+          "restate_target": [],
+          "definitions": [],
+          "obligation": {
+            "file": "2-Mill.AsWritten.only_own_desired.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "Mill.Argument.each_desires_own",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 21,
+                  "column": 1,
+                  "end_line": 24,
+                  "end_column": 82
+                },
+                "sources": [
+                  {
+                    "words": "each person, so far as he believes it to be attainable, desires his own happiness",
+                    "start": 602,
+                    "end": 683,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 5"
+                  },
+                  {
+                    "words": "This, however, being a fact",
+                    "start": 685,
+                    "end": 712,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 6"
+                  }
+                ]
+              },
+              {
+                "line": 17,
+                "item": "target",
+                "id": "Mill.Argument.general_desirable",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 26,
+                  "column": 1,
+                  "end_line": 29,
+                  "end_column": 157
+                },
+                "sources": [
+                  {
+                    "words": "No reason can be given why the general happiness is desirable",
+                    "start": 527,
+                    "end": 588,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 5"
+                  }
+                ]
+              },
+              {
+                "line": 21,
+                "item": "thing",
+                "id": "ann",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 33,
+                  "column": 1,
+                  "end_line": 42,
+                  "end_column": 26
+                }
+              },
+              {
+                "line": 22,
+                "item": "thing",
+                "id": "everyones, hers",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 33,
+                  "column": 1,
+                  "end_line": 42,
+                  "end_column": 26
+                }
+              },
+              {
+                "line": 25,
+                "item": "denotation",
+                "id": "Mill.Terms.general_happiness",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 38,
+                  "column": 3,
+                  "end_line": 38,
+                  "end_column": 39
+                }
+              },
+              {
+                "line": 28,
+                "item": "fact",
+                "id": "Mill.Terms.IsPerson(ann)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 39,
+                  "column": 3,
+                  "end_line": 39,
+                  "end_column": 21
+                }
+              },
+              {
+                "line": 29,
+                "item": "fact",
+                "id": "Mill.Terms.HappinessOf(hers, ann)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 40,
+                  "column": 3,
+                  "end_line": 40,
+                  "end_column": 30
+                }
+              },
+              {
+                "line": 30,
+                "item": "fact",
+                "id": "Mill.Terms.BelievesAttainable(ann, hers)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 41,
+                  "column": 3,
+                  "end_line": 41,
+                  "end_column": 37
+                }
+              },
+              {
+                "line": 31,
+                "item": "fact",
+                "id": "Mill.Terms.Desires(ann, hers)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 42,
+                  "column": 3,
+                  "end_line": 42,
+                  "end_column": 26
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "claim": "Mill.Argument.own_good",
+      "outcome": "unwarranted_in_scope",
+      "settled_by": "Mill.AsWritten.desired_not_good",
+      "reason": "In the countermodel every ground in the scope is true and the claim is false. No derivation leads from those grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Mill.Argument.desire_only_evidence",
+          "role": "claim",
+          "standing": "claimed"
+        },
+        {
+          "name": "Mill.Argument.each_desires_own",
+          "role": "premise",
+          "standing": "assumed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "Mill.Argument.sight_only_proof",
+        "Mill.Argument.hearing_only_proof",
+        "Mill.Argument.end_must_be_acknowledged"
+      ],
+      "evidence": [
+        {
+          "name": "Mill.AsWritten.desired_not_good",
+          "role": "countermodel",
+          "adds": [],
+          "result": "accepted",
+          "scope": [
+            "Mill.Argument.desire_only_evidence",
+            "Mill.Argument.each_desires_own"
+          ],
+          "not_assumed": [],
+          "not_verified": [
+            "Mill.Argument.desire_only_evidence"
+          ],
+          "restate_target": [],
+          "definitions": [
+            "Mill.Terms.Desired"
+          ],
+          "obligation": {
+            "file": "3-Mill.AsWritten.desired_not_good.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "Mill.Argument.desire_only_evidence",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 12,
+                  "column": 1,
+                  "end_line": 15,
+                  "end_column": 204
+                },
+                "sources": [
+                  {
+                    "words": "In like manner, I apprehend, the sole evidence it is possible to produce that anything is desirable, is that people do actually desire it.",
+                    "start": 208,
+                    "end": 346,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 3"
+                  }
+                ]
+              },
+              {
+                "line": 15,
+                "item": "ground",
+                "id": "Mill.Argument.each_desires_own",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 21,
+                  "column": 1,
+                  "end_line": 24,
+                  "end_column": 82
+                },
+                "sources": [
+                  {
+                    "words": "each person, so far as he believes it to be attainable, desires his own happiness",
+                    "start": 602,
+                    "end": 683,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 5"
+                  },
+                  {
+                    "words": "This, however, being a fact",
+                    "start": 685,
+                    "end": 712,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 6"
+                  }
+                ]
+              },
+              {
+                "line": 19,
+                "item": "target",
+                "id": "Mill.Argument.own_good",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 31,
+                  "column": 1,
+                  "end_line": 35,
+                  "end_column": 299
+                },
+                "sources": [
+                  {
+                    "words": "that happiness is a good",
+                    "start": 812,
+                    "end": 836,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 6"
+                  },
+                  {
+                    "words": "that each person's happiness is a good to that person",
+                    "start": 838,
+                    "end": 891,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 6"
+                  }
+                ]
+              },
+              {
+                "line": 23,
+                "item": "thing",
+                "id": "ann",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 44,
+                  "column": 1,
+                  "end_line": 52,
+                  "end_column": 29
+                }
+              },
+              {
+                "line": 24,
+                "item": "thing",
+                "id": "hers",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 44,
+                  "column": 1,
+                  "end_line": 52,
+                  "end_column": 29
+                }
+              },
+              {
+                "line": 29,
+                "item": "fact",
+                "id": "Mill.Terms.IsPerson(ann)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 48,
+                  "column": 3,
+                  "end_line": 48,
+                  "end_column": 21
+                }
+              },
+              {
+                "line": 30,
+                "item": "fact",
+                "id": "Mill.Terms.HappinessOf(hers, ann)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 49,
+                  "column": 3,
+                  "end_line": 49,
+                  "end_column": 30
+                }
+              },
+              {
+                "line": 31,
+                "item": "fact",
+                "id": "Mill.Terms.BelievesAttainable(ann, hers)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 50,
+                  "column": 3,
+                  "end_line": 50,
+                  "end_column": 37
+                }
+              },
+              {
+                "line": 32,
+                "item": "fact",
+                "id": "Mill.Terms.Desires(ann, hers)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 51,
+                  "column": 3,
+                  "end_line": 51,
+                  "end_column": 26
+                }
+              },
+              {
+                "line": 33,
+                "item": "fact",
+                "id": "Mill.Terms.ProvedDesirable(hers)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 52,
+                  "column": 3,
+                  "end_line": 52,
+                  "end_column": 29
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "claim": "Mill.Argument.general_good",
+      "outcome": "unwarranted_in_scope",
+      "settled_by": "Mill.AsWritten.each_but_not_all",
+      "reason": "In the countermodel every ground in the scope is true and the claim is false. No derivation leads from those grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Mill.Argument.own_good",
+          "role": "claim",
+          "standing": "claimed"
+        },
+        {
+          "name": "Mill.Argument.each_desires_own",
+          "role": "premise",
+          "standing": "assumed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "Mill.Argument.sight_only_proof",
+        "Mill.Argument.hearing_only_proof",
+        "Mill.Argument.end_must_be_acknowledged"
+      ],
+      "evidence": [
+        {
+          "name": "Mill.AsWritten.each_but_not_all",
+          "role": "countermodel",
+          "adds": [],
+          "result": "accepted",
+          "scope": [
+            "Mill.Argument.own_good",
+            "Mill.Argument.each_desires_own"
+          ],
+          "not_assumed": [],
+          "not_verified": [
+            "Mill.Argument.own_good"
+          ],
+          "restate_target": [],
+          "definitions": [],
+          "obligation": {
+            "file": "4-Mill.AsWritten.each_but_not_all.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "Mill.Argument.own_good",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 31,
+                  "column": 1,
+                  "end_line": 35,
+                  "end_column": 299
+                },
+                "sources": [
+                  {
+                    "words": "that happiness is a good",
+                    "start": 812,
+                    "end": 836,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 6"
+                  },
+                  {
+                    "words": "that each person's happiness is a good to that person",
+                    "start": 838,
+                    "end": 891,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 6"
+                  }
+                ]
+              },
+              {
+                "line": 15,
+                "item": "ground",
+                "id": "Mill.Argument.each_desires_own",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 21,
+                  "column": 1,
+                  "end_line": 24,
+                  "end_column": 82
+                },
+                "sources": [
+                  {
+                    "words": "each person, so far as he believes it to be attainable, desires his own happiness",
+                    "start": 602,
+                    "end": 683,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 5"
+                  },
+                  {
+                    "words": "This, however, being a fact",
+                    "start": 685,
+                    "end": 712,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 6"
+                  }
+                ]
+              },
+              {
+                "line": 19,
+                "item": "target",
+                "id": "Mill.Argument.general_good",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 37,
+                  "column": 1,
+                  "end_line": 40,
+                  "end_column": 75
+                },
+                "sources": [
+                  {
+                    "words": "and the general happiness, therefore, a good to the aggregate of all persons.",
+                    "start": 893,
+                    "end": 970,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 6"
+                  }
+                ]
+              },
+              {
+                "line": 23,
+                "item": "thing",
+                "id": "ann, bo, together",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 54,
+                  "column": 1,
+                  "end_line": 73,
+                  "end_column": 23
+                }
+              },
+              {
+                "line": 24,
+                "item": "thing",
+                "id": "everyones, hers, his",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 54,
+                  "column": 1,
+                  "end_line": 73,
+                  "end_column": 23
+                }
+              },
+              {
+                "line": 27,
+                "item": "denotation",
+                "id": "Mill.Terms.general_happiness",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 62,
+                  "column": 3,
+                  "end_line": 62,
+                  "end_column": 39
+                }
+              },
+              {
+                "line": 28,
+                "item": "denotation",
+                "id": "Mill.Terms.aggregate",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 63,
+                  "column": 3,
+                  "end_line": 63,
+                  "end_column": 30
+                }
+              },
+              {
+                "line": 31,
+                "item": "fact",
+                "id": "Mill.Terms.IsPerson(ann)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 64,
+                  "column": 3,
+                  "end_line": 64,
+                  "end_column": 21
+                }
+              },
+              {
+                "line": 32,
+                "item": "fact",
+                "id": "Mill.Terms.IsPerson(bo)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 65,
+                  "column": 3,
+                  "end_line": 65,
+                  "end_column": 20
+                }
+              },
+              {
+                "line": 33,
+                "item": "fact",
+                "id": "Mill.Terms.HappinessOf(hers, ann)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 66,
+                  "column": 3,
+                  "end_line": 66,
+                  "end_column": 30
+                }
+              },
+              {
+                "line": 34,
+                "item": "fact",
+                "id": "Mill.Terms.HappinessOf(his, bo)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 67,
+                  "column": 3,
+                  "end_line": 67,
+                  "end_column": 28
+                }
+              },
+              {
+                "line": 35,
+                "item": "fact",
+                "id": "Mill.Terms.BelievesAttainable(ann, hers)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 68,
+                  "column": 3,
+                  "end_line": 68,
+                  "end_column": 37
+                }
+              },
+              {
+                "line": 36,
+                "item": "fact",
+                "id": "Mill.Terms.BelievesAttainable(bo, his)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 69,
+                  "column": 3,
+                  "end_line": 69,
+                  "end_column": 35
+                }
+              },
+              {
+                "line": 37,
+                "item": "fact",
+                "id": "Mill.Terms.Desires(ann, hers)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 70,
+                  "column": 3,
+                  "end_line": 70,
+                  "end_column": 26
+                }
+              },
+              {
+                "line": 38,
+                "item": "fact",
+                "id": "Mill.Terms.Desires(bo, his)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 71,
+                  "column": 3,
+                  "end_line": 71,
+                  "end_column": 24
+                }
+              },
+              {
+                "line": 39,
+                "item": "fact",
+                "id": "Mill.Terms.GoodTo(hers, ann)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 72,
+                  "column": 3,
+                  "end_line": 72,
+                  "end_column": 25
+                }
+              },
+              {
+                "line": 40,
+                "item": "fact",
+                "id": "Mill.Terms.GoodTo(his, bo)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 73,
+                  "column": 3,
+                  "end_line": 73,
+                  "end_column": 23
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "claim": "Mill.Argument.happiness_an_end",
+      "outcome": "unwarranted_in_scope",
+      "settled_by": "Mill.AsWritten.good_but_no_end",
+      "reason": "In the countermodel every ground in the scope is true and the claim is false. No derivation leads from those grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Mill.Argument.own_good",
+          "role": "claim",
+          "standing": "claimed"
+        },
+        {
+          "name": "Mill.Argument.general_good",
+          "role": "claim",
+          "standing": "claimed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "Mill.Argument.sight_only_proof",
+        "Mill.Argument.hearing_only_proof",
+        "Mill.Argument.end_must_be_acknowledged",
+        "Mill.Argument.each_desires_own"
+      ],
+      "evidence": [
+        {
+          "name": "Mill.AsWritten.good_but_no_end",
+          "role": "countermodel",
+          "adds": [],
+          "result": "accepted",
+          "scope": [
+            "Mill.Argument.own_good",
+            "Mill.Argument.general_good"
+          ],
+          "not_assumed": [],
+          "not_verified": [
+            "Mill.Argument.own_good",
+            "Mill.Argument.general_good"
+          ],
+          "restate_target": [],
+          "definitions": [],
+          "obligation": {
+            "file": "5-Mill.AsWritten.good_but_no_end.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "Mill.Argument.own_good",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 31,
+                  "column": 1,
+                  "end_line": 35,
+                  "end_column": 299
+                },
+                "sources": [
+                  {
+                    "words": "that happiness is a good",
+                    "start": 812,
+                    "end": 836,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 6"
+                  },
+                  {
+                    "words": "that each person's happiness is a good to that person",
+                    "start": 838,
+                    "end": 891,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 6"
+                  }
+                ]
+              },
+              {
+                "line": 15,
+                "item": "ground",
+                "id": "Mill.Argument.general_good",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 37,
+                  "column": 1,
+                  "end_line": 40,
+                  "end_column": 75
+                },
+                "sources": [
+                  {
+                    "words": "and the general happiness, therefore, a good to the aggregate of all persons.",
+                    "start": 893,
+                    "end": 970,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 6"
+                  }
+                ]
+              },
+              {
+                "line": 19,
+                "item": "target",
+                "id": "Mill.Argument.happiness_an_end",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 42,
+                  "column": 1,
+                  "end_line": 45,
+                  "end_column": 118
+                },
+                "sources": [
+                  {
+                    "words": "Happiness has made out its title as one of the ends of conduct",
+                    "start": 971,
+                    "end": 1033,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 7"
+                  }
+                ]
+              },
+              {
+                "line": 23,
+                "item": "thing",
+                "id": "ann, together",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 75,
+                  "column": 1,
+                  "end_line": 86,
+                  "end_column": 35
+                }
+              },
+              {
+                "line": 24,
+                "item": "thing",
+                "id": "everyones, hers",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 75,
+                  "column": 1,
+                  "end_line": 86,
+                  "end_column": 35
+                }
+              },
+              {
+                "line": 27,
+                "item": "denotation",
+                "id": "Mill.Terms.general_happiness",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 81,
+                  "column": 3,
+                  "end_line": 81,
+                  "end_column": 39
+                }
+              },
+              {
+                "line": 28,
+                "item": "denotation",
+                "id": "Mill.Terms.aggregate",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 82,
+                  "column": 3,
+                  "end_line": 82,
+                  "end_column": 30
+                }
+              },
+              {
+                "line": 31,
+                "item": "fact",
+                "id": "Mill.Terms.IsPerson(ann)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 83,
+                  "column": 3,
+                  "end_line": 83,
+                  "end_column": 21
+                }
+              },
+              {
+                "line": 32,
+                "item": "fact",
+                "id": "Mill.Terms.HappinessOf(hers, ann)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 84,
+                  "column": 3,
+                  "end_line": 84,
+                  "end_column": 30
+                }
+              },
+              {
+                "line": 33,
+                "item": "fact",
+                "id": "Mill.Terms.GoodTo(hers, ann)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 85,
+                  "column": 3,
+                  "end_line": 85,
+                  "end_column": 25
+                }
+              },
+              {
+                "line": 34,
+                "item": "fact",
+                "id": "Mill.Terms.GoodTo(everyones, together)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 86,
+                  "column": 3,
+                  "end_line": 86,
+                  "end_column": 35
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "claim": "Mill.Argument.criterion_of_morality",
+      "outcome": "unwarranted_in_scope",
+      "settled_by": "Mill.AsWritten.end_but_no_criterion",
+      "reason": "In the countermodel every ground in the scope is true and the claim is false. No derivation leads from those grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Mill.Argument.happiness_an_end",
+          "role": "claim",
+          "standing": "claimed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "Mill.Argument.sight_only_proof",
+        "Mill.Argument.hearing_only_proof",
+        "Mill.Argument.end_must_be_acknowledged",
+        "Mill.Argument.each_desires_own"
+      ],
+      "evidence": [
+        {
+          "name": "Mill.AsWritten.end_but_no_criterion",
+          "role": "countermodel",
+          "adds": [],
+          "result": "accepted",
+          "scope": [
+            "Mill.Argument.happiness_an_end"
+          ],
+          "not_assumed": [],
+          "not_verified": [
+            "Mill.Argument.happiness_an_end"
+          ],
+          "restate_target": [],
+          "definitions": [],
+          "obligation": {
+            "file": "6-Mill.AsWritten.end_but_no_criterion.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "Mill.Argument.happiness_an_end",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 42,
+                  "column": 1,
+                  "end_line": 45,
+                  "end_column": 118
+                },
+                "sources": [
+                  {
+                    "words": "Happiness has made out its title as one of the ends of conduct",
+                    "start": 971,
+                    "end": 1033,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 7"
+                  }
+                ]
+              },
+              {
+                "line": 17,
+                "item": "target",
+                "id": "Mill.Argument.criterion_of_morality",
+                "module": "Mill.Argument",
+                "span": {
+                  "line": 47,
+                  "column": 1,
+                  "end_line": 49,
+                  "end_column": 24
+                },
+                "sources": [
+                  {
+                    "words": "and consequently one of the criteria of morality.",
+                    "start": 1035,
+                    "end": 1084,
+                    "edition": "Mill.Terms.Utilitarianism",
+                    "locator": "ch. IV, para. 3, sentence 7"
+                  }
+                ]
+              },
+              {
+                "line": 21,
+                "item": "thing",
+                "id": "ann",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 88,
+                  "column": 1,
+                  "end_line": 93,
+                  "end_column": 31
+                }
+              },
+              {
+                "line": 22,
+                "item": "thing",
+                "id": "everyones",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 88,
+                  "column": 1,
+                  "end_line": 93,
+                  "end_column": 31
+                }
+              },
+              {
+                "line": 25,
+                "item": "denotation",
+                "id": "Mill.Terms.general_happiness",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 92,
+                  "column": 3,
+                  "end_line": 92,
+                  "end_column": 39
+                }
+              },
+              {
+                "line": 28,
+                "item": "fact",
+                "id": "Mill.Terms.EndOfConduct(everyones)",
+                "module": "Mill.AsWritten",
+                "span": {
+                  "line": 93,
+                  "column": 3,
+                  "end_line": 93,
+                  "end_column": 31
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

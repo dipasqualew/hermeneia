@@ -1,0 +1,28 @@
+typed module Mill.DesireWithoutBelief
+import Mill.Terms
+import Mill.Argument
+import Mill.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume sight_only_proof
+assume hearing_only_proof
+assume end_must_be_acknowledged
+assume each_desires_own
+assume desired_is_good
+
+countermodel thinks_it_out_of_reach of own_good
+  adds desired_is_good
+  note "Ann does not believe that her happiness is attainable, so she is not said to desire it, and it need not be a good to her."
+  thing hers: Thing
+  thing ann: Someone
+  fact IsPerson(ann)
+  fact HappinessOf(hers, ann)

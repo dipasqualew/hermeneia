@@ -1,0 +1,31 @@
+typed module Hao.WithFishStandard
+import Std.Kinds
+import Hao.Terms
+import Hao.Argument
+import Hao.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume minnows_are_darting
+assume darting_is_pleasure
+assume chuang_is_no_fish
+assume hui_is_not_chuang
+assume hui_asked_how_possible
+assume hui_asked_how_he_knew
+assume chuang_knew_by_feeling
+assume only_fish_can_know
+
+derivation by_fish_standard of chuang_cannot_know
+  adds only_fish_can_know
+  step standard: every x: Creature, not Fish(x) implies not CanKnowFishPleasure(x) by ground only_fish_can_know
+  step for_chuang: not Fish(chuang_tzu) implies not CanKnowFishPleasure(chuang_tzu) by everyElim standard with chuang_tzu
+  step no_fish: not Fish(chuang_tzu) by ground chuang_is_no_fish
+  step cannot_know: not CanKnowFishPleasure(chuang_tzu) by impliesElim for_chuang, no_fish

@@ -1,0 +1,54 @@
+typed module Hao.Argument
+import Std.Kinds
+import Hao.Terms
+
+premise minnows_are_darting: some x: Creature, Minnow(x) and DartingAbout(x)
+  source "See how the minnows are darting about!" at 94..132 in Giles "paragraph 1"
+  note "Said by Chuang Tzŭ. The plural is reduced to `at least one`."
+
+premise darting_is_pleasure: every x: Creature, Minnow(x) and DartingAbout(x) implies HasFishPleasure(x)
+  source "That is the pleasure of fishes." at 133..164 in Giles "paragraph 1"
+  note "Said by Chuang Tzŭ, without argument. `That` is read as the darting about of these minnows. It could also identify the pleasure with the darting, which the logic cannot say without identity. Hui Tzŭ does not deny it. He questions whether Chuang Tzŭ can know it."
+
+premise chuang_is_no_fish: not Fish(chuang_tzu)
+  source "You not being a fish yourself" at 168..197 in Giles "paragraph 2"
+  source "you, not being a fish" at 450..471 in Giles "paragraph 4"
+  note "Said by Hui Tzŭ, and not disputed by Chuang Tzŭ."
+
+claim chuang_cannot_know: not CanKnowFishPleasure(chuang_tzu)
+  source "how can you possibly know in what consists the pleasure of fishes?" at 215..281 in Giles "paragraph 2"
+  from chuang_is_no_fish
+  note "Hui Tzŭ's move. It has the form of a question, but he gives a reason with it and later states the same content as something that follows, so it is read as rhetorical. Read as a sincere question, it would claim nothing."
+
+premise hui_is_not_chuang: not SameAs(hui_tzu, chuang_tzu)
+  source "you not being I" at 289..304 in Giles "paragraph 3"
+  source "I, not being you" at 372..388 in Giles "paragraph 4"
+  note "Said by Chuang Tzŭ and repeated by Hui Tzŭ."
+
+claim hui_cannot_know_that: not CanKnowIgnorance(hui_tzu, chuang_tzu)
+  source "how can you know that I do not know?" at 329..365 in Giles "paragraph 3"
+  from hui_is_not_chuang
+  note "Chuang Tzŭ's retort, also a rhetorical question with a reason. He turns the form of Hui Tzŭ's move against him, and need not accept that form himself. It says that Hui Tzŭ cannot know the conclusion of his first move, not that the conclusion is false."
+
+claim same_holds_for_fish: not CanKnowWhatKnown(hui_tzu, chuang_tzu) implies not CanKnowFishPleasure(chuang_tzu)
+  source "If I, not being you, cannot know what you know" at 369..415 in Giles "paragraph 4"
+  source "it follows that you, not being a fish, cannot know in what consists the pleasure of fishes." at 434..525 in Giles "paragraph 4"
+  from hui_is_not_chuang, chuang_is_no_fish
+  note "Hui Tzŭ's reply. He claims a conditional, so its condition is not recorded as something he asserts. The two phrases with `not being` are read as the grounds. The condition takes up Chuang Tzŭ's retort but widens it, from knowing that he does not know to knowing what he knows."
+
+premise hui_asked_how_possible: AskedHowPossible(hui_tzu, chuang_tzu)
+  source "how can you possibly know in what consists the pleasure of fishes?" at 215..281 in Giles "paragraph 2"
+  note "The narrator reports that Hui Tzŭ asked this. The premise records the asking, not an answer. No claim cites it. It stands here for comparison with Chuang Tzŭ's report of the question."
+
+premise hui_asked_how_he_knew: AskedHowKnew(hui_tzu, chuang_tzu)
+  source "You asked me how I knew in what consists the pleasure of fishes." at 591..655 in Giles "paragraph 5"
+  note "Asserted by Chuang Tzŭ as a report of the original question. Hui Tzŭ's own words were `how can you possibly know`, so the report may change the question."
+
+claim hui_knew_he_knew: KnewThatKnew(hui_tzu, chuang_tzu)
+  source "Your very question shows that you knew I knew." at 656..702 in Giles "paragraph 5"
+  from hui_asked_how_he_knew
+  note "Chuang Tzŭ's last move. `Shows` marks the inference. The ground is the question as he has just reported it."
+
+premise chuang_knew_by_feeling: KnewFromFeelings(chuang_tzu)
+  source "I knew it from my own feelings on this bridge." at 703..749 in Giles "paragraph 5"
+  note "Asserted by Chuang Tzŭ as the answer to the question how he knew. He gives no argument that feelings of his own can yield this knowledge."
