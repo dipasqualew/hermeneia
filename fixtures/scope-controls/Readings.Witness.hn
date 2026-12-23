@@ -1,0 +1,9 @@
+module Readings.Witness
+import Epictetus.Terms
+
+reading witness 1
+  note "A control. Its one rule runs the way that “for” does in the passage, from the reason to the statement."
+
+rule support socrates_as_witness(x, w): would_have_seemed_terrible_if_it_were(x, w) => is_nothing_terrible(x)
+  note "What would have seemed so to a good judge supports the statement. It may need more grounds, as E15 shows."
+enable socrates_as_witness

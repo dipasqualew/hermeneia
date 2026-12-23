@@ -1,0 +1,8 @@
+typed module Open
+import Aristotle.Terms
+import Aristotle.Conversion
+
+hermeneutic classical
+enable everyElim
+
+assume every_B_is_A

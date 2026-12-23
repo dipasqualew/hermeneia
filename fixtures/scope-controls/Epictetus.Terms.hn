@@ -1,0 +1,4 @@
+module Epictetus.Terms
+
+primitive is_nothing_terrible(matter)
+primitive would_have_seemed_terrible_if_it_were(matter, judge)

@@ -1,0 +1,9 @@
+module Grounds
+import Stories.Climb
+import Limits.JointPremises
+
+enable BrokenCommand
+
+claim ForfeitWithoutTheGlance(g, x, y): forbids_looking_back(g, x, y) => loses_again(x, y)
+  note "The other half of the control in Limits.JointPremises: the command alone."
+  apply * from forbids_looking_back(g, x, y)

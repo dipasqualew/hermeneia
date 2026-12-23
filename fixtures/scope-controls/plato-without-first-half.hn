@@ -1,0 +1,7 @@
+# Euthyphro 10d
+A2 asks_to_exclude_reverse(Socrates, Euthyphro, Piety)
+   source "not holy because it is loved?" at 42..71
+   uncertain segmentation "This is the second half of the same question."
+A3 answers_yes(Euthyphro)
+   source "EUTHYPHRO: Yes." at 72..87
+   uncertain meaning "The scope of the assent is left open."

@@ -1,0 +1,6 @@
+# Prior Analytics I.2, 25a17-18, as a narration
+A1 every_is("B", "A")
+   source "if every B is A"
+A2 some_is("A", "B")
+   source "then some A is B."
+   marker "then"

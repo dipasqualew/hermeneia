@@ -41,5 +41,5 @@ Which failures call for earlier context, joint grounds or simply a better transl
 
 | ID | Title |
 | - | - |
-| E12-01 | [Test what disappears when a premise is removed](E12-01-scope-controls.md) |
+| E12-01 | [Test what disappears when a premise is removed](../completed/E12-01-scope-controls.md) |
 | E12-02 | [Rank scope changes against the observed failures](E12-02-scope-decision.md) |

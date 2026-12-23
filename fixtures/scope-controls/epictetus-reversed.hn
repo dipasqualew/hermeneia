@@ -1,0 +1,6 @@
+# A control: the reason first, which is not the order of the passage
+A4 would_have_seemed_terrible_if_it_were(Death, Socrates)
+   source "for if it were it would have seemed so to Socrates;"
+   marker "for"
+A3 is_nothing_terrible(Death)
+   source "for example, death is nothing terrible,"

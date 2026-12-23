@@ -1,0 +1,12 @@
+typed module Rejected
+import Aristotle.Terms
+import Aristotle.Conversion
+
+hermeneutic classical
+enable everyElim
+
+assume every_B_is_A
+
+derivation wrong_step of some_A_is_B
+  note "A deliberate mistake: the premise is about every B, and does not say that some A is B."
+  step converts: some x: Thing, A(x) and B(x) by ground every_B_is_A

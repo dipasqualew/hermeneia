@@ -1,0 +1,6 @@
+# Two clauses of the Encheiridion, in the order of the passage
+A3 is_nothing_terrible(Death)
+   source "for example, death is nothing terrible,"
+A4 would_have_seemed_terrible_if_it_were(Death, Socrates)
+   source "for if it were it would have seemed so to Socrates;"
+   marker "for"
