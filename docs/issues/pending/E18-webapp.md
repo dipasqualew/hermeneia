@@ -21,6 +21,12 @@ R1–R3 cover choosing and editing readings, compiling narrations and reviewing 
 
 [E11](../completed/E11-reader.md) supplies the offline reader and comparisons. [E15](../completed/E15-typed-translation.md) supplies typed translation and source checks. Both are complete. Start with the installed CLI and its existing reports. Use the [E4 contract](E4-report-and-acceptance.md) when available.
 
+## Frontend and testing
+
+Build the frontend with Vite, TypeScript and React. Use Material UI components throughout the app.
+
+Require Playwright end-to-end tests for happy paths through critical user journeys (CUJs) only. Start with running an example in [E18-01](E18-01-local-runner.md). Cover passage review and comparing readings as those journeys become available. Use unit, component and integration tests for the remaining CLI options, edge cases and failures.
+
 ## Acceptance tests
 
 - Start a local server, open the app and run a real example. This first delivery needs only the command result and diagnostics.
