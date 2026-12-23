@@ -65,6 +65,7 @@ Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10, E
 | E17 | [Test a second hermeneutic on the same words](pending/E17-second-hermeneutic.md) | R1, R4–R7 |
 | E4 | [Report contract and acceptance suite](pending/E4-report-and-acceptance.md) | R2, R4, R5, R7 |
 | E6 | [Reproducible workflow and MVP review](pending/E6-mvp-closeout.md) | R1–R7 |
+| E18 | [Run Hermeneia and review a passage in a local web app](pending/E18-webapp.md) | R1–R7 |
 
 ## After the classical milestone
 
@@ -73,3 +74,7 @@ The reader can now compare [Rust reconstructions](completed/E11-05-compare-readi
 The next question is how much work it takes to learn something from an unfamiliar passage. E15 [measured the repairs needed](../demo/E15.md#4-tell-the-models-work-from-the-reviewers) on a known example. E16 freezes the rules and tests independent readings of fresh passages. E12 uses those findings to review narration before E17 chooses a second hermeneutic. E4 then versions the reports and E6 checks the complete workflow from a fresh clone.
 
 Keep broad library expansion, a visual editor, general proof search and automatic countermodel discovery outside this sequence.
+
+## Local web app
+
+[E18-01](pending/E18-01-local-runner.md) starts with a page that runs the local binary and shows its output. Its dependencies are complete. [E18](pending/E18-webapp.md) then lets a reader select words in the original passage, follow an inference into the generated Lean, edit the reconstruction and run every CLI workflow from the browser.
