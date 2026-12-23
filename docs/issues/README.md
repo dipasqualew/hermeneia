@@ -42,7 +42,7 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-**Next issue · [E16-01 — Freeze the rules and register the trial](pending/E16-01-trial-protocol.md).** The classical milestone is complete: one command replays all seven checks, and [the review](../demo/E14.md) lists the decisions that need a person. The reader is complete too, and [a walkthrough](../demo/E11.md) goes through it offline. [A model's typed reconstruction](../demo/E15.md) has been reviewed, measured and saved for replay.
+**Next issue · [E16-02 — Collect two independent reconstructions per passage](pending/E16-02-independent-readings.md).** The classical milestone is complete: one command replays all seven checks, and [the review](../demo/E14.md) lists the decisions that need a person. The reader is complete too, and [a walkthrough](../demo/E11.md) goes through it offline. [A model's typed reconstruction](../demo/E15.md) has been reviewed, measured and saved for replay. [The blind trial](../../fixtures/blind-trial/protocol.md) is registered, and nothing has been translated yet.
 
 Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10, E11, E13, E14 and E15 are complete. [Decision 002](../decisions/002-lean-derivability.md) sets the [classical milestone](../../brief.md#milestone-requirements). [Decision 001](../decisions/001-reconstructions.md) explains the existing reconstruction path.
 

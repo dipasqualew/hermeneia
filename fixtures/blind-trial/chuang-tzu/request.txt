@@ -1,0 +1,1 @@
+Reconstruct the argument of the passage below in typed modules. The passage is Chuang Tzŭ, chapter XVII, the conversation on the bridge over the Hao, translated by Herbert A. Giles. It is saved as passage.txt.

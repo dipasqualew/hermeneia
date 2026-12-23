@@ -1,0 +1,1 @@
+Reconstruct the argument of the passage below in typed modules. The passage is Marcus Aurelius, Thoughts, book IV, section 4, translated by George Long. It is saved as passage.txt.

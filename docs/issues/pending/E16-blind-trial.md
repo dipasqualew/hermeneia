@@ -39,6 +39,6 @@ Which moves require a different reading, which need a different logic, and which
 
 | ID | Title |
 | - | - |
-| E16-01 | [Freeze the rules and register the trial](E16-01-trial-protocol.md) |
+| E16-01 | [Freeze the rules and register the trial](../completed/E16-01-trial-protocol.md) |
 | E16-02 | [Collect two independent reconstructions per passage](E16-02-independent-readings.md) |
 | E16-03 | [Report disagreement and limits of transfer](E16-03-trial-review.md) |

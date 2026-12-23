@@ -27,4 +27,4 @@ Observe how two translators interpret the same text under the same rules before 
 
 ## Notes
 
-Follow E15's review record. Record when two sessions share a model. Independence of sessions does not imply independent training.
+Follow [the registered protocol](../../../fixtures/blind-trial/protocol.md) and E15's review record. Record when two sessions share a model. Independence of sessions does not imply independent training.

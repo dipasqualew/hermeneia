@@ -1,0 +1,1 @@
+Reconstruct the argument of the passage below in typed modules. The passage is John Stuart Mill, Utilitarianism, chapter IV, third paragraph. It is saved as passage.txt.
