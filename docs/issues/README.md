@@ -63,4 +63,4 @@ Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10 an
 | E4 | [Report contract and acceptance suite](pending/E4-report-and-acceptance.md) | R2, R4, R5, R7 |
 | E6 | [Reproducible workflow and MVP review](pending/E6-mvp-closeout.md) | R1–R7 |
 
-E11-01 and E11-02 remain complete. Resume the reader at [E11-03](pending/E11-03-inspect-claim.md) after E14. E12 then reviews scope, E4 versions the reports and E6 checks the full workflow. The classical milestone includes its own readable and machine-readable results and offline replay.
+E11-01, E11-02 and E11-07 are complete. Resume the reader at [E11-03](pending/E11-03-inspect-claim.md) after E14. E12 then reviews scope, E4 versions the reports and E6 checks the full workflow. The classical milestone includes its own readable and machine-readable results and offline replay.

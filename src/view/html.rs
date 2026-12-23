@@ -9,7 +9,7 @@ use super::saved::{
     Atom, Claim, Content, Diagnostic, Failure, Hermeneutic, Narration, Reconstruction,
     Relationship, Saved,
 };
-use super::visible;
+use super::{verdict, visible};
 use crate::report::json::Span;
 
 const STYLE: &str = "\
@@ -28,9 +28,14 @@ section.item { border-top: 1px solid; padding: 0 .75rem .75rem; }
 #[must_use]
 pub fn page(report: &Saved, file: &str) -> String {
     let (about, results) = match &report.content {
+        Content::Verification(verification) => verdict::parts(verification),
         Content::Narration(narration) => narration_parts(narration),
         Content::Reconstruction(reconstruction) => reconstruction_parts(reconstruction),
         Content::Failure(failure) => failure_parts(failure, &report.status),
+    };
+    let extra = match &report.content {
+        Content::Verification(_) => verdict::STYLE,
+        _ => "",
     };
     let file = escape(file);
     let status = field("Status", &status(report));
@@ -43,7 +48,7 @@ pub fn page(report: &Saved, file: &str) -> String {
          style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">\n\
          <meta name=\"viewport\" content=\"width=device-width\">\n\
          <title>{file} · Hermeneia</title>\n\
-         <style>\n{STYLE}</style>\n\
+         <style>\n{STYLE}{extra}</style>\n\
          </head>\n\
          <body>\n\
          <h1>{file}</h1>\n\
@@ -63,6 +68,12 @@ fn status(report: &Saved) -> String {
         }
         (Content::Reconstruction(_), _) => {
             "This report is partial. Circular evidence was rejected, and the rest was checked."
+        }
+        (Content::Verification(_), "checked") => {
+            "Lean judged the evidence. This does not mean that the claims are verified."
+        }
+        (Content::Verification(_), _) => {
+            "Lean could not be run or failed. The claims concerned have no verdict."
         }
         (_, "syntax_error") => "The source could not be parsed, so nothing was assessed.",
         (_, "hermeneutic_mismatch") => {
@@ -422,7 +433,7 @@ fn diagnostics_section(found: &[Diagnostic]) -> String {
     format!("<h2>Diagnostics</h2>\n{body}")
 }
 
-fn diagnostics<'a>(found: impl IntoIterator<Item = &'a Diagnostic>) -> String {
+pub(super) fn diagnostics<'a>(found: impl IntoIterator<Item = &'a Diagnostic>) -> String {
     let mut items = String::new();
     for diagnostic in found {
         let severity = diagnostic
@@ -458,7 +469,7 @@ fn diagnostics<'a>(found: impl IntoIterator<Item = &'a Diagnostic>) -> String {
 }
 
 /// A place in a module, or in the narration program.
-fn place(module: Option<&str>, span: Span) -> String {
+pub(super) fn place(module: Option<&str>, span: Span) -> String {
     let at = format!("line {}, column {}", span.line, span.column);
     match module {
         Some(module) => format!("{} {at}", code(module)),
@@ -467,7 +478,7 @@ fn place(module: Option<&str>, span: Span) -> String {
 }
 
 /// An ordered list of links to items. Each row is the place that its item returns to.
-fn list(
+pub(super) fn list(
     title: &str,
     kind: &str,
     empty: &str,
@@ -487,7 +498,7 @@ fn list(
     format!("<h2>{title}</h2>\n<ol>\n{items}</ol>\n")
 }
 
-fn item(kind: &str, n: usize, title: &str, body: &str) -> String {
+pub(super) fn item(kind: &str, n: usize, title: &str, body: &str) -> String {
     let n = n + 1;
     format!(
         "<section class=\"item\" id=\"{kind}-{n}\">\n<h3>{title}</h3>\n{body}\
@@ -496,11 +507,11 @@ fn item(kind: &str, n: usize, title: &str, body: &str) -> String {
 }
 
 /// `value` is HTML.
-fn field(name: &str, value: &str) -> String {
+pub(super) fn field(name: &str, value: &str) -> String {
     format!("<dt>{name}</dt>\n<dd>{value}</dd>\n")
 }
 
-fn names(names: &[String]) -> String {
+pub(super) fn names(names: &[String]) -> String {
     if names.is_empty() {
         return "None".to_owned();
     }
@@ -508,16 +519,16 @@ fn names(names: &[String]) -> String {
     names.join(", ")
 }
 
-fn quotation(text: &str) -> String {
+pub(super) fn quotation(text: &str) -> String {
     format!("<blockquote dir=\"auto\">{}</blockquote>\n", escape(text))
 }
 
-fn code(text: &str) -> String {
+pub(super) fn code(text: &str) -> String {
     format!("<code>{}</code>", escape(text))
 }
 
 /// `text` as HTML that shows it and does nothing else, in an element or a quoted attribute.
-fn escape(text: &str) -> String {
+pub(super) fn escape(text: &str) -> String {
     visible(text)
         .replace('&', "&amp;")
         .replace('<', "&lt;")

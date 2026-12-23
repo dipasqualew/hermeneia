@@ -9,7 +9,7 @@ mod text;
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use super::{
     Declaration, Ground, Location, Module, Move, Reason, Reconstruction, Role, Standing, Step,
@@ -17,9 +17,10 @@ use super::{
 use lean::{Finding, Lean};
 use lower::{Index, Statement, obligation, stated};
 pub use lower::{Obligation, Origin};
+pub(crate) use text::{Names, formula, term};
 
 /// How a claimed move stands.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Outcome {
     /// A derivation checked.

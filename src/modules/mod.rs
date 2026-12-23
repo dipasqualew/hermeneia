@@ -17,7 +17,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::report::json::Span;
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Location {
     pub module: String,
     pub span: Span,

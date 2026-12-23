@@ -164,7 +164,7 @@ The JSON report has the fields of [`resolve`](#the-result), with the `status` `c
 | `evidence[].scope`, `not_assumed`, `restate_target`, `definitions` | The scope, the cited grounds left out of it, those that say the same as the claim, and the definitions replaced. |
 | `evidence[].obligation` | The name of the Lean file, and a `map` from its lines to IDs, places in `.hn` files and quoted words. |
 
-`view` and `compare` do not read these reports yet.
+`hermeneia view` turns this report into [a page](../README.md#usage). `compare` does not read it yet.
 
 ## Errors
 

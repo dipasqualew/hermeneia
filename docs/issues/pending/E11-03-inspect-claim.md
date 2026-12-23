@@ -20,7 +20,7 @@ Find what a reconstruction claims, which words it cites and how far the written 
 - [ ] Let a reader find the demonstrations of a proposition and inspect claims that check only part of an argument. Keep citations separate from steps used as evidence.
 - [ ] Show the warrants for the selected target and the grounds each summarises. Make a missing target or an empty set of warrants explicit.
 - [ ] Exercise both [backward-glance reconstructions](../../../fixtures/translations/backward-glance/review.md), P15 and a [partial check after a cycle](../../modules.md#circular-evidence).
-- [ ] Show the two E13 reports with their source, proposition, active logic, editorial commitments and separate evidence for each verdict.
+- [x] Show the two E13 reports with their source, proposition, active logic, editorial commitments and separate evidence for each verdict.
 
 ## Acceptance criteria
 
@@ -33,3 +33,5 @@ Find what a reconstruction claims, which words it cites and how far the written 
 ## Notes
 
 See [decision 001](../../decisions/001-reconstructions.md). A quotation, a citation and an enabled principle each tell the reader something different. [E11-04](E11-04-proof-paths.md) follows the steps behind each warrant.
+
+[E11-07](../completed/E11-07-view-verified.md) did the task on the E13 reports and meets the first criterion. The other tasks are about `check` reports and remain open.

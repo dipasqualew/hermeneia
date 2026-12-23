@@ -1,4 +1,4 @@
-//! Reads a saved report from `compile` or `check` back from JSON.
+//! Reads a saved report from `compile`, `check` or `verify` back from JSON.
 //!
 //! Only what the page shows is read, so other fields can change freely.
 
@@ -9,6 +9,7 @@ use serde::Deserialize;
 use serde::de::DeserializeOwned;
 use serde_json::Value;
 
+use super::verified::Verification;
 use super::visible;
 use crate::modules::Literal;
 use crate::report::json::Span;
@@ -25,6 +26,8 @@ pub(super) enum Content {
     Narration(Narration),
     /// Also a partial report after a cycle, which has its own status.
     Reconstruction(Reconstruction),
+    /// Lean judged the claims, or failed to.
+    Verification(Verification),
     /// The run stopped before it assessed anything.
     Failure(Failure),
 }
@@ -249,7 +252,7 @@ pub(super) struct Link {
 }
 
 impl Saved {
-    /// Reads a report that `compile` or `check` saved, whether or not the run succeeded.
+    /// Reads a report that `compile`, `check` or `verify` saved, whether or not the run succeeded.
     ///
     /// # Errors
     /// Returns a message if the text is anything else. It is safe to print to a terminal.
@@ -264,6 +267,11 @@ impl Saved {
             ("compiled", "adjacent_forward") => Content::Narration(read(report)?),
             ("compiled" | "declaration_error", "explicit_steps") => {
                 Content::Reconstruction(read(report)?)
+            }
+            ("checked" | "backend_error", "") if has("moves") => {
+                let verification: Verification = read(report)?;
+                verification.validate().map_err(|error| visible(&error))?;
+                Content::Verification(verification)
             }
             // `check-translation` also has a `syntax_error`, but no lists of results.
             (
@@ -281,7 +289,7 @@ impl Saved {
                 };
                 return Err(visible(&format!(
                     "it is not a report that this version can show ({found}). \
-                     Give a report saved by `compile` or `check`"
+                     Give a report saved by `compile`, `check` or `verify`"
                 )));
             }
         };
@@ -293,7 +301,7 @@ fn read<T: DeserializeOwned>(report: Value) -> Result<T, String> {
     serde_json::from_value(report).map_err(|error| {
         visible(&format!(
             "the report is incomplete or from another version ({error}). \
-             Save it again with `compile` or `check`"
+             Save it again with the command that made it"
         ))
     })
 }

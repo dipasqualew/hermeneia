@@ -501,7 +501,7 @@ fn files_that_are_not_reports_are_refused_by_name() {
     ] {
         let message = refused(&alone(name, text));
         assert!(message.contains(found), "{message}");
-        assert!(message.contains("saved by `compile` or `check`"));
+        assert!(message.contains("saved by `compile`, `check` or `verify`"));
     }
     let comparison = fixture("fixtures/reading-comparison/expected.comparison.json");
     assert!(refused(&comparison).contains("its status is `compared`"));

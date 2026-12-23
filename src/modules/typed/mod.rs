@@ -10,7 +10,7 @@ pub mod verify;
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use super::{Diagnostic, Location, Reference, Source, Span, closure, open, reader};
 
@@ -55,7 +55,7 @@ const fn rule(name: &'static str, steps: &'static [&'static str], names_subject:
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Term {
     /// A name as written, until it is resolved. Afterwards, a variable bound around the term.
@@ -66,7 +66,7 @@ pub enum Term {
     Subject(String),
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Formula {
     Holds {
@@ -83,7 +83,7 @@ pub enum Formula {
     Some(Binder),
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Binder {
     #[serde(flatten)]
     pub variable: Variable,
@@ -91,7 +91,7 @@ pub struct Binder {
 }
 
 /// A name with its type: a bound variable, a parameter, a witness or a thing in a countermodel.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Variable {
     pub name: String,
     #[serde(rename = "type")]
@@ -118,7 +118,7 @@ pub struct Citation {
     pub span: Span,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Serialize, Deserialize)]
 #[serde(tag = "by", rename_all = "snake_case")]
 pub enum Reason {
     Ground {
@@ -133,7 +133,7 @@ pub enum Reason {
     },
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Serialize, Deserialize)]
 pub struct Step {
     pub id: String,
     pub concludes: Formula,
@@ -142,7 +142,7 @@ pub struct Step {
 }
 
 /// A thing of the model that a declared subject is.
-#[derive(Debug, Serialize)]
+#[derive(Debug, Serialize, Deserialize)]
 pub struct Denotation {
     pub subject: String,
     pub thing: String,
@@ -150,7 +150,7 @@ pub struct Denotation {
 }
 
 /// An atomic proposition that is true in the model. Any that is not listed is false.
-#[derive(Debug, Serialize)]
+#[derive(Debug, Serialize, Deserialize)]
 pub struct Fact {
     pub predicate: String,
     pub things: Vec<String>,

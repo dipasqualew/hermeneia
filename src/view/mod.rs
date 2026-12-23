@@ -1,7 +1,10 @@
 //! The reader: turns a saved report into one page that a browser can open offline.
 
+mod graph;
 mod html;
 mod saved;
+mod verdict;
+mod verified;
 
 pub use html::page;
 pub use saved::Saved;

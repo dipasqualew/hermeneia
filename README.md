@@ -96,7 +96,7 @@ cargo run -- resolve fixtures/aristotle/WithExistence.hn
 cargo run -- verify fixtures/aristotle/WithExistence.hn -o report.json --text report.txt --obligations obligations
 ```
 
-`view` turns a report saved by `compile` or `check` into one HTML page. Open the page in any browser:
+`view` turns a report saved by `compile`, `check` or `verify` into one HTML page. Open the page in any browser:
 
 ```sh
 cargo run -- view fixtures/translations/backward-glance/report.json -o reading.html
@@ -104,6 +104,13 @@ open reading.html    # macOS; use xdg-open on Linux
 ```
 
 The page gives the status, the reading or entry module, and the diagnostics. Below them it lists the atoms and moves, or the claims, with their outcomes. Select one to jump to it, and use **Back to the list** or the browser's Back button to return. A move shows the words, the translator's choices, and each warrant or the reason there is none. Pairs outside the scope are listed as unassessed. It needs only the saved report: no source files, network or running service. A report of an error can be opened too. `view` never changes the report.
+
+For a report from `verify`, the page also draws each derivation from its grounds to the claim, and shows each countermodel as its things and what is true of them. It does not run Lean:
+
+```sh
+cargo run -- verify fixtures/aristotle/WithExistence.hn -o report.json
+cargo run -- view report.json -o verdict.html
+```
 
 [`fixtures/ethics/README.md`](fixtures/ethics/README.md) shows how far P1–P15 are supported under different selections. [`fixtures/ethics/source/`](fixtures/ethics/source/README.md) has the text of the *Ethics* that these modules reconstruct, with the references it prints.
 

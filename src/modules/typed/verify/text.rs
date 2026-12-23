@@ -9,7 +9,7 @@ use super::{
 };
 
 /// A formula in the syntax of `.hn`, with brackets around every compound part.
-pub(super) fn formula(f: &Formula) -> String {
+pub(crate) fn formula(f: &Formula) -> String {
     let part = |f: &Formula| match f {
         Formula::Holds { .. } | Formula::Not(_) => formula(f),
         _ => format!("({})", formula(f)),
@@ -33,27 +33,27 @@ pub(super) fn formula(f: &Formula) -> String {
     }
 }
 
-fn term(t: &Term) -> &str {
+pub(crate) fn term(t: &Term) -> &str {
     let (Term::Variable(name) | Term::Witness(name) | Term::Subject(name)) = t;
     name
 }
 
 /// The last part of each full name that no other declaration shares.
-struct Names<'a>(BTreeMap<&'a str, &'a str>);
+pub(crate) struct Names<'a>(BTreeMap<&'a str, &'a str>);
 
 impl<'a> Names<'a> {
-    fn new(index: &Index<'a>) -> Self {
+    pub(crate) fn new(all: impl Iterator<Item = &'a str> + Clone) -> Self {
         let local = |name: &'a str| name.rsplit('.').next().unwrap_or(name);
         let mut count: BTreeMap<&str, usize> = BTreeMap::new();
-        for name in index.keys() {
+        for name in all.clone() {
             *count.entry(local(name)).or_default() += 1;
         }
-        let names = index.keys().map(|name| (*name, local(name)));
-        Self(names.filter(|(_, short)| count[short] == 1).collect())
+        let names = all.map(|name| (name, local(name)));
+        Self(names.filter(|(_, short)| count[*short] == 1).collect())
     }
 
     /// Shortens every full name in the text.
-    fn short(&self, text: &str) -> String {
+    pub(crate) fn short(&self, text: &str) -> String {
         let is_name = |c: char| c.is_ascii_alphanumeric() || c == '_' || c == '.';
         let mut out = String::new();
         let mut rest = text;
@@ -92,7 +92,7 @@ pub(super) fn report(v: &Verification) -> String {
     let declarations = v.modules.iter().flat_map(|m| &m.declarations);
     let index: Index = declarations.map(|d| (d.name.as_str(), d)).collect();
     let mut page = Page {
-        names: Names::new(&index),
+        names: Names::new(index.keys().copied()),
         index,
         text: String::new(),
     };

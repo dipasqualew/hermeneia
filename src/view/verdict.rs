@@ -1,0 +1,890 @@
+//! The parts of the page for a report from `verify`. It repeats what Lean found and judges nothing.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::fmt::Write;
+
+use super::graph::{Edge, Node, draw};
+use super::html::{code, escape, field, item, list, names, place, quotation};
+use super::verified::{
+    Attempt, Declaration, Evidence, Module, Move, Obligation, Problem, Quotation, Role, Standing,
+    Verification,
+};
+use crate::modules::typed::verify::{Names, Outcome, formula, term};
+use crate::modules::typed::{CLASSICAL, Denotation, Fact, Formula, Reason, Step, Variable};
+
+/// What these pages need beyond the style of every page.
+pub(super) const STYLE: &str = "\
+h4 { margin-top: 2rem; }
+p.formula { font-size: 1.1rem; }
+.quote { margin: .5rem 0; }
+.quote blockquote { margin: 0; }
+.ground, .thing { border: 1px solid; border-radius: 5px; padding: .5rem .75rem; margin: .5rem 0; }
+.premise { --ink: light-dark(#1d5fa8, #84b8f0); }
+.commitment { --ink: light-dark(#9a5200, #f0b060); }
+.earlier { --ink: light-dark(#6a3fa0, #c4a4f0); }
+.supposition { --ink: light-dark(#4a6a50, #a0c8a8); }
+.problem { --ink: light-dark(#b3182a, #ff8f98); }
+.ground { border: 2px solid var(--ink); }
+.ground.commitment { border-style: dashed; }
+.ground.earlier { border-style: double; border-width: 4px; }
+p.problem { border-left: 4px solid var(--ink); padding-left: .75rem; }
+.things { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.false { opacity: .75; }
+.wide { overflow-x: auto; }
+figure { margin: 1rem 0; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+table { border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: .2rem .75rem .2rem 0; border-bottom: 1px solid; }
+svg text { font: 12px ui-monospace, Menlo, Consolas, monospace; fill: CanvasText; }
+svg .kind { font-size: 11px; font-style: italic; fill: var(--ink, CanvasText); }
+svg .name { font-weight: bold; }
+svg rect { fill: Canvas; stroke: var(--ink, GrayText); stroke-width: 1.5; }
+svg .commitment rect { stroke-dasharray: 7 4; stroke-width: 2; }
+svg .supposition rect { stroke-dasharray: 2 3; }
+svg .earlier rect, svg .problem rect { stroke-width: 3.5; }
+svg .target rect { stroke: CanvasText; stroke-width: 2.5; }
+svg .edge path { fill: none; stroke: GrayText; stroke-width: 1.5; }
+svg .edge path.head { fill: GrayText; stroke: none; }
+svg .drops path:first-child { stroke-dasharray: 5 4; }
+svg .open path:first-child { stroke-dasharray: 1 5; }
+";
+
+/// Above this many steps, a drawing explains less than the list.
+const DRAWN_STEPS: usize = 100;
+
+struct Page<'a> {
+    names: Names<'a>,
+    index: BTreeMap<&'a str, &'a Declaration>,
+    /// Where the page describes each declaration.
+    anchors: BTreeMap<&'a str, String>,
+}
+
+/// A piece of evidence with the number of its anchors.
+struct Offered<'a> {
+    n: usize,
+    claim: &'a Declaration,
+    evidence: &'a Evidence,
+    declaration: &'a Declaration,
+}
+
+/// What the page says about the whole report, and its results.
+pub(super) fn parts(v: &Verification) -> (String, String) {
+    let of = |wanted: fn(&Role) -> bool| -> Vec<&Declaration> {
+        v.declarations().filter(|d| wanted(&d.role)).collect()
+    };
+    let grounds = of(|r| matches!(r, Role::Premise { .. } | Role::Commitment { .. }));
+    let words = of(|r| {
+        matches!(
+            r,
+            Role::Type | Role::Subject { .. } | Role::Primitive { .. } | Role::Definition { .. }
+        )
+    });
+    let editions = of(|r| matches!(r, Role::Edition { .. }));
+
+    let mut anchors = BTreeMap::new();
+    for (kind, all) in [
+        ("ground", &grounds),
+        ("word", &words),
+        ("edition", &editions),
+    ] {
+        for (n, d) in all.iter().enumerate() {
+            anchors.insert(d.name.as_str(), format!("{kind}-{}", n + 1));
+        }
+    }
+    for (n, m) in v.moves.iter().enumerate() {
+        anchors.insert(&m.claim, format!("claim-{}", n + 1));
+    }
+    let evidence = v.moves.iter().flat_map(|m| &m.evidence);
+    for (n, e) in evidence.enumerate() {
+        anchors.insert(&e.name, format!("evidence-{}", n + 1));
+    }
+    let page = Page {
+        names: Names::new(v.declarations().map(|d| d.name.as_str())),
+        index: v.declarations().map(|d| (d.name.as_str(), d)).collect(),
+        anchors,
+    };
+
+    let mut results = list(
+        "Claims",
+        "claim",
+        "The report has no claims.",
+        v.moves
+            .iter()
+            .map(|m| (escape(&m.claim), outcome(m.outcome))),
+    );
+    let mut before = 0;
+    for (n, m) in v.moves.iter().enumerate() {
+        let title = format!("Claim {}", escape(&m.claim));
+        results += &item("claim", n, &title, &page.judged_move(m, before));
+        before += m.evidence.len();
+    }
+    for (title, kind, all) in [
+        ("Premises and commitments", "ground", &grounds),
+        ("Vocabulary", "word", &words),
+        ("Editions", "edition", &editions),
+    ] {
+        results += &list(
+            title,
+            kind,
+            "None.",
+            all.iter().map(|d| (escape(&d.name), page.summary(d))),
+        );
+        for (n, d) in all.iter().enumerate() {
+            results += &item(kind, n, &escape(&d.name), &page.described(d));
+        }
+    }
+    results += &modules(&v.modules);
+    (page.about(v), results)
+}
+
+/// The outcome, and what it means. Only one of them is a leap.
+fn outcome(outcome: Outcome) -> String {
+    let (name, meaning) = match outcome {
+        Outcome::Verified => (
+            "verified",
+            "A derivation leads from its scope to the claim.",
+        ),
+        Outcome::UnwarrantedInScope => (
+            "unwarranted_in_scope",
+            "A hermeneutical leap, relative to the grounds in the scope.",
+        ),
+        Outcome::RejectedStep => (
+            "rejected_step",
+            "The derivation offered does not hold. Another one still might.",
+        ),
+        Outcome::Unresolved => ("unresolved", "Nothing settles the claim."),
+        Outcome::NotJudged => ("not_judged", "No verdict, because Lean did not give one."),
+    };
+    format!("{}. {meaning}", code(name))
+}
+
+fn modules(modules: &[Module]) -> String {
+    let mut rows = String::new();
+    for module in modules {
+        let imports: Vec<_> = module.imports.iter().map(|i| i.name.clone()).collect();
+        let _ = writeln!(
+            rows,
+            "<li>{}. Imports: {}</li>",
+            code(&module.name),
+            names(&imports)
+        );
+    }
+    format!("<h2>Modules</h2>\n<ul>\n{rows}</ul>\n")
+}
+
+fn role(d: &Declaration) -> (&'static str, &'static str) {
+    match d.role {
+        Role::Premise { .. } => ("premise", "premise of the text"),
+        Role::Commitment { .. } => ("commitment", "commitment, added by the editor"),
+        Role::Claim { .. } => ("earlier", "earlier claim"),
+        Role::Type => ("", "type"),
+        Role::Subject { .. } => ("", "subject"),
+        Role::Primitive { .. } => ("", "primitive"),
+        Role::Definition { .. } => ("", "definition"),
+        Role::Edition { .. } => ("", "edition"),
+        Role::Derivation { .. } => ("", "derivation"),
+        Role::Countermodel { .. } => ("", "countermodel"),
+    }
+}
+
+fn result(attempt: Attempt) -> &'static str {
+    match attempt {
+        Attempt::Accepted => "accepted",
+        Attempt::Rejected => "rejected",
+        Attempt::Waiting => "waiting",
+        Attempt::TooLarge => "too_large",
+        Attempt::BackendError => "backend_error",
+    }
+}
+
+/// A list of HTML items.
+fn joined(items: impl IntoIterator<Item = String>) -> String {
+    let items: Vec<_> = items.into_iter().collect();
+    if items.is_empty() {
+        "None".to_owned()
+    } else {
+        items.join(", ")
+    }
+}
+
+impl<'a> Page<'a> {
+    fn about(&self, v: &Verification) -> String {
+        let mut about = field("Checker", &format!("Lean, {}", code(&v.lean)))
+            + &field("Calculus", &code(&v.hermeneutic))
+            + &field("Enabled rules", &names(&v.enabled_rules))
+            + &field("Entry module", &code(&v.entry))
+            + &field("Assumed grounds", &self.links(&v.assumed))
+            + &field(
+                "Scope",
+                "Each piece of evidence is judged on the grounds that it and its claim cite and \
+                 the entry module assumes.",
+            );
+        let mut evidence = v.moves.iter().flat_map(|m| &m.evidence);
+        if let Some(reason) = evidence.find_map(|e| e.reason.as_ref()) {
+            about += &field("Failure of Lean", &format!("<pre>{}</pre>", escape(reason)));
+        }
+        about
+    }
+
+    /// A formula with short names.
+    fn formula(&self, f: &Formula) -> String {
+        code(&self.names.short(&formula(f)))
+    }
+
+    /// A declared name, which leads to its description.
+    fn link(&self, name: &str) -> String {
+        let shown = code(&self.names.short(name));
+        match self.anchors.get(name) {
+            Some(anchor) => format!("<a href=\"#{anchor}\">{shown}</a>"),
+            None => shown,
+        }
+    }
+
+    fn links(&self, names: &[String]) -> String {
+        joined(names.iter().map(|name| self.link(name)))
+    }
+
+    fn quoted(&self, q: &Quotation) -> String {
+        format!(
+            "<div class=\"quote\">{}{} {}, characters {} up to, but not including, {}</div>\n",
+            quotation(&q.words),
+            self.link(&q.edition),
+            escape(&q.locator),
+            q.start,
+            q.end
+        )
+    }
+
+    /// What a declaration quotes, what its author says of it, and where it is.
+    fn origin(&self, d: &Declaration) -> String {
+        let mut origin: String = d.sources.iter().map(|q| self.quoted(q)).collect();
+        origin += "<dl>\n";
+        if let Some(note) = &d.note {
+            origin += &field("Note", &escape(note));
+        }
+        if !d.only_under.is_empty() {
+            origin += &field("Only under", &names(&d.only_under));
+        }
+        let at = &d.location;
+        origin + &field("Declared at", &place(Some(&at.module), at.span)) + "</dl>\n"
+    }
+
+    fn parameters(&self, d: &Declaration, parameters: &[Variable]) -> String {
+        let types = parameters.iter().map(|p| format!("{}: {}", p.name, p.kind));
+        let types: Vec<_> = types.collect();
+        self.names
+            .short(&format!("{}({})", d.name, types.join(", ")))
+    }
+
+    /// One line about a declaration that is not evidence.
+    fn summary(&self, d: &Declaration) -> String {
+        let detail = match &d.role {
+            Role::Subject { kind } => code(&self.names.short(kind)),
+            Role::Primitive { parameters } => code(&self.parameters(d, parameters)),
+            Role::Definition {
+                parameters,
+                formula: f,
+            } => code(&format!(
+                "{} := {}",
+                self.parameters(d, parameters),
+                self.names.short(&formula(f))
+            )),
+            Role::Edition { work, .. } => work.as_deref().map_or_default(escape),
+            _ => d.stated().map_or_default(|f| self.formula(f)),
+        };
+        let role = role(d).1;
+        if detail.is_empty() {
+            role.to_owned()
+        } else {
+            format!("{role}: {detail}")
+        }
+    }
+
+    fn described(&self, d: &Declaration) -> String {
+        let mut body = format!("<p>{}</p>\n", self.summary(d));
+        if let Role::Edition {
+            translator,
+            url,
+            passage,
+            ..
+        } = &d.role
+        {
+            body += "<dl>\n";
+            for (name, value) in [
+                ("Translator", translator),
+                ("Address", url),
+                ("Passage file", passage),
+            ] {
+                if let Some(value) = value {
+                    body += &field(name, &escape(value));
+                }
+            }
+            body += "</dl>\n";
+        }
+        body + &self.origin(d)
+    }
+
+    /// `before` is how many pieces of evidence come before those of this move.
+    fn judged_move(&self, m: &'a Move, before: usize) -> String {
+        let claim = self.index[m.claim.as_str()];
+        let mut body = String::new();
+        if let Some(f) = claim.stated() {
+            let _ = writeln!(body, "<p class=\"formula\">{}</p>", self.formula(f));
+        }
+        body += &self.origin(claim);
+        body += "<h4>Verdict</h4>\n<dl>\n";
+        body += &field("Outcome", &outcome(m.outcome));
+        body += &field("Reason", &escape(&m.reason));
+        if let Some(name) = &m.settled_by {
+            body += &field("Settled by", &self.link(name));
+        }
+        if !m.rests_on.is_empty() {
+            body += &field("In the end it rests on", &self.links(&m.rests_on));
+        }
+        let from = m.from.iter().map(|ground| {
+            let standing = match ground.standing {
+                Standing::Assumed => "assumed",
+                Standing::NotAssumed => "not assumed by the entry module",
+                Standing::Claimed => "an earlier claim",
+            };
+            format!("{} ({standing})", self.link(&ground.name))
+        });
+        body += &field("Grounds that the claim cites", &joined(from));
+        if !m.not_considered.is_empty() {
+            body += &field(
+                "Assumed, but not considered here",
+                &self.links(&m.not_considered),
+            );
+        }
+        body += "</dl>\n";
+        if m.evidence.is_empty() {
+            body += "<h4>Evidence</h4>\n<p>None is offered.</p>\n";
+        }
+        for (i, evidence) in m.evidence.iter().enumerate() {
+            body += &self.offered(&Offered {
+                n: before + i + 1,
+                claim,
+                evidence,
+                declaration: self.index[evidence.name.as_str()],
+            });
+        }
+        body
+    }
+
+    fn offered(&self, o: &Offered) -> String {
+        let (e, d) = (o.evidence, o.declaration);
+        let meaning = match e.attempt {
+            Attempt::Accepted => "Lean accepted it.",
+            Attempt::Rejected => "Lean found a problem in it. This settles nothing by itself.",
+            Attempt::Waiting => "It was not checked, because it relies on claims that are open.",
+            Attempt::TooLarge => "It was not checked, because it is too large.",
+            Attempt::BackendError => "Lean could not be run or failed, so there is no verdict.",
+        };
+        let heading = match d.role {
+            Role::Countermodel { .. } => "Countermodel",
+            _ => "Derivation",
+        };
+        let mut body = format!(
+            "<div id=\"evidence-{}\">\n<h4>{heading} {}</h4>\n<dl>\n",
+            o.n,
+            escape(&e.name)
+        );
+        body += &field("Result", &format!("{}. {meaning}", code(result(e.attempt))));
+        if !e.waits_for.is_empty() {
+            body += &field("Open claims", &self.links(&e.waits_for));
+        }
+        if let Some(reason) = &e.reason {
+            body += &field("Failure of Lean", &format!("<pre>{}</pre>", escape(reason)));
+        }
+        body += "</dl>\n";
+        if let Some(problem) = &e.problem {
+            body += &self.problem(o, problem);
+        }
+        body += &self.origin(d);
+        body += &self.scope(o);
+        body += &match &d.role {
+            Role::Derivation { witnesses, steps } => self.derivation(o, witnesses, steps),
+            Role::Countermodel {
+                things,
+                denotations,
+                facts,
+            } => self.countermodel(o, things, denotations, facts),
+            _ => String::new(),
+        };
+        let mut fields = String::new();
+        if !e.rules.is_empty() {
+            fields += &field("Rules used", &names(&e.rules));
+        }
+        if !e.definitions.is_empty() {
+            fields += &field("Definitions expanded", &self.links(&e.definitions));
+        }
+        if !fields.is_empty() {
+            let _ = write!(body, "<dl>\n{fields}</dl>\n");
+        }
+        body += &match &e.obligation {
+            Some(obligation) => self.lean_file(o, obligation),
+            None => "<h5>Lean file</h5>\n<p>None was made.</p>\n".to_owned(),
+        };
+        body + "</div>\n"
+    }
+
+    fn problem(&self, o: &Offered, problem: &Problem) -> String {
+        let at = &problem.location;
+        let step = problem.step.as_ref();
+        let step = step.map_or_else(String::new, |id| format!(" in step {}", o.step(id)));
+        let mut shown = format!(
+            "<p class=\"problem\"><strong>Problem{step}</strong> {} at {}: {}",
+            code(&problem.code),
+            place(Some(&at.module), at.span),
+            escape(&self.names.short(&problem.message))
+        );
+        for (label, found) in [("Expected", &problem.expected), ("Found", &problem.actual)] {
+            if let Some(found) = found {
+                let _ = write!(shown, "<br>\n{label}: {}", code(&self.names.short(found)));
+            }
+        }
+        shown + "</p>\n<p>Only the first problem is reported.</p>\n"
+    }
+
+    /// The grounds with their words, and what the evidence does with each.
+    fn scope(&self, o: &Offered) -> String {
+        let e = o.evidence;
+        let mut body = "<h5>Scope: the grounds it is judged on</h5>\n".to_owned();
+        if e.scope.is_empty() {
+            body += "<p>None.</p>\n";
+        }
+        let is_model = matches!(o.declaration.role, Role::Countermodel { .. });
+        for name in &e.scope {
+            let d = self.index[name.as_str()];
+            let (class, role) = role(d);
+            let added = e.adds.iter().any(|a| a.name == *name);
+            let added = if added {
+                ". This evidence cites it, not the claim"
+            } else {
+                ""
+            };
+            let _ = write!(
+                body,
+                "<div class=\"ground {class}\">\n{} ({role}{added})<br>\n{}\n{}",
+                self.link(name),
+                d.stated().map_or_default(|f| self.formula(f)),
+                self.origin(d)
+            );
+            if e.restate_target.contains(name) {
+                body += "<p>This says the same as the claim.</p>\n";
+            }
+            if e.attempt == Attempt::Accepted && !is_model {
+                let usage = e.used.iter().find(|u| u.ground == *name).map_or_else(
+                    || "Not used.".to_owned(),
+                    |u| {
+                        let cited = format!("Cited by {}", o.steps(&u.cited_by));
+                        if u.consumed_by.is_empty() {
+                            cited + "."
+                        } else {
+                            format!("{cited}, consumed by {}.", o.steps(&u.consumed_by))
+                        }
+                    },
+                );
+                let _ = writeln!(body, "<p>{usage}</p>");
+            }
+            body += "</div>\n";
+        }
+        if !e.not_assumed.is_empty() {
+            let _ = writeln!(
+                body,
+                "<p>Cited, but not assumed by the entry module: {}</p>",
+                self.links(&e.not_assumed)
+            );
+        }
+        body
+    }
+
+    fn derivation(&self, o: &Offered, witnesses: &[Variable], steps: &[Step]) -> String {
+        let mut body = "<h5>From the grounds to the claim</h5>\n".to_owned();
+        if steps.is_empty() {
+            return body + "<p>The derivation has no steps.</p>\n";
+        }
+        if steps.len() > DRAWN_STEPS {
+            body += "<p>There are too many steps to draw. They are listed below.</p>\n";
+        } else {
+            let _ = write!(
+                body,
+                "<figure>\n<div class=\"wide\">\n{}</div>\n<figcaption>Read from top to bottom. \
+                 Select a box to see its words. A dashed line leads from a supposition to the \
+                 step that drops it. The list below says the same.</figcaption>\n</figure>\n",
+                self.graph(o, steps)
+            );
+        }
+        if !witnesses.is_empty() {
+            let unknown = witnesses.iter().map(|w| format!("{}: {}", w.name, w.kind));
+            let unknown = unknown.map(|w| code(&self.names.short(&w)));
+            let _ = writeln!(body, "<p>Names for unknown things: {}</p>", joined(unknown));
+        }
+        body += "<ol>\n";
+        for (i, step) in steps.iter().enumerate() {
+            let problem = o.is_problem(step);
+            let class = if problem { " class=\"problem\"" } else { "" };
+            let users = steps.iter().filter(|s| cited(s).contains(&step.id));
+            let users: Vec<_> = users.map(|s| s.id.clone()).collect();
+            let _ = write!(
+                body,
+                "<li id=\"step-{}-{}\"{class}>{}: {}<br>\n{}",
+                o.n,
+                i + 1,
+                code(&step.id),
+                self.formula(&step.concludes),
+                self.reason(o, &step.reason)
+            );
+            if !users.is_empty() {
+                let _ = write!(body, " Used by {}.", o.steps(&users));
+            }
+            if i + 1 == steps.len() {
+                body += " This is the last step, which has to conclude the claim.";
+            }
+            if problem {
+                body += " <strong>This step has the problem described above.</strong>";
+            }
+            let _ = writeln!(body, "<br>\n{}</li>", o.places(step.span, "step", &step.id));
+        }
+        body + "</ol>\n"
+    }
+
+    /// Why a step holds, according to its author.
+    fn reason(&self, o: &Offered, reason: &Reason) -> String {
+        match reason {
+            Reason::Ground { ground } => {
+                let kind = self
+                    .index
+                    .get(ground.as_str())
+                    .map_or("ground", |d| role(d).1);
+                let scope = if o.evidence.scope.contains(ground) {
+                    ""
+                } else {
+                    ", which is not in the scope"
+                };
+                format!("Repeats {} ({kind}){scope}.", self.link(ground))
+            }
+            Reason::Suppose => "A supposition.".to_owned(),
+            Reason::Rule {
+                rule,
+                steps,
+                subject,
+            } => {
+                let steps = steps.iter().enumerate().map(|(i, id)| match part(rule, i) {
+                    Some(part) => format!("{} as the {part}", o.step(id)),
+                    None => o.step(id),
+                });
+                let subject = subject.as_ref().map_or_else(String::new, |t| {
+                    format!(", for {}", code(&self.names.short(term(t))))
+                });
+                format!("By {} from {}{subject}.", code(rule), joined(steps))
+            }
+        }
+    }
+
+    fn graph(&self, o: &Offered, steps: &[Step]) -> String {
+        let mut grounds: Vec<&str> = vec![];
+        for step in steps {
+            if let Reason::Ground { ground } = &step.reason
+                && !grounds.contains(&ground.as_str())
+            {
+                grounds.push(ground);
+            }
+        }
+        let mut nodes: Vec<Node> = grounds
+            .iter()
+            .map(|name| {
+                let d = self.index.get(name);
+                let (class, kind) = d.map_or(("", "ground"), |d| role(d));
+                let in_scope = o.evidence.scope.iter().any(|s| s == name);
+                let missing = if in_scope { "" } else { ", not in the scope" };
+                let stated = d.and_then(|d| d.stated()).map(formula);
+                Node {
+                    kind: format!("{kind}{missing}"),
+                    name: self.names.short(name),
+                    text: self.names.short(&stated.unwrap_or_default()),
+                    class,
+                    link: self.anchors.get(name).cloned(),
+                }
+            })
+            .collect();
+        let mut edges: Vec<Edge> = vec![];
+        for (i, step) in steps.iter().enumerate() {
+            let to = nodes.len();
+            let (kind, class) = match &step.reason {
+                Reason::Ground { ground } => {
+                    let from = grounds.iter().position(|g| g == ground);
+                    edges.extend(from.map(|from| Edge {
+                        from,
+                        to,
+                        class: "",
+                    }));
+                    ("repeats the ground".to_owned(), "")
+                }
+                Reason::Suppose => ("supposition".to_owned(), "supposition"),
+                Reason::Rule { rule, subject, .. } => {
+                    for (place, id) in cited(step).iter().enumerate() {
+                        let from = steps[..i].iter().position(|s| s.id == *id);
+                        let Some(from) = from.map(|n| grounds.len() + n) else {
+                            continue;
+                        };
+                        let is_dropped = part(rule, place) == Some("supposition");
+                        let class = if is_dropped { "drops" } else { "" };
+                        let edge = Edge { from, to, class };
+                        if !edges.contains(&edge) {
+                            edges.push(edge);
+                        }
+                    }
+                    let subject = subject.as_ref().map(|t| format!(" for {}", term(t)));
+                    let subject = self.names.short(&subject.unwrap_or_default());
+                    (format!("by {rule}{subject}"), "")
+                }
+            };
+            let (kind, class) = if o.is_problem(step) {
+                (format!("✗ problem, {kind}"), "problem")
+            } else {
+                (kind, class)
+            };
+            nodes.push(Node {
+                kind,
+                name: step.id.clone(),
+                text: self.names.short(&formula(&step.concludes)),
+                class,
+                link: Some(format!("step-{}-{}", o.n, i + 1)),
+            });
+        }
+        let accepted = o.evidence.attempt == Attempt::Accepted;
+        edges.push(Edge {
+            from: nodes.len() - 1,
+            to: nodes.len(),
+            class: if accepted { "" } else { "open" },
+        });
+        nodes.push(Node {
+            kind: match o.evidence.attempt {
+                Attempt::Accepted => "claim, reached",
+                Attempt::Rejected => "claim, not reached",
+                Attempt::Waiting | Attempt::TooLarge => "claim, not checked",
+                Attempt::BackendError => "claim, no verdict",
+            }
+            .to_owned(),
+            name: self.names.short(&o.claim.name),
+            text: self.names.short(&o.claim.stated().map_or_default(formula)),
+            class: "target",
+            link: self.anchors.get(o.claim.name.as_str()).cloned(),
+        });
+        let label = format!("Graph of the derivation {}", escape(&o.evidence.name));
+        draw(&label, &nodes, &edges)
+    }
+
+    fn countermodel(
+        &self,
+        o: &Offered,
+        things: &[Variable],
+        denotations: &[Denotation],
+        facts: &[Fact],
+    ) -> String {
+        let accepted = o.evidence.attempt == Attempt::Accepted;
+        let mut body = "<h5>The model</h5>\n".to_owned();
+        if !accepted {
+            body += "<p>This is the model as offered. It was not accepted, so it shows nothing \
+                     about the claim.</p>\n";
+        }
+        if things.is_empty() {
+            body += "<p>It has no things.</p>\n";
+        }
+        // What the claim and the scope speak of, so that a thing can lack it.
+        let mut spoken = BTreeSet::new();
+        let scope = o.evidence.scope.iter().map(|n| self.index[n.as_str()]);
+        for d in scope.chain([o.claim]) {
+            if let Some(f) = d.stated() {
+                self.predicates(f, &mut spoken);
+            }
+        }
+        body += "<div class=\"things\">\n";
+        for thing in things {
+            let _ = write!(
+                body,
+                "<div class=\"thing\">\n<strong>{}</strong>, a {}\n<ul>\n",
+                code(&thing.name),
+                self.link(&thing.kind)
+            );
+            for d in denotations.iter().filter(|d| d.thing == thing.name) {
+                let _ = writeln!(body, "<li>It is {}</li>", self.link(&d.subject));
+            }
+            for fact in facts.iter().filter(|f| f.things.contains(&thing.name)) {
+                let _ = writeln!(body, "<li>{} is true</li>", self.fact(fact));
+            }
+            for predicate in &spoken {
+                let Some(Role::Primitive { parameters }) =
+                    self.index.get(predicate).map(|d| &d.role)
+                else {
+                    continue;
+                };
+                let applies = matches!(&parameters[..], [only] if only.kind == thing.kind);
+                let is_true = |f: &Fact| f.predicate == *predicate && f.things == [&*thing.name];
+                if applies && !facts.iter().any(is_true) {
+                    let absent = format!("{predicate}({})", thing.name);
+                    let _ = writeln!(
+                        body,
+                        "<li class=\"false\">{} is false</li>",
+                        code(&self.names.short(&absent))
+                    );
+                }
+            }
+            body += "</ul>\n</div>\n";
+        }
+        body += "</div>\n<p>Nothing else is true.</p>\n";
+        if accepted {
+            body += "<table>\n<tr><th>In this model</th><th></th><th></th></tr>\n";
+            for name in &o.evidence.scope {
+                body += &self.truth("Ground", self.index[name.as_str()], "true");
+            }
+            body += &self.truth("Claim", o.claim, "false");
+            body += "</table>\n";
+        }
+        body += "<p>As written:</p>\n<ul>\n";
+        for thing in things {
+            let written = self.names.short(&format!("{}: {}", thing.name, thing.kind));
+            let _ = writeln!(body, "<li>thing {}</li>", code(&written));
+        }
+        for d in denotations {
+            let _ = writeln!(
+                body,
+                "<li>{} is {}. {}</li>",
+                self.link(&d.subject),
+                code(&d.thing),
+                o.places(d.span, "denotation", &d.subject)
+            );
+        }
+        for fact in facts {
+            let id = format!("{}({})", fact.predicate, fact.things.join(", "));
+            let _ = writeln!(
+                body,
+                "<li>fact {}. {}</li>",
+                self.fact(fact),
+                o.places(fact.span, "fact", &id)
+            );
+        }
+        body + "</ul>\n"
+    }
+
+    fn truth(&self, kind: &str, d: &Declaration, value: &str) -> String {
+        format!(
+            "<tr><td>{kind} {}</td><td>{}</td><td><strong>{value}</strong></td></tr>\n",
+            self.link(&d.name),
+            d.stated().map_or_default(|f| self.formula(f))
+        )
+    }
+
+    fn fact(&self, fact: &Fact) -> String {
+        let fact = format!("{}({})", fact.predicate, fact.things.join(", "));
+        code(&self.names.short(&fact))
+    }
+
+    /// Adds the predicates of a formula and of the definitions it uses.
+    fn predicates(&self, f: &'a Formula, found: &mut BTreeSet<&'a str>) {
+        match f {
+            Formula::Holds { predicate, .. } => {
+                if found.insert(predicate)
+                    && let Some(Role::Definition { formula, .. }) =
+                        self.index.get(predicate.as_str()).map(|d| &d.role)
+                {
+                    self.predicates(formula, found);
+                }
+            }
+            Formula::And(a, b)
+            | Formula::Implies {
+                condition: a,
+                result: b,
+            } => {
+                self.predicates(a, found);
+                self.predicates(b, found);
+            }
+            Formula::Not(a) => self.predicates(a, found),
+            Formula::Every(binder) | Formula::Some(binder) => self.predicates(&binder.body, found),
+        }
+    }
+
+    /// The map from the lines of the generated file, whose text is not in the report.
+    fn lean_file(&self, o: &Offered, obligation: &Obligation) -> String {
+        let mut rows = String::new();
+        for (i, origin) in obligation.map.iter().enumerate() {
+            let name = match origin.item.as_str() {
+                "step" => o.step(&origin.id),
+                "ground" | "target" | "denotation" => self.link(&origin.id),
+                _ => code(&self.names.short(&origin.id)),
+            };
+            let _ = writeln!(
+                rows,
+                "<tr id=\"lean-{}-{}\"><td>{}</td><td>{} {name}</td><td>{}</td></tr>",
+                o.n,
+                i + 1,
+                origin.line,
+                escape(&origin.item),
+                place(Some(&origin.module), origin.span)
+            );
+        }
+        format!(
+            "<h5>Lean file</h5>\n<p>{}. The report has its line numbers but not its text, which \
+             <code>verify --obligations</code> saves.</p>\n<div class=\"wide\">\n<table>\n\
+             <tr><th>Line</th><th>What it states</th><th>Written at</th></tr>\n{rows}</table>\n\
+             </div>\n",
+            code(&obligation.file)
+        )
+    }
+}
+
+/// The steps that a step applies a rule to.
+fn cited(step: &Step) -> &[String] {
+    match &step.reason {
+        Reason::Rule { steps, .. } => steps,
+        _ => &[],
+    }
+}
+
+/// What the rule takes the step it cites in this place to be.
+fn part(rule: &str, place: usize) -> Option<&'static str> {
+    let rule = CLASSICAL.rules.iter().find(|r| r.name == rule)?;
+    rule.steps.get(place).copied()
+}
+
+impl Offered<'_> {
+    /// A step of this derivation, which leads to its row in the list.
+    fn step(&self, id: &str) -> String {
+        let steps = match &self.declaration.role {
+            Role::Derivation { steps, .. } => &steps[..],
+            _ => &[],
+        };
+        match steps.iter().position(|s| s.id == id) {
+            Some(i) => format!("<a href=\"#step-{}-{}\">{}</a>", self.n, i + 1, code(id)),
+            None => code(id),
+        }
+    }
+
+    fn steps(&self, ids: &[String]) -> String {
+        let word = if ids.len() == 1 { "step" } else { "steps" };
+        let ids = ids.iter().map(|id| self.step(id));
+        format!("{word} {}", joined(ids))
+    }
+
+    fn is_problem(&self, step: &Step) -> bool {
+        let problem = self.evidence.problem.as_ref();
+        problem.and_then(|p| p.step.as_ref()) == Some(&step.id)
+    }
+
+    /// Where an item is in the `.hn` file and in the generated file.
+    fn places(&self, span: crate::report::json::Span, item: &str, id: &str) -> String {
+        let written = place(Some(&self.declaration.location.module), span);
+        let map = self.evidence.obligation.iter().flat_map(|o| &o.map);
+        let mut found = map.enumerate();
+        match found.find(|(_, origin)| origin.item == item && origin.id == id) {
+            Some((i, origin)) => format!(
+                "At {written}, <a href=\"#lean-{}-{}\">line {} of the Lean file</a>",
+                self.n,
+                i + 1,
+                origin.line
+            ),
+            None => format!("At {written}"),
+        }
+    }
+}

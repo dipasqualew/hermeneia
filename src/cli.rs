@@ -73,7 +73,8 @@ commands:
   resolve              resolve the names, types and grounds of a typed reconstruction, without
                        judging its claims
   verify               judge the claims of a typed reconstruction with Lean
-  view                 turn a saved report from compile or check into a page to read in a browser
+  view                 turn a saved report from compile, check or verify into a page to read in a
+                       browser
 
 options:
   -h, --help           show this help message and exit
