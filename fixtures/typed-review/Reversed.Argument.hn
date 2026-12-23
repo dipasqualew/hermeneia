@@ -1,0 +1,9 @@
+typed module Reversed.Argument
+import Aristotle.Terms
+
+premise every_B_is_A: every x: Thing, A(x) implies B(x)
+  source "every B is A" at 1069..1081 in Jenkinson "I.2 25a17"
+
+claim some_A_is_B: some x: Thing, A(x) and B(x)
+  source "if every B is A then some A is B" at 1066..1098 in Jenkinson "I.2 25a17-18"
+  from every_B_is_A

@@ -190,7 +190,7 @@ impl Vocabulary {
         });
         Sense {
             id: &d.name,
-            role: role(d),
+            role: d.role_name(),
             signature: signature(d),
             definition: match &d.role {
                 Role::Definition { formula: f, .. } => Some(formula(f)),
@@ -237,7 +237,7 @@ impl Vocabulary {
             };
             uses.push(Use {
                 by: &d.name,
-                role: role(d),
+                role: d.role_name(),
                 through,
                 words: d.sources.iter().map(|s| s.words.as_str()).collect(),
                 location: &d.location,
@@ -252,10 +252,6 @@ fn is_sense(d: &Declaration) -> bool {
         d.role,
         Role::Type | Role::Subject { .. } | Role::Primitive { .. } | Role::Definition { .. }
     )
-}
-
-fn role(d: &Declaration) -> &'static str {
-    resolve::Kind::of(&d.role).name()
 }
 
 /// The types, subjects and predicates that a declaration names, each once.

@@ -1,6 +1,7 @@
 //! Command-line entry point for `hermeneia`.
 
 use std::any::Any;
+use std::collections::BTreeMap;
 use std::env;
 use std::fs;
 use std::io::Write;
@@ -14,12 +15,13 @@ use crate::compile::{self, AdjacentForward, check_header, compile};
 use crate::hermeneutic::{Hermeneutic, registry};
 use crate::modules::compare::{Comparison, Saved, compare};
 use crate::modules::typed::vocabulary::Vocabulary;
-use crate::modules::typed::{CLASSICAL, Reconstruction, Rule};
+use crate::modules::typed::{CLASSICAL, Quotations, Reconstruction, Rule};
 use crate::modules::{Diagnostic, Library, catalogue};
 use crate::replay::{Run, Summary};
 use crate::report::{
-    Reading, SourceCheck, check_sources, internal_error_report, mismatch_report, one_line, packet,
-    syntax_error_report, to_json, to_report, typed_packet, unparsed,
+    Reading, SourceCheck, Text, check_sources, check_typed_sources, internal_error_report,
+    mismatch_report, one_line, packet, syntax_error_report, to_json, to_report, typed_packet,
+    unparsed,
 };
 use crate::syntax::parse;
 use crate::view;
@@ -62,6 +64,8 @@ usage: hermeneia [-h] [--version]
        hermeneia packet --typed --hermeneutic CALCULUS [-I LIBRARY]
                          [--disable-rule NAME]...
        hermeneia check-translation PROGRAM.hn --passage PASSAGE.txt [-o CHECK.json]
+       hermeneia check-sources ENTRY.hn --edition NAME=PASSAGE.txt... [-I LIBRARY]
+                         [-o CHECK.json]
        hermeneia view REPORT.json [AFTER.json] [-o PAGE.html]";
 
 const HELP: &str = "\
@@ -69,6 +73,8 @@ Compile narration programs under a hermeneutic.
 
 commands:
   check                check the claims imported by an entry module
+  check-sources        check the quotations and spans of a typed reconstruction against local
+                       copies of the editions that it cites
   check-translation    check a program's quotations, spans and markers against the passage
   compare              show which proof paths differ between two reports from check
   compile              compile a narration program and print its JSON report
@@ -99,7 +105,7 @@ compile options:
   --disable-rule NAME  switch off one of its rules, for control experiments and tests;
                        can be repeated, and the report records it
 
-options of compile, check, resolve and verify (replay takes -I too):
+options of compile, check, check-sources, resolve and verify (replay takes -I too):
   -I LIBRARY           a second directory for imports, after the entry module's own
   -o REPORT.json       write the report to a file instead of stdout
 
@@ -141,6 +147,12 @@ check-translation options:
                        the exact text that was translated (required)
   -o CHECK.json        write the result to a file instead of stdout
 
+check-sources options:
+  --edition NAME=PASSAGE.txt
+                       the saved text of an edition that the modules declare; can be repeated.
+                       NAME is its full name, or the last part if no other edition has it.
+                       Nothing is fetched, and an edition without a file is reported
+
 view options:
   -o PAGE.html         write the page to a file instead of stdout
 
@@ -176,6 +188,7 @@ pub fn run(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
         Some("verify") => run_verify(&args[1..], out, err),
         Some("replay") => run_replay(&args[1..], out, err),
         Some("check-translation") => run_check_translation(&args[1..], out, err),
+        Some("check-sources") => run_check_sources(&args[1..], out, err),
         Some("compare") => run_compare(&args[1..], out, err),
         Some("hermeneutics") => run_hermeneutics(&args[1..], out, err),
         Some("packet") => run_packet(&args[1..], out, err),
@@ -482,6 +495,117 @@ fn check_translation(args: &TranslationArgs) -> Result<Outcome, String> {
             EXIT_SYNTAX
         },
         report,
+        message: (!lines.is_empty()).then(|| lines.join("\n")),
+    })
+}
+
+/// The arguments of `hermeneia check-sources`.
+#[derive(Debug, PartialEq, Eq)]
+struct SourcesArgs {
+    entry: CompileArgs,
+    /// Each edition as it was named, with its file.
+    editions: Vec<(String, String)>,
+}
+
+impl SourcesArgs {
+    fn parse(args: &[String]) -> Result<Self, String> {
+        let (mut editions, mut others) = (vec![], vec![]);
+        let mut args = args.iter();
+        while let Some(arg) = args.next() {
+            if arg == "--edition" {
+                let value = option_value(arg, args.next())?;
+                match value.split_once('=') {
+                    Some((name, file)) if !name.is_empty() && !file.is_empty() => {
+                        editions.push((name.to_owned(), file.to_owned()));
+                    }
+                    _ => return Err("--edition needs NAME=PASSAGE.txt".to_owned()),
+                }
+            } else {
+                others.push(arg.clone());
+            }
+        }
+        Ok(Self {
+            entry: CompileArgs::parse(&others, true)?,
+            editions,
+        })
+    }
+}
+
+fn run_check_sources(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
+    if args.iter().any(|arg| arg == "-h" || arg == "--help") {
+        return print_help(out);
+    }
+    let result = SourcesArgs::parse(args).and_then(|args| {
+        let outcome = catch_internal_errors(|| check_quotations(&args))?;
+        Ok((args, outcome))
+    });
+    match result {
+        Ok((args, outcome)) => deliver(&outcome, args.entry.output.as_deref(), out, err),
+        Err(message) => usage_error(&message, err),
+    }
+}
+
+/// Checks the quotations of typed modules against the files given for their editions. The error is
+/// a usage error's message.
+fn check_quotations(args: &SourcesArgs) -> Result<Outcome, String> {
+    let library = args.entry.library.as_deref().map(Path::new);
+    let quoted = match Quotations::load(Path::new(&args.entry.program), library) {
+        Ok(quoted) => quoted,
+        Err(errors) => return Ok(module_failure(&errors)),
+    };
+    let mut texts = BTreeMap::new();
+    for (name, file) in &args.editions {
+        let edition = match quoted.editions(name)[..] {
+            [edition] => edition,
+            [] => return Err(format!("the modules declare no edition {name}")),
+            ref several => {
+                return Err(format!("qualify {name}: {}", several.join(" or ")));
+            }
+        };
+        let file = file.clone();
+        let text = match fs::read_to_string(&file) {
+            Ok(text) => Text::Read { file, text },
+            Err(error) => Text::Unreadable {
+                file,
+                error: error.to_string(),
+            },
+        };
+        if texts.insert(edition.to_owned(), text).is_some() {
+            return Err(format!("--edition {edition} given more than once"));
+        }
+    }
+
+    let check = check_typed_sources(&quoted.entry, &quoted.modules, &texts);
+    let mut lines: Vec<_> = check
+        .defects
+        .iter()
+        .map(|defect| {
+            let at = &defect.location;
+            format!(
+                "{}:{}:{}: {}: {}: {}",
+                at.module,
+                at.span.line,
+                at.span.column,
+                defect.code.as_str(),
+                defect.declaration,
+                defect.message
+            )
+        })
+        .collect();
+    lines.extend(check.unread_and_unquoted().map(|edition| {
+        let file = edition.file.unwrap_or_default();
+        format!("cannot read {file} for {}", edition.name)
+    }));
+    Ok(Outcome {
+        // A text that could not be read is reported as such, even beside a defect.
+        code: if !check.is_complete() {
+            EXIT_USAGE
+        } else if lines.is_empty() {
+            EXIT_OK
+        } else {
+            EXIT_SYNTAX
+        },
+        report: to_json(&check),
         message: (!lines.is_empty()).then(|| lines.join("\n")),
     })
 }

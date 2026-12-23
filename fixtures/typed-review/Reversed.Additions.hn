@@ -1,0 +1,5 @@
+typed module Reversed.Additions
+import Aristotle.Terms
+
+commitment some_A_exists: some x: Thing, A(x)
+  note "The passage does not say this."

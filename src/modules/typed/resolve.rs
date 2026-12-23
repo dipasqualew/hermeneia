@@ -179,6 +179,16 @@ impl<'a> Scope<'a> {
         Ok(())
     }
 
+    /// Resolves the edition of each quotation.
+    fn sources(&self, d: &mut Declaration) -> Result<(), Diagnostic> {
+        for source in &mut d.sources {
+            let at = self.at(source.at);
+            let edition = &mut source.edition;
+            self.resolve(edition, &[Kind::Edition], "expected_edition", &at)?;
+        }
+        Ok(())
+    }
+
     fn signatures(&self, d: &mut Declaration, all: &mut Signatures) -> Result<(), Diagnostic> {
         match &mut d.role {
             Role::Subject { kind } => {
@@ -348,15 +358,7 @@ fn declaration(
     relations: &mut Relations,
 ) -> Result<(), Diagnostic> {
     let at = d.location.clone();
-    for source in &mut d.sources {
-        let at = scope.at(source.at);
-        scope.resolve(
-            &mut source.edition,
-            &[Kind::Edition],
-            "expected_edition",
-            &at,
-        )?;
-    }
+    scope.sources(d)?;
     let is_premise = matches!(d.role, Role::Premise { .. });
     match &mut d.role {
         Role::Edition { .. } | Role::Type | Role::Subject { .. } | Role::Primitive { .. } => (),
@@ -747,17 +749,35 @@ struct Settled {
     selected: Option<Selection>,
 }
 
-fn settle(entry: &str, mut modules: BTreeMap<String, Module>) -> Result<Settled, Vec<Diagnostic>> {
+/// Puts each module after those it imports.
+fn in_import_order(mut modules: BTreeMap<String, Module>) -> Result<Vec<Module>, Vec<Diagnostic>> {
     let imports = Cycles::find(&import_graph(&modules), "circular_import");
     if !imports.diagnostics.is_empty() {
         return Err(imports.diagnostics);
     }
-    let mut modules: Vec<Module> = imports
-        .order
-        .iter()
-        .filter_map(|name| modules.remove(name))
-        .collect();
+    let order = imports.order.iter();
+    Ok(order.filter_map(|name| modules.remove(name)).collect())
+}
 
+/// Settles the editions that are quoted, and nothing else.
+pub(super) fn quotations(
+    modules: BTreeMap<String, Module>,
+) -> Result<Vec<Module>, Vec<Diagnostic>> {
+    let mut modules = in_import_order(modules)?;
+    let all = symbols(&mut modules)?;
+    for m in &mut modules {
+        let mut declarations = std::mem::take(&mut m.declarations);
+        let scope = Scope::new(m, &all);
+        for d in &mut declarations {
+            scope.sources(d)?;
+        }
+        m.declarations = declarations;
+    }
+    Ok(modules)
+}
+
+fn settle(entry: &str, modules: BTreeMap<String, Module>) -> Result<Settled, Vec<Diagnostic>> {
+    let mut modules = in_import_order(modules)?;
     let all = symbols(&mut modules)?;
     let mut signatures = Signatures::new();
     for m in &mut modules {

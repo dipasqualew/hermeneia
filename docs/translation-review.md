@@ -4,6 +4,8 @@ A narration can quote a passage accurately and still say something the passage d
 
 Neither part judges the argument. `compile` does that, and a review never changes its result.
 
+[Typed modules](typed-modules.md) are reviewed in the same two parts, with `check-sources` for the words and more questions for the person. `verify` judges those arguments, and neither part changes a verdict. [Reviewing typed modules](#4-reviewing-typed-modules) has what differs.
+
 ## 1. Check the words
 
 Keep the reply as it arrived before you change anything. Save its program and check it against the exact text that was translated:
@@ -123,4 +125,75 @@ The command that reproduces it. The report is a separate file, and the review do
 
 Write “none” where there is nothing to report. Never edit the original reply: put each repair in the reviewed program and list it. Then run `check-translation` again and `compile` the reviewed program.
 
-[The worked review](../fixtures/translation-review/review.md) finds an invented reason that passes the source check. [Its controls](../fixtures/translation-review/README.md) show each defect.
+## 4. Reviewing typed modules
+
+**A verdict is about the formulas, not about the passage.** Lean can verify a claim whose quotation is false, or one that says the reverse of an accurate quotation. So review a typed reconstruction whatever `verify` found.
+
+### Check the words
+
+Give `check-sources` an entry module and the saved text of each edition that it cites:
+
+```sh
+hermeneia check-sources ENTRY.hn --edition NAME=PASSAGE.txt [-I LIBRARY] [-o CHECK.json]
+```
+
+It checks every `source` line in the entry and all its imports, by the rules in [part 1](#1-check-the-words). `NAME` is the edition's full name, or the last part if no other edition has it. Repeat `--edition` for each text. **Nothing is fetched**, and the `url` and `passage` lines of an edition are not followed. Each defect is one line on stderr, with the module, the line, the code and the declaration.
+
+| Code | Defect |
+| - | - |
+| `T001` | A premise or claim has no `source` line. |
+| `T002` | The edition does not have the quotation. If another edition that you supplied does, the message says where. |
+| `T003`, `T004` | The span selects other characters, or goes past the end. |
+| `T006` | Not checked: you gave no file for the edition. |
+| `T007` | Not checked: the file you gave cannot be read. |
+
+| `status` | Exit code | Meaning |
+| - | - | - |
+| `passed` | `0` | Every quotation is where it says, and no premise or claim lacks one. |
+| `defects_found` | `1` | The text and a quotation disagree, or evidence is missing. The exit code is `2` if the text of an edition is missing too. |
+| `incomplete` | `2` | Nothing is known to be wrong, but the text of an edition is missing. |
+| `syntax_error`, `declaration_error`, `read_error` | `1`, or `2` for `read_error` | A module cannot be read or parsed, or a `source` cites something that is not an edition visible there. Nothing was checked. |
+
+`editions` in the result says which texts were `read`, `not_supplied` or `unreadable`, and `quotations` has each `source` line with its `occurrences`.
+
+- **It is separate from `resolve` and `verify`.** It works on modules that they refuse, unless the fault is in the syntax, the imports or an edition's name. It runs no Lean.
+- **It cannot check a locator**, the text of an edition against the published book, or whether the words support the formula.
+- **A missing quotation is reported only for premises and claims.** A type, subject or predicate can go without one, and a commitment must.
+
+### Check the meaning
+
+Put each formula into plain words without looking at its name or note, then compare that sentence with the quotation. A name such as `every_B_is_A` says what the formula was meant to be. Then answer the questions of [part 2](#2-check-the-meaning), and these:
+
+| Check | Question |
+| - | - |
+| Speaker | Who says the words: the author, someone in the text, or an opponent? Is a question, a quoted opinion or a supposition declared as a premise? Did anyone grant it? |
+| Direction of relations | Is each argument in the right place? Who is the father, and who is the child? Is “every B is A” `B(x) implies A(x)`, and not the reverse? |
+| Direction of support | Which statement is the reason, and which rests on it? “A, for B” makes B a ground of A. Does `from` point the same way as the text's “for”, “so” and “because”? |
+| Modality | What became of “must”, “may” and “would have”? Does a “must” mark a conclusion or state a necessity? A material `implies` is true whenever its condition is false, so what does it lose of a hypothetical? |
+| Competing senses | Which other sense could the word have? Does a note name it? Is one predicate used where the text changes sense, or do two hide a shared one? Would the other sense change the verdict? |
+| Editorial assumptions | Is everything that the text does not say a `commitment`? Look for additions inside premises, definitions, types and notes. Is one as strong as the claim? |
+| Additions to the cited grounds | Does `from` list only what the text cites for this move? For each name in `adds`, why does the evidence need it, and who added it? |
+
+Say for each finding whether the source check passed and what the verdict was, so that nobody takes either for a judgement of the interpretation.
+
+### Record it
+
+Use [the format above](#3-record-the-review), with these changes:
+
+- Under **Source check**, give the `check-sources` command with every edition.
+- Replace **Atoms** with **Declarations**, one row for each premise and claim, and for each sense whose meaning is in doubt:
+
+  ```markdown
+  | Declaration | Words | What the formula says | Judgement |
+  | - | - | - | - |
+  ```
+
+- Under **Checks**, add the seven rows above. They replace the rows with the same names.
+- Under **Reconstruction**, sort each ground and supplied step into the [three groups](#if-there-is-a-reconstruction). Label each `commitment` as an **editorial assumption**, and say whether the translator or the reviewer added it.
+- Under **Compiler report**, give the `verify` command.
+
+[The worked review of a reversed relation](../fixtures/typed-review/review.md) finds a premise that is quoted exactly, passes the source check, is `verified` and says the reverse of its words.
+
+## Worked examples
+
+[The worked review](../fixtures/translation-review/review.md) finds an invented reason that passes the source check. [Its controls](../fixtures/translation-review/README.md) show each defect. [Those for typed modules](../fixtures/typed-review/README.md) do the same for `check-sources`.

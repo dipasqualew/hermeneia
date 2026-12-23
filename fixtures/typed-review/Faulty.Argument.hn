@@ -1,0 +1,24 @@
+typed module Faulty.Argument
+import Aristotle.Terms
+
+edition Summary
+  work "A summary written for this project"
+  passage "summary.txt"
+
+edition Unsaved
+  work "An edition that this project has no copy of"
+  note "Made up for this control. It stands for a text that was quoted and never saved."
+
+premise every_B_is_A: every x: Thing, B(x) implies A(x)
+  source "every B is A" at 1070..1082 in Jenkinson "I.2 25a17"
+  source "all B is A" at 0..10 in Unsaved "p. 1"
+  note "The first span is one too far. The second edition has no local text."
+
+claim some_A_is_B: some x: Thing, A(x) and B(x)
+  source "if every B is A then some A is B" at 1066..1098 in Summary "sentence 1"
+  from every_B_is_A
+  note "The words are Jenkinson's, and the summary puts it differently."
+
+claim some_thing_is_A: some x: Thing, A(x)
+  from some_A_is_B
+  note "Nothing is quoted for this move, and the text does not make it."

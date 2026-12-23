@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "entry": "Reversed",
+  "editions": [
+    {
+      "name": "Aristotle.Terms.Jenkinson",
+      "status": "read",
+      "file": "fixtures/aristotle/passage.txt",
+      "length": 1493
+    }
+  ],
+  "quotations": [
+    {
+      "declaration": "Aristotle.Terms.A",
+      "role": "primitive",
+      "words": "every B is A",
+      "start": 1069,
+      "end": 1081,
+      "edition": "Aristotle.Terms.Jenkinson",
+      "locator": "I.2 25a17",
+      "occurrences": [
+        {
+          "start": 1069,
+          "end": 1081
+        },
+        {
+          "start": 1162,
+          "end": 1174
+        }
+      ],
+      "module": "Aristotle.Terms",
+      "span": {
+        "line": 14,
+        "column": 3,
+        "end_line": 14,
+        "end_column": 63
+      }
+    },
+    {
+      "declaration": "Aristotle.Terms.B",
+      "role": "primitive",
+      "words": "every B is A",
+      "start": 1069,
+      "end": 1081,
+      "edition": "Aristotle.Terms.Jenkinson",
+      "locator": "I.2 25a17",
+      "occurrences": [
+        {
+          "start": 1069,
+          "end": 1081
+        },
+        {
+          "start": 1162,
+          "end": 1174
+        }
+      ],
+      "module": "Aristotle.Terms",
+      "span": {
+        "line": 18,
+        "column": 3,
+        "end_line": 18,
+        "end_column": 63
+      }
+    },
+    {
+      "declaration": "Reversed.Argument.every_B_is_A",
+      "role": "premise",
+      "words": "every B is A",
+      "start": 1069,
+      "end": 1081,
+      "edition": "Aristotle.Terms.Jenkinson",
+      "locator": "I.2 25a17",
+      "occurrences": [
+        {
+          "start": 1069,
+          "end": 1081
+        },
+        {
+          "start": 1162,
+          "end": 1174
+        }
+      ],
+      "module": "Reversed.Argument",
+      "span": {
+        "line": 5,
+        "column": 3,
+        "end_line": 5,
+        "end_column": 63
+      }
+    },
+    {
+      "declaration": "Reversed.Argument.some_A_is_B",
+      "role": "claim",
+      "words": "if every B is A then some A is B",
+      "start": 1066,
+      "end": 1098,
+      "edition": "Aristotle.Terms.Jenkinson",
+      "locator": "I.2 25a17-18",
+      "occurrences": [
+        {
+          "start": 1066,
+          "end": 1098
+        }
+      ],
+      "module": "Reversed.Argument",
+      "span": {
+        "line": 8,
+        "column": 3,
+        "end_line": 8,
+        "end_column": 86
+      }
+    }
+  ],
+  "defects": []
+}

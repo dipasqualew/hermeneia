@@ -4,13 +4,14 @@ A typed module is a `.hn` file for reconstructing an argument whose moves are to
 
 ```sh
 hermeneia resolve ENTRY.hn [-I LIBRARY] [-o RESOLVED.json]
+hermeneia check-sources ENTRY.hn --edition NAME=PASSAGE.txt... [-I LIBRARY] [-o CHECK.json]
 hermeneia verify ENTRY.hn [-I LIBRARY] [-o REPORT.json] [--text REPORT.txt] [--html PAGE.html] [--obligations DIR]
 hermeneia replay ENTRY.hn... -o DIR [-I LIBRARY]
 hermeneia vocabulary [WORDS]... -I DIR [-I DIR]... [--json] [-o FILE]
 hermeneia packet --typed --hermeneutic classical [-I LIBRARY] [--disable-rule NAME]...
 ```
 
-`resolve` settles every name, type, permission and ground, and prints the result as JSON. **It judges no claim.** The status `resolved` means that the reconstruction is well formed. [`verify`](#verifying) does the same, then has Lean judge each claim by the evidence offered for it. [`vocabulary`](#looking-up-a-sense) finds senses to reuse, and [`packet --typed`](#asking-a-model-for-one) asks a model to write the modules.
+`resolve` settles every name, type, permission and ground, and prints the result as JSON. **It judges no claim.** The status `resolved` means that the reconstruction is well formed. [`verify`](#verifying) does the same, then has Lean judge each claim by the evidence offered for it. [`check-sources`](translation-review.md#4-reviewing-typed-modules) compares its quotations with your copies of the editions. [`vocabulary`](#looking-up-a-sense) finds senses to reuse, and [`packet --typed`](#asking-a-model-for-one) asks a model to write the modules.
 
 Typed modules are separate from the [modules](modules.md) that `compile` and `check` read, whose syntax is unchanged. The first line tells them apart, `typed module NAME` or `module NAME`, and neither kind can import the other. No existing file needs to change.
 
@@ -152,7 +153,7 @@ hermeneia packet --typed --hermeneutic classical -I library --disable-rule notIn
 - **The packet has no path.** If a module in the directory is faulty, there is no packet, and the exit code is as for `vocabulary`.
 - **The worked example** is two runs of a small argument written for the packet, with a claim left open. [The recorded packet](../fixtures/translation-packet/README.md) shows it.
 
-The reply is a proposal. `resolve` and `verify` do not compare its quotations with the passage.
+The reply is a proposal. `resolve` and `verify` do not compare its quotations with the passage. `check-sources` does, and [the review guide](translation-review.md#4-reviewing-typed-modules) covers what no command can check.
 
 ## Grammar of formulas
 
@@ -177,7 +178,8 @@ operand     = "not" operand
 - **Order.** A claim, with its evidence, cannot rest on itself, or on a premise or claim that comes later: further down the same module, or in a module that imports the claim's. Commitments have no place in the text, so they can be anywhere.
 - **Grounds.** `from` and `adds` only cite. A premise or commitment that the entry does not assume is reported as `not_assumed`, and no evidence can use it.
 - **Left to Lean.** Whether a step follows, whether its rule is enabled, whether it uses only cited grounds, and whether a countermodel does what it says. `resolve` accepts all of these.
-- **Left to you.** Whether a quotation is in the passage. `resolve` does not read the passage.
+- **Left to the source check.** Whether a quotation is in the edition, at that span. `resolve` and `verify` read no passage, and [`check-sources`](translation-review.md#4-reviewing-typed-modules) reads nothing else. Neither affects the other.
+- **Left to you.** Whether a formula says what its quotation says.
 
 ## The result
 

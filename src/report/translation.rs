@@ -76,6 +76,12 @@ pub enum DefectCode {
     /// The quotation does not have the marker.
     #[serde(rename = "T005")]
     MarkerAbsent,
+    /// In a typed module: no file was given for the edition, so nothing was compared.
+    #[serde(rename = "T006")]
+    EditionNotSupplied,
+    /// In a typed module: the file given for the edition cannot be read, so nothing was compared.
+    #[serde(rename = "T007")]
+    EditionUnreadable,
 }
 
 impl DefectCode {
@@ -87,7 +93,15 @@ impl DefectCode {
             Self::WrongSpan => "T003",
             Self::SpanOutOfRange => "T004",
             Self::MarkerAbsent => "T005",
+            Self::EditionNotSupplied => "T006",
+            Self::EditionUnreadable => "T007",
         }
+    }
+
+    /// Whether there was no text to compare with, which says nothing about the quotation.
+    #[must_use]
+    pub const fn is_unchecked(self) -> bool {
+        matches!(self, Self::EditionNotSupplied | Self::EditionUnreadable)
     }
 }
 
@@ -144,16 +158,39 @@ fn atom_defects(
     passage: &[char],
     occurrences: &[Occurrence],
 ) -> Vec<(DefectCode, String)> {
-    let mut defects = vec![];
     let source = atom.source.as_deref().unwrap_or_default();
+    let span = atom.source_span.map(|at| (at.start, at.end));
+    let mut defects = quotation_defects(source, span, passage, occurrences);
+    if atom.source.is_none() {
+        // The comparison takes a missing quotation for a blank one, and reports it first.
+        "no `source` line".clone_into(&mut defects[0].1);
+    }
+
+    for marker in &atom.markers {
+        if marker.trim().is_empty() {
+            defects.push((DefectCode::MarkerAbsent, "a marker is blank".to_owned()));
+        } else if !source.contains(marker.as_str()) {
+            defects.push((
+                DefectCode::MarkerAbsent,
+                format!("the quotation does not have the marker “{marker}”"),
+            ));
+        }
+    }
+    defects
+}
+
+/// Compares a quotation and its span with the passage. `occurrences` is where the passage has it.
+pub(super) fn quotation_defects(
+    source: &str,
+    span: Option<(u32, u32)>,
+    passage: &[char],
+    occurrences: &[Occurrence],
+) -> Vec<(DefectCode, String)> {
+    let mut defects = vec![];
     let blank = source.trim().is_empty();
     if blank {
-        let message = if atom.source.is_none() {
-            "no `source` line"
-        } else {
-            "the `source` quotation is blank"
-        };
-        defects.push((DefectCode::MissingEvidence, message.to_owned()));
+        let message = "the `source` quotation is blank".to_owned();
+        defects.push((DefectCode::MissingEvidence, message));
     } else if occurrences.is_empty() {
         defects.push((
             DefectCode::QuotationAbsent,
@@ -161,7 +198,7 @@ fn atom_defects(
         ));
     }
 
-    if let Some(syntax::SourceSpan { start, end }) = atom.source_span {
+    if let Some((start, end)) = span {
         let words = usize::try_from(start)
             .ok()
             .zip(usize::try_from(end).ok())
@@ -195,21 +232,10 @@ fn atom_defects(
             Some(_) => {}
         }
     }
-
-    for marker in &atom.markers {
-        if marker.trim().is_empty() {
-            defects.push((DefectCode::MarkerAbsent, "a marker is blank".to_owned()));
-        } else if !source.contains(marker.as_str()) {
-            defects.push((
-                DefectCode::MarkerAbsent,
-                format!("the quotation does not have the marker “{marker}”"),
-            ));
-        }
-    }
     defects
 }
 
-fn occurrences(passage: &[char], quotation: &str) -> Vec<Occurrence> {
+pub(super) fn occurrences(passage: &[char], quotation: &str) -> Vec<Occurrence> {
     if quotation.trim().is_empty() {
         return vec![];
     }

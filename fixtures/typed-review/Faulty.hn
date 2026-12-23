@@ -1,0 +1,26 @@
+typed module Faulty
+import Aristotle.Terms
+import Aristotle.Commitments
+import Faulty.Argument
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+
+assume every_B_is_A
+assume some_B_exists
+
+derivation by_witness of some_A_is_B
+  adds some_B_exists
+  witness b: Thing
+  step exists: some x: Thing, B(x) by ground some_B_exists
+  step b_is_B: B(b) by suppose
+  step every_one: every x: Thing, B(x) implies A(x) by ground every_B_is_A
+  step if_b: B(b) implies A(b) by everyElim every_one with b
+  step b_is_A: A(b) by impliesElim if_b, b_is_B
+  step both: A(b) and B(b) by andIntro b_is_A, b_is_B
+  step some_one: some x: Thing, A(x) and B(x) by someIntro both with b
+  step converts: some x: Thing, A(x) and B(x) by someElim exists, b_is_B, some_one with b

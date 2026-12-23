@@ -42,7 +42,7 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-**Next issue · [E15-02 — Check typed quotations and review interpretation](pending/E15-02-typed-source-review.md).** The classical milestone is complete: one command replays all seven checks, and [the review](../demo/E14.md) lists the decisions that need a person. The reader is complete too, and [a walkthrough](../demo/E11.md) goes through it offline.
+**Next issue · [E15-03 — Reconstruct Epictetus with and without an added premise](pending/E15-03-epictetus.md).** The classical milestone is complete: one command replays all seven checks, and [the review](../demo/E14.md) lists the decisions that need a person. The reader is complete too, and [a walkthrough](../demo/E11.md) goes through it offline.
 
 Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10, E11, E13 and E14 are complete. [Decision 002](../decisions/002-lean-derivability.md) sets the [classical milestone](../../brief.md#milestone-requirements). [Decision 001](../decisions/001-reconstructions.md) explains the existing reconstruction path.
 

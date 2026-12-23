@@ -70,6 +70,12 @@ cargo run -- packet --typed --hermeneutic classical -I library > packet.md
 cargo run -- check-translation fixtures/job/program.hn --passage fixtures/job/passage.txt
 ```
 
+`check-sources` does the same for the quotations of a typed reconstruction and its imports. Give it your own copy of each edition, because nothing is fetched. [The guide](docs/translation-review.md#4-reviewing-typed-modules) has the questions for a reviewer:
+
+```sh
+cargo run -- check-sources fixtures/aristotle/WithExistence.hn --edition Jenkinson=fixtures/aristotle/passage.txt
+```
+
 [`docs/demo/E5.md`](docs/demo/E5.md) follows two model translations from the reply to the reviewed result. Replay both without a model:
 
 ```sh
@@ -170,8 +176,8 @@ cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus -
 | Exit code | Meaning |
 | - | - |
 | `0` | The program compiled, even if every move is a leap or `indeterminate`. `verify` or `replay` judged the claims, whatever it found. |
-| `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_mismatch` for a narration whose header names another hermeneutic or version, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check`, `resolve` and `verify`. After a cycle, the `check` report still has the claims. `vocabulary` exits with `1` if a module in its directories is faulty, and still shows the senses of the others. `hermeneutics list`, `hermeneutics show` and `packet` have no report: they name the faulty reading or module on stderr. `check-translation` also exits with `1` when the evidence does not agree with the passage, with the status `defects_found`. |
-| `2` | Usage error, a file that could not be read or written, two reports that cannot be compared, or a file that `view` cannot show. `view` exits with `0` for any report it can show, including one of an error. |
+| `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_mismatch` for a narration whose header names another hermeneutic or version, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check`, `check-sources`, `resolve` and `verify`. After a cycle, the `check` report still has the claims. `vocabulary` exits with `1` if a module in its directories is faulty, and still shows the senses of the others. `hermeneutics list`, `hermeneutics show` and `packet` have no report: they name the faulty reading or module on stderr. `check-translation` and `check-sources` also exit with `1` when the evidence does not agree with the passage, with the status `defects_found`. |
+| `2` | Usage error, a file that could not be read or written, an edition without a text for `check-sources`, two reports that cannot be compared, or a file that `view` cannot show. `view` exits with `0` for any report it can show, including one of an error. |
 | `3` | `verify` or `replay` could not run Lean, or Lean failed. The report has `status: backend_error`, and the claims concerned are `not_judged`. |
 | `70` | Internal compiler error. The report has `status: internal_error`. |
 

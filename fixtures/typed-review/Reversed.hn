@@ -1,0 +1,26 @@
+typed module Reversed
+import Aristotle.Terms
+import Reversed.Argument
+import Reversed.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+
+assume every_B_is_A
+assume some_A_exists
+
+derivation by_witness of some_A_is_B
+  adds some_A_exists
+  witness a: Thing
+  step exists: some x: Thing, A(x) by ground some_A_exists
+  step a_is_A: A(a) by suppose
+  step every_one: every x: Thing, A(x) implies B(x) by ground every_B_is_A
+  step if_a: A(a) implies B(a) by everyElim every_one with a
+  step a_is_B: B(a) by impliesElim if_a, a_is_A
+  step both: A(a) and B(a) by andIntro a_is_A, a_is_B
+  step some_one: some x: Thing, A(x) and B(x) by someIntro both with a
+  step converts: some x: Thing, A(x) and B(x) by someElim exists, a_is_A, some_one with a

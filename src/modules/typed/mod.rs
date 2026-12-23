@@ -155,7 +155,7 @@ pub struct Variable {
     pub kind: String,
 }
 
-/// Words quoted from an edition. The passage is not read here, so nothing checks the span.
+/// Words quoted from an edition. The passage is not read here: `check-sources` compares the two.
 #[derive(Debug, Serialize)]
 pub struct Quotation {
     pub words: String,
@@ -291,6 +291,14 @@ pub struct Module {
     pub declarations: Vec<Declaration>,
 }
 
+impl Declaration {
+    /// What it is, as the keyword or `definition`.
+    #[must_use]
+    pub fn role_name(&self) -> &'static str {
+        resolve::Kind::of(&self.role).name()
+    }
+}
+
 impl Source for Module {
     fn name(&self) -> &str {
         &self.name
@@ -370,6 +378,41 @@ impl Reconstruction {
     ) -> Result<Self, Vec<Diagnostic>> {
         let (entry, modules) = closure(file, text, read, parse::module)?;
         resolve::reconstruction(entry, modules)
+    }
+}
+
+/// The modules of an entry and its imports, with only the editions of their quotations settled.
+#[derive(Debug)]
+pub struct Quotations {
+    pub entry: String,
+    /// In dependency order. Names inside formulas and evidence are as written.
+    pub modules: Vec<Module>,
+}
+
+impl Quotations {
+    /// Loads what `Reconstruction::load` does, but settles only what a source check needs. So a
+    /// fault in an argument, or an entry without a hermeneutic, does not prevent the check.
+    ///
+    /// # Errors
+    /// Returns located diagnostics if a module cannot be read or parsed, imports are circular, or a
+    /// quotation cites something that is not a visible edition. There is always at least one.
+    pub fn load(path: &Path, library: Option<&Path>) -> Result<Self, Vec<Diagnostic>> {
+        let (file, text) = open(path)?;
+        let (entry, modules) = closure(&file, &text, reader(path, library), parse::module)?;
+        let modules = resolve::quotations(modules)?;
+        Ok(Self { entry, modules })
+    }
+
+    /// The full names of the editions that `name` can mean: itself, or the last part of them.
+    #[must_use]
+    pub fn editions(&self, name: &str) -> Vec<&str> {
+        let editions = self.modules.iter().flat_map(|m| {
+            let declared = m.declarations.iter();
+            declared
+                .filter(|d| matches!(d.role, Role::Edition { .. }))
+                .filter(|d| d.name == name || d.name.rsplit('.').next() == Some(name))
+        });
+        editions.map(|d| d.name.as_str()).collect()
     }
 }
 

@@ -290,7 +290,7 @@ Before you reply, check that:
 - every ground in `from` is one that the passage gives, and every addition is a `commitment`
 - each step cites earlier steps and applies a listed rule, and the last step is the claim
 
-The person can then save the files in one directory beside the passage, and run `hermeneia resolve NAME.hn` and `hermeneia verify NAME.hn` on each entry module.
+The person can then save the files in one directory beside the passage, and run `hermeneia resolve NAME.hn` and `hermeneia verify NAME.hn` on each entry module. `hermeneia check-sources NAME.hn --edition EDITION=PASSAGE.txt` compares the quotations with the passage.
 {{#senses}}
-Both need `-I LIBRARY`, with the directory that was used to make this packet.
+All three need `-I LIBRARY`, with the directory that was used to make this packet.
 {{/senses}}

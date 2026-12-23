@@ -1,0 +1,202 @@
+{
+  "status": "defects_found",
+  "entry": "Faulty",
+  "editions": [
+    {
+      "name": "Aristotle.Terms.Jenkinson",
+      "status": "read",
+      "file": "fixtures/aristotle/passage.txt",
+      "length": 1493
+    },
+    {
+      "name": "Faulty.Argument.Summary",
+      "status": "read",
+      "file": "fixtures/typed-review/summary.txt",
+      "length": 66
+    },
+    {
+      "name": "Faulty.Argument.Unsaved",
+      "status": "not_supplied"
+    }
+  ],
+  "quotations": [
+    {
+      "declaration": "Aristotle.Terms.A",
+      "role": "primitive",
+      "words": "every B is A",
+      "start": 1069,
+      "end": 1081,
+      "edition": "Aristotle.Terms.Jenkinson",
+      "locator": "I.2 25a17",
+      "occurrences": [
+        {
+          "start": 1069,
+          "end": 1081
+        },
+        {
+          "start": 1162,
+          "end": 1174
+        }
+      ],
+      "module": "Aristotle.Terms",
+      "span": {
+        "line": 14,
+        "column": 3,
+        "end_line": 14,
+        "end_column": 63
+      }
+    },
+    {
+      "declaration": "Aristotle.Terms.B",
+      "role": "primitive",
+      "words": "every B is A",
+      "start": 1069,
+      "end": 1081,
+      "edition": "Aristotle.Terms.Jenkinson",
+      "locator": "I.2 25a17",
+      "occurrences": [
+        {
+          "start": 1069,
+          "end": 1081
+        },
+        {
+          "start": 1162,
+          "end": 1174
+        }
+      ],
+      "module": "Aristotle.Terms",
+      "span": {
+        "line": 18,
+        "column": 3,
+        "end_line": 18,
+        "end_column": 63
+      }
+    },
+    {
+      "declaration": "Faulty.Argument.every_B_is_A",
+      "role": "premise",
+      "words": "every B is A",
+      "start": 1070,
+      "end": 1082,
+      "edition": "Aristotle.Terms.Jenkinson",
+      "locator": "I.2 25a17",
+      "occurrences": [
+        {
+          "start": 1069,
+          "end": 1081
+        },
+        {
+          "start": 1162,
+          "end": 1174
+        }
+      ],
+      "module": "Faulty.Argument",
+      "span": {
+        "line": 13,
+        "column": 3,
+        "end_line": 13,
+        "end_column": 63
+      }
+    },
+    {
+      "declaration": "Faulty.Argument.every_B_is_A",
+      "role": "premise",
+      "words": "all B is A",
+      "start": 0,
+      "end": 10,
+      "edition": "Faulty.Argument.Unsaved",
+      "locator": "p. 1",
+      "occurrences": null,
+      "module": "Faulty.Argument",
+      "span": {
+        "line": 14,
+        "column": 3,
+        "end_line": 14,
+        "end_column": 49
+      }
+    },
+    {
+      "declaration": "Faulty.Argument.some_A_is_B",
+      "role": "claim",
+      "words": "if every B is A then some A is B",
+      "start": 1066,
+      "end": 1098,
+      "edition": "Faulty.Argument.Summary",
+      "locator": "sentence 1",
+      "occurrences": [],
+      "module": "Faulty.Argument",
+      "span": {
+        "line": 18,
+        "column": 3,
+        "end_line": 18,
+        "end_column": 82
+      }
+    }
+  ],
+  "defects": [
+    {
+      "code": "T003",
+      "declaration": "Faulty.Argument.every_B_is_A",
+      "edition": "Aristotle.Terms.Jenkinson",
+      "message": "span 1070..1082 is \"very B is A \", but the quotation is at 1069..1081, 1162..1174",
+      "module": "Faulty.Argument",
+      "span": {
+        "line": 13,
+        "column": 3,
+        "end_line": 13,
+        "end_column": 63
+      }
+    },
+    {
+      "code": "T006",
+      "declaration": "Faulty.Argument.every_B_is_A",
+      "edition": "Faulty.Argument.Unsaved",
+      "message": "not checked: no file was given for Faulty.Argument.Unsaved",
+      "module": "Faulty.Argument",
+      "span": {
+        "line": 14,
+        "column": 3,
+        "end_line": 14,
+        "end_column": 49
+      }
+    },
+    {
+      "code": "T002",
+      "declaration": "Faulty.Argument.some_A_is_B",
+      "edition": "Faulty.Argument.Summary",
+      "message": "Faulty.Argument.Summary does not have “if every B is A then some A is B”, but Aristotle.Terms.Jenkinson has it at 1066..1098",
+      "module": "Faulty.Argument",
+      "span": {
+        "line": 18,
+        "column": 3,
+        "end_line": 18,
+        "end_column": 82
+      }
+    },
+    {
+      "code": "T004",
+      "declaration": "Faulty.Argument.some_A_is_B",
+      "edition": "Faulty.Argument.Summary",
+      "message": "span 1066..1098 goes past the end of the passage, which has 66 characters",
+      "module": "Faulty.Argument",
+      "span": {
+        "line": 18,
+        "column": 3,
+        "end_line": 18,
+        "end_column": 82
+      }
+    },
+    {
+      "code": "T001",
+      "declaration": "Faulty.Argument.some_thing_is_A",
+      "message": "the claim has no `source` line",
+      "module": "Faulty.Argument",
+      "span": {
+        "line": 22,
+        "column": 1,
+        "end_line": 24,
+        "end_column": 73
+      }
+    }
+  ]
+}
