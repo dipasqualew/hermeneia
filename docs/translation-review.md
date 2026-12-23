@@ -197,3 +197,5 @@ Use [the format above](#3-record-the-review), with these changes:
 ## Worked examples
 
 [The worked review](../fixtures/translation-review/review.md) finds an invented reason that passes the source check. [Its controls](../fixtures/translation-review/README.md) show each defect. [Those for typed modules](../fixtures/typed-review/README.md) do the same for `check-sources`.
+
+[The review of a sentence by Epictetus](../fixtures/typed-translations/encheiridion/review.md) is about a model's real reply. The passage leaves out a premise, and two runs show what depends on it.

@@ -1,0 +1,1607 @@
+{
+  "status": "checked",
+  "lean": "leanprover/lean4:v4.37.1",
+  "entry": "Encheiridion5.WithSocrates",
+  "hermeneutic": "classical",
+  "enabled_rules": [
+    "andIntro",
+    "impliesElim",
+    "everyElim",
+    "someIntro",
+    "someElim",
+    "andElimLeft",
+    "andElimRight",
+    "notIntro"
+  ],
+  "assumed": [
+    "Encheiridion5.Additions.socrates_unafraid",
+    "Encheiridion5.Argument.socrates_would_see",
+    "Encheiridion5.Argument.opinion_is_terrible"
+  ],
+  "modules": [
+    {
+      "name": "Std.Kinds",
+      "imports": [],
+      "declarations": [
+        {
+          "name": "Std.Kinds.Creature",
+          "role": "type",
+          "note": "People and other animals alike. One type for all, so that a word such as `father` can be tried on any of them without a type error.",
+          "module": "Std.Kinds",
+          "span": {
+            "line": 3,
+            "column": 1,
+            "end_line": 4,
+            "end_column": 141
+          }
+        }
+      ]
+    },
+    {
+      "name": "Encheiridion5.Terms",
+      "imports": [
+        {
+          "name": "Std.Kinds",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 17
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Encheiridion5.Terms.Long",
+          "role": "edition",
+          "passage": "passage.txt",
+          "translator": "George Long",
+          "work": "Epictetus, Encheiridion",
+          "module": "Encheiridion5.Terms",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 7,
+            "end_column": 24
+          }
+        },
+        {
+          "name": "Encheiridion5.Terms.Matter",
+          "role": "type",
+          "note": "Whatever can disturb someone or be called terrible: things which happen, death, and opinions. One type for all, because the passage calls both death and an opinion terrible or not terrible.",
+          "module": "Encheiridion5.Terms",
+          "span": {
+            "line": 9,
+            "column": 1,
+            "end_line": 10,
+            "end_column": 199
+          }
+        },
+        {
+          "name": "Encheiridion5.Terms.socrates",
+          "role": "subject",
+          "type": "Std.Kinds.Creature",
+          "sources": [
+            {
+              "words": "Socrates",
+              "start": 170,
+              "end": 178,
+              "edition": "Encheiridion5.Terms.Long",
+              "locator": "V, first sentence"
+            }
+          ],
+          "module": "Encheiridion5.Terms",
+          "span": {
+            "line": 12,
+            "column": 1,
+            "end_line": 13,
+            "end_column": 60
+          }
+        },
+        {
+          "name": "Encheiridion5.Terms.death",
+          "role": "subject",
+          "type": "Encheiridion5.Terms.Matter",
+          "sources": [
+            {
+              "words": "death",
+              "start": 101,
+              "end": 106,
+              "edition": "Encheiridion5.Terms.Long",
+              "locator": "V, first sentence"
+            }
+          ],
+          "module": "Encheiridion5.Terms",
+          "span": {
+            "line": 15,
+            "column": 1,
+            "end_line": 16,
+            "end_column": 57
+          }
+        },
+        {
+          "name": "Encheiridion5.Terms.death_opinion",
+          "role": "subject",
+          "type": "Encheiridion5.Terms.Matter",
+          "sources": [
+            {
+              "words": "the opinion about death that it is terrible",
+              "start": 184,
+              "end": 227,
+              "edition": "Encheiridion5.Terms.Long",
+              "locator": "V, first sentence"
+            }
+          ],
+          "note": "Read as one opinion that many people can share, not as a particular person's state of mind.",
+          "module": "Encheiridion5.Terms",
+          "span": {
+            "line": 18,
+            "column": 1,
+            "end_line": 20,
+            "end_column": 101
+          }
+        },
+        {
+          "name": "Encheiridion5.Terms.Man",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "sources": [
+            {
+              "words": "Men",
+              "start": 0,
+              "end": 3,
+              "edition": "Encheiridion5.Terms.Long",
+              "locator": "V, first sentence"
+            }
+          ],
+          "note": "Read as human beings, not as males.",
+          "module": "Encheiridion5.Terms",
+          "span": {
+            "line": 22,
+            "column": 1,
+            "end_line": 24,
+            "end_column": 45
+          }
+        },
+        {
+          "name": "Encheiridion5.Terms.Happens",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Encheiridion5.Terms.Matter"
+            }
+          ],
+          "sources": [
+            {
+              "words": "things which happen",
+              "start": 29,
+              "end": 48,
+              "edition": "Encheiridion5.Terms.Long",
+              "locator": "V, first sentence"
+            }
+          ],
+          "module": "Encheiridion5.Terms",
+          "span": {
+            "line": 26,
+            "column": 1,
+            "end_line": 27,
+            "end_column": 69
+          }
+        },
+        {
+          "name": "Encheiridion5.Terms.DisturbedBy",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "who",
+              "type": "Std.Kinds.Creature"
+            },
+            {
+              "name": "what",
+              "type": "Encheiridion5.Terms.Matter"
+            }
+          ],
+          "sources": [
+            {
+              "words": "disturbed",
+              "start": 8,
+              "end": 17,
+              "edition": "Encheiridion5.Terms.Long",
+              "locator": "V, first sentence"
+            }
+          ],
+          "note": "The one who is disturbed comes first, then what disturbs.",
+          "module": "Encheiridion5.Terms",
+          "span": {
+            "line": 29,
+            "column": 1,
+            "end_line": 31,
+            "end_column": 67
+          }
+        },
+        {
+          "name": "Encheiridion5.Terms.OpinionAbout",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "opinion",
+              "type": "Encheiridion5.Terms.Matter"
+            },
+            {
+              "name": "about",
+              "type": "Encheiridion5.Terms.Matter"
+            }
+          ],
+          "sources": [
+            {
+              "words": "opinions about the things",
+              "start": 61,
+              "end": 86,
+              "edition": "Encheiridion5.Terms.Long",
+              "locator": "V, first sentence"
+            }
+          ],
+          "note": "The opinion comes first, then what it is about.",
+          "module": "Encheiridion5.Terms",
+          "span": {
+            "line": 33,
+            "column": 1,
+            "end_line": 35,
+            "end_column": 57
+          }
+        },
+        {
+          "name": "Encheiridion5.Terms.SaysTerrible",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "opinion",
+              "type": "Encheiridion5.Terms.Matter"
+            },
+            {
+              "name": "about",
+              "type": "Encheiridion5.Terms.Matter"
+            }
+          ],
+          "sources": [
+            {
+              "words": "that it is terrible",
+              "start": 208,
+              "end": 227,
+              "edition": "Encheiridion5.Terms.Long",
+              "locator": "V, first sentence"
+            }
+          ],
+          "note": "The content of the opinion: that the second thing is terrible. It does not say that the opinion is true.",
+          "module": "Encheiridion5.Terms",
+          "span": {
+            "line": 37,
+            "column": 1,
+            "end_line": 39,
+            "end_column": 114
+          }
+        },
+        {
+          "name": "Encheiridion5.Terms.Terrible",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Encheiridion5.Terms.Matter"
+            }
+          ],
+          "sources": [
+            {
+              "words": "terrible",
+              "start": 118,
+              "end": 126,
+              "edition": "Encheiridion5.Terms.Long",
+              "locator": "V, first sentence"
+            }
+          ],
+          "note": "Ambiguous: worth fearing in itself, or causing distress. Read in one sense throughout, because the passage contrasts death with the opinion. If death is denied the first and the opinion is given the second, the contrast is lost.",
+          "module": "Encheiridion5.Terms",
+          "span": {
+            "line": 41,
+            "column": 1,
+            "end_line": 43,
+            "end_column": 238
+          }
+        },
+        {
+          "name": "Encheiridion5.Terms.SeemsTerrible",
+          "role": "primitive",
+          "parameters": [
+            {
+              "name": "what",
+              "type": "Encheiridion5.Terms.Matter"
+            },
+            {
+              "name": "to",
+              "type": "Std.Kinds.Creature"
+            }
+          ],
+          "sources": [
+            {
+              "words": "seemed so to Socrates",
+              "start": 157,
+              "end": 178,
+              "edition": "Encheiridion5.Terms.Long",
+              "locator": "V, first sentence"
+            }
+          ],
+          "note": "How a thing appears to someone. Kept apart from Terrible, because the argument turns on the difference.",
+          "module": "Encheiridion5.Terms",
+          "span": {
+            "line": 45,
+            "column": 1,
+            "end_line": 47,
+            "end_column": 113
+          }
+        }
+      ]
+    },
+    {
+      "name": "Encheiridion5.Additions",
+      "imports": [
+        {
+          "name": "Encheiridion5.Terms",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 27
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Encheiridion5.Additions.socrates_unafraid",
+          "role": "commitment",
+          "formula": {
+            "not": {
+              "holds": {
+                "predicate": "Encheiridion5.Terms.SeemsTerrible",
+                "args": [
+                  {
+                    "subject": "Encheiridion5.Terms.death"
+                  },
+                  {
+                    "subject": "Encheiridion5.Terms.socrates"
+                  }
+                ]
+              }
+            }
+          },
+          "note": "Needed to get from the conditional about Socrates to the claim about death. The passage suggests it with `would have seemed` but never states it. By itself it is weaker than the claim, since it speaks only of how death seemed to Socrates.",
+          "module": "Encheiridion5.Additions",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 5,
+            "end_column": 248
+          }
+        }
+      ]
+    },
+    {
+      "name": "Encheiridion5.Argument",
+      "imports": [
+        {
+          "name": "Std.Kinds",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 17
+          }
+        },
+        {
+          "name": "Encheiridion5.Terms",
+          "span": {
+            "line": 3,
+            "column": 1,
+            "end_line": 3,
+            "end_column": 27
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Encheiridion5.Argument.socrates_would_see",
+          "role": "premise",
+          "formula": {
+            "implies": {
+              "condition": {
+                "holds": {
+                  "predicate": "Encheiridion5.Terms.Terrible",
+                  "args": [
+                    {
+                      "subject": "Encheiridion5.Terms.death"
+                    }
+                  ]
+                }
+              },
+              "result": {
+                "holds": {
+                  "predicate": "Encheiridion5.Terms.SeemsTerrible",
+                  "args": [
+                    {
+                      "subject": "Encheiridion5.Terms.death"
+                    },
+                    {
+                      "subject": "Encheiridion5.Terms.socrates"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "sources": [
+            {
+              "words": "if it were it would have seemed so to Socrates",
+              "start": 132,
+              "end": 178,
+              "edition": "Encheiridion5.Terms.Long",
+              "locator": "V, first sentence"
+            }
+          ],
+          "note": "A counterfactual in the passage, written here as a plain conditional. That death did not seem terrible to Socrates is suggested by the wording but not stated.",
+          "module": "Encheiridion5.Argument",
+          "span": {
+            "line": 5,
+            "column": 1,
+            "end_line": 7,
+            "end_column": 168
+          }
+        },
+        {
+          "name": "Encheiridion5.Argument.opinion_is_terrible",
+          "role": "premise",
+          "formula": {
+            "and": [
+              {
+                "and": [
+                  {
+                    "holds": {
+                      "predicate": "Encheiridion5.Terms.OpinionAbout",
+                      "args": [
+                        {
+                          "subject": "Encheiridion5.Terms.death_opinion"
+                        },
+                        {
+                          "subject": "Encheiridion5.Terms.death"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "holds": {
+                      "predicate": "Encheiridion5.Terms.SaysTerrible",
+                      "args": [
+                        {
+                          "subject": "Encheiridion5.Terms.death_opinion"
+                        },
+                        {
+                          "subject": "Encheiridion5.Terms.death"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "holds": {
+                  "predicate": "Encheiridion5.Terms.Terrible",
+                  "args": [
+                    {
+                      "subject": "Encheiridion5.Terms.death_opinion"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "sources": [
+            {
+              "words": "the opinion about death that it is terrible, is the terrible thing.",
+              "start": 184,
+              "end": 251,
+              "edition": "Encheiridion5.Terms.Long",
+              "locator": "V, first sentence"
+            }
+          ],
+          "note": "The first two parts spell out the description of the opinion. The words `the terrible thing` may also mean that the opinion, and not death, is what is terrible. That exclusive part is not included: it would already contain the claim that death is not terrible.",
+          "module": "Encheiridion5.Argument",
+          "span": {
+            "line": 9,
+            "column": 1,
+            "end_line": 11,
+            "end_column": 270
+          }
+        },
+        {
+          "name": "Encheiridion5.Argument.death_not_terrible",
+          "role": "claim",
+          "formula": {
+            "not": {
+              "holds": {
+                "predicate": "Encheiridion5.Terms.Terrible",
+                "args": [
+                  {
+                    "subject": "Encheiridion5.Terms.death"
+                  }
+                ]
+              }
+            }
+          },
+          "from": [
+            {
+              "name": "Encheiridion5.Argument.socrates_would_see",
+              "span": {
+                "line": 15,
+                "column": 3,
+                "end_line": 15,
+                "end_column": 26
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "death is nothing terrible",
+              "start": 101,
+              "end": 126,
+              "edition": "Encheiridion5.Terms.Long",
+              "locator": "V, first sentence"
+            }
+          ],
+          "note": "Only the clause about Socrates is cited. The last clause also begins with `for`, but it can be read as supporting the opening statement instead.",
+          "module": "Encheiridion5.Argument",
+          "span": {
+            "line": 13,
+            "column": 1,
+            "end_line": 16,
+            "end_column": 154
+          }
+        },
+        {
+          "name": "Encheiridion5.Argument.disturbed_by_opinions",
+          "role": "claim",
+          "formula": {
+            "and": [
+              {
+                "every": {
+                  "name": "m",
+                  "type": "Std.Kinds.Creature",
+                  "body": {
+                    "every": {
+                      "name": "x",
+                      "type": "Encheiridion5.Terms.Matter",
+                      "body": {
+                        "implies": {
+                          "condition": {
+                            "and": [
+                              {
+                                "holds": {
+                                  "predicate": "Encheiridion5.Terms.Man",
+                                  "args": [
+                                    {
+                                      "variable": "m"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "holds": {
+                                  "predicate": "Encheiridion5.Terms.Happens",
+                                  "args": [
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          "result": {
+                            "not": {
+                              "holds": {
+                                "predicate": "Encheiridion5.Terms.DisturbedBy",
+                                "args": [
+                                  {
+                                    "variable": "m"
+                                  },
+                                  {
+                                    "variable": "x"
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "every": {
+                  "name": "m",
+                  "type": "Std.Kinds.Creature",
+                  "body": {
+                    "every": {
+                      "name": "x",
+                      "type": "Encheiridion5.Terms.Matter",
+                      "body": {
+                        "implies": {
+                          "condition": {
+                            "and": [
+                              {
+                                "holds": {
+                                  "predicate": "Encheiridion5.Terms.Man",
+                                  "args": [
+                                    {
+                                      "variable": "m"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "holds": {
+                                  "predicate": "Encheiridion5.Terms.DisturbedBy",
+                                  "args": [
+                                    {
+                                      "variable": "m"
+                                    },
+                                    {
+                                      "variable": "x"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          "result": {
+                            "some": {
+                              "name": "t",
+                              "type": "Encheiridion5.Terms.Matter",
+                              "body": {
+                                "and": [
+                                  {
+                                    "holds": {
+                                      "predicate": "Encheiridion5.Terms.Happens",
+                                      "args": [
+                                        {
+                                          "variable": "t"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "holds": {
+                                      "predicate": "Encheiridion5.Terms.OpinionAbout",
+                                      "args": [
+                                        {
+                                          "variable": "x"
+                                        },
+                                        {
+                                          "variable": "t"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "from": [
+            {
+              "name": "Encheiridion5.Argument.death_not_terrible",
+              "span": {
+                "line": 20,
+                "column": 3,
+                "end_line": 20,
+                "end_column": 47
+              }
+            },
+            {
+              "name": "Encheiridion5.Argument.opinion_is_terrible",
+              "span": {
+                "line": 20,
+                "column": 3,
+                "end_line": 20,
+                "end_column": 47
+              }
+            }
+          ],
+          "sources": [
+            {
+              "words": "Men are disturbed not by the things which happen, but by the opinions about the things",
+              "start": 0,
+              "end": 86,
+              "edition": "Encheiridion5.Terms.Long",
+              "locator": "V, first sentence"
+            }
+          ],
+          "note": "Read as a claim because `for example` offers the case of death in its support. It could also be read as a thesis that the example only illustrates, and then it would be a premise. The second half says that whatever disturbs a man is an opinion about something that happens. It does not say that every man is disturbed.",
+          "module": "Encheiridion5.Argument",
+          "span": {
+            "line": 18,
+            "column": 1,
+            "end_line": 21,
+            "end_column": 328
+          }
+        }
+      ]
+    },
+    {
+      "name": "Encheiridion5.WithSocrates",
+      "imports": [
+        {
+          "name": "Std.Kinds",
+          "span": {
+            "line": 2,
+            "column": 1,
+            "end_line": 2,
+            "end_column": 17
+          }
+        },
+        {
+          "name": "Encheiridion5.Terms",
+          "span": {
+            "line": 3,
+            "column": 1,
+            "end_line": 3,
+            "end_column": 27
+          }
+        },
+        {
+          "name": "Encheiridion5.Argument",
+          "span": {
+            "line": 4,
+            "column": 1,
+            "end_line": 4,
+            "end_column": 30
+          }
+        },
+        {
+          "name": "Encheiridion5.Additions",
+          "span": {
+            "line": 5,
+            "column": 1,
+            "end_line": 5,
+            "end_column": 31
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "name": "Encheiridion5.WithSocrates.by_socrates",
+          "role": "derivation",
+          "of": "Encheiridion5.Argument.death_not_terrible",
+          "adds": [
+            {
+              "name": "Encheiridion5.Additions.socrates_unafraid",
+              "span": {
+                "line": 22,
+                "column": 3,
+                "end_line": 22,
+                "end_column": 25
+              }
+            }
+          ],
+          "witnesses": [],
+          "steps": [
+            {
+              "id": "if_terrible",
+              "concludes": {
+                "implies": {
+                  "condition": {
+                    "holds": {
+                      "predicate": "Encheiridion5.Terms.Terrible",
+                      "args": [
+                        {
+                          "subject": "Encheiridion5.Terms.death"
+                        }
+                      ]
+                    }
+                  },
+                  "result": {
+                    "holds": {
+                      "predicate": "Encheiridion5.Terms.SeemsTerrible",
+                      "args": [
+                        {
+                          "subject": "Encheiridion5.Terms.death"
+                        },
+                        {
+                          "subject": "Encheiridion5.Terms.socrates"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "reason": {
+                "by": "ground",
+                "ground": "Encheiridion5.Argument.socrates_would_see"
+              },
+              "span": {
+                "line": 23,
+                "column": 3,
+                "end_line": 23,
+                "end_column": 104
+              }
+            },
+            {
+              "id": "supposed",
+              "concludes": {
+                "holds": {
+                  "predicate": "Encheiridion5.Terms.Terrible",
+                  "args": [
+                    {
+                      "subject": "Encheiridion5.Terms.death"
+                    }
+                  ]
+                }
+              },
+              "reason": {
+                "by": "suppose"
+              },
+              "span": {
+                "line": 24,
+                "column": 3,
+                "end_line": 24,
+                "end_column": 44
+              }
+            },
+            {
+              "id": "seems",
+              "concludes": {
+                "holds": {
+                  "predicate": "Encheiridion5.Terms.SeemsTerrible",
+                  "args": [
+                    {
+                      "subject": "Encheiridion5.Terms.death"
+                    },
+                    {
+                      "subject": "Encheiridion5.Terms.socrates"
+                    }
+                  ]
+                }
+              },
+              "reason": {
+                "by": "rule",
+                "rule": "impliesElim",
+                "steps": [
+                  "if_terrible",
+                  "supposed"
+                ]
+              },
+              "span": {
+                "line": 25,
+                "column": 3,
+                "end_line": 25,
+                "end_column": 82
+              }
+            },
+            {
+              "id": "seems_not",
+              "concludes": {
+                "not": {
+                  "holds": {
+                    "predicate": "Encheiridion5.Terms.SeemsTerrible",
+                    "args": [
+                      {
+                        "subject": "Encheiridion5.Terms.death"
+                      },
+                      {
+                        "subject": "Encheiridion5.Terms.socrates"
+                      }
+                    ]
+                  }
+                }
+              },
+              "reason": {
+                "by": "ground",
+                "ground": "Encheiridion5.Additions.socrates_unafraid"
+              },
+              "span": {
+                "line": 26,
+                "column": 3,
+                "end_line": 26,
+                "end_column": 81
+              }
+            },
+            {
+              "id": "not_terrible",
+              "concludes": {
+                "not": {
+                  "holds": {
+                    "predicate": "Encheiridion5.Terms.Terrible",
+                    "args": [
+                      {
+                        "subject": "Encheiridion5.Terms.death"
+                      }
+                    ]
+                  }
+                }
+              },
+              "reason": {
+                "by": "rule",
+                "rule": "notIntro",
+                "steps": [
+                  "supposed",
+                  "seems",
+                  "seems_not"
+                ]
+              },
+              "span": {
+                "line": 27,
+                "column": 3,
+                "end_line": 27,
+                "end_column": 80
+              }
+            }
+          ],
+          "module": "Encheiridion5.WithSocrates",
+          "span": {
+            "line": 21,
+            "column": 1,
+            "end_line": 27,
+            "end_column": 80
+          }
+        },
+        {
+          "name": "Encheiridion5.WithSocrates.still_disturbed_by_death",
+          "role": "countermodel",
+          "of": "Encheiridion5.Argument.disturbed_by_opinions",
+          "adds": [
+            {
+              "name": "Encheiridion5.Additions.socrates_unafraid",
+              "span": {
+                "line": 30,
+                "column": 3,
+                "end_line": 30,
+                "end_column": 25
+              }
+            }
+          ],
+          "things": [
+            {
+              "name": "the_philosopher",
+              "type": "Std.Kinds.Creature"
+            },
+            {
+              "name": "someone",
+              "type": "Std.Kinds.Creature"
+            },
+            {
+              "name": "dying",
+              "type": "Encheiridion5.Terms.Matter"
+            },
+            {
+              "name": "the_belief",
+              "type": "Encheiridion5.Terms.Matter"
+            }
+          ],
+          "denotations": [
+            {
+              "subject": "Encheiridion5.Terms.socrates",
+              "thing": "the_philosopher",
+              "span": {
+                "line": 36,
+                "column": 3,
+                "end_line": 36,
+                "end_column": 36
+              }
+            },
+            {
+              "subject": "Encheiridion5.Terms.death",
+              "thing": "dying",
+              "span": {
+                "line": 37,
+                "column": 3,
+                "end_line": 37,
+                "end_column": 23
+              }
+            },
+            {
+              "subject": "Encheiridion5.Terms.death_opinion",
+              "thing": "the_belief",
+              "span": {
+                "line": 38,
+                "column": 3,
+                "end_line": 38,
+                "end_column": 36
+              }
+            }
+          ],
+          "facts": [
+            {
+              "predicate": "Encheiridion5.Terms.Man",
+              "things": [
+                "the_philosopher"
+              ],
+              "span": {
+                "line": 39,
+                "column": 3,
+                "end_line": 39,
+                "end_column": 28
+              }
+            },
+            {
+              "predicate": "Encheiridion5.Terms.Man",
+              "things": [
+                "someone"
+              ],
+              "span": {
+                "line": 40,
+                "column": 3,
+                "end_line": 40,
+                "end_column": 20
+              }
+            },
+            {
+              "predicate": "Encheiridion5.Terms.Happens",
+              "things": [
+                "dying"
+              ],
+              "span": {
+                "line": 41,
+                "column": 3,
+                "end_line": 41,
+                "end_column": 22
+              }
+            },
+            {
+              "predicate": "Encheiridion5.Terms.DisturbedBy",
+              "things": [
+                "someone",
+                "dying"
+              ],
+              "span": {
+                "line": 42,
+                "column": 3,
+                "end_line": 42,
+                "end_column": 35
+              }
+            },
+            {
+              "predicate": "Encheiridion5.Terms.OpinionAbout",
+              "things": [
+                "the_belief",
+                "dying"
+              ],
+              "span": {
+                "line": 43,
+                "column": 3,
+                "end_line": 43,
+                "end_column": 39
+              }
+            },
+            {
+              "predicate": "Encheiridion5.Terms.SaysTerrible",
+              "things": [
+                "the_belief",
+                "dying"
+              ],
+              "span": {
+                "line": 44,
+                "column": 3,
+                "end_line": 44,
+                "end_column": 39
+              }
+            },
+            {
+              "predicate": "Encheiridion5.Terms.Terrible",
+              "things": [
+                "the_belief"
+              ],
+              "span": {
+                "line": 45,
+                "column": 3,
+                "end_line": 45,
+                "end_column": 28
+              }
+            }
+          ],
+          "note": "Death is not terrible and does not seem so to Socrates, yet another man is disturbed by death itself. The addition does not close this gap.",
+          "module": "Encheiridion5.WithSocrates",
+          "span": {
+            "line": 29,
+            "column": 1,
+            "end_line": 45,
+            "end_column": 28
+          }
+        }
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "claim": "Encheiridion5.Argument.death_not_terrible",
+      "outcome": "verified",
+      "settled_by": "Encheiridion5.WithSocrates.by_socrates",
+      "reason": "The enabled rules lead from the cited grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Encheiridion5.Argument.socrates_would_see",
+          "role": "premise",
+          "standing": "assumed"
+        }
+      ],
+      "rests_on": [
+        "Encheiridion5.Argument.socrates_would_see",
+        "Encheiridion5.Additions.socrates_unafraid"
+      ],
+      "not_considered": [
+        "Encheiridion5.Argument.opinion_is_terrible"
+      ],
+      "evidence": [
+        {
+          "name": "Encheiridion5.WithSocrates.by_socrates",
+          "role": "derivation",
+          "adds": [
+            {
+              "name": "Encheiridion5.Additions.socrates_unafraid",
+              "role": "commitment",
+              "standing": "assumed"
+            }
+          ],
+          "result": "accepted",
+          "used": [
+            {
+              "ground": "Encheiridion5.Argument.socrates_would_see",
+              "cited_by": [
+                "if_terrible"
+              ],
+              "consumed_by": [
+                "seems"
+              ]
+            },
+            {
+              "ground": "Encheiridion5.Additions.socrates_unafraid",
+              "cited_by": [
+                "seems_not"
+              ],
+              "consumed_by": [
+                "not_terrible"
+              ]
+            }
+          ],
+          "rules": [
+            "impliesElim",
+            "notIntro"
+          ],
+          "scope": [
+            "Encheiridion5.Argument.socrates_would_see",
+            "Encheiridion5.Additions.socrates_unafraid"
+          ],
+          "not_assumed": [],
+          "not_verified": [],
+          "restate_target": [],
+          "definitions": [],
+          "obligation": {
+            "file": "1-Encheiridion5.WithSocrates.by_socrates.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "Encheiridion5.Argument.socrates_would_see",
+                "module": "Encheiridion5.Argument",
+                "span": {
+                  "line": 5,
+                  "column": 1,
+                  "end_line": 7,
+                  "end_column": 168
+                },
+                "sources": [
+                  {
+                    "words": "if it were it would have seemed so to Socrates",
+                    "start": 132,
+                    "end": 178,
+                    "edition": "Encheiridion5.Terms.Long",
+                    "locator": "V, first sentence"
+                  }
+                ]
+              },
+              {
+                "line": 15,
+                "item": "ground",
+                "id": "Encheiridion5.Additions.socrates_unafraid",
+                "module": "Encheiridion5.Additions",
+                "span": {
+                  "line": 4,
+                  "column": 1,
+                  "end_line": 5,
+                  "end_column": 248
+                }
+              },
+              {
+                "line": 19,
+                "item": "target",
+                "id": "Encheiridion5.Argument.death_not_terrible",
+                "module": "Encheiridion5.Argument",
+                "span": {
+                  "line": 13,
+                  "column": 1,
+                  "end_line": 16,
+                  "end_column": 154
+                },
+                "sources": [
+                  {
+                    "words": "death is nothing terrible",
+                    "start": 101,
+                    "end": 126,
+                    "edition": "Encheiridion5.Terms.Long",
+                    "locator": "V, first sentence"
+                  }
+                ]
+              },
+              {
+                "line": 22,
+                "item": "step",
+                "id": "if_terrible",
+                "cites": [
+                  "Encheiridion5.Argument.socrates_would_see"
+                ],
+                "module": "Encheiridion5.WithSocrates",
+                "span": {
+                  "line": 23,
+                  "column": 3,
+                  "end_line": 23,
+                  "end_column": 104
+                }
+              },
+              {
+                "line": 23,
+                "item": "step",
+                "id": "supposed",
+                "module": "Encheiridion5.WithSocrates",
+                "span": {
+                  "line": 24,
+                  "column": 3,
+                  "end_line": 24,
+                  "end_column": 44
+                }
+              },
+              {
+                "line": 24,
+                "item": "step",
+                "id": "seems",
+                "cites": [
+                  "if_terrible",
+                  "supposed"
+                ],
+                "module": "Encheiridion5.WithSocrates",
+                "span": {
+                  "line": 25,
+                  "column": 3,
+                  "end_line": 25,
+                  "end_column": 82
+                }
+              },
+              {
+                "line": 25,
+                "item": "step",
+                "id": "seems_not",
+                "cites": [
+                  "Encheiridion5.Additions.socrates_unafraid"
+                ],
+                "module": "Encheiridion5.WithSocrates",
+                "span": {
+                  "line": 26,
+                  "column": 3,
+                  "end_line": 26,
+                  "end_column": 81
+                }
+              },
+              {
+                "line": 26,
+                "item": "step",
+                "id": "not_terrible",
+                "cites": [
+                  "supposed",
+                  "seems",
+                  "seems_not"
+                ],
+                "module": "Encheiridion5.WithSocrates",
+                "span": {
+                  "line": 27,
+                  "column": 3,
+                  "end_line": 27,
+                  "end_column": 80
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "claim": "Encheiridion5.Argument.disturbed_by_opinions",
+      "outcome": "unwarranted_in_scope",
+      "settled_by": "Encheiridion5.WithSocrates.still_disturbed_by_death",
+      "reason": "In the countermodel every ground in the scope is true and the claim is false. No derivation leads from those grounds to the claim.",
+      "held_up_by": [],
+      "from": [
+        {
+          "name": "Encheiridion5.Argument.death_not_terrible",
+          "role": "claim",
+          "standing": "claimed"
+        },
+        {
+          "name": "Encheiridion5.Argument.opinion_is_terrible",
+          "role": "premise",
+          "standing": "assumed"
+        }
+      ],
+      "rests_on": [],
+      "not_considered": [
+        "Encheiridion5.Argument.socrates_would_see"
+      ],
+      "evidence": [
+        {
+          "name": "Encheiridion5.WithSocrates.still_disturbed_by_death",
+          "role": "countermodel",
+          "adds": [
+            {
+              "name": "Encheiridion5.Additions.socrates_unafraid",
+              "role": "commitment",
+              "standing": "assumed"
+            }
+          ],
+          "result": "accepted",
+          "scope": [
+            "Encheiridion5.Argument.death_not_terrible",
+            "Encheiridion5.Argument.opinion_is_terrible",
+            "Encheiridion5.Additions.socrates_unafraid"
+          ],
+          "not_assumed": [],
+          "not_verified": [],
+          "restate_target": [],
+          "definitions": [],
+          "obligation": {
+            "file": "2-Encheiridion5.WithSocrates.still_disturbed_by_death.lean",
+            "map": [
+              {
+                "line": 13,
+                "item": "ground",
+                "id": "Encheiridion5.Argument.death_not_terrible",
+                "module": "Encheiridion5.Argument",
+                "span": {
+                  "line": 13,
+                  "column": 1,
+                  "end_line": 16,
+                  "end_column": 154
+                },
+                "sources": [
+                  {
+                    "words": "death is nothing terrible",
+                    "start": 101,
+                    "end": 126,
+                    "edition": "Encheiridion5.Terms.Long",
+                    "locator": "V, first sentence"
+                  }
+                ]
+              },
+              {
+                "line": 15,
+                "item": "ground",
+                "id": "Encheiridion5.Argument.opinion_is_terrible",
+                "module": "Encheiridion5.Argument",
+                "span": {
+                  "line": 9,
+                  "column": 1,
+                  "end_line": 11,
+                  "end_column": 270
+                },
+                "sources": [
+                  {
+                    "words": "the opinion about death that it is terrible, is the terrible thing.",
+                    "start": 184,
+                    "end": 251,
+                    "edition": "Encheiridion5.Terms.Long",
+                    "locator": "V, first sentence"
+                  }
+                ]
+              },
+              {
+                "line": 17,
+                "item": "ground",
+                "id": "Encheiridion5.Additions.socrates_unafraid",
+                "module": "Encheiridion5.Additions",
+                "span": {
+                  "line": 4,
+                  "column": 1,
+                  "end_line": 5,
+                  "end_column": 248
+                }
+              },
+              {
+                "line": 21,
+                "item": "target",
+                "id": "Encheiridion5.Argument.disturbed_by_opinions",
+                "module": "Encheiridion5.Argument",
+                "span": {
+                  "line": 18,
+                  "column": 1,
+                  "end_line": 21,
+                  "end_column": 328
+                },
+                "sources": [
+                  {
+                    "words": "Men are disturbed not by the things which happen, but by the opinions about the things",
+                    "start": 0,
+                    "end": 86,
+                    "edition": "Encheiridion5.Terms.Long",
+                    "locator": "V, first sentence"
+                  }
+                ]
+              },
+              {
+                "line": 25,
+                "item": "thing",
+                "id": "dying, the_belief",
+                "module": "Encheiridion5.WithSocrates",
+                "span": {
+                  "line": 29,
+                  "column": 1,
+                  "end_line": 45,
+                  "end_column": 28
+                }
+              },
+              {
+                "line": 26,
+                "item": "thing",
+                "id": "the_philosopher, someone",
+                "module": "Encheiridion5.WithSocrates",
+                "span": {
+                  "line": 29,
+                  "column": 1,
+                  "end_line": 45,
+                  "end_column": 28
+                }
+              },
+              {
+                "line": 29,
+                "item": "denotation",
+                "id": "Encheiridion5.Terms.socrates",
+                "module": "Encheiridion5.WithSocrates",
+                "span": {
+                  "line": 36,
+                  "column": 3,
+                  "end_line": 36,
+                  "end_column": 36
+                }
+              },
+              {
+                "line": 30,
+                "item": "denotation",
+                "id": "Encheiridion5.Terms.death",
+                "module": "Encheiridion5.WithSocrates",
+                "span": {
+                  "line": 37,
+                  "column": 3,
+                  "end_line": 37,
+                  "end_column": 23
+                }
+              },
+              {
+                "line": 31,
+                "item": "denotation",
+                "id": "Encheiridion5.Terms.death_opinion",
+                "module": "Encheiridion5.WithSocrates",
+                "span": {
+                  "line": 38,
+                  "column": 3,
+                  "end_line": 38,
+                  "end_column": 36
+                }
+              },
+              {
+                "line": 34,
+                "item": "fact",
+                "id": "Encheiridion5.Terms.Man(the_philosopher)",
+                "module": "Encheiridion5.WithSocrates",
+                "span": {
+                  "line": 39,
+                  "column": 3,
+                  "end_line": 39,
+                  "end_column": 28
+                }
+              },
+              {
+                "line": 35,
+                "item": "fact",
+                "id": "Encheiridion5.Terms.Man(someone)",
+                "module": "Encheiridion5.WithSocrates",
+                "span": {
+                  "line": 40,
+                  "column": 3,
+                  "end_line": 40,
+                  "end_column": 20
+                }
+              },
+              {
+                "line": 36,
+                "item": "fact",
+                "id": "Encheiridion5.Terms.Happens(dying)",
+                "module": "Encheiridion5.WithSocrates",
+                "span": {
+                  "line": 41,
+                  "column": 3,
+                  "end_line": 41,
+                  "end_column": 22
+                }
+              },
+              {
+                "line": 37,
+                "item": "fact",
+                "id": "Encheiridion5.Terms.DisturbedBy(someone, dying)",
+                "module": "Encheiridion5.WithSocrates",
+                "span": {
+                  "line": 42,
+                  "column": 3,
+                  "end_line": 42,
+                  "end_column": 35
+                }
+              },
+              {
+                "line": 38,
+                "item": "fact",
+                "id": "Encheiridion5.Terms.OpinionAbout(the_belief, dying)",
+                "module": "Encheiridion5.WithSocrates",
+                "span": {
+                  "line": 43,
+                  "column": 3,
+                  "end_line": 43,
+                  "end_column": 39
+                }
+              },
+              {
+                "line": 39,
+                "item": "fact",
+                "id": "Encheiridion5.Terms.SaysTerrible(the_belief, dying)",
+                "module": "Encheiridion5.WithSocrates",
+                "span": {
+                  "line": 44,
+                  "column": 3,
+                  "end_line": 44,
+                  "end_column": 39
+                }
+              },
+              {
+                "line": 40,
+                "item": "fact",
+                "id": "Encheiridion5.Terms.Terrible(the_belief)",
+                "module": "Encheiridion5.WithSocrates",
+                "span": {
+                  "line": 45,
+                  "column": 3,
+                  "end_line": 45,
+                  "end_column": 28
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+typed module Encheiridion5.Argument
+import Std.Kinds
+import Encheiridion5.Terms
+
+premise socrates_would_see: Terrible(death) implies SeemsTerrible(death, socrates)
+  source "if it were it would have seemed so to Socrates" at 132..178 in Long "V, first sentence"
+  note "A counterfactual in the passage, written here as a plain conditional. That death did not seem terrible to Socrates is suggested by the wording but not stated."
+
+premise opinion_is_terrible: OpinionAbout(death_opinion, death) and SaysTerrible(death_opinion, death) and Terrible(death_opinion)
+  source "the opinion about death that it is terrible, is the terrible thing." at 184..251 in Long "V, first sentence"
+  note "The first two parts spell out the description of the opinion. The words `the terrible thing` may also mean that the opinion, and not death, is what is terrible. That exclusive part is not included: it would already contain the claim that death is not terrible."
+
+claim death_not_terrible: not Terrible(death)
+  source "death is nothing terrible" at 101..126 in Long "V, first sentence"
+  from socrates_would_see
+  note "Only the clause about Socrates is cited. The last clause also begins with `for`, but it can be read as supporting the opening statement instead."
+
+claim disturbed_by_opinions: (every m: Creature, every x: Matter, Man(m) and Happens(x) implies not DisturbedBy(m, x)) and (every m: Creature, every x: Matter, Man(m) and DisturbedBy(m, x) implies some t: Matter, Happens(t) and OpinionAbout(x, t))
+  source "Men are disturbed not by the things which happen, but by the opinions about the things" at 0..86 in Long "V, first sentence"
+  from death_not_terrible, opinion_is_terrible
+  note "Read as a claim because `for example` offers the case of death in its support. It could also be read as a thesis that the example only illustrates, and then it would be a premise. The second half says that whatever disturbs a man is an opinion about something that happens. It does not say that every man is disturbed."

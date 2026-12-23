@@ -1,0 +1,47 @@
+typed module Encheiridion5.Terms
+import Std.Kinds
+
+edition Long
+  work "Epictetus, Encheiridion"
+  translator "George Long"
+  passage "passage.txt"
+
+type Matter
+  note "Whatever can disturb someone or be called terrible: things which happen, death, and opinions. One type for all, because the passage calls both death and an opinion terrible or not terrible."
+
+subject socrates: Creature
+  source "Socrates" at 170..178 in Long "V, first sentence"
+
+subject death: Matter
+  source "death" at 101..106 in Long "V, first sentence"
+
+subject death_opinion: Matter
+  source "the opinion about death that it is terrible" at 184..227 in Long "V, first sentence"
+  note "Read as one opinion that many people can share, not as a particular person's state of mind."
+
+primitive Man(x: Creature)
+  source "Men" at 0..3 in Long "V, first sentence"
+  note "Read as human beings, not as males."
+
+primitive Happens(x: Matter)
+  source "things which happen" at 29..48 in Long "V, first sentence"
+
+primitive DisturbedBy(who: Creature, what: Matter)
+  source "disturbed" at 8..17 in Long "V, first sentence"
+  note "The one who is disturbed comes first, then what disturbs."
+
+primitive OpinionAbout(opinion: Matter, about: Matter)
+  source "opinions about the things" at 61..86 in Long "V, first sentence"
+  note "The opinion comes first, then what it is about."
+
+primitive SaysTerrible(opinion: Matter, about: Matter)
+  source "that it is terrible" at 208..227 in Long "V, first sentence"
+  note "The content of the opinion: that the second thing is terrible. It does not say that the opinion is true."
+
+primitive Terrible(x: Matter)
+  source "terrible" at 118..126 in Long "V, first sentence"
+  note "Ambiguous: worth fearing in itself, or causing distress. Read in one sense throughout, because the passage contrasts death with the opinion. If death is denied the first and the opinion is given the second, the contrast is lost."
+
+primitive SeemsTerrible(what: Matter, to: Creature)
+  source "seemed so to Socrates" at 157..178 in Long "V, first sentence"
+  note "How a thing appears to someone. Kept apart from Terrible, because the argument turns on the difference."

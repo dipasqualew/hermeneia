@@ -1,0 +1,208 @@
+## Files
+
+### Encheiridion5.Terms.hn
+
+```hn
+typed module Encheiridion5.Terms
+import Std.Kinds
+
+edition Long
+  work "Epictetus, Encheiridion"
+  translator "George Long"
+  passage "passage.txt"
+
+type Matter
+  note "Whatever can disturb someone or be called terrible: things which happen, death, and opinions. One type for all, because the passage calls both death and an opinion terrible or not terrible."
+
+subject socrates: Creature
+  source "Socrates" at 170..178 in Long "V, first sentence"
+
+subject death: Matter
+  source "death" at 101..106 in Long "V, first sentence"
+
+subject death_opinion: Matter
+  source "the opinion about death that it is terrible" at 184..227 in Long "V, first sentence"
+  note "Read as one opinion that many people can share, not as a particular person's state of mind."
+
+primitive Man(x: Creature)
+  source "Men" at 0..3 in Long "V, first sentence"
+  note "Read as human beings, not as males."
+
+primitive Happens(x: Matter)
+  source "things which happen" at 29..48 in Long "V, first sentence"
+
+primitive DisturbedBy(who: Creature, what: Matter)
+  source "disturbed" at 8..17 in Long "V, first sentence"
+  note "The one who is disturbed comes first, then what disturbs."
+
+primitive OpinionAbout(opinion: Matter, about: Matter)
+  source "opinions about the things" at 61..86 in Long "V, first sentence"
+  note "The opinion comes first, then what it is about."
+
+primitive SaysTerrible(opinion: Matter, about: Matter)
+  source "that it is terrible" at 208..227 in Long "V, first sentence"
+  note "The content of the opinion: that the second thing is terrible. It does not say that the opinion is true."
+
+primitive Terrible(x: Matter)
+  source "terrible" at 118..126 in Long "V, first sentence"
+  note "Ambiguous: worth fearing in itself, or causing distress. Read in one sense throughout, because the passage contrasts death with the opinion. If death is denied the first and the opinion is given the second, the contrast is lost."
+
+primitive SeemsTerrible(what: Matter, to: Creature)
+  source "seemed so to Socrates" at 157..178 in Long "V, first sentence"
+  note "How a thing appears to someone. Kept apart from Terrible, because the argument turns on the difference."
+```
+
+### Encheiridion5.Argument.hn
+
+```hn
+typed module Encheiridion5.Argument
+import Std.Kinds
+import Encheiridion5.Terms
+
+premise socrates_would_see: Terrible(death) implies SeemsTerrible(death, socrates)
+  source "if it were it would have seemed so to Socrates" at 132..178 in Long "V, first sentence"
+  note "A counterfactual in the passage, written here as a plain conditional. That death did not seem terrible to Socrates is suggested by the wording but not stated."
+
+premise opinion_is_terrible: OpinionAbout(death_opinion, death) and SaysTerrible(death_opinion, death) and Terrible(death_opinion)
+  source "the opinion about death that it is terrible, is the terrible thing." at 184..251 in Long "V, first sentence"
+  note "The first two parts spell out the description of the opinion. The words `the terrible thing` may also mean that the opinion, and not death, is what is terrible. That exclusive part is not included: it would already contain the claim that death is not terrible."
+
+claim death_not_terrible: not Terrible(death)
+  source "death is nothing terrible" at 101..126 in Long "V, first sentence"
+  from socrates_would_see, opinion_is_terrible
+  note "Each of the two clauses that begin with `for` is read as a reason for this. The second could instead be read as supporting the opening statement only."
+
+claim disturbed_by_opinions: (every m: Creature, every x: Matter, Man(m) and Happens(x) implies not DisturbedBy(m, x)) and (every m: Creature, every x: Matter, Man(m) and DisturbedBy(m, x) implies some t: Matter, Happens(t) and OpinionAbout(x, t))
+  source "Men are disturbed not by the things which happen, but by the opinions about the things" at 0..86 in Long "V, first sentence"
+  from death_not_terrible, opinion_is_terrible
+  note "Read as a claim because `for example` offers the case of death in its support. It could also be read as a thesis that the example only illustrates, and then it would be a premise. The second half says that whatever disturbs a man is an opinion about something that happens. It does not say that every man is disturbed."
+```
+
+### Encheiridion5.Additions.hn
+
+```hn
+typed module Encheiridion5.Additions
+import Encheiridion5.Terms
+
+commitment socrates_unafraid: not SeemsTerrible(death, socrates)
+  note "Needed to get from the conditional about Socrates to the claim about death. The passage suggests it with `would have seemed` but never states it. By itself it is weaker than the claim, since it speaks only of how death seemed to Socrates."
+```
+
+### Encheiridion5.AsWritten.hn
+
+```hn
+typed module Encheiridion5.AsWritten
+import Std.Kinds
+import Encheiridion5.Terms
+import Encheiridion5.Argument
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume socrates_would_see
+assume opinion_is_terrible
+
+countermodel socrates_afraid of death_not_terrible
+  note "Death is terrible and seems so to Socrates. The opinion that it is terrible is terrible as well."
+  thing the_philosopher: Creature
+  thing dying: Matter
+  thing the_belief: Matter
+  denotes socrates, the_philosopher
+  denotes death, dying
+  denotes death_opinion, the_belief
+  fact Terrible(dying)
+  fact SeemsTerrible(dying, the_philosopher)
+  fact OpinionAbout(the_belief, dying)
+  fact SaysTerrible(the_belief, dying)
+  fact Terrible(the_belief)
+
+countermodel disturbed_by_death of disturbed_by_opinions
+  note "Death is not terrible and the opinion about it is, yet a man is disturbed by death itself. Both halves of the claim fail."
+  thing someone: Creature
+  thing dying: Matter
+  thing the_belief: Matter
+  denotes death, dying
+  denotes death_opinion, the_belief
+  fact Man(someone)
+  fact Happens(dying)
+  fact DisturbedBy(someone, dying)
+  fact OpinionAbout(the_belief, dying)
+  fact SaysTerrible(the_belief, dying)
+  fact Terrible(the_belief)
+```
+
+### Encheiridion5.WithSocrates.hn
+
+```hn
+typed module Encheiridion5.WithSocrates
+import Std.Kinds
+import Encheiridion5.Terms
+import Encheiridion5.Argument
+import Encheiridion5.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume socrates_would_see
+assume opinion_is_terrible
+assume socrates_unafraid
+
+derivation by_socrates of death_not_terrible
+  adds socrates_unafraid
+  step if_terrible: Terrible(death) implies SeemsTerrible(death, socrates) by ground socrates_would_see
+  step supposed: Terrible(death) by suppose
+  step seems: SeemsTerrible(death, socrates) by impliesElim if_terrible, supposed
+  step seems_not: not SeemsTerrible(death, socrates) by ground socrates_unafraid
+  step not_terrible: not Terrible(death) by notIntro supposed, seems, seems_not
+
+countermodel still_disturbed_by_death of disturbed_by_opinions
+  adds socrates_unafraid
+  note "Death is not terrible and does not seem so to Socrates, yet another man is disturbed by death itself. The addition does not close this gap."
+  thing the_philosopher: Creature
+  thing someone: Creature
+  thing dying: Matter
+  thing the_belief: Matter
+  denotes socrates, the_philosopher
+  denotes death, dying
+  denotes death_opinion, the_belief
+  fact Man(the_philosopher)
+  fact Man(someone)
+  fact Happens(dying)
+  fact DisturbedBy(someone, dying)
+  fact OpinionAbout(the_belief, dying)
+  fact SaysTerrible(the_belief, dying)
+  fact Terrible(the_belief)
+```
+
+## Entry modules
+
+- `Encheiridion5.AsWritten.hn` assumes only the two premises, `socrates_would_see` and `opinion_is_terrible`. It offers a countermodel to each claim.
+- `Encheiridion5.WithSocrates.hn` assumes the same premises and the commitment `socrates_unafraid`. It offers a derivation of `death_not_terrible` and a countermodel to `disturbed_by_opinions`.
+
+I have not run the compiler or Lean on any of these files.
+
+## Notes
+
+- **Addition:** `socrates_unafraid` says that death did not seem terrible to Socrates. The passage hints at this but does not state it, and the claim about death does not follow from the recorded premises without it.
+- **The general claim:** `disturbed_by_opinions` does not follow, even with the addition. One example does not establish a statement about all men and all happenings, and nothing in the passage links being terrible with disturbing someone. I added no commitment to bridge this.
+- **“For example”:** I read the example as support for the opening statement. If it only illustrates, the opening statement should be a premise instead.
+- **The second “for”:** I read the last clause as a reason for “death is nothing terrible”, and also as part of the example. The derivation does not use it.
+- **“The terrible thing”:** the premise records that the opinion is terrible, but not that it alone is. The exclusive reading would directly give that death is not terrible, so the clause would assume what it is meant to support. Full uniqueness would also need identity, which the logic lacks.
+- **“Terrible”:** I used one predicate for death and for the opinion. The argument may shift between “worth fearing” and “causing distress”.
+- **“Men are disturbed”:** I read this as covering all men and whatever disturbs them. A looser reading, “for the most part”, cannot be expressed.
+- **Counterfactual:** “if it were it would have seemed so” is written as a plain conditional, so its counterfactual force and past tense are lost.
+- **Spans:** I counted these by hand, so they all need checking with `hermeneia check-sources`.

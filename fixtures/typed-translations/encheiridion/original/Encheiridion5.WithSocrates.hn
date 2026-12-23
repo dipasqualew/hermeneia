@@ -1,0 +1,45 @@
+typed module Encheiridion5.WithSocrates
+import Std.Kinds
+import Encheiridion5.Terms
+import Encheiridion5.Argument
+import Encheiridion5.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume socrates_would_see
+assume opinion_is_terrible
+assume socrates_unafraid
+
+derivation by_socrates of death_not_terrible
+  adds socrates_unafraid
+  step if_terrible: Terrible(death) implies SeemsTerrible(death, socrates) by ground socrates_would_see
+  step supposed: Terrible(death) by suppose
+  step seems: SeemsTerrible(death, socrates) by impliesElim if_terrible, supposed
+  step seems_not: not SeemsTerrible(death, socrates) by ground socrates_unafraid
+  step not_terrible: not Terrible(death) by notIntro supposed, seems, seems_not
+
+countermodel still_disturbed_by_death of disturbed_by_opinions
+  adds socrates_unafraid
+  note "Death is not terrible and does not seem so to Socrates, yet another man is disturbed by death itself. The addition does not close this gap."
+  thing the_philosopher: Creature
+  thing someone: Creature
+  thing dying: Matter
+  thing the_belief: Matter
+  denotes socrates, the_philosopher
+  denotes death, dying
+  denotes death_opinion, the_belief
+  fact Man(the_philosopher)
+  fact Man(someone)
+  fact Happens(dying)
+  fact DisturbedBy(someone, dying)
+  fact OpinionAbout(the_belief, dying)
+  fact SaysTerrible(the_belief, dying)
+  fact Terrible(the_belief)

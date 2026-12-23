@@ -1,0 +1,335 @@
+{
+  "status": "passed",
+  "entry": "Encheiridion5.AsWritten",
+  "editions": [
+    {
+      "name": "Encheiridion5.Terms.Long",
+      "status": "read",
+      "file": "fixtures/translations/encheiridion/passage.txt",
+      "length": 252
+    }
+  ],
+  "quotations": [
+    {
+      "declaration": "Encheiridion5.Terms.socrates",
+      "role": "subject",
+      "words": "Socrates",
+      "start": 170,
+      "end": 178,
+      "edition": "Encheiridion5.Terms.Long",
+      "locator": "V, first sentence",
+      "occurrences": [
+        {
+          "start": 170,
+          "end": 178
+        }
+      ],
+      "module": "Encheiridion5.Terms",
+      "span": {
+        "line": 13,
+        "column": 3,
+        "end_line": 13,
+        "end_column": 60
+      }
+    },
+    {
+      "declaration": "Encheiridion5.Terms.death",
+      "role": "subject",
+      "words": "death",
+      "start": 101,
+      "end": 106,
+      "edition": "Encheiridion5.Terms.Long",
+      "locator": "V, first sentence",
+      "occurrences": [
+        {
+          "start": 101,
+          "end": 106
+        },
+        {
+          "start": 202,
+          "end": 207
+        }
+      ],
+      "module": "Encheiridion5.Terms",
+      "span": {
+        "line": 16,
+        "column": 3,
+        "end_line": 16,
+        "end_column": 57
+      }
+    },
+    {
+      "declaration": "Encheiridion5.Terms.death_opinion",
+      "role": "subject",
+      "words": "the opinion about death that it is terrible",
+      "start": 184,
+      "end": 227,
+      "edition": "Encheiridion5.Terms.Long",
+      "locator": "V, first sentence",
+      "occurrences": [
+        {
+          "start": 184,
+          "end": 227
+        }
+      ],
+      "module": "Encheiridion5.Terms",
+      "span": {
+        "line": 19,
+        "column": 3,
+        "end_line": 19,
+        "end_column": 95
+      }
+    },
+    {
+      "declaration": "Encheiridion5.Terms.Man",
+      "role": "primitive",
+      "words": "Men",
+      "start": 0,
+      "end": 3,
+      "edition": "Encheiridion5.Terms.Long",
+      "locator": "V, first sentence",
+      "occurrences": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ],
+      "module": "Encheiridion5.Terms",
+      "span": {
+        "line": 23,
+        "column": 3,
+        "end_line": 23,
+        "end_column": 51
+      }
+    },
+    {
+      "declaration": "Encheiridion5.Terms.Happens",
+      "role": "primitive",
+      "words": "things which happen",
+      "start": 29,
+      "end": 48,
+      "edition": "Encheiridion5.Terms.Long",
+      "locator": "V, first sentence",
+      "occurrences": [
+        {
+          "start": 29,
+          "end": 48
+        }
+      ],
+      "module": "Encheiridion5.Terms",
+      "span": {
+        "line": 27,
+        "column": 3,
+        "end_line": 27,
+        "end_column": 69
+      }
+    },
+    {
+      "declaration": "Encheiridion5.Terms.DisturbedBy",
+      "role": "primitive",
+      "words": "disturbed",
+      "start": 8,
+      "end": 17,
+      "edition": "Encheiridion5.Terms.Long",
+      "locator": "V, first sentence",
+      "occurrences": [
+        {
+          "start": 8,
+          "end": 17
+        }
+      ],
+      "module": "Encheiridion5.Terms",
+      "span": {
+        "line": 30,
+        "column": 3,
+        "end_line": 30,
+        "end_column": 58
+      }
+    },
+    {
+      "declaration": "Encheiridion5.Terms.OpinionAbout",
+      "role": "primitive",
+      "words": "opinions about the things",
+      "start": 61,
+      "end": 86,
+      "edition": "Encheiridion5.Terms.Long",
+      "locator": "V, first sentence",
+      "occurrences": [
+        {
+          "start": 61,
+          "end": 86
+        }
+      ],
+      "module": "Encheiridion5.Terms",
+      "span": {
+        "line": 34,
+        "column": 3,
+        "end_line": 34,
+        "end_column": 75
+      }
+    },
+    {
+      "declaration": "Encheiridion5.Terms.SaysTerrible",
+      "role": "primitive",
+      "words": "that it is terrible",
+      "start": 208,
+      "end": 227,
+      "edition": "Encheiridion5.Terms.Long",
+      "locator": "V, first sentence",
+      "occurrences": [
+        {
+          "start": 208,
+          "end": 227
+        }
+      ],
+      "module": "Encheiridion5.Terms",
+      "span": {
+        "line": 38,
+        "column": 3,
+        "end_line": 38,
+        "end_column": 71
+      }
+    },
+    {
+      "declaration": "Encheiridion5.Terms.Terrible",
+      "role": "primitive",
+      "words": "terrible",
+      "start": 118,
+      "end": 126,
+      "edition": "Encheiridion5.Terms.Long",
+      "locator": "V, first sentence",
+      "occurrences": [
+        {
+          "start": 118,
+          "end": 126
+        },
+        {
+          "start": 219,
+          "end": 227
+        },
+        {
+          "start": 236,
+          "end": 244
+        }
+      ],
+      "module": "Encheiridion5.Terms",
+      "span": {
+        "line": 42,
+        "column": 3,
+        "end_line": 42,
+        "end_column": 60
+      }
+    },
+    {
+      "declaration": "Encheiridion5.Terms.SeemsTerrible",
+      "role": "primitive",
+      "words": "seemed so to Socrates",
+      "start": 157,
+      "end": 178,
+      "edition": "Encheiridion5.Terms.Long",
+      "locator": "V, first sentence",
+      "occurrences": [
+        {
+          "start": 157,
+          "end": 178
+        }
+      ],
+      "module": "Encheiridion5.Terms",
+      "span": {
+        "line": 46,
+        "column": 3,
+        "end_line": 46,
+        "end_column": 73
+      }
+    },
+    {
+      "declaration": "Encheiridion5.Argument.socrates_would_see",
+      "role": "premise",
+      "words": "if it were it would have seemed so to Socrates",
+      "start": 132,
+      "end": 178,
+      "edition": "Encheiridion5.Terms.Long",
+      "locator": "V, first sentence",
+      "occurrences": [
+        {
+          "start": 132,
+          "end": 178
+        }
+      ],
+      "module": "Encheiridion5.Argument",
+      "span": {
+        "line": 6,
+        "column": 3,
+        "end_line": 6,
+        "end_column": 98
+      }
+    },
+    {
+      "declaration": "Encheiridion5.Argument.opinion_is_terrible",
+      "role": "premise",
+      "words": "the opinion about death that it is terrible, is the terrible thing.",
+      "start": 184,
+      "end": 251,
+      "edition": "Encheiridion5.Terms.Long",
+      "locator": "V, first sentence",
+      "occurrences": [
+        {
+          "start": 184,
+          "end": 251
+        }
+      ],
+      "module": "Encheiridion5.Argument",
+      "span": {
+        "line": 10,
+        "column": 3,
+        "end_line": 10,
+        "end_column": 119
+      }
+    },
+    {
+      "declaration": "Encheiridion5.Argument.death_not_terrible",
+      "role": "claim",
+      "words": "death is nothing terrible",
+      "start": 101,
+      "end": 126,
+      "edition": "Encheiridion5.Terms.Long",
+      "locator": "V, first sentence",
+      "occurrences": [
+        {
+          "start": 101,
+          "end": 126
+        }
+      ],
+      "module": "Encheiridion5.Argument",
+      "span": {
+        "line": 14,
+        "column": 3,
+        "end_line": 14,
+        "end_column": 77
+      }
+    },
+    {
+      "declaration": "Encheiridion5.Argument.disturbed_by_opinions",
+      "role": "claim",
+      "words": "Men are disturbed not by the things which happen, but by the opinions about the things",
+      "start": 0,
+      "end": 86,
+      "edition": "Encheiridion5.Terms.Long",
+      "locator": "V, first sentence",
+      "occurrences": [
+        {
+          "start": 0,
+          "end": 86
+        }
+      ],
+      "module": "Encheiridion5.Argument",
+      "span": {
+        "line": 19,
+        "column": 3,
+        "end_line": 19,
+        "end_column": 135
+      }
+    }
+  ],
+  "defects": []
+}

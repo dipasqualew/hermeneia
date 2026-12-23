@@ -1,0 +1,5 @@
+typed module Encheiridion5.Additions
+import Encheiridion5.Terms
+
+commitment socrates_unafraid: not SeemsTerrible(death, socrates)
+  note "Needed to get from the conditional about Socrates to the claim about death. The passage suggests it with `would have seemed` but never states it. By itself it is weaker than the claim, since it speaks only of how death seemed to Socrates."

@@ -1,0 +1,45 @@
+typed module Encheiridion5.AsWritten
+import Std.Kinds
+import Encheiridion5.Terms
+import Encheiridion5.Argument
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume socrates_would_see
+assume opinion_is_terrible
+
+countermodel socrates_afraid of death_not_terrible
+  note "Death is terrible and seems so to Socrates. The opinion that it is terrible is terrible as well."
+  thing the_philosopher: Creature
+  thing dying: Matter
+  thing the_belief: Matter
+  denotes socrates, the_philosopher
+  denotes death, dying
+  denotes death_opinion, the_belief
+  fact Terrible(dying)
+  fact SeemsTerrible(dying, the_philosopher)
+  fact OpinionAbout(the_belief, dying)
+  fact SaysTerrible(the_belief, dying)
+  fact Terrible(the_belief)
+
+countermodel disturbed_by_death of disturbed_by_opinions
+  note "Death is not terrible and the opinion about it is, yet a man is disturbed by death itself. Both halves of the claim fail."
+  thing someone: Creature
+  thing dying: Matter
+  thing the_belief: Matter
+  denotes death, dying
+  denotes death_opinion, the_belief
+  fact Man(someone)
+  fact Happens(dying)
+  fact DisturbedBy(someone, dying)
+  fact OpinionAbout(the_belief, dying)
+  fact SaysTerrible(the_belief, dying)
+  fact Terrible(the_belief)
