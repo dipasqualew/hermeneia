@@ -1,6 +1,6 @@
 # Backlog
 
-**Next issue · [E19-03 — Visualise dependencies and rule use across propositions](pending/E19-03-rule-map.md)**
+**Next issue · [E19-04 — Complete P16–P36 and the Appendix](pending/E19-04-complete-part-one.md)**
 
 ## Epic index
 

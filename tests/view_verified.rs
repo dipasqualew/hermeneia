@@ -319,6 +319,26 @@ fn claims_that_build_on_each_other_are_linked() {
     assert!(part.contains("<code>unresolved</code>") && !part.contains("leap"));
     assert!(part.contains("<dt>Open claims</dt>\n<dd><a href=\"#claim-1\">"));
     assert!(part.contains("claim, not checked"));
+
+    // The rejected and the waiting attempt are not in the totals, and one rule is not used at all.
+    for (rule, other) in [("everyElim", 1), ("impliesElim", 1), ("andIntro", 1)] {
+        let section = between(
+            &page,
+            &format!("<h3>Rule <code>{rule}</code></h3>"),
+            "</section>",
+        );
+        assert!(section.contains("accepted derivations: 0</p>"), "{rule}");
+        assert!(
+            section.contains(&format!("not in the total: {other}</p>")),
+            "{rule}"
+        );
+    }
+    let unused = replaced(CHAIN, "enable andIntro", "enable andIntro\nenable notIntro");
+    let (_, page) = verified("unused", "Chain", &unused, None);
+    let section = between(&page, "<h3>Rule <code>notIntro</code></h3>", "</section>");
+    assert!(
+        section.contains("accepted derivations: 0</p>") && !section.contains("not in the total")
+    );
 }
 
 #[test]
@@ -354,7 +374,7 @@ fn text_from_a_report_stays_text() {
     let page = view("hostile", &text);
     assert!(page.contains("&lt;script&gt;alert(1)&lt;/script&gt;\\u{1b}\\u{202e}"));
     assert!(!page.contains(['\u{1b}', '\u{202e}']));
-    assert_eq!(page.matches("</svg>").count(), 1);
+    assert_eq!(page.matches("</svg>").count(), 2);
 }
 
 #[test]

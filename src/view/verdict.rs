@@ -59,6 +59,8 @@ pub(super) struct Page<'a> {
     pub(super) index: BTreeMap<&'a str, &'a Declaration>,
     /// Where the page describes each declaration.
     anchors: BTreeMap<&'a str, String>,
+    /// The rules that are enabled or applied. The page describes them if it has only this report.
+    rules: Vec<&'a str>,
     /// What waits for each claim, as HTML.
     waiting: BTreeMap<&'a str, Vec<String>>,
     /// `None` when the page has only this report.
@@ -72,7 +74,7 @@ pub(super) struct Offered<'a> {
     n: usize,
     /// Starts every anchor.
     prefix: &'static str,
-    claim: &'a Declaration,
+    pub(super) claim: &'a Declaration,
     pub(super) evidence: &'a Evidence,
     pub(super) declaration: &'a Declaration,
 }
@@ -80,7 +82,7 @@ pub(super) struct Offered<'a> {
 /// What the page says about the whole report, and its results.
 pub(super) fn parts(v: &Verification) -> (String, String) {
     let page = Page::new(v, None);
-    (page.about(), page.results())
+    (page.about(), page.overview() + &page.results())
 }
 
 fn declared(v: &Verification, wanted: fn(&Role) -> bool) -> Vec<&Declaration> {
@@ -91,6 +93,24 @@ pub(super) fn grounds(v: &Verification) -> Vec<&Declaration> {
     declared(v, |r| {
         matches!(r, Role::Premise { .. } | Role::Commitment { .. })
     })
+}
+
+/// Those enabled, then any others that a derivation tries.
+fn rules(v: &Verification) -> Vec<&str> {
+    let mut rules: Vec<&str> = v.enabled_rules.iter().map(String::as_str).collect();
+    for d in v.declarations() {
+        let Role::Derivation { steps, .. } = &d.role else {
+            continue;
+        };
+        for step in steps {
+            if let Reason::Rule { rule, .. } = &step.reason
+                && !rules.contains(&rule.as_str())
+            {
+                rules.push(rule);
+            }
+        }
+    }
+    rules
 }
 
 fn words(v: &Verification) -> Vec<&Declaration> {
@@ -176,10 +196,10 @@ pub(super) fn attempt(attempt: Attempt) -> String {
         Attempt::TooLarge => "It was not checked, because it is too large.",
         Attempt::BackendError => "Lean could not be run or failed, so there is no verdict.",
     };
-    format!("{}. {meaning}", code(result(attempt)))
+    format!("{}. {meaning}", code(attempt_name(attempt)))
 }
 
-fn result(attempt: Attempt) -> &'static str {
+pub(super) fn attempt_name(attempt: Attempt) -> &'static str {
     match attempt {
         Attempt::Accepted => "accepted",
         Attempt::Rejected => "rejected",
@@ -196,6 +216,7 @@ impl<'a> Page<'a> {
             names: Names::new(v.declarations().map(|d| d.name.as_str())),
             index: v.declarations().map(|d| (d.name.as_str(), d)).collect(),
             anchors: BTreeMap::new(),
+            rules: rules(v),
             waiting: BTreeMap::new(),
             side,
             notes: BTreeMap::new(),
@@ -236,6 +257,19 @@ impl<'a> Page<'a> {
 
     fn prefix(&self) -> &'static str {
         self.side.map_or("", |side| side.anchor)
+    }
+
+    pub(super) fn rule_names(&self) -> &[&'a str] {
+        &self.rules
+    }
+
+    /// A rule, which leads to the other places that apply it.
+    fn rule(&self, rule: &str) -> String {
+        let n = self.rules.iter().position(|r| *r == rule);
+        match (self.side, n) {
+            (None, Some(n)) => format!("<a href=\"#rule-{}\">{}</a>", n + 1, code(rule)),
+            _ => code(rule),
+        }
     }
 
     fn title(&self, title: &str) -> String {
@@ -393,6 +427,10 @@ impl<'a> Page<'a> {
             }
             body += "</dl>\n";
         }
+        let dependents = self.dependents_field(&d.name);
+        if !dependents.is_empty() {
+            let _ = write!(body, "<dl>\n{dependents}</dl>\n");
+        }
         body + &self.origin(d)
     }
 
@@ -459,6 +497,7 @@ impl<'a> Page<'a> {
                 &joined(waiting.clone()),
             );
         }
+        body += &self.dependents_field(&m.claim);
         if !m.rests_on.is_empty() {
             body += &field("In the end it rests on", &self.links(&m.rests_on));
         }
@@ -504,6 +543,7 @@ impl<'a> Page<'a> {
             evidence_kind(d),
             escape(&e.name)
         );
+        body += &field("Argues for", &self.link(&o.claim.name));
         body += &field("Result", &attempt(e.attempt));
         if !e.waits_for.is_empty() {
             body += &field("Open claims", &self.links(&e.waits_for));
@@ -700,7 +740,7 @@ impl<'a> Page<'a> {
                 let subject = subject.as_ref().map_or_else(String::new, |t| {
                     format!(", for {}", code(&self.names.short(term(t))))
                 });
-                format!("By {} from {}{subject}.", code(rule), joined(steps))
+                format!("By {} from {}{subject}.", self.rule(rule), joined(steps))
             }
         }
     }
@@ -1002,19 +1042,27 @@ impl Offered<'_> {
         problem.and_then(|p| p.step.as_ref()) == Some(&step.id)
     }
 
+    /// The anchor of an item in the map of the generated file, and its line there.
+    pub(super) fn lean_line(&self, item: &str, id: &str) -> Option<(String, usize)> {
+        let mut map = self.evidence.obligation.iter().flat_map(|o| &o.map);
+        let i = map.position(|origin| origin.item == item && origin.id == id)?;
+        let origin = self
+            .evidence
+            .obligation
+            .iter()
+            .flat_map(|o| &o.map)
+            .nth(i)?;
+        let anchor = format!("{}lean-{}-{}", self.prefix, self.n, i + 1);
+        Some((anchor, origin.line))
+    }
+
     /// Where an item is in the `.hn` file and in the generated file.
     fn places(&self, span: crate::report::json::Span, item: &str, id: &str) -> String {
         let written = place(Some(&self.declaration.location.module), span);
-        let map = self.evidence.obligation.iter().flat_map(|o| &o.map);
-        let mut found = map.enumerate();
-        match found.find(|(_, origin)| origin.item == item && origin.id == id) {
-            Some((i, origin)) => format!(
-                "At {written}, <a href=\"#{}lean-{}-{}\">line {} of the Lean file</a>",
-                self.prefix,
-                self.n,
-                i + 1,
-                origin.line
-            ),
+        match self.lean_line(item, id) {
+            Some((anchor, line)) => {
+                format!("At {written}, <a href=\"#{anchor}\">line {line} of the Lean file</a>")
+            }
             None => format!("At {written}"),
         }
     }

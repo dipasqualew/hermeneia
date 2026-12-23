@@ -6,6 +6,7 @@ use serde_json::Value;
 
 const ENTRY: &str = "fixtures/ethics-lean/P1toP15.hn";
 const FOLDER: &str = concat!(env!("CARGO_TARGET_TMPDIR"), "/ethics-lean");
+const PAGE: &str = concat!(env!("CARGO_TARGET_TMPDIR"), "/ethics-lean.html");
 
 fn run(args: &[&str]) -> Value {
     let output = lean_cache::hermeneia()
@@ -38,7 +39,7 @@ fn the_quotations_are_in_the_edition() {
 fn the_reading_reaches_p15_and_shows_what_is_open() {
     // Results of an earlier run must not pass for results of this one.
     let _ = std::fs::remove_dir_all(FOLDER);
-    let report = run(&["verify", ENTRY, "--obligations", FOLDER]);
+    let report = run(&["verify", ENTRY, "--obligations", FOLDER, "--html", PAGE]);
     let moves = array(&report["moves"]);
     let find = |name: &str| moves.iter().find(|m| short(&m["claim"]) == name).unwrap();
 
@@ -103,6 +104,55 @@ fn the_reading_reaches_p15_and_shows_what_is_open() {
         proofs.collect::<Vec<_>>(),
         [("P11_dem1", true), ("P11_dem2", false), ("P11_dem3", true)]
     );
+    let page = std::fs::read_to_string(PAGE).unwrap();
+    the_rule_totals_are_those_of_the_derivations(&report, &page);
+    p11_leads_to_its_grounds_and_back(&page);
+}
+
+fn between<'a>(text: &'a str, start: &str, end: &str) -> &'a str {
+    let (_, rest) = text.split_once(start).expect(start);
+    rest.split_once(end).expect(end).0
+}
+
+fn the_rule_totals_are_those_of_the_derivations(report: &Value, page: &str) {
+    // Every derivation of this reading is accepted.
+    let declarations = array(&report["modules"])
+        .iter()
+        .flat_map(|m| array(&m["declarations"]));
+    let steps: Vec<_> = declarations
+        .filter(|d| d["role"] == "derivation")
+        .flat_map(|d| array(&d["steps"]))
+        .collect();
+    for rule in array(&report["enabled_rules"]) {
+        let rule = rule.as_str().unwrap();
+        let applies = steps.iter().filter(|s| s["reason"]["rule"] == rule);
+        let total = applies.count();
+        let title = format!("<h3>Rule <code>{rule}</code></h3>");
+        let section = between(page, &title, "</section>");
+        assert!(total > 1, "{rule}");
+        assert!(section.contains(&format!("accepted derivations: {total}</p>")));
+        assert_eq!(section.matches("href=\"#step-").count(), total, "{rule}");
+        assert_eq!(section.matches("href=\"#lean-").count(), total, "{rule}");
+    }
+}
+
+fn p11_leads_to_its_grounds_and_back(page: &str) {
+    let section = |name: &str| {
+        let title = format!("<h3>Claim Ethics.I.{name}</h3>");
+        between(page, &title, "</section>")
+    };
+    let p11 = section("Existence.P11");
+    for proof in ["P11_dem1", "P11_dem2", "P11_dem3"] {
+        assert!(p11.contains(&format!("<h4>Derivation Proofs.P7toP11.{proof}</h4>")));
+    }
+    let p7 = between(section("Existence.P7"), "What depends on it</dt>", "</dd>");
+    assert!(p7.contains("<code>P11_dem1</code></a> and <a"));
+    assert!(p7.contains("<code>P11_dem3</code>") && !p7.contains("P11_dem2"));
+    // P8 cites P7, but its derivation does without it.
+    assert!(p7.contains("<code>P8</code></a> (only cites it)"));
+
+    let open = between(page, "<p id=\"open-claims\">", "</p>");
+    assert_eq!(open.matches("href=").count(), 7);
 }
 
 #[test]

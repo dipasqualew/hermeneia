@@ -8,7 +8,7 @@ use std::fmt::Write;
 use super::saved::{
     Atom, Content, Diagnostic, Failure, Hermeneutic, Narration, Relationship, Saved,
 };
-use super::{claims, verdict, visible};
+use super::{claims, overview, verdict, visible};
 use crate::report::json::Span;
 
 const STYLE: &str = "\
@@ -37,11 +37,11 @@ pub fn page(report: &Saved, file: &str) -> String {
         Content::Failure(failure) => failure_parts(failure, &report.status),
     };
     let extra = match &report.content {
-        Content::Verification(_) => verdict::STYLE,
-        _ => "",
+        Content::Verification(_) => format!("{}{}", verdict::STYLE, overview::STYLE),
+        _ => String::new(),
     };
     let about = status(report) + &about;
-    document(&escape(file), extra, &about, &results)
+    document(&escape(file), &extra, &about, &results)
 }
 
 /// A whole page. All but `extra`, which is CSS, is HTML.

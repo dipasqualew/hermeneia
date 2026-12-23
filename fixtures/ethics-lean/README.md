@@ -107,6 +107,11 @@ Open `target/ethics.html`. To follow P3 from the words to Lean:
 5. **The contradiction.** `notIntro` denies the supposition in `absurd`. The last three steps carry this from x and y to any two things.
 6. **Lean.** The table under **Lean file** gives the line of each step in `target/ethics-lean/3-Proofs.P1toP6.P3_dem.lean`.
 
+The page starts with an overview of the whole reading:
+
+- **Dependencies.** Arrows between the premises and claims in order, then a table with what each depends on and what depends on it. The open claims are listed first. From P11, open one of its three demonstrations, follow P7, and **What depends on it** leads back to P11 and to the others.
+- **Rules of the reconstruction.** How often the accepted derivations apply each rule. Select a rule for every step that applies it, with the claim it argues for and its line in the Lean file. The rule named in a step leads back here.
+
 To go back from P15, open it and follow the grounds in **Scope**: P15 uses P14, P14 uses P5, and P5 uses P4 and P1. **In the end it rests on** lists every premise and commitment behind it.
 
 To see where a sense from the library is used, with the words that it stands for:
