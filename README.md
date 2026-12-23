@@ -76,6 +76,15 @@ cargo run -- check fixtures/ethics/ReplacePriority.hn -I library -o after.json
 cargo run -- compare before.json after.json
 ```
 
+`view` turns a report saved by `compile` or `check` into one HTML page. Open the page in any browser:
+
+```sh
+cargo run -- view fixtures/translations/backward-glance/report.json -o reading.html
+open reading.html    # macOS; use xdg-open on Linux
+```
+
+The page gives the status, the reading or entry module, and the diagnostics. Below them it lists the atoms and moves, or the claims, with their outcomes. Select one to jump to it, and use **Back to the list** or the browser's Back button to return. It needs only the saved report: no source files, network or running service. A report of an error can be opened too. `view` never changes the report.
+
 [`fixtures/ethics/README.md`](fixtures/ethics/README.md) shows how far P1–P15 are supported under different selections. [`fixtures/ethics/source/`](fixtures/ethics/source/README.md) has the text of the *Ethics* that these modules reconstruct, with the references it prints.
 
 If claims, definitions or imports are circular, `check` exits with `1` but still reports every claim, and rejects only the [circular evidence](docs/modules.md#circular-evidence).
@@ -94,7 +103,7 @@ cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus -
 | - | - |
 | `0` | The program compiled, even if every move is a leap or `indeterminate`. |
 | `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_mismatch` for a narration whose header names another hermeneutic or version, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check`. After a cycle, the `check` report still has the claims. `hermeneutics list`, `hermeneutics show` and `packet` have no report: they name the faulty reading on stderr. `check-translation` also exits with `1` when the evidence does not agree with the passage, with the status `defects_found`. |
-| `2` | Usage error, a file that could not be read or written, or two reports that cannot be compared. |
+| `2` | Usage error, a file that could not be read or written, two reports that cannot be compared, or a file that `view` cannot show. `view` exits with `0` for any report it can show, including one of an error. |
 | `70` | Internal compiler error. The report has `status: internal_error`. |
 
 ## Development

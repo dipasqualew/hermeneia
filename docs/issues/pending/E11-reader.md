@@ -48,13 +48,13 @@ Hosting, a visual editor, a second inference engine and changes to the report co
 
 ## Open questions
 
-Which interactions are simpler in a terminal and which benefit from a local HTML view? Use the acceptance cases to choose one approach in E11-01.
+None. [E11-01](../completed/E11-01-open-report.md#notes) chose a local HTML page over a terminal view.
 
 ## Issues
 
 | ID | Title |
 | - | - |
-| E11-01 | [Open a saved report offline](E11-01-open-report.md) |
+| E11-01 | [Open a saved report offline](../completed/E11-01-open-report.md) |
 | E11-02 | [Inspect a move alongside the words](E11-02-inspect-move.md) |
 | E11-03 | [Read a claim alongside its source](E11-03-inspect-claim.md) |
 | E11-04 | [Follow required premises and alternative proofs](E11-04-proof-paths.md) |

@@ -17,6 +17,7 @@ use crate::report::{
     syntax_error_report, to_json, to_report, unparsed,
 };
 use crate::syntax::parse;
+use crate::view;
 
 // Exit codes (AS-8).
 
@@ -46,7 +47,8 @@ usage: hermeneia [-h] [--version]
                          [--disable-rule NAME]... [--json]
        hermeneia packet --hermeneutic ID|READING.hn [-I LIBRARY]
                          [--disable-rule NAME]...
-       hermeneia check-translation PROGRAM.hn --passage PASSAGE.txt [-o CHECK.json]";
+       hermeneia check-translation PROGRAM.hn --passage PASSAGE.txt [-o CHECK.json]
+       hermeneia view REPORT.json [-o PAGE.html]";
 
 const HELP: &str = "\
 Compile narration programs under a hermeneutic.
@@ -60,6 +62,7 @@ commands:
   hermeneutics show    show the vocabulary and rules of one reading
   packet               print Markdown instructions that ask a model to translate a passage into
                        a narration program for one reading
+  view                 turn a saved report from compile or check into a page to read in a browser
 
 options:
   -h, --help           show this help message and exit
@@ -96,10 +99,14 @@ check-translation options:
                        the exact text that was translated (required)
   -o CHECK.json        write the result to a file instead of stdout
 
+view options:
+  -o PAGE.html         write the page to a file instead of stdout
+
 examples:
   hermeneia hermeneutics show orpheus
   hermeneia hermeneutics show READING.hn --disable-rule NAME --json
-  hermeneia packet --hermeneutic orpheus > packet.md";
+  hermeneia packet --hermeneutic orpheus > packet.md
+  hermeneia view report.json -o report.html";
 
 /// Runs the CLI with `args` (excluding the program name) and returns the exit code.
 ///
@@ -125,6 +132,7 @@ pub fn run(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
         Some("compare") => run_compare(&args[1..], out, err),
         Some("hermeneutics") => run_hermeneutics(&args[1..], out, err),
         Some("packet") => run_packet(&args[1..], out, err),
+        Some("view") => run_view(&args[1..], out, err),
         Some(other) => usage_error(&format!("unrecognized argument: {other}"), err),
         None => {
             let _ = writeln!(err, "{USAGE}");
@@ -449,6 +457,74 @@ fn deliver_reading(
         }
         Err(message) => usage_error(&message, err),
     }
+}
+
+fn run_view(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
+    if args.iter().any(|arg| arg == "-h" || arg == "--help") {
+        return print_help(out);
+    }
+    let result = ViewArgs::parse(args).and_then(|args| {
+        let outcome = catch_internal_errors(|| view_file(&args))?;
+        Ok((args, outcome))
+    });
+    match result {
+        Ok((_, mut outcome)) if outcome.code == EXIT_INTERNAL => {
+            // A JSON report has no place in a page.
+            outcome.report.clear();
+            deliver(&outcome, None, out, err)
+        }
+        Ok((args, outcome)) => deliver(&outcome, args.output.as_deref(), out, err),
+        Err(message) => usage_error(&message, err),
+    }
+}
+
+/// The arguments of `hermeneia view`.
+#[derive(Debug, PartialEq, Eq)]
+struct ViewArgs {
+    report: String,
+    output: Option<String>,
+}
+
+impl ViewArgs {
+    fn parse(args: &[String]) -> Result<Self, String> {
+        let (mut report, mut output) = (None, None);
+        let mut args = args.iter();
+        while let Some(arg) = args.next() {
+            match arg.as_str() {
+                "-o" => set_once(&mut output, option_value(arg, args.next())?, arg)?,
+                other if other.starts_with('-') => {
+                    return Err(format!("unrecognized argument: {other}"));
+                }
+                path => set_once(&mut report, path.to_owned(), "REPORT.json")?,
+            }
+        }
+        Ok(Self {
+            report: report.ok_or("REPORT.json is required")?,
+            output,
+        })
+    }
+}
+
+/// Makes a page from a saved report. The error is a usage error's message.
+///
+/// The exit code says whether there is a page, not whether the report is of a success.
+fn view_file(args: &ViewArgs) -> Result<Outcome, String> {
+    let path = &args.report;
+    let text = fs::read_to_string(path).map_err(|error| format!("cannot read {path}: {error}"))?;
+    if let Some(output) = &args.output
+        && let (Ok(from), Ok(to)) = (fs::canonicalize(path), fs::canonicalize(output))
+        && from == to
+    {
+        return Err(format!("-o {output} would overwrite the report"));
+    }
+    let report =
+        view::Saved::parse(&text).map_err(|error| format!("cannot view {path}: {error}"))?;
+    let name = Path::new(path).file_name().unwrap_or_default();
+    Ok(Outcome {
+        code: EXIT_OK,
+        report: view::page(&report, &name.to_string_lossy()),
+        message: None,
+    })
 }
 
 /// The directory given to `hermeneutics list`, if any.

@@ -1,0 +1,23 @@
+//! The reader: turns a saved report into one page that a browser can open offline.
+
+mod html;
+mod saved;
+
+pub use html::page;
+pub use saved::Saved;
+
+/// `text` with every character that could steer a terminal or reorder a line written as an escape,
+/// such as `\u{1b}`. Line breaks and tabs stay.
+fn visible(text: &str) -> String {
+    let mut shown = String::with_capacity(text.len());
+    for c in text.chars() {
+        let steers = c.is_control() && c != '\n' && c != '\t';
+        let reorders = matches!(c, '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}');
+        if steers || reorders {
+            shown.extend(c.escape_unicode());
+        } else {
+            shown.push(c);
+        }
+    }
+    shown
+}

@@ -6,7 +6,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use super::reading::Reading;
 use crate::compile::{self, CompileResult, Severity};
@@ -133,7 +133,7 @@ pub enum Binding<'a> {
 }
 
 /// Lines and columns are 1-based, and `end_column` is exclusive (AS-9).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Serialize)]
 pub struct Span {
     pub line: usize,
     pub column: usize,

@@ -6,6 +6,7 @@ pub mod hermeneutic;
 pub mod modules;
 pub mod report;
 pub mod syntax;
+pub mod view;
 
 /// The crate version, as declared in `Cargo.toml`.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
