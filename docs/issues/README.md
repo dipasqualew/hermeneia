@@ -42,9 +42,9 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-**Next issue · [E11-06 — Reproduce the reader walkthrough offline](pending/E11-06-acceptance.md).** The classical milestone is complete: one command replays all seven checks, and [the review](../demo/E14.md) lists the decisions that need a person. The reader is under way.
+**Next issue · [E15-01 — Generate a packet for typed reconstructions](pending/E15-01-typed-packet.md).** The classical milestone is complete: one command replays all seven checks, and [the review](../demo/E14.md) lists the decisions that need a person. The reader is complete too, and [a walkthrough](../demo/E11.md) goes through it offline.
 
-Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10, E13 and E14 are complete. [Decision 002](../decisions/002-lean-derivability.md) sets the [classical milestone](../../brief.md#milestone-requirements). [Decision 001](../decisions/001-reconstructions.md) explains the existing reconstruction path.
+Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10, E11, E13 and E14 are complete. [Decision 002](../decisions/002-lean-derivability.md) sets the [classical milestone](../../brief.md#milestone-requirements). [Decision 001](../decisions/001-reconstructions.md) explains the existing reconstruction path.
 
 | ID | Epic | Requirements |
 | - | - | - |
@@ -58,7 +58,7 @@ Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10, E
 | E5 | [LLM translation packet and handoff](completed/E5-llm-translation.md) | R3 |
 | E13 | [Check Aristotle’s conversion with and without existential import](completed/E13-existential-import.md) | R1, R3–R7 |
 | E14 | [Reproduce seven ancient inferences under one logic](completed/E14-ancient-corpus.md) | R1, R3–R7 |
-| E11 | [Explore a reading offline](pending/E11-reader.md) | R4, R7 |
+| E11 | [Explore a reading offline](completed/E11-reader.md) | R4, R7 |
 | E15 | [From prose to a reviewed Lean reconstruction](pending/E15-typed-translation.md) | R3–R7 |
 | E16 | [Test the same rules on unfamiliar arguments](pending/E16-blind-trial.md) | R1, R3–R7 |
 | E12 | [Test the limits of narration](pending/E12-narration-review.md) | R1, R2, R4, R7 |
@@ -68,7 +68,7 @@ Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10, E
 
 ## After the classical milestone
 
-The reader can now compare [Rust reconstructions](completed/E11-05-compare-readings.md) and [Lean reports](completed/E11-08-compare-verdicts.md). Finish the [offline walkthrough](pending/E11-06-acceptance.md) next.
+The reader can now compare [Rust reconstructions](completed/E11-05-compare-readings.md) and [Lean reports](completed/E11-08-compare-verdicts.md). [The offline walkthrough](../demo/E11.md) uses both, and lists what was hard to find in the reports.
 
 The next question is how much work it takes to learn something from an unfamiliar passage. E15 measures the repairs needed on a known example. E16 freezes the rules and tests independent readings of fresh passages. E12 uses those findings to review narration before E17 chooses a second hermeneutic. E4 then versions the reports and E6 checks the complete workflow from a fresh clone.
 

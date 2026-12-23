@@ -19,7 +19,7 @@ R1, R2, R4 and R7. Evaluate the current scope against actual passages before ext
 
 ## Dependencies
 
-E14 supplies checked derivations and countermodels. E10 supplies the ship readings. E11 makes the translations and their grounds inspectable. E16 supplies independent attempts under frozen rules, including cases the existing representation could not capture.
+E14 supplies checked derivations and countermodels. E10 supplies the ship readings. E11 makes the translations and their grounds inspectable, and [its walkthrough](../../demo/E11.md#about-the-scope-of-inference-for-e12) records three questions about scope. E16 supplies independent attempts under frozen rules, including cases the existing representation could not capture.
 
 ## Acceptance tests
 

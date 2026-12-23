@@ -141,6 +141,12 @@ cargo run -- view target/without.json target/with.json -o comparison.html
 
 For each claim that both reports have, the page first says whether it is the same question: the same calculus, formula, quoted words and senses. Then it compares the outcomes, the grounds assumed and used, and the evidence, with links into both reports. It says what differs and not what caused it. A claim that Lean did not judge has nothing to compare.
 
+[`docs/demo/E11.md`](docs/demo/E11.md) is a walkthrough of these pages: from words to an assessment, back from P15 of the *Ethics*, and through two results from Lean. Check every step of it offline:
+
+```sh
+cargo test --offline --test e11_acceptance
+```
+
 [`fixtures/ethics/README.md`](fixtures/ethics/README.md) shows how far P1–P15 are supported under different selections. [`fixtures/ethics/source/`](fixtures/ethics/source/README.md) has the text of the *Ethics* that these modules reconstruct, with the references it prints.
 
 If claims, definitions or imports are circular, `check` exits with `1` but still reports every claim, and rejects only the [circular evidence](docs/modules.md#circular-evidence).

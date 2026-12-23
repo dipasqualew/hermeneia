@@ -60,7 +60,7 @@ A reader or downstream tool can rely on a documented and versioned JSON report. 
 
 ## Exclusions
 
-- Building the viewer belongs to E11. Check the contract against its needs and the results of E12.
+- Building the viewer belongs to E11. Check the contract against its needs, [the questions that its walkthrough left](../../demo/E11.md#7-what-was-hard-to-find) and the results of E12.
 - Performance tuning beyond eliminating eager enumeration of unassessed pairs.
 
 ## Open questions
