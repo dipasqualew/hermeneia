@@ -1,0 +1,8 @@
+typed module Readings.Commitments
+import Ethics.I.Definitions
+
+commitment ground_is_prior: every m: Thing, every s: Thing, DependsOn(m, s) implies PriorByNature(s, m)
+  note "Added for P1. What a thing exists in and is conceived through is prior to it by nature. D3 and D5 do not say what priority is."
+
+commitment nothing_else_shared: every s: Thing, every t: Thing, Substance(s) and Substance(t) and not ShareAnAttribute(s, t) and not ConceivedThrough(s, t) implies not HaveInCommon(s, t)
+  note "Added for P2. Substances that share no attribute, the first conceived without the second, have nothing in common. The text goes from separate conceptions to this without a ground. A5 says only the converse."

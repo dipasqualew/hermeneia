@@ -1,0 +1,57 @@
+typed module Ethics.I.Definitions
+
+edition Elwes
+  work "Ethics, Part I"
+  translator "R. H. M. Elwes"
+  url "https://en.wikisource.org/w/index.php?title=Ethics_(Spinoza)/Part_1&oldid=12611360"
+  passage "../ethics/source/part-1.txt"
+
+type Thing
+  note "Whatever Spinoza speaks of: substances, their modifications, causes and effects."
+
+type Attribute
+  note "What the intellect perceives of a substance (D4). A type of its own, so an attribute is never mistaken for a thing that has it."
+
+primitive Other(x: Thing, y: Thing)
+  source "something other than itself" at 874..901 in Elwes "I D5"
+  note "x is other than y. Nothing is assumed about it, not even that it holds both ways."
+
+primitive In(x: Thing, y: Thing)
+  source "that which is in itself" at 500..523 in Elwes "I D3"
+  note "x exists in y. Kept apart from being conceived through y."
+
+primitive ConceivedThrough(x: Thing, y: Thing)
+  source "is conceived through itself" at 529..556 in Elwes "I D3"
+  note "The conception, or knowledge, of x requires that of y."
+
+define Substance(s: Thing) := In(s, s) and ConceivedThrough(s, s) and not some y: Thing, Other(s, y) and ConceivedThrough(s, y)
+  source "that which is in itself, and is conceived through itself: in other words, that of which a conception can be formed independently of any other conception" at 500..652 in Elwes "I D3"
+  note "D3. The last part reads `independently of any other conception`: s is conceived through nothing other than itself."
+
+define DependsOn(m: Thing, s: Thing) := Other(m, s) and In(m, s) and ConceivedThrough(m, s)
+  source "that which exists in, and is conceived through, something other than itself" at 826..901 in Elwes "I D5"
+  note "The second half of D5, with the other thing named."
+
+define ModeOf(m: Thing, s: Thing) := Substance(s) and DependsOn(m, s)
+  source "By mode, I mean the modifications of substance, or that which exists in, and is conceived through, something other than itself" at 775..901 in Elwes "I D5"
+  note "D5. Takes the `something other` to be the substance that is modified."
+
+primitive AttributeOf(a: Attribute, s: Thing)
+  source "that which the intellect perceives as constituting the essence of substance" at 687..762 in Elwes "I D4"
+  note "D4. What the intellect does, and what an essence is, are left unanalysed."
+
+define ShareAnAttribute(s: Thing, t: Thing) := some a: Attribute, AttributeOf(a, s) and AttributeOf(a, t)
+  source "whose attributes are different" at 3013..3043 in Elwes "I P2"
+  note "P2 is about substances of which this is false: `different` is read as having no attribute in common."
+
+primitive PriorByNature(x: Thing, y: Thing)
+  source "by nature prior to" at 2885..2903 in Elwes "I P1"
+  note "x is prior to y. No definition in Part I says what this is."
+
+primitive HaveInCommon(x: Thing, y: Thing)
+  source "have nothing in common" at 2545..2567 in Elwes "I A5"
+  note "x and y have something in common. The text speaks of its denial. Kept apart from sharing an attribute, because P2 argues from one to the other."
+
+primitive CauseOf(cause: Thing, effect: Thing)
+  source "one the cause of the other" at 3328..3354 in Elwes "I P3"
+  note "The cause comes first, then the effect."

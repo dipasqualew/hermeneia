@@ -1,6 +1,6 @@
 # Backlog
 
-**Next issue · [E19-01 — Translate P1–P3 and open the results in the reader](pending/E19-01-first-propositions.md).**
+**Next issue · [E19-02 — Reach P15 and extract a small standard library](pending/E19-02-shared-vocabulary.md)**
 
 ## Epic index
 

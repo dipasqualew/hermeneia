@@ -2,7 +2,7 @@
 
 Hermeneia is a language and compiler for computational hermeneutics. Write a reading in `.hn`, check its steps against the grounds and rules you supply, then open the result as a self-contained HTML page.
 
-**Current work** · [Read Spinoza’s *Ethics* Part I through Lean](docs/issues/pending/E19-ethics-in-lean.md). Start with [P1–P3](docs/issues/pending/E19-01-first-propositions.md). The earlier [Rust reading](fixtures/ethics/README.md) covers P1–P15.
+**Current work** · [Read Spinoza’s *Ethics* Part I through Lean](docs/issues/pending/E19-ethics-in-lean.md). [P1–P3](fixtures/ethics-lean/README.md) have a worked example. The earlier [Rust reading](fixtures/ethics/README.md) covers P1–P15.
 
 [Project brief](brief.md) · [Backlog](docs/issues/README.md) · [Past experiments](docs/issues/history.md)
 
@@ -19,14 +19,14 @@ After setup you can work offline. Optionally run `make link` to put an optimised
 
 ## Usage
 
-From the repository root, check the quotations and run Aristotle’s conversion through Lean.
+From the repository root, check the quotations and run the first three propositions through Lean.
 
 ```sh
-cargo run -- check-sources fixtures/aristotle/WithExistence.hn --edition Jenkinson=fixtures/aristotle/passage.txt
-cargo run -- verify fixtures/aristotle/WithExistence.hn -o target/conversion.json --html target/conversion.html --obligations target/conversion-lean
+cargo run -- check-sources fixtures/ethics-lean/P1toP3.hn --edition Elwes=fixtures/ethics/source/part-1.txt
+cargo run -- verify fixtures/ethics-lean/P1toP3.hn -o target/ethics.json --html target/ethics.html --obligations target/ethics-lean
 ```
 
-Open `target/conversion.html` and [follow the proof into Lean](docs/demo/E13.md). For an example using Rust alone, run `cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus`.
+Open `target/ethics.html` and [follow P3 into the generated Lean](fixtures/ethics-lean/README.md#see-it). For an example using Rust alone, run `cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus`.
 
 ### Choose a workflow
 

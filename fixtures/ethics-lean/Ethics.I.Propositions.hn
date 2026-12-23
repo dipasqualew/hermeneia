@@ -1,0 +1,19 @@
+typed module Ethics.I.Propositions
+import Ethics.I.Definitions
+import Ethics.I.Axioms
+
+claim P1: not some m: Thing, some s: Thing, ModeOf(m, s) and not PriorByNature(s, m)
+  source "Substance is by nature prior to its modifications." at 2872..2922 in Elwes "I P1"
+  source "This is clear from Deff. iii. and v." at 2942..2978 in Elwes "I P1 dem"
+  note "No modification lacks a substance prior to it. D3 and D5 are cited, and enter through ModeOf. Neither mentions priority."
+
+claim P2: not some s: Thing, some t: Thing, Substance(s) and Substance(t) and Other(s, t) and not ShareAnAttribute(s, t) and HaveInCommon(s, t)
+  source "Two substances, whose attributes are different, have nothing in common." at 2997..3068 in Elwes "I P2"
+  source "For each must exist in itself, and be conceived through itself ; in other words, the conception of one does not imply the conception of the other." at 3116..3262 in Elwes "I P2 dem"
+  note "No two substances without a shared attribute have something in common. D3 is cited, and enters through Substance."
+
+claim P3: not some x: Thing, some y: Thing, not HaveInCommon(x, y) and CauseOf(x, y)
+  source "Things which have nothing in common cannot be one the cause of the other." at 3282..3355 in Elwes "I P3"
+  source "If they have nothing in common, it follows that one cannot be apprehended by means of the other (Ax. v.), and, therefore, one cannot be the cause of the other (Ax. iv.)." at 3375..3544 in Elwes "I P3 dem"
+  from A5, A4
+  note "No cause has nothing in common with its effect. x and y stand for any two things, so either may be the cause."
