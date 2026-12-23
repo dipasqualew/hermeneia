@@ -42,7 +42,7 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-**Next issue · [E13-01 — Establish the source and independent Lean pair](pending/E13-01-reference-pair.md).** Start with Aristotle’s existential-import case. Finish both runs from `.hn` through Lean before extending the same pipeline to all seven checks.
+**Next issue · [E13-02 — Check permitted derivations and countermodels in Lean](pending/E13-02-classical-checker.md).** Its [source and independent references](../../fixtures/aristotle/README.md) are ready. Finish both runs from `.hn` through Lean before extending the same pipeline to all seven checks.
 
 Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9 and E10 are complete. [Decision 002](../decisions/002-lean-derivability.md) sets the [next milestone](../../brief.md#milestone-requirements). [Decision 001](../decisions/001-reconstructions.md) explains the existing reconstruction path.
 

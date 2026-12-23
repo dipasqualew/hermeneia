@@ -1,0 +1,26 @@
+{
+  "runs": [
+    {
+      "id": "with-existence",
+      "source": "inference",
+      "logic": "classical_first_order",
+      "premise": "every B is A",
+      "target": "some A is B",
+      "existence_commitments": [
+        "some B exists"
+      ],
+      "expected": "derivation",
+      "reference": "converts_with_existence"
+    },
+    {
+      "id": "without-existence",
+      "source": "inference",
+      "logic": "classical_first_order",
+      "premise": "every B is A",
+      "target": "some A is B",
+      "existence_commitments": [],
+      "expected": "countermodel",
+      "reference": "does_not_convert_without_existence"
+    }
+  ]
+}

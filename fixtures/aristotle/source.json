@@ -1,0 +1,54 @@
+{
+  "edition": {
+    "work": "Prior Analytics, Book I",
+    "author": "Aristotle",
+    "translator": "A. J. Jenkinson",
+    "url": "https://classics.mit.edu/Aristotle/prior.1.i.html",
+    "retrieved": "2026-12-23",
+    "last_modified": "2021-06-09",
+    "sha256": "4f64e2bd199ea211c1472611a92abbbf32a0a60e5c607aeb65a2a296232dd976",
+    "locators_from": "https://en.wikisource.org/wiki/The_Works_of_Aristotle/Prior_Analytics/Book_I"
+  },
+  "passage": {
+    "file": "passage.txt",
+    "locator": "I.2 25a1-26",
+    "offsets": "unicode_scalar_values"
+  },
+  "spans": [
+    {
+      "id": "rule",
+      "locator": "I.2 25a7-9",
+      "start": 494,
+      "end": 641,
+      "quote": "the terms of the affirmative must be convertible, not however, universally, but in part, e.g. if every pleasure,is good, some good must be pleasure"
+    },
+    {
+      "id": "inference",
+      "locator": "I.2 25a17-18",
+      "start": 1066,
+      "end": 1098,
+      "quote": "if every B is A then some A is B"
+    },
+    {
+      "id": "premise",
+      "locator": "I.2 25a17",
+      "start": 1069,
+      "end": 1081,
+      "quote": "every B is A"
+    },
+    {
+      "id": "target",
+      "locator": "I.2 25a17-18",
+      "start": 1087,
+      "end": 1098,
+      "quote": "some A is B"
+    },
+    {
+      "id": "argument",
+      "locator": "I.2 25a18-19",
+      "start": 1100,
+      "end": 1174,
+      "quote": "For if no A were B, then no B could be A. But we assumed that every B is A"
+    }
+  ]
+}
