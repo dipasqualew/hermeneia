@@ -1,0 +1,6 @@
+typed module Household.Family
+import Std.Kinds
+import Std.Kinship
+
+define Has(who: Creature, whom: Creature) := FatherOf(who, whom)
+  note "Having as offspring: someone has a child."

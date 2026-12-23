@@ -16,8 +16,8 @@ const ENTRY: &str = include_str!("../fixtures/euthydemus/YourFather.hn");
 const INTERMEDIATE: &str = "Euthydemus.Dog.a_father_and_yours";
 const PUPPIES: &str = "Euthydemus.Dog.father_of_puppies";
 const YOURS: &str = "Euthydemus.Dog.dog_is_yours";
-const OWNS: &str = "Euthydemus.Terms.Owns";
-const FATHER_OF: &str = "Euthydemus.Terms.FatherOf";
+const OWNS: &str = "Std.Ownership.Owns";
+const FATHER_OF: &str = "Std.Kinship.FatherOf";
 
 fn parsed(text: &str) -> Value {
     serde_json::from_str(text).unwrap()
@@ -48,8 +48,11 @@ fn verify(test: &str, program: &str) -> (Value, String, String) {
     let dir = folder(test);
     let entry = dir.join("YourFather.hn");
     fs::write(&entry, program).unwrap();
+    for module in ["Euthydemus.Terms.hn", "Euthydemus.Dog.hn"] {
+        fs::copy(Path::new(FIXTURES).join(module), dir.join(module)).unwrap();
+    }
     let output = Command::new(env!("CARGO_BIN_EXE_hermeneia"))
-        .args(["verify", entry.to_str().unwrap(), "-I", FIXTURES])
+        .args(["verify", entry.to_str().unwrap(), "-I", "library"])
         .arg("-o")
         .arg(dir.join("report.json"))
         .arg("--text")
@@ -103,7 +106,7 @@ fn every_quotation_in_the_program_is_in_the_passage() {
             quotations += 1;
         }
     }
-    assert_eq!(quotations, 17);
+    assert_eq!(quotations, 12);
 }
 
 #[test]
@@ -229,14 +232,22 @@ fn ownership_does_not_pass_for_kinship() {
 #[test]
 fn both_uses_of_the_possessive_can_be_inspected() {
     let (report, text, page) = verify("possessive", ENTRY);
-    for (sense, word) in [(OWNS, "he is yours"), (FATHER_OF, "he is your father")] {
+    let dog = |claim: &str| Value::from(format!("Euthydemus.Dog.{claim}"));
+    for (sense, claim, word) in [
+        (OWNS, dog("a_father_and_yours"), "he is yours"),
+        (FATHER_OF, dog("your_father"), "he is your father"),
+    ] {
         let declaration = declared(&report, &sense.into());
         assert_eq!(declaration["role"], "primitive");
-        let sources = array(&declaration["sources"]);
-        assert!(sources.iter().any(|s| s["words"] == word), "{sense}");
+        // The sense is shared, so its words are with the claim that uses it.
+        let claim = declared(&report, &claim);
+        assert!(claim["formula"].to_string().contains(sense), "{sense}");
+        let sources = array(&claim["sources"]);
+        let quoted = |s: &Value| s["words"].as_str().unwrap().contains(word);
+        assert!(sources.iter().any(quoted), "{sense}");
         let note = declaration["note"].as_str().unwrap();
         assert!(note.starts_with("The possessive of "), "{note}");
-        let opening = &note[..note.find([':', '.']).unwrap()];
+        let opening = &note[..note.find([',', '.']).unwrap()];
         for output in [&text, &page] {
             assert!(output.contains(word) && output.contains(opening), "{sense}");
         }

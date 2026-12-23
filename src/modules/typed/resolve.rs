@@ -10,7 +10,7 @@ use super::{
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Kind {
+pub(super) enum Kind {
     Edition,
     Type,
     Subject,
@@ -24,7 +24,7 @@ enum Kind {
 }
 
 impl Kind {
-    fn of(role: &Role) -> Self {
+    pub(super) fn of(role: &Role) -> Self {
         match role {
             Role::Edition { .. } => Self::Edition,
             Role::Type => Self::Type,
@@ -39,7 +39,7 @@ impl Kind {
         }
     }
 
-    fn name(self) -> &'static str {
+    pub(super) fn name(self) -> &'static str {
         match self {
             Self::Edition => "edition",
             Self::Type => "type",
@@ -143,8 +143,10 @@ impl<'a> Scope<'a> {
             };
             return Err(at.error("unbound_name", message));
         };
-        if found.next().is_some() {
-            return Err(at.error("ambiguous_name", format!("qualify {name}")));
+        let others: Vec<_> = found.map(|s| s.name.as_str()).collect();
+        if !others.is_empty() {
+            let message = format!("qualify {name}: {} or {}", symbol.name, others.join(" or "));
+            return Err(at.error("ambiguous_name", message));
         }
         if !kinds.contains(&symbol.kind) {
             let expected: Vec<_> = kinds.iter().map(|k| k.name()).collect();
@@ -738,10 +740,19 @@ fn moves(
         .collect()
 }
 
-pub(super) fn reconstruction(
-    entry: String,
-    mut modules: BTreeMap<String, Module>,
-) -> Result<Reconstruction, Vec<Diagnostic>> {
+/// Modules whose names, types and order are settled. Permissions are not yet checked, because they
+/// depend on what is selected.
+struct Settled {
+    modules: Vec<Module>,
+    all: Symbols,
+    relations: Relations,
+    /// Each definition and claim after those it relies on.
+    order: Vec<String>,
+    /// What the entry selects.
+    selected: Option<Selection>,
+}
+
+fn settle(entry: &str, mut modules: BTreeMap<String, Module>) -> Result<Settled, Vec<Diagnostic>> {
     let imports = Cycles::find(&import_graph(&modules), "circular_import");
     if !imports.diagnostics.is_empty() {
         return Err(imports.diagnostics);
@@ -781,11 +792,44 @@ pub(super) fn reconstruction(
         return Err(justifications.diagnostics);
     }
     relations.in_order(&modules, &all)?;
+    Ok(Settled {
+        modules,
+        all,
+        relations,
+        order: justifications.order,
+        selected,
+    })
+}
+
+/// Settles the module `entry` alone, which need not select a hermeneutic. Its restricted senses are
+/// left for whoever uses them.
+pub(super) fn module(
+    entry: &str,
+    modules: BTreeMap<String, Module>,
+) -> Result<Module, Vec<Diagnostic>> {
+    let settled = settle(entry, modules)?;
+    let mut modules = settled.modules.into_iter();
+    Ok(modules
+        .find(|m| m.name == entry)
+        .expect("the entry is settled"))
+}
+
+pub(super) fn reconstruction(
+    entry: String,
+    modules: BTreeMap<String, Module>,
+) -> Result<Reconstruction, Vec<Diagnostic>> {
+    let Settled {
+        modules,
+        all,
+        relations,
+        order,
+        selected,
+    } = settle(&entry, modules)?;
     let selected = selected.ok_or_else(|| {
         let message = "the entry module selects none. Add a line such as `hermeneutic classical`";
         start(&entry).error("missing_hermeneutic", message)
     })?;
-    relations.permitted(&modules, &justifications.order, selected.hermeneutic)?;
+    relations.permitted(&modules, &order, selected.hermeneutic)?;
 
     let moves = moves(&modules, &all, &selected, &relations.evidence);
     let declarations = modules.iter().flat_map(|m| &m.declarations);

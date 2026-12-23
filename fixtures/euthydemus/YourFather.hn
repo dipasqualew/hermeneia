@@ -1,4 +1,7 @@
 typed module YourFather
+import Std.Kinds
+import Std.Ownership
+import Std.Kinship
 import Euthydemus.Terms
 import Euthydemus.Dog
 

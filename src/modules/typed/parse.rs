@@ -388,6 +388,13 @@ fn annotate(d: &mut Declaration, key: &str, value: &str, span: Span) -> Parsed<(
     Ok(())
 }
 
+/// Whether `text` is meant as a typed module, rather than a narration or another module.
+pub(super) fn is_typed(text: &str) -> bool {
+    let mut lines = text.lines().map(str::trim);
+    let first = lines.find(|line| !line.is_empty() && !line.starts_with('#'));
+    first.is_some_and(|line| word(line).0 == "typed")
+}
+
 pub(super) fn module(file: &str, text: &str) -> Result<Module, Diagnostic> {
     let mut lines = text
         .lines()

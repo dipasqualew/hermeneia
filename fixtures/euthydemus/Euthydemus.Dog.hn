@@ -1,4 +1,7 @@
 typed module Euthydemus.Dog
+import Std.Kinds
+import Std.Ownership
+import Std.Kinship
 import Euthydemus.Terms
 
 premise father_of_puppies: some x: Creature, Puppy(x) and FatherOf(the_dog, x)

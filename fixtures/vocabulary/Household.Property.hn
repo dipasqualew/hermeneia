@@ -1,0 +1,6 @@
+typed module Household.Property
+import Std.Kinds
+import Std.Ownership
+
+define Has(who: Creature, whom: Creature) := Owns(who, whom)
+  note "Having as property: someone has a dog."

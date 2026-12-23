@@ -1,0 +1,4 @@
+typed module Std.Kinds
+
+type Creature
+  note "People and other animals alike. One type for all, so that a word such as `father` can be tried on any of them without a type error."

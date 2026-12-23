@@ -17,7 +17,7 @@ use super::{
 use lean::{Finding, Lean};
 use lower::{Index, Statement, obligation, stated};
 pub use lower::{Obligation, Origin};
-pub(crate) use text::{Names, formula, term};
+pub(crate) use text::{Names, formula, signature, term};
 
 /// How a claimed move stands.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

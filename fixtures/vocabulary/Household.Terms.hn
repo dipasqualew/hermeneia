@@ -1,0 +1,10 @@
+typed module Household.Terms
+import Std.Kinds
+
+subject odysseus: Creature
+
+subject argos: Creature
+  note "The dog of Odysseus."
+
+subject telemachus: Creature
+  note "The son of Odysseus."

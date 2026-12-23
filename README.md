@@ -2,7 +2,7 @@
 
 A language and compiler for computational hermeneutics. See [`brief.md`](brief.md) for the product brief and [`docs/issues/`](docs/issues/README.md) for the backlog.
 
-**Next milestone** · [Check ancient arguments under one declared classical logic](brief.md). [Aristotle's five conversions](fixtures/aristotle/README.md) and [Plato's two moves about the dog](fixtures/euthydemus/README.md) run from `.hn` through Lean to a report, and [a walkthrough](docs/demo/E13.md) follows two of them. Reusing their vocabulary across files is the next step of the [seven-check corpus](docs/issues/pending/E14-ancient-corpus.md).
+**Next milestone** · [Check ancient arguments under one declared classical logic](brief.md). [Aristotle's five conversions](fixtures/aristotle/README.md) and [Plato's two moves about the dog](fixtures/euthydemus/README.md) run from `.hn` through Lean to a report, and [a walkthrough](docs/demo/E13.md) follows two of them. Their shared vocabulary [can be looked up and reused](docs/typed-modules.md#shared-vocabulary). Tracing a broken step through later conclusions is the next step of the [seven-check corpus](docs/issues/pending/E14-ancient-corpus.md).
 
 ## Setup
 
@@ -96,6 +96,12 @@ cargo run -- resolve fixtures/aristotle/WithExistence.hn
 cargo run -- verify fixtures/aristotle/WithExistence.hn -o report.json --text report.txt --html report.html --obligations obligations
 ```
 
+`vocabulary` looks up the senses that typed modules declare, by name or by the words that describe them. It shows what each means, where it is permitted and [what uses it](docs/typed-modules.md#looking-up-a-sense):
+
+```sh
+cargo run -- vocabulary possessive -I library -I fixtures/euthydemus
+```
+
 `view` turns a report saved by `compile`, `check` or `verify` into one HTML page. Open the page in any browser:
 
 ```sh
@@ -128,7 +134,7 @@ cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus -
 | Exit code | Meaning |
 | - | - |
 | `0` | The program compiled, even if every move is a leap or `indeterminate`. `verify` judged the claims, whatever it found. |
-| `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_mismatch` for a narration whose header names another hermeneutic or version, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check`, `resolve` and `verify`. After a cycle, the `check` report still has the claims. `hermeneutics list`, `hermeneutics show` and `packet` have no report: they name the faulty reading on stderr. `check-translation` also exits with `1` when the evidence does not agree with the passage, with the status `defects_found`. |
+| `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_mismatch` for a narration whose header names another hermeneutic or version, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check`, `resolve` and `verify`. After a cycle, the `check` report still has the claims. `vocabulary` exits with `1` if a module in its directories is faulty, and still shows the senses of the others. `hermeneutics list`, `hermeneutics show` and `packet` have no report: they name the faulty reading on stderr. `check-translation` also exits with `1` when the evidence does not agree with the passage, with the status `defects_found`. |
 | `2` | Usage error, a file that could not be read or written, two reports that cannot be compared, or a file that `view` cannot show. `view` exits with `0` for any report it can show, including one of an error. |
 | `3` | `verify` could not run Lean, or Lean failed. The report has `status: backend_error`, and the claims concerned are `not_judged`. |
 | `70` | Internal compiler error. The report has `status: internal_error`. |

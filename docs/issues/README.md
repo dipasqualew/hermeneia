@@ -42,7 +42,7 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-**Next issue · [E14-03 — Find and reuse meanings across files](pending/E14-03-vocabulary.md).** All seven checks of the corpus, five from [Aristotle](../../fixtures/aristotle/README.md) and two from [Plato](../../fixtures/euthydemus/README.md), run from `.hn` through Lean to a report. Let a writer find and reuse their vocabulary.
+**Next issue · [E14-04 — Trace broken steps and isolate failures](pending/E14-04-failures.md).** All seven checks of the corpus, five from [Aristotle](../../fixtures/aristotle/README.md) and two from [Plato](../../fixtures/euthydemus/README.md), run from `.hn` through Lean to a report. Their shared vocabulary can be looked up and reused. Keep a failed step visible without losing the results that do not depend on it.
 
 Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10 and E13 are complete. [Decision 002](../decisions/002-lean-derivability.md) sets the [next milestone](../../brief.md#milestone-requirements). [Decision 001](../decisions/001-reconstructions.md) explains the existing reconstruction path.
 

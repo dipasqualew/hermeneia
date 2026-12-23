@@ -30,13 +30,18 @@ pub fn is_source(path: &Path) -> bool {
 /// # Errors
 /// Returns an error if `directory` itself cannot be read.
 pub fn readings(directory: &Path) -> io::Result<Vec<Entry>> {
+    Ok(sources(directory)?.into_iter().filter_map(entry).collect())
+}
+
+/// The `.hn` files directly inside `directory`, in order of file name.
+pub(super) fn sources(directory: &Path) -> io::Result<Vec<PathBuf>> {
     let mut paths = std::fs::read_dir(directory)?
         .map(|file| Ok(directory.join(file?.file_name())))
         .collect::<io::Result<Vec<_>>>()?;
     // A dangling link has no metadata. It is kept, so that its read error is reported.
     paths.retain(|path| is_source(path) && path.metadata().map_or(true, |data| data.is_file()));
     paths.sort();
-    Ok(paths.into_iter().filter_map(entry).collect())
+    Ok(paths)
 }
 
 /// The entry for the file at `path`, unless it is something other than a reading.

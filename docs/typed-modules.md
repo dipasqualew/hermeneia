@@ -5,9 +5,10 @@ A typed module is a `.hn` file for reconstructing an argument whose moves are to
 ```sh
 hermeneia resolve ENTRY.hn [-I LIBRARY] [-o RESOLVED.json]
 hermeneia verify ENTRY.hn [-I LIBRARY] [-o REPORT.json] [--text REPORT.txt] [--html PAGE.html] [--obligations DIR]
+hermeneia vocabulary [WORDS]... -I DIR [-I DIR]... [--json] [-o FILE]
 ```
 
-`resolve` settles every name, type, permission and ground, and prints the result as JSON. **It judges no claim.** The status `resolved` means that the reconstruction is well formed. [`verify`](#verifying) does the same, then has Lean judge each claim by the evidence offered for it.
+`resolve` settles every name, type, permission and ground, and prints the result as JSON. **It judges no claim.** The status `resolved` means that the reconstruction is well formed. [`verify`](#verifying) does the same, then has Lean judge each claim by the evidence offered for it. [`vocabulary`](#looking-up-a-sense) finds senses to reuse.
 
 Typed modules are separate from the [modules](modules.md) that `compile` and `check` read, whose syntax is unchanged. The first line tells them apart, `typed module NAME` or `module NAME`, and neither kind can import the other. No existing file needs to change.
 
@@ -100,6 +101,42 @@ A reason is one of these. It names earlier steps of the same derivation, and `wi
 | `andElimLeft conjunction`, `andElimRight conjunction` | Takes the first or the second half of an `and`. |
 | `notIntro supposition, affirmation, denial` | Denies the supposition and drops it, because the other two steps contradict each other: `denial` is `not` followed by what `affirmation` says. |
 
+## Shared vocabulary
+
+Senses that belong to no single work are typed modules in [`library/`](../library). Pass `-I library` and import them:
+
+| Module | Declares |
+| - | - |
+| `Std.Kinds` | The type `Creature`, for people and other animals |
+| `Std.Ownership` | `Owns(owner, owned)` |
+| `Std.Kinship` | `FatherOf(father, child)`, and `IsAFather(x)`, defined from it |
+
+These modules have no premises, quotations or selections. Premises, subjects and the words quoted stay with the work, as in [`fixtures/euthydemus/`](../fixtures/euthydemus/README.md). An import is not passed on, so a module that names `Creature` imports `Std.Kinds` itself.
+
+To add a sense, declare it in a module of your own, as a `primitive` or built from others with `define`. If two imported modules have a sense with the same name, use the full name. [`fixtures/vocabulary/`](../fixtures/vocabulary/README.md) does both.
+
+### Looking up a sense
+
+```sh
+hermeneia vocabulary possessive -I library -I fixtures/euthydemus
+```
+
+This searches the typed modules directly inside each directory, and lists types, subjects, primitives and definitions. A full name finds that one alone. Otherwise a sense is found if its name, note and quotations contain every word given, in upper or lower case, and one with exactly that name comes first. Without words, everything is listed.
+
+| Line | Field with `--json` | Meaning |
+| - | - | - |
+| The first | `id`, `role`, `signature` | The full name, and the types of the arguments. `primitive` means that there is no definition. |
+| Stands for | `definition` | The formula of a definition. |
+| Note, Source | `note`, `sources` | As declared. |
+| Declared at | `module`, `span` | The place in the `.hn` file. |
+| Depends on | `depends_on` | The types, subjects and senses that it names itself. |
+| Permitted under | `permitted_under`, `restricted_by` | The hermeneutics that may use it, counting every restriction it inherits, and the senses that restrict it. `null` means any. |
+| Used by | `uses` | Each declaration that uses it, with the words that it quotes. `through` names the definition that brings the sense in, if it is not named directly. For a type, only direct uses are listed. |
+
+Only the directories given are searched, for uses and for imports. A module that is faulty, or imports a faulty one, is left out: `status` is then `incomplete`, the fault goes to stderr, and the exit code is `1`, or `2` if a file cannot be read. No match is not an error.
+
+The lookup selects no hermeneutic, so it shows restrictions without enforcing them. `resolve` and `verify` do.
+
 ## Grammar of formulas
 
 ```ebnf
@@ -176,6 +213,8 @@ These codes are for typed modules. Those for imports, names, arity and circular 
 | - | - |
 | `syntax_error` | The line does not fit the grammar. |
 | `unbound_name` | A name matches nothing visible here, such as an undeclared definition or one whose module is not imported. |
+| `ambiguous_name` | Several visible declarations have the name. The message lists their full names. |
+| `duplicate_module` | From `vocabulary`: two files declare a module with the same name. |
 | `type_mismatch` | An argument, or the thing that a subject denotes, has the wrong type. |
 | `restricted_sense` | A sense is used under a hermeneutic that `only_under` excludes. |
 | `circular_justification`, `forward_reference` | A definition, claim or step rests on itself, or on something later. |

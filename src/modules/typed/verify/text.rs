@@ -38,6 +38,18 @@ pub(crate) fn term(t: &Term) -> &str {
     name
 }
 
+/// The name of a declaration, with the types of its parameters or of the subject.
+pub(crate) fn signature(d: &Declaration) -> String {
+    match &d.role {
+        Role::Subject { kind } => format!("{}: {kind}", d.name),
+        Role::Primitive { parameters } | Role::Definition { parameters, .. } => {
+            let types = parameters.iter().map(|p| format!("{}: {}", p.name, p.kind));
+            format!("{}({})", d.name, types.collect::<Vec<_>>().join(", "))
+        }
+        _ => d.name.clone(),
+    }
+}
+
 /// The last part of each full name that no other declaration shares.
 pub(crate) struct Names<'a>(BTreeMap<&'a str, &'a str>);
 
@@ -328,22 +340,17 @@ impl Page<'_> {
         self.line(0, "");
         self.line(0, "Vocabulary");
         for d in v.modules.iter().flat_map(|m| &m.declarations) {
-            let types = |parameters: &[super::super::Variable]| {
-                let types = parameters.iter().map(|p| format!("{}: {}", p.name, p.kind));
-                types.collect::<Vec<_>>().join(", ")
-            };
             let heading = match &d.role {
-                Role::Type => format!("type {}", d.name),
-                Role::Subject { kind } => format!("subject {}: {kind}", d.name),
-                Role::Primitive { parameters } => {
-                    format!("primitive {}({})", d.name, types(parameters))
-                }
-                Role::Definition {
-                    parameters,
-                    formula: f,
-                } => format!("define {}({}) := {}", d.name, types(parameters), formula(f)),
+                Role::Type => "type",
+                Role::Subject { .. } => "subject",
+                Role::Primitive { .. } => "primitive",
+                Role::Definition { .. } => "define",
                 _ => continue,
             };
+            let mut heading = format!("{heading} {}", signature(d));
+            if let Role::Definition { formula: f, .. } = &d.role {
+                let _ = write!(heading, " := {}", formula(f));
+            }
             self.say(1, &heading);
             self.origin(2, d);
         }

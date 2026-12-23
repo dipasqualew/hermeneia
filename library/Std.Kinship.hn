@@ -1,0 +1,8 @@
+typed module Std.Kinship
+import Std.Kinds
+
+primitive FatherOf(father: Creature, child: Creature)
+  note "The possessive of kinship, as in `your father`: it says whose father he is. The father comes first, then the child."
+
+define IsAFather(x: Creature) := some child: Creature, FatherOf(x, child)
+  note "A father of someone or other, as in `he is a father`. It does not say of whom."

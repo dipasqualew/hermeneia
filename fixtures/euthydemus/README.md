@@ -14,7 +14,8 @@ In *Euthydemus* 298d–e, Dionysodorus gets Ctesippus to grant that he has a dog
 | `passage.txt` | *Euthydemus* 298d–e, complete | Source |
 | `source.json` | The edition, and the exact spans with their speakers | Source |
 | This page | How the words are modelled, and why | Editorial decisions |
-| `Euthydemus.Terms.hn` | The vocabulary, with the two relations | Reconstruction |
+| `Std.Ownership.hn`, `Std.Kinship.hn`, `Std.Kinds.hn` in [`library/`](../../library) | The two relations and their type, [shared with other works](../../docs/typed-modules.md#shared-vocabulary) | Reconstruction |
+| `Euthydemus.Terms.hn` | The edition, and the vocabulary of this passage alone | Reconstruction |
 | `Euthydemus.Dog.hn` | The two premises and the two claims | Reconstruction |
 | `YourFather.hn` | What the run selects, and its evidence | Reconstruction |
 | `expected.json` | The result expected of each move | Expected results |
@@ -28,10 +29,10 @@ The compiler must never read `expected.json` or import the reference. They exist
 
 ```sh
 lean -DwarningAsError=true fixtures/euthydemus/reference/DogPassage.lean
-cargo run -- verify fixtures/euthydemus/YourFather.hn -o target/dog.json --text target/dog.txt --html target/dog.html
+cargo run -- verify fixtures/euthydemus/YourFather.hn -I library -o target/dog.json --text target/dog.txt --html target/dog.html
 ```
 
-The first command checks the reference, and prints nothing if every proof holds. The second writes the reports. To compare the two uses of the possessive, look up `Owns` and `FatherOf` in the vocabulary of either readable report. Each has its words, their place and a note. `cargo test --offline --test euthydemus` checks all of this.
+The first command checks the reference, and prints nothing if every proof holds. The second writes the reports. To compare the two uses of the possessive, look at `Owns` and `FatherOf` in the vocabulary of either readable report, where a note says which use each is. The claims quote the words. `cargo run -- vocabulary possessive -I library -I fixtures/euthydemus` shows both together, with every use and its words. `cargo test --offline --test euthydemus` checks all of this.
 
 ## Source
 

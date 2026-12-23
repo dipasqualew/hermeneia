@@ -14,6 +14,7 @@ use crate::compile::{self, AdjacentForward, check_header, compile};
 use crate::hermeneutic::{Hermeneutic, registry};
 use crate::modules::compare::{Saved, compare};
 use crate::modules::typed::Reconstruction;
+use crate::modules::typed::vocabulary::Vocabulary;
 use crate::modules::{Diagnostic, Library, catalogue};
 use crate::report::{
     Reading, SourceCheck, check_sources, internal_error_report, mismatch_report, one_line, packet,
@@ -49,6 +50,7 @@ usage: hermeneia [-h] [--version]
        hermeneia resolve ENTRY.hn [-I LIBRARY] [-o RESOLVED.json]
        hermeneia verify ENTRY.hn [-I LIBRARY] [-o REPORT.json] [--text REPORT.txt]
                          [--html PAGE.html] [--obligations DIR]
+       hermeneia vocabulary [WORDS]... -I DIR [-I DIR]... [--json] [-o FILE]
        hermeneia compare BEFORE.json AFTER.json [-o COMPARISON.json]
        hermeneia hermeneutics list [-I DIR]
        hermeneia hermeneutics show ID|READING.hn [-I LIBRARY]
@@ -75,6 +77,8 @@ commands:
   verify               judge the claims of a typed reconstruction with Lean
   view                 turn a saved report from compile, check or verify into a page to read in a
                        browser
+  vocabulary           look up the types, subjects and predicate senses of typed modules, by
+                       name or by the words that describe them
 
 options:
   -h, --help           show this help message and exit
@@ -95,6 +99,12 @@ verify options:
   --text REPORT.txt    also write the report for people to a file
   --html PAGE.html     also write the page that view would make from the report
   --obligations DIR    save the generated Lean files in this directory
+
+vocabulary options:
+  -I DIR               look in the typed modules among the .hn files in this directory (required);
+                       can be repeated, and imports are looked up in all of them
+  --json               print JSON instead of text
+  -o FILE              write the result to a file instead of stdout
 
 compare options:
   -o COMPARISON.json   write the comparison to a file instead of stdout
@@ -152,6 +162,7 @@ pub fn run(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
         Some("hermeneutics") => run_hermeneutics(&args[1..], out, err),
         Some("packet") => run_packet(&args[1..], out, err),
         Some("view") => run_view(&args[1..], out, err),
+        Some("vocabulary") => run_vocabulary(&args[1..], out, err),
         Some(other) => usage_error(&format!("unrecognized argument: {other}"), err),
         None => {
             let _ = writeln!(err, "{USAGE}");
@@ -920,6 +931,85 @@ fn resolve_file(args: &CompileArgs) -> Outcome {
         },
         Err(errors) => module_failure(&errors),
     }
+}
+
+/// The arguments of `hermeneia vocabulary`.
+#[derive(Debug, PartialEq, Eq)]
+struct VocabularyArgs {
+    /// Everything is listed when there are none.
+    words: Vec<String>,
+    directories: Vec<String>,
+    json: bool,
+    output: Option<String>,
+}
+
+impl VocabularyArgs {
+    fn parse(args: &[String]) -> Result<Self, String> {
+        let (mut words, mut directories) = (vec![], vec![]);
+        let (mut json, mut output) = (false, None);
+        let mut args = args.iter();
+        while let Some(arg) = args.next() {
+            match arg.as_str() {
+                "-I" => directories.push(option_value(arg, args.next())?),
+                "-o" => set_once(&mut output, option_value(arg, args.next())?, arg)?,
+                "--json" => json = true,
+                other if other.starts_with('-') => {
+                    return Err(format!("unrecognized argument: {other}"));
+                }
+                text => words.extend(text.split_whitespace().map(str::to_owned)),
+            }
+        }
+        if directories.is_empty() {
+            return Err("vocabulary needs a directory to look in: -I DIR".to_owned());
+        }
+        Ok(Self {
+            words,
+            directories,
+            json,
+            output,
+        })
+    }
+}
+
+fn run_vocabulary(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
+    if args.iter().any(|arg| arg == "-h" || arg == "--help") {
+        return print_help(out);
+    }
+    let result = VocabularyArgs::parse(args).and_then(|args| {
+        let outcome = catch_internal_errors(|| look_up(&args))?;
+        Ok((args, outcome))
+    });
+    match result {
+        Ok((args, outcome)) => deliver(&outcome, args.output.as_deref(), out, err),
+        Err(message) => usage_error(&message, err),
+    }
+}
+
+/// Looks words up in the typed modules of some directories. The error is a usage error's message.
+fn look_up(args: &VocabularyArgs) -> Result<Outcome, String> {
+    let directories: Vec<_> = args.directories.iter().map(Path::new).collect();
+    let vocabulary = Vocabulary::load(&directories)?;
+    let found = vocabulary.find(&args.words);
+    // What is wrong with one module does not hide the others.
+    let codes = vocabulary.diagnostics.iter().map(|d| match d.code {
+        "read_error" => EXIT_USAGE,
+        _ => EXIT_SYNTAX,
+    });
+    let mut messages: Vec<_> = module_messages(&vocabulary.diagnostics)
+        .into_iter()
+        .collect();
+    if found.senses.is_empty() {
+        messages.push(format!("nothing matches: {}", args.words.join(" ")));
+    }
+    Ok(Outcome {
+        code: codes.max().unwrap_or(EXIT_OK),
+        report: if args.json {
+            to_json(&found)
+        } else {
+            found.to_string()
+        },
+        message: (!messages.is_empty()).then(|| messages.join("\n")),
+    })
 }
 
 /// The outcome when a typed reconstruction cannot be resolved.

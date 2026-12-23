@@ -1,0 +1,8 @@
+typed module Smuggled
+import Household.Terms
+import Disputation.Terms
+
+hermeneutic classical
+
+claim argos_is_his_father: Disputation.Terms.Father(argos, telemachus)
+  note "`resolve` and `verify` refuse this entry, because the sense is not for the classical hermeneutic. The new name and the full name change nothing."

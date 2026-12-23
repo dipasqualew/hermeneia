@@ -6,6 +6,7 @@
 mod parse;
 mod resolve;
 pub mod verify;
+pub mod vocabulary;
 
 use std::collections::BTreeMap;
 use std::path::Path;

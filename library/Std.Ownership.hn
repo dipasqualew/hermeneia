@@ -1,0 +1,5 @@
+typed module Std.Ownership
+import Std.Kinds
+
+primitive Owns(owner: Creature, owned: Creature)
+  note "The possessive of property, as in `your dog`. Owning something says nothing about kinship. The owner comes first."

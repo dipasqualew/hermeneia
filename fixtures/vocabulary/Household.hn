@@ -1,0 +1,29 @@
+typed module Household
+import Std.Kinds
+import Std.Ownership
+import Std.Kinship
+import Household.Terms
+import Household.Property
+import Household.Family
+
+hermeneutic classical
+enable andIntro
+enable someIntro
+
+assume has_a_dog
+assume has_a_son
+
+commitment has_a_dog: Household.Property.Has(odysseus, argos)
+  note "Both modules have a sense called `Has`, so the full name says which is meant."
+
+commitment has_a_son: Household.Family.Has(odysseus, telemachus)
+
+claim owner_and_father: Owns(odysseus, argos) and IsAFather(odysseus)
+  from has_a_dog, has_a_son
+
+derivation by_what_he_has of owner_and_father
+  note "Each `Has` stands for a sense of the standard library, so no step has to unfold it."
+  step dog: Owns(odysseus, argos) by ground has_a_dog
+  step son: FatherOf(odysseus, telemachus) by ground has_a_son
+  step father: IsAFather(odysseus) by someIntro son with telemachus
+  step both: Owns(odysseus, argos) and IsAFather(odysseus) by andIntro dog, father

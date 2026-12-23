@@ -1,0 +1,9 @@
+typed module Disputation.Terms
+import Std.Kinds
+
+primitive PassesForFatherOf(x: Creature, child: Creature)
+  only_under dialectical
+  note "What an opponent can be brought to concede in a contest of question and answer. It is no evidence of kinship."
+
+define Father(x: Creature, child: Creature) := PassesForFatherOf(x, child)
+  note "The same sense under a plainer name. It keeps the restriction."
