@@ -1,0 +1,48 @@
+typed module Hao.AsWritten
+import Std.Kinds
+import Hao.Terms
+import Hao.Argument
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume chuang_not_fish
+assume hui_not_chuang
+assume hui_asked
+
+countermodel knowing_without_being of chuang_cannot_know
+  note "Chuang is no fish and can still know the pleasure of fishes."
+  thing c: Creature
+  denotes chuang, c
+  fact CanKnowFishPleasure(c)
+
+countermodel other_mind_open of hui_cannot_know
+  note "Hui is not Chuang and can still know what Chuang knows."
+  thing h: Creature
+  thing c: Creature
+  denotes hui, h
+  denotes chuang, c
+  fact CanKnowWhatKnows(h, c)
+
+countermodel cases_come_apart of hui_it_follows
+  note "Hui cannot know what Chuang knows, yet Chuang can know the pleasure of fishes."
+  thing h: Creature
+  thing c: Creature
+  denotes hui, h
+  denotes chuang, c
+  fact CanKnowFishPleasure(c)
+
+countermodel question_without_concession of hui_knew_chuang_knew
+  note "Hui asks how Chuang knew without knowing that he did."
+  thing h: Creature
+  thing c: Creature
+  denotes hui, h
+  denotes chuang, c
+  fact AskedHowKnew(h, c)

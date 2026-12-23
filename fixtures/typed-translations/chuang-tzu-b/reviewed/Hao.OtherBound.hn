@@ -1,0 +1,52 @@
+typed module Hao.OtherBound
+import Std.Kinds
+import Hao.Terms
+import Hao.Argument
+import Hao.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume chuang_not_fish
+assume hui_not_chuang
+assume hui_asked
+assume others_shut_out
+
+countermodel person_rule_is_not_fish_rule of chuang_cannot_know
+  adds others_shut_out
+  note "No one can know what another knows, yet Chuang can know the pleasure of fishes."
+  thing c: Creature
+  denotes chuang, c
+  fact CanKnowFishPleasure(c)
+
+derivation by_person of hui_cannot_know
+  adds others_shut_out
+  step all: every x: Creature, every y: Creature, not IsTheSameOne(x, y) implies not CanKnowWhatKnows(x, y) by ground others_shut_out
+  step for_hui: every y: Creature, not IsTheSameOne(hui, y) implies not CanKnowWhatKnows(hui, y) by everyElim all with hui
+  step pair: not IsTheSameOne(hui, chuang) implies not CanKnowWhatKnows(hui, chuang) by everyElim for_hui with chuang
+  step distinct: not IsTheSameOne(hui, chuang) by ground hui_not_chuang
+  step cannot: not CanKnowWhatKnows(hui, chuang) by impliesElim pair, distinct
+
+countermodel parity_not_carried of hui_it_follows
+  adds others_shut_out
+  note "Chuang's principle holds, so the `if` part is true, but it says nothing about fishes."
+  thing h: Creature
+  thing c: Creature
+  denotes hui, h
+  denotes chuang, c
+  fact CanKnowFishPleasure(c)
+
+countermodel question_without_concession of hui_knew_chuang_knew
+  adds others_shut_out
+  thing h: Creature
+  thing c: Creature
+  denotes hui, h
+  denotes chuang, c
+  fact AskedHowKnew(h, c)

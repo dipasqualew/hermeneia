@@ -1,0 +1,24 @@
+typed module Berkeley.Argument
+import Berkeley.Terms
+
+premise objects_are_sensed: every x: Thing, SensibleObject(x) implies PerceivedBySense(x)
+  source "what are the fore-mentioned objects but the things we perceive by sense?" at 461..533 in Principles "part I, section 4"
+  note "A rhetorical question, which Berkeley asks in his own voice and expects to be granted. It may also say that whatever we perceive by sense is a sensible object. Only the direction that the argument needs is recorded."
+
+premise only_ideas_perceived: every x: Thing, Perceived(x) implies IdeaOrSensation(x)
+  source "what do we PERCEIVE BESIDES OUR OWN IDEAS OR SENSATIONS?" at 538..594 in Principles "part I, section 4"
+  note "A rhetorical question with the expected answer `nothing`. Read strictly, everything that we perceive is itself an idea or sensation. A looser reading would also admit combinations of them."
+
+premise no_idea_unperceived: every x: Thing, IdeaOrSensation(x) implies not CanExistUnperceived(x)
+  source "is it not plainly repugnant that any one of these, or any combination of them, should exist unperceived?" at 599..703 in Principles "part I, section 4"
+  note "The part about `any one of these`. A rhetorical question with the expected answer `yes`. `Repugnant` is read as `contradictory`, hence impossible."
+
+premise no_combination_unperceived: every x: Thing, CombinationOfIdeas(x) implies not CanExistUnperceived(x)
+  source "is it not plainly repugnant that any one of these, or any combination of them, should exist unperceived?" at 599..703 in Principles "part I, section 4"
+  note "The part about `any combination of them`, from the same question. It is a premise of its own because the logic has no `or`."
+
+claim opinion_is_contradictory: not (every x: Thing, SensibleObject(x) implies DistinctExistence(x))
+  source "may, if I mistake not, perceive it to involve a manifest contradiction" at 384..454 in Principles "part I, section 4"
+  source "houses, mountains, rivers, and in a word all sensible objects, have an existence, natural or real, distinct from their being perceived by the understanding" at 63..218 in Principles "part I, section 4"
+  from objects_are_sensed, only_ideas_perceived, no_idea_unperceived, no_combination_unperceived
+  note "The formula inside `not` is the prevailing opinion, which Berkeley reports in order to reject it, so it is no premise. `For` marks the three questions as his reasons. That the opinion involves a contradiction is stronger than that it is false; only its denial can be stated here. Berkeley probably also holds that no sensible object has a distinct existence, but what he says here is that the opinion is contradictory."

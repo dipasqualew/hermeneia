@@ -1,0 +1,55 @@
+typed module Hao.Terms
+import Std.Kinds
+
+edition Giles
+  work "Chuang Tzŭ, chapter XVII, the conversation on the bridge over the Hao"
+  translator "Herbert A. Giles"
+  passage "passage.txt"
+
+type Activity
+  note "Something seen going on."
+
+subject chuang: Creature
+  source "Chuang Tzŭ" at 0..10 in Giles "chapter XVII, opening sentence"
+
+subject hui: Creature
+  source "Hui Tzŭ" at 15..22 in Giles "chapter XVII, opening sentence"
+
+subject minnows_darting: Activity
+  source "the minnows are darting about" at 102..131 in Giles "chapter XVII, speech 1"
+
+primitive IsPleasureOfFishes(a: Activity)
+  source "the pleasure of fishes" at 141..163 in Giles "chapter XVII, speech 1"
+
+primitive Fish(x: Creature)
+  source "a fish" at 182..188 in Giles "chapter XVII, speech 2"
+
+primitive IsTheSameOne(x: Creature, y: Creature)
+  source "being I" at 297..304 in Giles "chapter XVII, speech 3"
+  source "being you" at 379..388 in Giles "chapter XVII, speech 4"
+  note "The `being` of `not being I`. It is not logical identity: no rule here makes it reflexive or lets one name replace another."
+
+primitive CanKnowFishPleasure(knower: Creature)
+  source "know in what consists the pleasure of fishes" at 236..280 in Giles "chapter XVII, speech 2"
+  note "`Can` is part of the predicate, since there is no operator for possibility."
+
+primitive CanKnowWhatKnows(knower: Creature, other: Creature)
+  source "know that I do not know" at 341..364 in Giles "chapter XVII, speech 3"
+  source "know what you know" at 397..415 in Giles "chapter XVII, speech 4"
+  note "Chuang says `know that I do not know`; Hui answers with `know what you know`. Read as one thing, the knower's access to the state of the other's knowledge, as Hui takes it. The other reading keeps them apart: knowing that someone lacks one piece of knowledge is narrower than knowing what that person knows."
+
+primitive KnowsFishPleasure(knower: Creature)
+  source "I knew it" at 703..712 in Giles "chapter XVII, speech 5"
+  note "Actual knowing, kept apart from `can know`."
+
+primitive KnowsFromOwnFeelings(knower: Creature)
+  source "from my own feelings on this bridge" at 713..748 in Giles "chapter XVII, speech 5"
+  note "Says how the knower knows the pleasure of fishes."
+
+primitive AskedHowKnew(asker: Creature, knower: Creature)
+  source "You asked me how I knew" at 591..614 in Giles "chapter XVII, speech 5"
+  note "The asker asked the knower how the knower knew in what consists the pleasure of fishes."
+
+primitive KnewThatKnew(one: Creature, other: Creature)
+  source "you knew I knew" at 686..701 in Giles "chapter XVII, speech 5"
+  note "The first knew that the second knew in what consists the pleasure of fishes."

@@ -1,0 +1,48 @@
+typed module Mill.OwnGoodGranted
+import Mill.Terms
+import Mill.Argument
+import Mill.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume sight_only_proof
+assume hearing_only_proof
+assume end_must_be_acknowledged
+assume each_desires_own
+assume own_good_granted
+assume goods_add_up
+assume goods_are_ends
+assume ends_are_criteria
+
+derivation granted of own_good
+  adds own_good_granted
+  note "This only repeats an addition that is identical to the claim."
+  step own: every p: Someone, every h: Thing, IsPerson(p) and HappinessOf(h, p) implies GoodTo(h, p) by ground own_good_granted
+
+derivation by_adding_up of general_good
+  adds goods_add_up
+  step own: every p: Someone, every h: Thing, IsPerson(p) and HappinessOf(h, p) implies GoodTo(h, p) by ground own_good
+  step sum: (every p: Someone, every h: Thing, IsPerson(p) and HappinessOf(h, p) implies GoodTo(h, p)) implies GoodTo(general_happiness, aggregate) by ground goods_add_up
+  step good: GoodTo(general_happiness, aggregate) by impliesElim sum, own
+
+derivation good_is_end of happiness_an_end
+  adds goods_are_ends
+  step good: GoodTo(general_happiness, aggregate) by ground general_good
+  step all: every x: Thing, GoodTo(x, aggregate) implies EndOfConduct(x) by ground goods_are_ends
+  step this: GoodTo(general_happiness, aggregate) implies EndOfConduct(general_happiness) by everyElim all with general_happiness
+  step end: EndOfConduct(general_happiness) by impliesElim this, good
+
+derivation end_is_criterion of criterion_of_morality
+  adds ends_are_criteria
+  step end: EndOfConduct(general_happiness) by ground happiness_an_end
+  step all: every x: Thing, EndOfConduct(x) implies CriterionOfMorality(x) by ground ends_are_criteria
+  step this: EndOfConduct(general_happiness) implies CriterionOfMorality(general_happiness) by everyElim all with general_happiness
+  step criterion: CriterionOfMorality(general_happiness) by impliesElim this, end

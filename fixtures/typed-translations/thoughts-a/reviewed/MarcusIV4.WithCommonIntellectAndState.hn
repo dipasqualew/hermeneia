@@ -1,0 +1,54 @@
+typed module MarcusIV4.WithCommonIntellectAndState
+import MarcusIV4.Terms
+import MarcusIV4.Argument
+import MarcusIV4.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume intellect_to_reason
+assume reason_to_command
+assume command_to_law
+assume law_to_citizens
+assume citizens_to_members
+assume no_other_community
+assume earthly_from_earth
+assume watery_from_element
+assume fiery_from_source
+assume nothing_from_nothing
+assume nothing_to_nothing
+assume intellect_is_common
+assume community_is_state
+
+derivation down_the_chain of world_is_state
+  adds intellect_is_common, community_is_state
+  witness city: Thing
+  step mind: Common(intellectual_part) by ground intellect_is_common
+  step to_reason: Common(intellectual_part) implies Common(reasoning_faculty) by ground intellect_to_reason
+  step thinking: Common(reasoning_faculty) by impliesElim to_reason, mind
+  step to_command: Common(reasoning_faculty) implies Common(commanding_reason) by ground reason_to_command
+  step command: Common(commanding_reason) by impliesElim to_command, thinking
+  step to_law: Common(commanding_reason) implies some l: Thing, Law(l) and Common(l) by ground command_to_law
+  step shared_law: some l: Thing, Law(l) and Common(l) by impliesElim to_law, command
+  step to_citizens: (some l: Thing, Law(l) and Common(l)) implies every x: Human, every y: Human, FellowCitizens(x, y) by ground law_to_citizens
+  step citizens: every x: Human, every y: Human, FellowCitizens(x, y) by impliesElim to_citizens, shared_law
+  step to_members: (every x: Human, every y: Human, FellowCitizens(x, y)) implies some c: Thing, PoliticalCommunity(c) and (every x: Human, MemberOf(x, c)) by ground citizens_to_members
+  step members: some c: Thing, PoliticalCommunity(c) and (every x: Human, MemberOf(x, c)) by impliesElim to_members, citizens
+  step here: PoliticalCommunity(city) and (every x: Human, MemberOf(x, city)) by suppose
+  step only_world: every c: Thing, PoliticalCommunity(c) and (every x: Human, MemberOf(x, c)) implies World(c) by ground no_other_community
+  step if_here: PoliticalCommunity(city) and (every x: Human, MemberOf(x, city)) implies World(city) by everyElim only_world with city
+  step is_world: World(city) by impliesElim if_here, here
+  step political: PoliticalCommunity(city) by andElimLeft here
+  step as_state: every c: Thing, PoliticalCommunity(c) implies InAMannerAState(c) by ground community_is_state
+  step if_political: PoliticalCommunity(city) implies InAMannerAState(city) by everyElim as_state with city
+  step is_state: InAMannerAState(city) by impliesElim if_political, political
+  step both: World(city) and InAMannerAState(city) by andIntro is_world, is_state
+  step found: some w: Thing, World(w) and InAMannerAState(w) by someIntro both with city
+  step world_state: some w: Thing, World(w) and InAMannerAState(w) by someElim members, here, found with city

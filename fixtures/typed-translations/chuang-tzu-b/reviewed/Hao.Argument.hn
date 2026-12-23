@@ -1,0 +1,44 @@
+typed module Hao.Argument
+import Hao.Terms
+
+premise darting_is_pleasure: IsPleasureOfFishes(minnows_darting)
+  source "That is the pleasure of fishes." at 133..164 in Giles "chapter XVII, speech 1"
+  note "Chuang asserts this without argument. No later move cites it as a ground."
+
+premise chuang_not_fish: not Fish(chuang)
+  source "You not being a fish yourself" at 168..197 in Giles "chapter XVII, speech 2"
+  note "Said by Hui. Chuang does not dispute it."
+
+premise hui_not_chuang: not IsTheSameOne(hui, chuang)
+  source "you not being I" at 289..304 in Giles "chapter XVII, speech 3"
+  source "I, not being you" at 372..388 in Giles "chapter XVII, speech 4"
+  note "Said by Chuang and granted by Hui."
+
+premise hui_asked: AskedHowKnew(hui, chuang)
+  source "You asked me how I knew in what consists the pleasure of fishes." at 591..655 in Giles "chapter XVII, speech 5"
+  note "Chuang's report of Hui's question. Hui's words were `how can you possibly know`, which challenges whether Chuang can know. The report, `how I knew`, takes it as asking by what means he did know."
+
+premise chuang_knew: KnowsFishPleasure(chuang) and KnowsFromOwnFeelings(chuang)
+  source "I knew it from my own feelings on this bridge." at 703..749 in Giles "chapter XVII, speech 5"
+  note "Asserted as an answer to `how`. The passage does not argue for it."
+
+claim chuang_cannot_know: not CanKnowFishPleasure(chuang)
+  source "how can you possibly know in what consists the pleasure of fishes?" at 215..281 in Giles "chapter XVII, speech 2"
+  from chuang_not_fish
+  note "Hui's move, put as a rhetorical question with `not being a fish` as its reason. Read as asserting that Chuang cannot know. Speech 4 restates it."
+
+claim hui_cannot_know: not CanKnowWhatKnows(hui, chuang)
+  source "how can you know that I do not know?" at 329..365 in Giles "chapter XVII, speech 3"
+  from hui_not_chuang
+  note "Chuang's retort, also a rhetorical question with a reason. He may be only turning Hui's pattern against him without holding the conclusion himself."
+
+claim hui_it_follows: not CanKnowWhatKnows(hui, chuang) implies not CanKnowFishPleasure(chuang)
+  source "If I, not being you, cannot know what you know" at 369..415 in Giles "chapter XVII, speech 4"
+  source "it follows that you, not being a fish, cannot know in what consists the pleasure of fishes." at 434..525 in Giles "chapter XVII, speech 4"
+  from chuang_not_fish, hui_not_chuang
+  note "Hui asserts the conditional. The two `not being` clauses are recorded as the grounds he gives. He appears to grant the `if` part, but states his conclusion only conditionally."
+
+claim hui_knew_chuang_knew: KnewThatKnew(hui, chuang)
+  source "Your very question shows that you knew I knew." at 656..702 in Giles "chapter XVII, speech 5"
+  from hui_asked
+  note "Chuang's move: the question itself is the reason."

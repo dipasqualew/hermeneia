@@ -1,0 +1,21 @@
+typed module Berkeley.AsWritten
+import Berkeley.Terms
+import Berkeley.Argument
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume objects_are_sensed
+assume only_ideas_sensed
+assume ideas_not_unperceived
+
+countermodel no_sensible_objects of opinion_is_contradictory
+  note "A world with one thing, which is not a sensible object. All three premises hold, and so does the opinion, because there is no sensible object for it to be wrong about."
+  thing a: Thing

@@ -1,0 +1,39 @@
+typed module Berkeley.WithSensibleObject
+import Berkeley.Terms
+import Berkeley.Argument
+import Berkeley.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume objects_are_sensed
+assume only_ideas_sensed
+assume ideas_not_unperceived
+assume some_sensible_object
+
+derivation by_reduction of opinion_is_contradictory
+  adds some_sensible_object
+  witness w: Thing
+  step all_sensed: every x: Thing, SensibleObject(x) implies PerceivedBySense(x) by ground objects_are_sensed
+  step all_ideas: every x: Thing, PerceivedBySense(x) implies OurIdeas(x) by ground only_ideas_sensed
+  step all_perceived: every x: Thing, OurIdeas(x) implies not CanExistUnperceived(x) by ground ideas_not_unperceived
+  step exists: some x: Thing, SensibleObject(x) by ground some_sensible_object
+  step opinion: every x: Thing, SensibleObject(x) implies CanExistUnperceived(x) by suppose
+  step there: SensibleObject(w) by suppose
+  step if_sensible: SensibleObject(w) implies PerceivedBySense(w) by everyElim all_sensed with w
+  step sensed: PerceivedBySense(w) by impliesElim if_sensible, there
+  step if_sensed: PerceivedBySense(w) implies OurIdeas(w) by everyElim all_ideas with w
+  step idea: OurIdeas(w) by impliesElim if_sensed, sensed
+  step if_idea: OurIdeas(w) implies not CanExistUnperceived(w) by everyElim all_perceived with w
+  step cannot: not CanExistUnperceived(w) by impliesElim if_idea, idea
+  step if_opinion: SensibleObject(w) implies CanExistUnperceived(w) by everyElim opinion with w
+  step can: CanExistUnperceived(w) by impliesElim if_opinion, there
+  step refuted: not (every x: Thing, SensibleObject(x) implies CanExistUnperceived(x)) by notIntro opinion, can, cannot
+  step result: not (every x: Thing, SensibleObject(x) implies CanExistUnperceived(x)) by someElim exists, there, refuted with w

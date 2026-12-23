@@ -1,0 +1,76 @@
+typed module Marcus.AsWritten
+import Marcus.Terms
+import Marcus.Argument
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume reason_common_if_intellect
+assume command_common_if_reason
+assume law_if_command
+assume citizens_if_law
+assume members_if_citizens
+assume no_other_community
+assume earthly_from_earth
+assume watery_from_element
+assume nothing_from_nothing
+assume nothing_to_nothing
+assume no_other_source
+
+countermodel nothing_shared of world_is_state
+  note "The intellect is not common, so each link of the chain holds without anything following."
+  thing people: Thing
+  thing mind: Thing
+  thing reasoning: Thing
+  thing ruling: Thing
+  denotes mankind, people
+  denotes intellect, mind
+  denotes reason, reasoning
+  denotes command_reason, ruling
+
+countermodel fire_never_arose of fiery_has_source
+  note "The fiery part never came to be, so the principle says nothing about it."
+  thing heat: Thing
+  denotes fiery_part, heat
+
+countermodel mind_never_arose of intellect_has_source
+  note "The bodily parts come to be from their sources. The intellect never came to be and has none."
+  thing clay: Thing
+  thing moisture: Thing
+  thing heat: Thing
+  thing mind: Thing
+  thing soil: Thing
+  thing sea: Thing
+  thing fire: Thing
+  denotes earthly_part, clay
+  denotes watery_part, moisture
+  denotes fiery_part, heat
+  denotes intellect, mind
+  fact Arises(clay)
+  fact Arises(moisture)
+  fact Arises(heat)
+  fact Earth(soil)
+  fact Element(sea)
+  fact ComesFrom(clay, soil)
+  fact ComesFrom(moisture, sea)
+  fact ComesFrom(heat, fire)
+
+countermodel only_mind_from_city of faculties_from_state
+  note "The intellect comes from the world community. Reason and the capacity for law come from nowhere."
+  thing city: Thing
+  thing mind: Thing
+  thing reasoning: Thing
+  thing aptitude: Thing
+  denotes intellect, mind
+  denotes reason, reasoning
+  denotes law_capacity, aptitude
+  fact IsTheWorld(city)
+  fact PoliticalCommunity(city)
+  fact ComesFrom(mind, city)

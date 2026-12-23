@@ -1,0 +1,12 @@
+typed module Hao.Additions
+import Std.Kinds
+import Hao.Terms
+
+commitment only_fish_can_know: every x: Creature, not Fish(x) implies not CanKnowFishPleasure(x)
+  note "Needed for Hui Tzŭ's first move, which goes from not being a fish to not being able to know. The passage never states it. It is the general form of that move, so anyone who doubts the move will doubt this too."
+
+commitment only_oneself_can_know: every x: Creature, every y: Creature, not SameAs(x, y) implies not CanKnowIgnorance(x, y)
+  note "Needed for Chuang Tzŭ's retort, which goes from not being someone to not being able to know that he does not know. It is the general form of the retort. Chuang Tzŭ may be using it only because Hui Tzŭ's own move invites it."
+
+commitment asking_how_grants_knowledge: every x: Creature, every y: Creature, AskedHowKnew(x, y) implies KnewThatKnew(x, y)
+  note "Needed for Chuang Tzŭ's last move. It is the general form of that move, and a strong assumption: whoever asks how someone knew may only suppose that he knew, or may be challenging it."

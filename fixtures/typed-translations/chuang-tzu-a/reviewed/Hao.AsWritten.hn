@@ -1,0 +1,56 @@
+typed module Hao.AsWritten
+import Std.Kinds
+import Hao.Terms
+import Hao.Argument
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume minnows_are_darting
+assume darting_is_pleasure
+assume chuang_is_no_fish
+assume hui_is_not_chuang
+assume hui_asked_how_possible
+assume hui_asked_how_he_knew
+assume chuang_knew_by_feeling
+
+countermodel knower_who_is_no_fish of chuang_cannot_know
+  note "Chuang Tzŭ is no fish and can know the pleasure of fishes all the same."
+  thing chuang: Creature
+  denotes chuang_tzu, chuang
+  fact CanKnowFishPleasure(chuang)
+
+countermodel knower_of_another of hui_cannot_know_that
+  note "Hui Tzŭ is not Chuang Tzŭ and can know that Chuang Tzŭ does not know."
+  thing chuang: Creature
+  thing hui: Creature
+  denotes chuang_tzu, chuang
+  denotes hui_tzu, hui
+  fact SameAs(chuang, chuang)
+  fact SameAs(hui, hui)
+  fact CanKnowIgnorance(hui, chuang)
+
+countermodel men_closed_fish_open of same_holds_for_fish
+  note "Hui Tzŭ cannot know what Chuang Tzŭ knows, but Chuang Tzŭ, who is no fish, can know the pleasure of fishes. The two cases come apart."
+  thing chuang: Creature
+  thing hui: Creature
+  denotes chuang_tzu, chuang
+  denotes hui_tzu, hui
+  fact SameAs(chuang, chuang)
+  fact SameAs(hui, hui)
+  fact CanKnowFishPleasure(chuang)
+
+countermodel asked_without_knowing of hui_knew_he_knew
+  note "Hui Tzŭ asked how Chuang Tzŭ knew, without knowing that he knew."
+  thing chuang: Creature
+  thing hui: Creature
+  denotes chuang_tzu, chuang
+  denotes hui_tzu, hui
+  fact AskedHowKnew(hui, chuang)

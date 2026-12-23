@@ -1,0 +1,93 @@
+typed module Mill.AsWritten
+import Mill.Terms
+import Mill.Argument
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume sight_only_proof
+assume hearing_only_proof
+assume end_must_be_acknowledged
+assume each_desires_own
+
+countermodel analogy_does_not_carry of desire_only_evidence
+  note "Sight and hearing work as the passage says, but something is desired and there is no evidence that it is desirable."
+  thing lamp: Thing
+  thing bell: Thing
+  thing prize: Thing
+  thing ann: Someone
+  fact Seen(lamp)
+  fact ProvedVisible(lamp)
+  fact Heard(bell)
+  fact ProvedAudible(bell)
+  fact IsPerson(ann)
+  fact Desires(ann, prize)
+
+countermodel only_own_desired of general_desirable
+  note "Each person desires their own happiness, and the general happiness is not desirable."
+  thing everyones: Thing
+  thing hers: Thing
+  thing ann: Someone
+  denotes general_happiness, everyones
+  fact IsPerson(ann)
+  fact HappinessOf(hers, ann)
+  fact BelievesAttainable(ann, hers)
+  fact Desires(ann, hers)
+
+countermodel desired_not_good of own_good
+  note "Ann desires her happiness and that is evidence that it is desirable, but it is not a good to her."
+  thing hers: Thing
+  thing ann: Someone
+  fact IsPerson(ann)
+  fact HappinessOf(hers, ann)
+  fact BelievesAttainable(ann, hers)
+  fact Desires(ann, hers)
+  fact ProvedDesirable(hers)
+
+countermodel each_but_not_all of general_good
+  note "Each person's happiness is a good to that person, and the general happiness is not a good to the aggregate."
+  thing everyones: Thing
+  thing hers: Thing
+  thing his: Thing
+  thing ann: Someone
+  thing bo: Someone
+  thing together: Someone
+  denotes general_happiness, everyones
+  denotes aggregate, together
+  fact IsPerson(ann)
+  fact IsPerson(bo)
+  fact HappinessOf(hers, ann)
+  fact HappinessOf(his, bo)
+  fact BelievesAttainable(ann, hers)
+  fact BelievesAttainable(bo, his)
+  fact Desires(ann, hers)
+  fact Desires(bo, his)
+  fact GoodTo(hers, ann)
+  fact GoodTo(his, bo)
+
+countermodel good_but_no_end of happiness_an_end
+  note "Both goods hold, and the general happiness is not an end of conduct."
+  thing everyones: Thing
+  thing hers: Thing
+  thing ann: Someone
+  thing together: Someone
+  denotes general_happiness, everyones
+  denotes aggregate, together
+  fact IsPerson(ann)
+  fact HappinessOf(hers, ann)
+  fact GoodTo(hers, ann)
+  fact GoodTo(everyones, together)
+
+countermodel end_but_no_criterion of criterion_of_morality
+  note "The general happiness is an end of conduct and not a criterion of morality."
+  thing everyones: Thing
+  thing ann: Someone
+  denotes general_happiness, everyones
+  fact EndOfConduct(everyones)

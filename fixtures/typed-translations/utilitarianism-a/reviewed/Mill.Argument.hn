@@ -1,0 +1,49 @@
+typed module Mill.Argument
+import Mill.Terms
+
+premise sight: every x: Item, Object(x) implies (ShownVisible(x) implies PeopleSee(x)) and (PeopleSee(x) implies ShownVisible(x))
+  source "The only proof capable of being given that an object is visible, is that people actually see it." at 0..96 in Utilitarianism "chapter IV, paragraph 3, sentence 1"
+  note "`The only proof is` is read as saying two things: there is no proof without people seeing it, and their seeing it is proof."
+
+premise hearing: every x: Item, Sound(x) implies (ShownAudible(x) implies PeopleHear(x)) and (PeopleHear(x) implies ShownAudible(x))
+  source "The only proof that a sound is audible, is that people hear it" at 97..159 in Utilitarianism "chapter IV, paragraph 3, sentence 2"
+  note "Read in the same two parts as the sentence on sight. The words after it extend the point to the other sources of our experience, which are not named and are left out."
+
+claim desire_is_evidence: every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x))
+  source "In like manner, I apprehend, the sole evidence it is possible to produce that anything is desirable, is that people do actually desire it." at 208..346 in Utilitarianism "chapter IV, paragraph 3, sentence 3"
+  from sight, hearing
+  note "`In like manner` is read as offering sight and hearing in support, so this is a move by analogy. It could instead be a premise that Mill asserts for himself, with `I apprehend`, and only illustrates by them."
+
+premise unacknowledged_unconvincing: not (AcknowledgedInTheory(utilitarian_end) and AcknowledgedInPractice(utilitarian_end)) implies not (some p: Party, Person(p) and CanBeConvinced(p, utilitarian_end))
+  source "If the end which the utilitarian doctrine proposes to itself were not, in theory and in practice, acknowledged to be an end, nothing could ever convince any person that it was so." at 347..526 in Utilitarianism "chapter IV, paragraph 3, sentence 4"
+  note "A counterfactual, recorded as a plain conditional. No later move cites it."
+
+premise only_reason: ShownDesirable(general_happiness) implies (every p: Party, every h: Item, (Person(p) and HappinessOf(h, p)) and BelievesAttainable(p, h) implies Desires(p, h))
+  source "No reason can be given why the general happiness is desirable, except that each person, so far as he believes it to be attainable, desires his own happiness." at 527..684 in Utilitarianism "chapter IV, paragraph 3, sentence 5"
+  note "Recorded as an exclusion only: without this fact there is no reason. The words also suggest that the fact is a reason, which is not recorded. The desire named is for one's own happiness, not for the general happiness."
+
+premise each_desires_own: every p: Party, every h: Item, (Person(p) and HappinessOf(h, p)) and BelievesAttainable(p, h) implies Desires(p, h)
+  source "each person, so far as he believes it to be attainable, desires his own happiness" at 602..683 in Utilitarianism "chapter IV, paragraph 3, sentence 5"
+  source "This, however, being a fact" at 685..712 in Utilitarianism "chapter IV, paragraph 3, sentence 6"
+  note "The second quotation asserts what the first only mentions. `It` is read as his own happiness. It could also be the general happiness."
+
+claim each_own_good: every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p)
+  source "each person's happiness is a good to that person" at 843..891 in Utilitarianism "chapter IV, paragraph 3, sentence 6"
+  source "happiness is a good" at 817..836 in Utilitarianism "chapter IV, paragraph 3, sentence 6"
+  from desire_is_evidence, each_desires_own
+  note "The colon is read as spelling out `happiness is a good` in two parts, of which this is the first. The condition that he believes it attainable has dropped out. `This being a fact` cites the desire; the principle about evidence is taken to be what makes it proof."
+
+claim general_good: GoodTo(general_happiness, aggregate)
+  source "the general happiness, therefore, a good to the aggregate of all persons" at 897..969 in Utilitarianism "chapter IV, paragraph 3, sentence 6"
+  from each_own_good
+  note "`Therefore` marks that this is drawn from the clause before."
+
+claim happiness_is_end: EndOfConduct(happiness)
+  source "Happiness has made out its title as one of the ends of conduct" at 971..1033 in Utilitarianism "chapter IV, paragraph 3, sentence 7"
+  from each_own_good, general_good
+  note "`Has made out its title` is read as drawing on the two parts of `happiness is a good`."
+
+claim happiness_is_criterion: CriterionOfMorality(happiness)
+  source "and consequently one of the criteria of morality" at 1035..1083 in Utilitarianism "chapter IV, paragraph 3, sentence 7"
+  from happiness_is_end
+  note "`Consequently` marks that this is drawn from its being an end of conduct."

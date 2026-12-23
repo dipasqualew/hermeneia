@@ -1,0 +1,301 @@
+{
+  "status": "passed",
+  "entry": "Berkeley.WithoutSeparability",
+  "editions": [
+    {
+      "name": "Berkeley.Terms.Principles",
+      "status": "read",
+      "file": "fixtures/blind-trial/principles/passage.txt",
+      "length": 704
+    }
+  ],
+  "quotations": [
+    {
+      "declaration": "Berkeley.Terms.SensibleObject",
+      "role": "primitive",
+      "words": "all sensible objects",
+      "start": 104,
+      "end": 124,
+      "edition": "Berkeley.Terms.Principles",
+      "locator": "part I, section 4",
+      "occurrences": [
+        {
+          "start": 104,
+          "end": 124
+        }
+      ],
+      "module": "Berkeley.Terms",
+      "span": {
+        "line": 11,
+        "column": 3,
+        "end_line": 11,
+        "end_column": 78
+      }
+    },
+    {
+      "declaration": "Berkeley.Terms.DistinctExistence",
+      "role": "primitive",
+      "words": "have an existence, natural or real, distinct from their being perceived by the understanding",
+      "start": 126,
+      "end": 218,
+      "edition": "Berkeley.Terms.Principles",
+      "locator": "part I, section 4",
+      "occurrences": [
+        {
+          "start": 126,
+          "end": 218
+        }
+      ],
+      "module": "Berkeley.Terms",
+      "span": {
+        "line": 15,
+        "column": 3,
+        "end_line": 15,
+        "end_column": 150
+      }
+    },
+    {
+      "declaration": "Berkeley.Terms.PerceivedBySense",
+      "role": "primitive",
+      "words": "the things we perceive by sense",
+      "start": 501,
+      "end": 532,
+      "edition": "Berkeley.Terms.Principles",
+      "locator": "part I, section 4",
+      "occurrences": [
+        {
+          "start": 501,
+          "end": 532
+        }
+      ],
+      "module": "Berkeley.Terms",
+      "span": {
+        "line": 19,
+        "column": 3,
+        "end_line": 19,
+        "end_column": 89
+      }
+    },
+    {
+      "declaration": "Berkeley.Terms.Perceived",
+      "role": "primitive",
+      "words": "we PERCEIVE",
+      "start": 546,
+      "end": 557,
+      "edition": "Berkeley.Terms.Principles",
+      "locator": "part I, section 4",
+      "occurrences": [
+        {
+          "start": 546,
+          "end": 557
+        }
+      ],
+      "module": "Berkeley.Terms",
+      "span": {
+        "line": 23,
+        "column": 3,
+        "end_line": 23,
+        "end_column": 69
+      }
+    },
+    {
+      "declaration": "Berkeley.Terms.IdeaOrSensation",
+      "role": "primitive",
+      "words": "OUR OWN IDEAS OR SENSATIONS",
+      "start": 566,
+      "end": 593,
+      "edition": "Berkeley.Terms.Principles",
+      "locator": "part I, section 4",
+      "occurrences": [
+        {
+          "start": 566,
+          "end": 593
+        }
+      ],
+      "module": "Berkeley.Terms",
+      "span": {
+        "line": 27,
+        "column": 3,
+        "end_line": 27,
+        "end_column": 85
+      }
+    },
+    {
+      "declaration": "Berkeley.Terms.CombinationOfIdeas",
+      "role": "primitive",
+      "words": "any combination of them",
+      "start": 653,
+      "end": 676,
+      "edition": "Berkeley.Terms.Principles",
+      "locator": "part I, section 4",
+      "occurrences": [
+        {
+          "start": 653,
+          "end": 676
+        }
+      ],
+      "module": "Berkeley.Terms",
+      "span": {
+        "line": 31,
+        "column": 3,
+        "end_line": 31,
+        "end_column": 81
+      }
+    },
+    {
+      "declaration": "Berkeley.Terms.CanExistUnperceived",
+      "role": "primitive",
+      "words": "exist unperceived",
+      "start": 685,
+      "end": 702,
+      "edition": "Berkeley.Terms.Principles",
+      "locator": "part I, section 4",
+      "occurrences": [
+        {
+          "start": 685,
+          "end": 702
+        }
+      ],
+      "module": "Berkeley.Terms",
+      "span": {
+        "line": 35,
+        "column": 3,
+        "end_line": 35,
+        "end_column": 75
+      }
+    },
+    {
+      "declaration": "Berkeley.Argument.objects_are_sensed",
+      "role": "premise",
+      "words": "what are the fore-mentioned objects but the things we perceive by sense?",
+      "start": 461,
+      "end": 533,
+      "edition": "Berkeley.Terms.Principles",
+      "locator": "part I, section 4",
+      "occurrences": [
+        {
+          "start": 461,
+          "end": 533
+        }
+      ],
+      "module": "Berkeley.Argument",
+      "span": {
+        "line": 5,
+        "column": 3,
+        "end_line": 5,
+        "end_column": 130
+      }
+    },
+    {
+      "declaration": "Berkeley.Argument.only_ideas_perceived",
+      "role": "premise",
+      "words": "what do we PERCEIVE BESIDES OUR OWN IDEAS OR SENSATIONS?",
+      "start": 538,
+      "end": 594,
+      "edition": "Berkeley.Terms.Principles",
+      "locator": "part I, section 4",
+      "occurrences": [
+        {
+          "start": 538,
+          "end": 594
+        }
+      ],
+      "module": "Berkeley.Argument",
+      "span": {
+        "line": 9,
+        "column": 3,
+        "end_line": 9,
+        "end_column": 114
+      }
+    },
+    {
+      "declaration": "Berkeley.Argument.no_idea_unperceived",
+      "role": "premise",
+      "words": "is it not plainly repugnant that any one of these, or any combination of them, should exist unperceived?",
+      "start": 599,
+      "end": 703,
+      "edition": "Berkeley.Terms.Principles",
+      "locator": "part I, section 4",
+      "occurrences": [
+        {
+          "start": 599,
+          "end": 703
+        }
+      ],
+      "module": "Berkeley.Argument",
+      "span": {
+        "line": 13,
+        "column": 3,
+        "end_line": 13,
+        "end_column": 162
+      }
+    },
+    {
+      "declaration": "Berkeley.Argument.no_combination_unperceived",
+      "role": "premise",
+      "words": "is it not plainly repugnant that any one of these, or any combination of them, should exist unperceived?",
+      "start": 599,
+      "end": 703,
+      "edition": "Berkeley.Terms.Principles",
+      "locator": "part I, section 4",
+      "occurrences": [
+        {
+          "start": 599,
+          "end": 703
+        }
+      ],
+      "module": "Berkeley.Argument",
+      "span": {
+        "line": 17,
+        "column": 3,
+        "end_line": 17,
+        "end_column": 162
+      }
+    },
+    {
+      "declaration": "Berkeley.Argument.opinion_is_contradictory",
+      "role": "claim",
+      "words": "may, if I mistake not, perceive it to involve a manifest contradiction",
+      "start": 384,
+      "end": 454,
+      "edition": "Berkeley.Terms.Principles",
+      "locator": "part I, section 4",
+      "occurrences": [
+        {
+          "start": 384,
+          "end": 454
+        }
+      ],
+      "module": "Berkeley.Argument",
+      "span": {
+        "line": 21,
+        "column": 3,
+        "end_line": 21,
+        "end_column": 128
+      }
+    },
+    {
+      "declaration": "Berkeley.Argument.opinion_is_contradictory",
+      "role": "claim",
+      "words": "houses, mountains, rivers, and in a word all sensible objects, have an existence, natural or real, distinct from their being perceived by the understanding",
+      "start": 63,
+      "end": 218,
+      "edition": "Berkeley.Terms.Principles",
+      "locator": "part I, section 4",
+      "occurrences": [
+        {
+          "start": 63,
+          "end": 218
+        }
+      ],
+      "module": "Berkeley.Argument",
+      "span": {
+        "line": 22,
+        "column": 3,
+        "end_line": 22,
+        "end_column": 212
+      }
+    }
+  ],
+  "defects": []
+}

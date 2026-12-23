@@ -1,0 +1,28 @@
+typed module Berkeley.WithoutObjects
+import Berkeley.Terms
+import Berkeley.Argument
+import Berkeley.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume objects_are_sensed
+assume only_ideas_perceived
+assume no_idea_unperceived
+assume no_combination_unperceived
+assume sensing_is_perceiving
+assume distinct_is_separable
+
+countermodel no_sensible_objects of opinion_is_contradictory
+  adds sensing_is_perceiving, distinct_is_separable
+  note "There is an idea but no sensible object, so the opinion is true for want of instances."
+  thing idea: Thing
+  fact Perceived(idea)
+  fact IdeaOrSensation(idea)

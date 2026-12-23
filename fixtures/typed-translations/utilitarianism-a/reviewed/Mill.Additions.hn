@@ -1,0 +1,17 @@
+typed module Mill.Additions
+import Mill.Terms
+
+commitment analogy_carries: (every x: Item, Object(x) implies (ShownVisible(x) implies PeopleSee(x)) and (PeopleSee(x) implies ShownVisible(x))) and (every x: Item, Sound(x) implies (ShownAudible(x) implies PeopleHear(x)) and (PeopleHear(x) implies ShownAudible(x))) implies (every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x)))
+  note "Needed because nothing said about sight and hearing reaches desire. It says that the analogy holds. Given the two premises, it is as strong as the claim itself."
+
+commitment desire_yields_good: (every x: Item, (ShownDesirable(x) implies PeopleDesire(x)) and (PeopleDesire(x) implies ShownDesirable(x))) and (every p: Party, every h: Item, (Person(p) and HappinessOf(h, p)) and BelievesAttainable(p, h) implies Desires(p, h)) implies (every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p))
+  note "Needed because no premise mentions a good. Given its grounds, it is as strong as the claim itself. It packs together three thoughts: what can be shown desirable is desirable, what is desirable and desired by someone is a good to that person, and each person believes his own happiness attainable."
+
+commitment goods_add_up: (every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p)) implies GoodTo(general_happiness, aggregate)
+  note "Needed to pass from each person to all persons together. Given its ground, it is as strong as the claim itself."
+
+commitment goods_give_title: (every p: Party, every h: Item, Person(p) and HappinessOf(h, p) implies GoodTo(h, p)) and GoodTo(general_happiness, aggregate) implies EndOfConduct(happiness)
+  note "Needed to pass from being a good to someone to being an end of conduct. Given its grounds, it is as strong as the claim itself."
+
+commitment ends_are_criteria: every x: Item, EndOfConduct(x) implies CriterionOfMorality(x)
+  note "Needed because this paragraph does not say how ends of conduct bear on morality. It is general, so it says more than the claim requires."

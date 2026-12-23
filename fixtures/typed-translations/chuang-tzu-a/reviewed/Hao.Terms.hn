@@ -1,0 +1,60 @@
+typed module Hao.Terms
+import Std.Kinds
+
+edition Giles
+  work "Chuang Tzŭ, chapter XVII, the conversation on the bridge over the Hao"
+  translator "Herbert A. Giles"
+  passage "passage.txt"
+
+subject chuang_tzu: Creature
+  source "Chuang Tzŭ" at 0..10 in Giles "paragraph 1"
+
+subject hui_tzu: Creature
+  source "Hui Tzŭ" at 15..22 in Giles "paragraph 1"
+
+primitive Minnow(x: Creature)
+  source "the minnows" at 102..113 in Giles "paragraph 1"
+  note "One of the minnows that Chuang Tzŭ points to from the bridge."
+
+primitive DartingAbout(x: Creature)
+  source "darting about" at 118..131 in Giles "paragraph 1"
+
+primitive HasFishPleasure(x: Creature)
+  source "the pleasure of fishes" at 141..163 in Giles "paragraph 1"
+  note "The creature has the pleasure that is proper to fishes."
+
+primitive Fish(x: Creature)
+  source "a fish" at 182..188 in Giles "paragraph 2"
+
+primitive SameAs(x: Creature, y: Creature)
+  source "being I" at 297..304 in Giles "paragraph 3"
+  note "The first is the second. The logic has no identity, so this is an ordinary predicate and none of the laws of identity come with it."
+
+primitive CanKnowFishPleasure(x: Creature)
+  source "how can you possibly know in what consists the pleasure of fishes?" at 215..281 in Giles "paragraph 2"
+  source "cannot know in what consists the pleasure of fishes" at 473..524 in Giles "paragraph 4"
+  note "The creature can know in what consists the pleasure of fishes. The `can` is kept inside the predicate, because the logic has no operator for possibility."
+
+primitive CanKnowIgnorance(knower: Creature, other: Creature)
+  source "how can you know that I do not know?" at 329..365 in Giles "paragraph 3"
+  note "The first can know that the second does not know in what consists the pleasure of fishes."
+
+primitive CanKnowWhatKnown(knower: Creature, other: Creature)
+  source "cannot know what you know" at 390..415 in Giles "paragraph 4"
+  note "The first can know what the second knows. This is wider than knowing that the second does not know one particular thing, so it is kept apart from CanKnowIgnorance."
+
+primitive AskedHowPossible(asker: Creature, asked: Creature)
+  source "how can you possibly know in what consists the pleasure of fishes?" at 215..281 in Giles "paragraph 2"
+  note "The first asked the second how he can possibly know in what consists the pleasure of fishes. This is the question as Hui Tzŭ words it, a challenge that need not grant any knowledge."
+
+primitive AskedHowKnew(asker: Creature, asked: Creature)
+  source "asked me how I knew in what consists the pleasure of fishes" at 595..654 in Giles "paragraph 5"
+  note "The first asked the second how he knew in what consists the pleasure of fishes. This is the question as Chuang Tzŭ reports it, which can be heard as asking for the manner or source of a knowledge already granted. It is not connected with AskedHowPossible."
+
+primitive KnewThatKnew(knower: Creature, other: Creature)
+  source "you knew I knew" at 686..701 in Giles "paragraph 5"
+  note "The first knew that the second knew in what consists the pleasure of fishes. That the second did know is not built in, although the ordinary sense of `knew` implies it."
+
+primitive KnewFromFeelings(x: Creature)
+  source "I knew it from my own feelings on this bridge" at 703..748 in Giles "paragraph 5"
+  note "The creature knew in what consists the pleasure of fishes, from its own feelings on the bridge."

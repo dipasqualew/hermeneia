@@ -1,0 +1,957 @@
+{
+  "status": "passed",
+  "entry": "MarcusIV4.WithCommonIntellect",
+  "editions": [
+    {
+      "name": "MarcusIV4.Terms.Long",
+      "status": "read",
+      "file": "fixtures/blind-trial/thoughts/passage.txt",
+      "length": 977
+    }
+  ],
+  "quotations": [
+    {
+      "declaration": "MarcusIV4.Terms.Human",
+      "role": "type",
+      "words": "we",
+      "start": 73,
+      "end": 75,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 73,
+          "end": 75
+        },
+        {
+          "start": 257,
+          "end": 259
+        },
+        {
+          "start": 296,
+          "end": 298
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 9,
+        "column": 3,
+        "end_line": 9,
+        "end_column": 65
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.Human",
+      "role": "type",
+      "words": "the whole human race",
+      "start": 456,
+      "end": 476,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 2",
+      "occurrences": [
+        {
+          "start": 456,
+          "end": 476
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 10,
+        "column": 3,
+        "end_line": 10,
+        "end_column": 85
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.intellectual_part",
+      "role": "subject",
+      "words": "our intellectual part",
+      "start": 3,
+      "end": 24,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 3,
+          "end": 24
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 17,
+        "column": 3,
+        "end_line": 17,
+        "end_column": 83
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.intellectual_part",
+      "role": "subject",
+      "words": "our very intellectual faculty",
+      "start": 556,
+      "end": 585,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 3",
+      "occurrences": [
+        {
+          "start": 556,
+          "end": 585
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 18,
+        "column": 3,
+        "end_line": 18,
+        "end_column": 94
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.reasoning_faculty",
+      "role": "subject",
+      "words": "the reason also, in respect of which we are rational beings",
+      "start": 36,
+      "end": 95,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 36,
+          "end": 95
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 22,
+        "column": 3,
+        "end_line": 22,
+        "end_column": 122
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.reasoning_faculty",
+      "role": "subject",
+      "words": "reasoning faculty",
+      "start": 590,
+      "end": 607,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 3",
+      "occurrences": [
+        {
+          "start": 590,
+          "end": 607
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 23,
+        "column": 3,
+        "end_line": 23,
+        "end_column": 82
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.commanding_reason",
+      "role": "subject",
+      "words": "the reason which commands us what to do, and what not to do",
+      "start": 138,
+      "end": 197,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 138,
+          "end": 197
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 27,
+        "column": 3,
+        "end_line": 27,
+        "end_column": 124
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.capacity_for_law",
+      "role": "subject",
+      "words": "our capacity for law",
+      "start": 612,
+      "end": 632,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 3",
+      "occurrences": [
+        {
+          "start": 612,
+          "end": 632
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 31,
+        "column": 3,
+        "end_line": 31,
+        "end_column": 85
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.earthly_part",
+      "role": "subject",
+      "words": "my earthly part",
+      "start": 665,
+      "end": 680,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 4",
+      "occurrences": [
+        {
+          "start": 665,
+          "end": 680
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 34,
+        "column": 3,
+        "end_line": 34,
+        "end_column": 80
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.watery_part",
+      "role": "subject",
+      "words": "that which is watery",
+      "start": 730,
+      "end": 750,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 4",
+      "occurrences": [
+        {
+          "start": 730,
+          "end": 750
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 37,
+        "column": 3,
+        "end_line": 37,
+        "end_column": 85
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.fiery_part",
+      "role": "subject",
+      "words": "that which is hot and fiery",
+      "start": 777,
+      "end": 804,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 4",
+      "occurrences": [
+        {
+          "start": 777,
+          "end": 804
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 40,
+        "column": 3,
+        "end_line": 40,
+        "end_column": 92
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.Common",
+      "role": "primitive",
+      "words": "common",
+      "start": 28,
+      "end": 34,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 28,
+          "end": 34
+        },
+        {
+          "start": 100,
+          "end": 106
+        },
+        {
+          "start": 123,
+          "end": 129
+        },
+        {
+          "start": 225,
+          "end": 231
+        },
+        {
+          "start": 407,
+          "end": 413
+        },
+        {
+          "start": 517,
+          "end": 523
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 43,
+        "column": 3,
+        "end_line": 43,
+        "end_column": 69
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.Law",
+      "role": "primitive",
+      "words": "law",
+      "start": 232,
+      "end": 235,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 232,
+          "end": 235
+        },
+        {
+          "start": 629,
+          "end": 632
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 47,
+        "column": 3,
+        "end_line": 47,
+        "end_column": 68
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.FellowCitizens",
+      "role": "primitive",
+      "words": "fellow-citizens",
+      "start": 264,
+      "end": 279,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 264,
+          "end": 279
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 50,
+        "column": 3,
+        "end_line": 50,
+        "end_column": 80
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.PoliticalCommunity",
+      "role": "primitive",
+      "words": "political community",
+      "start": 319,
+      "end": 338,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 319,
+          "end": 338
+        },
+        {
+          "start": 414,
+          "end": 433
+        },
+        {
+          "start": 524,
+          "end": 543
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 53,
+        "column": 3,
+        "end_line": 53,
+        "end_column": 84
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.MemberOf",
+      "role": "primitive",
+      "words": "members of",
+      "start": 303,
+      "end": 313,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 303,
+          "end": 313
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 56,
+        "column": 3,
+        "end_line": 56,
+        "end_column": 75
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.World",
+      "role": "primitive",
+      "words": "the world",
+      "start": 355,
+      "end": 364,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 355,
+          "end": 364
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 60,
+        "column": 3,
+        "end_line": 60,
+        "end_column": 74
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.InAMannerAState",
+      "role": "primitive",
+      "words": "in a manner a state",
+      "start": 368,
+      "end": 387,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 368,
+          "end": 387
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 64,
+        "column": 3,
+        "end_line": 64,
+        "end_column": 84
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.ComesFrom",
+      "role": "primitive",
+      "words": "comes from",
+      "start": 953,
+      "end": 963,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 4",
+      "occurrences": [
+        {
+          "start": 953,
+          "end": 963
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 68,
+        "column": 3,
+        "end_line": 68,
+        "end_column": 75
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.Earth",
+      "role": "primitive",
+      "words": "certain earth",
+      "start": 711,
+      "end": 724,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 4",
+      "occurrences": [
+        {
+          "start": 711,
+          "end": 724
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 72,
+        "column": 3,
+        "end_line": 72,
+        "end_column": 78
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.Element",
+      "role": "primitive",
+      "words": "element",
+      "start": 764,
+      "end": 771,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 4",
+      "occurrences": [
+        {
+          "start": 764,
+          "end": 771
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 75,
+        "column": 3,
+        "end_line": 75,
+        "end_column": 72
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.PeculiarTo",
+      "role": "primitive",
+      "words": "some peculiar source",
+      "start": 810,
+      "end": 830,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 4",
+      "occurrences": [
+        {
+          "start": 810,
+          "end": 830
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 78,
+        "column": 3,
+        "end_line": 78,
+        "end_column": 85
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.IsNothing",
+      "role": "primitive",
+      "words": "that which is nothing",
+      "start": 857,
+      "end": 878,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 4",
+      "occurrences": [
+        {
+          "start": 857,
+          "end": 878
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 82,
+        "column": 3,
+        "end_line": 82,
+        "end_column": 86
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Terms.ReturnsTo",
+      "role": "primitive",
+      "words": "returns to",
+      "start": 896,
+      "end": 906,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 4",
+      "occurrences": [
+        {
+          "start": 896,
+          "end": 906
+        }
+      ],
+      "module": "MarcusIV4.Terms",
+      "span": {
+        "line": 86,
+        "column": 3,
+        "end_line": 86,
+        "end_column": 75
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Argument.intellect_to_reason",
+      "role": "premise",
+      "words": "If our intellectual part is common, the reason also, in respect of which we are rational beings, is common",
+      "start": 0,
+      "end": 106,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 0,
+          "end": 106
+        }
+      ],
+      "module": "MarcusIV4.Argument",
+      "span": {
+        "line": 5,
+        "column": 3,
+        "end_line": 5,
+        "end_column": 169
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Argument.reason_to_command",
+      "role": "premise",
+      "words": "if this is so, common also is the reason which commands us what to do, and what not to do",
+      "start": 108,
+      "end": 197,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 108,
+          "end": 197
+        }
+      ],
+      "module": "MarcusIV4.Argument",
+      "span": {
+        "line": 9,
+        "column": 3,
+        "end_line": 9,
+        "end_column": 154
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Argument.command_to_law",
+      "role": "premise",
+      "words": "if this is so, there is a common law also",
+      "start": 199,
+      "end": 240,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 199,
+          "end": 240
+        }
+      ],
+      "module": "MarcusIV4.Argument",
+      "span": {
+        "line": 13,
+        "column": 3,
+        "end_line": 13,
+        "end_column": 106
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Argument.law_to_citizens",
+      "role": "premise",
+      "words": "if this is so, we are fellow-citizens",
+      "start": 242,
+      "end": 279,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 242,
+          "end": 279
+        }
+      ],
+      "module": "MarcusIV4.Argument",
+      "span": {
+        "line": 16,
+        "column": 3,
+        "end_line": 16,
+        "end_column": 102
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Argument.citizens_to_members",
+      "role": "premise",
+      "words": "if this is so, we are members of some political community",
+      "start": 281,
+      "end": 338,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 281,
+          "end": 338
+        }
+      ],
+      "module": "MarcusIV4.Argument",
+      "span": {
+        "line": 20,
+        "column": 3,
+        "end_line": 20,
+        "end_column": 122
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Argument.no_other_community",
+      "role": "premise",
+      "words": "For of what other common political community will any one say that the whole human race are members?",
+      "start": 389,
+      "end": 489,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 2",
+      "occurrences": [
+        {
+          "start": 389,
+          "end": 489
+        }
+      ],
+      "module": "MarcusIV4.Argument",
+      "span": {
+        "line": 24,
+        "column": 3,
+        "end_line": 24,
+        "end_column": 165
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Argument.members_to_state",
+      "role": "claim",
+      "words": "if this is so, the world is in a manner a state",
+      "start": 340,
+      "end": 387,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 340,
+          "end": 387
+        }
+      ],
+      "module": "MarcusIV4.Argument",
+      "span": {
+        "line": 28,
+        "column": 3,
+        "end_line": 28,
+        "end_column": 112
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Argument.chain",
+      "role": "claim",
+      "words": "If our intellectual part is common",
+      "start": 0,
+      "end": 34,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 0,
+          "end": 34
+        }
+      ],
+      "module": "MarcusIV4.Argument",
+      "span": {
+        "line": 33,
+        "column": 3,
+        "end_line": 33,
+        "end_column": 96
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Argument.chain",
+      "role": "claim",
+      "words": "the world is in a manner a state",
+      "start": 355,
+      "end": 387,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 355,
+          "end": 387
+        }
+      ],
+      "module": "MarcusIV4.Argument",
+      "span": {
+        "line": 34,
+        "column": 3,
+        "end_line": 34,
+        "end_column": 97
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Argument.world_is_state",
+      "role": "claim",
+      "words": "the world is in a manner a state",
+      "start": 355,
+      "end": 387,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 1",
+      "occurrences": [
+        {
+          "start": 355,
+          "end": 387
+        }
+      ],
+      "module": "MarcusIV4.Argument",
+      "span": {
+        "line": 39,
+        "column": 3,
+        "end_line": 39,
+        "end_column": 97
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Argument.earthly_from_earth",
+      "role": "premise",
+      "words": "my earthly part is a portion given to me from certain earth",
+      "start": 665,
+      "end": 724,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 4",
+      "occurrences": [
+        {
+          "start": 665,
+          "end": 724
+        }
+      ],
+      "module": "MarcusIV4.Argument",
+      "span": {
+        "line": 44,
+        "column": 3,
+        "end_line": 44,
+        "end_column": 124
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Argument.watery_from_element",
+      "role": "premise",
+      "words": "that which is watery from another element",
+      "start": 730,
+      "end": 771,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 4",
+      "occurrences": [
+        {
+          "start": 730,
+          "end": 771
+        }
+      ],
+      "module": "MarcusIV4.Argument",
+      "span": {
+        "line": 47,
+        "column": 3,
+        "end_line": 47,
+        "end_column": 106
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Argument.fiery_from_source",
+      "role": "premise",
+      "words": "that which is hot and fiery from some peculiar source",
+      "start": 777,
+      "end": 830,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 4",
+      "occurrences": [
+        {
+          "start": 777,
+          "end": 830
+        }
+      ],
+      "module": "MarcusIV4.Argument",
+      "span": {
+        "line": 51,
+        "column": 3,
+        "end_line": 51,
+        "end_column": 118
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Argument.nothing_from_nothing",
+      "role": "premise",
+      "words": "nothing comes out of that which is nothing",
+      "start": 836,
+      "end": 878,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 4",
+      "occurrences": [
+        {
+          "start": 836,
+          "end": 878
+        }
+      ],
+      "module": "MarcusIV4.Argument",
+      "span": {
+        "line": 54,
+        "column": 3,
+        "end_line": 54,
+        "end_column": 107
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Argument.nothing_to_nothing",
+      "role": "premise",
+      "words": "nothing also returns to non-existence",
+      "start": 883,
+      "end": 920,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 4",
+      "occurrences": [
+        {
+          "start": 883,
+          "end": 920
+        }
+      ],
+      "module": "MarcusIV4.Argument",
+      "span": {
+        "line": 58,
+        "column": 3,
+        "end_line": 58,
+        "end_column": 102
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Argument.intellect_has_source",
+      "role": "claim",
+      "words": "so also the intellectual part comes from some source.",
+      "start": 923,
+      "end": 976,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 4",
+      "occurrences": [
+        {
+          "start": 923,
+          "end": 976
+        }
+      ],
+      "module": "MarcusIV4.Argument",
+      "span": {
+        "line": 62,
+        "column": 3,
+        "end_line": 62,
+        "end_column": 118
+      }
+    },
+    {
+      "declaration": "MarcusIV4.Argument.faculties_from_community",
+      "role": "claim",
+      "words": "And from thence, from this common political community, comes also our very intellectual faculty and reasoning faculty and our capacity for law; or whence do they come?",
+      "start": 490,
+      "end": 657,
+      "edition": "MarcusIV4.Terms.Long",
+      "locator": "book IV, section 4, sentence 3",
+      "occurrences": [
+        {
+          "start": 490,
+          "end": 657
+        }
+      ],
+      "module": "MarcusIV4.Argument",
+      "span": {
+        "line": 67,
+        "column": 3,
+        "end_line": 67,
+        "end_column": 232
+      }
+    }
+  ],
+  "defects": []
+}

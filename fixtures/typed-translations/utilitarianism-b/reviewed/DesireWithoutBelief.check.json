@@ -1,0 +1,551 @@
+{
+  "status": "passed",
+  "entry": "Mill.DesireWithoutBelief",
+  "editions": [
+    {
+      "name": "Mill.Terms.Utilitarianism",
+      "status": "read",
+      "file": "fixtures/blind-trial/utilitarianism/passage.txt",
+      "length": 1085
+    }
+  ],
+  "quotations": [
+    {
+      "declaration": "Mill.Terms.general_happiness",
+      "role": "subject",
+      "words": "the general happiness",
+      "start": 554,
+      "end": 575,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 5",
+      "occurrences": [
+        {
+          "start": 554,
+          "end": 575
+        },
+        {
+          "start": 897,
+          "end": 918
+        }
+      ],
+      "module": "Mill.Terms",
+      "span": {
+        "line": 14,
+        "column": 3,
+        "end_line": 14,
+        "end_column": 93
+      }
+    },
+    {
+      "declaration": "Mill.Terms.aggregate",
+      "role": "subject",
+      "words": "the aggregate of all persons",
+      "start": 941,
+      "end": 969,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 6",
+      "occurrences": [
+        {
+          "start": 941,
+          "end": 969
+        }
+      ],
+      "module": "Mill.Terms",
+      "span": {
+        "line": 18,
+        "column": 3,
+        "end_line": 18,
+        "end_column": 100
+      }
+    },
+    {
+      "declaration": "Mill.Terms.ProvedVisible",
+      "role": "primitive",
+      "words": "is visible",
+      "start": 53,
+      "end": 63,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 1",
+      "occurrences": [
+        {
+          "start": 53,
+          "end": 63
+        }
+      ],
+      "module": "Mill.Terms",
+      "span": {
+        "line": 24,
+        "column": 3,
+        "end_line": 24,
+        "end_column": 80
+      }
+    },
+    {
+      "declaration": "Mill.Terms.Seen",
+      "role": "primitive",
+      "words": "people actually see it",
+      "start": 73,
+      "end": 95,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 1",
+      "occurrences": [
+        {
+          "start": 73,
+          "end": 95
+        }
+      ],
+      "module": "Mill.Terms",
+      "span": {
+        "line": 28,
+        "column": 3,
+        "end_line": 28,
+        "end_column": 92
+      }
+    },
+    {
+      "declaration": "Mill.Terms.ProvedAudible",
+      "role": "primitive",
+      "words": "is audible",
+      "start": 125,
+      "end": 135,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 2",
+      "occurrences": [
+        {
+          "start": 125,
+          "end": 135
+        }
+      ],
+      "module": "Mill.Terms",
+      "span": {
+        "line": 31,
+        "column": 3,
+        "end_line": 31,
+        "end_column": 82
+      }
+    },
+    {
+      "declaration": "Mill.Terms.Heard",
+      "role": "primitive",
+      "words": "people hear it",
+      "start": 145,
+      "end": 159,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 2",
+      "occurrences": [
+        {
+          "start": 145,
+          "end": 159
+        }
+      ],
+      "module": "Mill.Terms",
+      "span": {
+        "line": 35,
+        "column": 3,
+        "end_line": 35,
+        "end_column": 86
+      }
+    },
+    {
+      "declaration": "Mill.Terms.ProvedDesirable",
+      "role": "primitive",
+      "words": "is desirable",
+      "start": 295,
+      "end": 307,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 3",
+      "occurrences": [
+        {
+          "start": 295,
+          "end": 307
+        },
+        {
+          "start": 576,
+          "end": 588
+        }
+      ],
+      "module": "Mill.Terms",
+      "span": {
+        "line": 38,
+        "column": 3,
+        "end_line": 38,
+        "end_column": 84
+      }
+    },
+    {
+      "declaration": "Mill.Terms.Desired",
+      "role": "definition",
+      "words": "people do actually desire it",
+      "start": 317,
+      "end": 345,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 3",
+      "occurrences": [
+        {
+          "start": 317,
+          "end": 345
+        }
+      ],
+      "module": "Mill.Terms",
+      "span": {
+        "line": 47,
+        "column": 3,
+        "end_line": 47,
+        "end_column": 100
+      }
+    },
+    {
+      "declaration": "Mill.Terms.GoodTo",
+      "role": "primitive",
+      "words": "is a good to that person",
+      "start": 867,
+      "end": 891,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 6",
+      "occurrences": [
+        {
+          "start": 867,
+          "end": 891
+        }
+      ],
+      "module": "Mill.Terms",
+      "span": {
+        "line": 55,
+        "column": 3,
+        "end_line": 55,
+        "end_column": 96
+      }
+    },
+    {
+      "declaration": "Mill.Terms.AcknowledgedAsEnd",
+      "role": "primitive",
+      "words": "acknowledged to be an end",
+      "start": 445,
+      "end": 470,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 4",
+      "occurrences": [
+        {
+          "start": 445,
+          "end": 470
+        }
+      ],
+      "module": "Mill.Terms",
+      "span": {
+        "line": 59,
+        "column": 3,
+        "end_line": 59,
+        "end_column": 97
+      }
+    },
+    {
+      "declaration": "Mill.Terms.EndOfConduct",
+      "role": "primitive",
+      "words": "one of the ends of conduct",
+      "start": 1007,
+      "end": 1033,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 7",
+      "occurrences": [
+        {
+          "start": 1007,
+          "end": 1033
+        }
+      ],
+      "module": "Mill.Terms",
+      "span": {
+        "line": 65,
+        "column": 3,
+        "end_line": 65,
+        "end_column": 100
+      }
+    },
+    {
+      "declaration": "Mill.Terms.CriterionOfMorality",
+      "role": "primitive",
+      "words": "one of the criteria of morality",
+      "start": 1052,
+      "end": 1083,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 7",
+      "occurrences": [
+        {
+          "start": 1052,
+          "end": 1083
+        }
+      ],
+      "module": "Mill.Terms",
+      "span": {
+        "line": 68,
+        "column": 3,
+        "end_line": 68,
+        "end_column": 105
+      }
+    },
+    {
+      "declaration": "Mill.Argument.sight_only_proof",
+      "role": "premise",
+      "words": "The only proof capable of being given that an object is visible, is that people actually see it.",
+      "start": 0,
+      "end": 96,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 1",
+      "occurrences": [
+        {
+          "start": 0,
+          "end": 96
+        }
+      ],
+      "module": "Mill.Argument",
+      "span": {
+        "line": 5,
+        "column": 3,
+        "end_line": 5,
+        "end_column": 165
+      }
+    },
+    {
+      "declaration": "Mill.Argument.hearing_only_proof",
+      "role": "premise",
+      "words": "The only proof that a sound is audible, is that people hear it",
+      "start": 97,
+      "end": 159,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 2",
+      "occurrences": [
+        {
+          "start": 97,
+          "end": 159
+        }
+      ],
+      "module": "Mill.Argument",
+      "span": {
+        "line": 9,
+        "column": 3,
+        "end_line": 9,
+        "end_column": 133
+      }
+    },
+    {
+      "declaration": "Mill.Argument.desire_only_evidence",
+      "role": "claim",
+      "words": "In like manner, I apprehend, the sole evidence it is possible to produce that anything is desirable, is that people do actually desire it.",
+      "start": 208,
+      "end": 346,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 3",
+      "occurrences": [
+        {
+          "start": 208,
+          "end": 346
+        }
+      ],
+      "module": "Mill.Argument",
+      "span": {
+        "line": 13,
+        "column": 3,
+        "end_line": 13,
+        "end_column": 210
+      }
+    },
+    {
+      "declaration": "Mill.Argument.end_must_be_acknowledged",
+      "role": "premise",
+      "words": "If the end which the utilitarian doctrine proposes to itself were not, in theory and in practice, acknowledged to be an end, nothing could ever convince any person that it was so.",
+      "start": 347,
+      "end": 526,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 4",
+      "occurrences": [
+        {
+          "start": 347,
+          "end": 526
+        }
+      ],
+      "module": "Mill.Argument",
+      "span": {
+        "line": 18,
+        "column": 3,
+        "end_line": 18,
+        "end_column": 251
+      }
+    },
+    {
+      "declaration": "Mill.Argument.each_desires_own",
+      "role": "premise",
+      "words": "each person, so far as he believes it to be attainable, desires his own happiness",
+      "start": 602,
+      "end": 683,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 5",
+      "occurrences": [
+        {
+          "start": 602,
+          "end": 683
+        }
+      ],
+      "module": "Mill.Argument",
+      "span": {
+        "line": 22,
+        "column": 3,
+        "end_line": 22,
+        "end_column": 153
+      }
+    },
+    {
+      "declaration": "Mill.Argument.each_desires_own",
+      "role": "premise",
+      "words": "This, however, being a fact",
+      "start": 685,
+      "end": 712,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 6",
+      "occurrences": [
+        {
+          "start": 685,
+          "end": 712
+        }
+      ],
+      "module": "Mill.Argument",
+      "span": {
+        "line": 23,
+        "column": 3,
+        "end_line": 23,
+        "end_column": 99
+      }
+    },
+    {
+      "declaration": "Mill.Argument.general_desirable",
+      "role": "claim",
+      "words": "No reason can be given why the general happiness is desirable",
+      "start": 527,
+      "end": 588,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 5",
+      "occurrences": [
+        {
+          "start": 527,
+          "end": 588
+        }
+      ],
+      "module": "Mill.Argument",
+      "span": {
+        "line": 27,
+        "column": 3,
+        "end_line": 27,
+        "end_column": 133
+      }
+    },
+    {
+      "declaration": "Mill.Argument.own_good",
+      "role": "claim",
+      "words": "that happiness is a good",
+      "start": 812,
+      "end": 836,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 6",
+      "occurrences": [
+        {
+          "start": 812,
+          "end": 836
+        }
+      ],
+      "module": "Mill.Argument",
+      "span": {
+        "line": 32,
+        "column": 3,
+        "end_line": 32,
+        "end_column": 96
+      }
+    },
+    {
+      "declaration": "Mill.Argument.own_good",
+      "role": "claim",
+      "words": "that each person's happiness is a good to that person",
+      "start": 838,
+      "end": 891,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 6",
+      "occurrences": [
+        {
+          "start": 838,
+          "end": 891
+        }
+      ],
+      "module": "Mill.Argument",
+      "span": {
+        "line": 33,
+        "column": 3,
+        "end_line": 33,
+        "end_column": 125
+      }
+    },
+    {
+      "declaration": "Mill.Argument.general_good",
+      "role": "claim",
+      "words": "and the general happiness, therefore, a good to the aggregate of all persons.",
+      "start": 893,
+      "end": 970,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 6",
+      "occurrences": [
+        {
+          "start": 893,
+          "end": 970
+        }
+      ],
+      "module": "Mill.Argument",
+      "span": {
+        "line": 38,
+        "column": 3,
+        "end_line": 38,
+        "end_column": 149
+      }
+    },
+    {
+      "declaration": "Mill.Argument.happiness_an_end",
+      "role": "claim",
+      "words": "Happiness has made out its title as one of the ends of conduct",
+      "start": 971,
+      "end": 1033,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 7",
+      "occurrences": [
+        {
+          "start": 971,
+          "end": 1033
+        }
+      ],
+      "module": "Mill.Argument",
+      "span": {
+        "line": 43,
+        "column": 3,
+        "end_line": 43,
+        "end_column": 135
+      }
+    },
+    {
+      "declaration": "Mill.Argument.criterion_of_morality",
+      "role": "claim",
+      "words": "and consequently one of the criteria of morality.",
+      "start": 1035,
+      "end": 1084,
+      "edition": "Mill.Terms.Utilitarianism",
+      "locator": "ch. IV, para. 3, sentence 7",
+      "occurrences": [
+        {
+          "start": 1035,
+          "end": 1084
+        }
+      ],
+      "module": "Mill.Argument",
+      "span": {
+        "line": 48,
+        "column": 3,
+        "end_line": 48,
+        "end_column": 123
+      }
+    }
+  ],
+  "defects": []
+}

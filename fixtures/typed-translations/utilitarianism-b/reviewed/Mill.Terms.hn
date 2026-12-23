@@ -1,0 +1,68 @@
+typed module Mill.Terms
+
+edition Utilitarianism
+  work "John Stuart Mill, Utilitarianism"
+  passage "passage.txt"
+
+type Thing
+  note "Whatever can be seen, heard, desired or called a good: objects, sounds, happiness."
+
+type Someone
+  note "Whoever something can be a good to: a single person, or the aggregate of all persons. IsPerson marks the single persons."
+
+subject general_happiness: Thing
+  source "the general happiness" at 554..575 in Utilitarianism "ch. IV, para. 3, sentence 5"
+  note "Also read as 'the end which the utilitarian doctrine proposes to itself' (sentence 4) and as 'Happiness' in the last sentence. The passage does not say so in either place."
+
+subject aggregate: Someone
+  source "the aggregate of all persons" at 941..969 in Utilitarianism "ch. IV, para. 3, sentence 6"
+  note "Not assumed to be a person, or to desire anything."
+
+primitive IsPerson(s: Someone)
+
+primitive ProvedVisible(x: Thing)
+  source "is visible" at 53..63 in Utilitarianism "ch. IV, para. 3, sentence 1"
+  note "There is a proof that x is visible. This is not the same predicate as x being visible."
+
+primitive Seen(x: Thing)
+  source "people actually see it" at 73..95 in Utilitarianism "ch. IV, para. 3, sentence 1"
+
+primitive ProvedAudible(x: Thing)
+  source "is audible" at 125..135 in Utilitarianism "ch. IV, para. 3, sentence 2"
+  note "There is a proof that x is audible."
+
+primitive Heard(x: Thing)
+  source "people hear it" at 145..159 in Utilitarianism "ch. IV, para. 3, sentence 2"
+
+primitive ProvedDesirable(x: Thing)
+  source "is desirable" at 295..307 in Utilitarianism "ch. IV, para. 3, sentence 3"
+  note "There is evidence that x is desirable. Nothing here says that such evidence makes x desirable."
+
+primitive Desirable(x: Thing)
+  note "Read as worthy to be desired, the sense that the conclusion about a good needs. The other reading is 'able to be desired', which the comparison with 'visible' and 'audible' suggests."
+
+primitive Desires(who: Someone, what: Thing)
+
+define Desired(x: Thing) := some p: Someone, IsPerson(p) and Desires(p, x)
+  source "people do actually desire it" at 317..345 in Utilitarianism "ch. IV, para. 3, sentence 3"
+  note "The plural 'people' is read as at least one person."
+
+primitive HappinessOf(happiness: Thing, person: Someone)
+
+primitive BelievesAttainable(who: Someone, what: Thing)
+
+primitive GoodTo(good: Thing, to: Someone)
+  source "is a good to that person" at 867..891 in Utilitarianism "ch. IV, para. 3, sentence 6"
+  note "Kept apart from Desirable. The passage moves between the two words without saying that they are the same."
+
+primitive AcknowledgedAsEnd(x: Thing)
+  source "acknowledged to be an end" at 445..470 in Utilitarianism "ch. IV, para. 3, sentence 4"
+  note "Acknowledged in theory and in practice."
+
+primitive CouldBeConvincedIsEnd(who: Someone, what: Thing)
+
+primitive EndOfConduct(x: Thing)
+  source "one of the ends of conduct" at 1007..1033 in Utilitarianism "ch. IV, para. 3, sentence 7"
+
+primitive CriterionOfMorality(x: Thing)
+  source "one of the criteria of morality" at 1052..1083 in Utilitarianism "ch. IV, para. 3, sentence 7"

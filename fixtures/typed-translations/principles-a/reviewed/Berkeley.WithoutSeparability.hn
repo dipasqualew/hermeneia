@@ -1,0 +1,31 @@
+typed module Berkeley.WithoutSeparability
+import Berkeley.Terms
+import Berkeley.Argument
+import Berkeley.Additions
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume objects_are_sensed
+assume only_ideas_perceived
+assume no_idea_unperceived
+assume no_combination_unperceived
+assume sensing_is_perceiving
+assume some_sensible_object
+
+countermodel distinct_but_inseparable of opinion_is_contradictory
+  adds sensing_is_perceiving, some_sensible_object
+  note "The house is an idea and cannot exist unperceived, yet its existence is something other than its being perceived."
+  thing house: Thing
+  fact SensibleObject(house)
+  fact PerceivedBySense(house)
+  fact Perceived(house)
+  fact IdeaOrSensation(house)
+  fact DistinctExistence(house)

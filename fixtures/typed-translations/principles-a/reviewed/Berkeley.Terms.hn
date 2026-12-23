@@ -1,0 +1,36 @@
+typed module Berkeley.Terms
+
+edition Principles
+  work "George Berkeley, A Treatise Concerning the Principles of Human Knowledge"
+  passage "passage.txt"
+
+type Thing
+  note "Whatever can be spoken of here: houses, mountains and rivers as well as ideas, sensations and combinations of them. One type for all, so that it stays a substantive question whether a house is an idea."
+
+primitive SensibleObject(x: Thing)
+  source "all sensible objects" at 104..124 in Principles "part I, section 4"
+  note "Houses, mountains, rivers and the like. Kept apart from PerceivedBySense, because the passage offers the link between the two as a step of its argument."
+
+primitive DistinctExistence(x: Thing)
+  source "have an existence, natural or real, distinct from their being perceived by the understanding" at 126..218 in Principles "part I, section 4"
+  note "What the prevailing opinion ascribes to sensible objects. It may mean that their existing is something other than their being perceived, or that they can exist without being perceived. Read as the first. The second is CanExistUnperceived."
+
+primitive PerceivedBySense(x: Thing)
+  source "the things we perceive by sense" at 501..532 in Principles "part I, section 4"
+  note "Perceived by sense by us, in the ordinary way in which one sees a house. Who `we` are, and whether being perceivable would be enough, is left open."
+
+primitive Perceived(x: Thing)
+  source "we PERCEIVE" at 546..557 in Principles "part I, section 4"
+  note "The unqualified `perceive` of the second question. It may be the same as perceiving by sense or a wider notion that includes it, or it may mean only what is immediately before the mind. Kept apart from PerceivedBySense because the argument may turn on this."
+
+primitive IdeaOrSensation(x: Thing)
+  source "OUR OWN IDEAS OR SENSATIONS" at 566..593 in Principles "part I, section 4"
+  note "One predicate for the whole phrase, since the logic has no `or` and the passage treats the two alike. Whose ideas they are is not expressed."
+
+primitive CombinationOfIdeas(x: Thing)
+  source "any combination of them" at 653..676 in Principles "part I, section 4"
+  note "Something composed of several ideas or sensations."
+
+primitive CanExistUnperceived(x: Thing)
+  source "exist unperceived" at 685..702 in Principles "part I, section 4"
+  note "That x exists unperceived involves no repugnancy. The possibility is packed into the predicate, because the logic has no operator for it. The passage does not say by whom a thing would have to be unperceived."

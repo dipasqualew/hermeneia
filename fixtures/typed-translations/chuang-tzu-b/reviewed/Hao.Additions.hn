@@ -1,0 +1,12 @@
+typed module Hao.Additions
+import Std.Kinds
+import Hao.Terms
+
+commitment non_fish_shut_out: every x: Creature, not Fish(x) implies not CanKnowFishPleasure(x)
+  note "Needed to get from `not a fish` to `cannot know`. The passage does not state the principle. It is the general form of Hui's first move, and nearly as strong as that claim."
+
+commitment others_shut_out: every x: Creature, every y: Creature, not IsTheSameOne(x, y) implies not CanKnowWhatKnows(x, y)
+  note "Needed to get from `not being I` to `cannot know`. It is the general form of Chuang's retort, and nearly as strong as that claim."
+
+commitment how_presupposes: every x: Creature, every y: Creature, AskedHowKnew(x, y) implies KnewThatKnew(x, y)
+  note "Needed for `your very question shows`: whoever asks how someone knew already knows that the person knew. It is the general form of the claim, and nearly as strong."

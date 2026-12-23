@@ -1,0 +1,95 @@
+typed module MarcusIV4.AsWritten
+import MarcusIV4.Terms
+import MarcusIV4.Argument
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+enable andElimLeft
+enable andElimRight
+enable notIntro
+
+assume intellect_to_reason
+assume reason_to_command
+assume command_to_law
+assume law_to_citizens
+assume citizens_to_members
+assume no_other_community
+assume earthly_from_earth
+assume watery_from_element
+assume fiery_from_source
+assume nothing_from_nothing
+assume nothing_to_nothing
+
+countermodel community_but_no_state of members_to_state
+  note "Every earlier step of the chain holds and the world is a political community of all, but it is not in a manner a state."
+  thing person: Human
+  thing mind: Thing
+  thing thinking: Thing
+  thing command: Thing
+  thing code: Thing
+  thing cosmos: Thing
+  denotes intellectual_part, mind
+  denotes reasoning_faculty, thinking
+  denotes commanding_reason, command
+  fact Common(mind)
+  fact Common(thinking)
+  fact Common(command)
+  fact Common(code)
+  fact Law(code)
+  fact FellowCitizens(person, person)
+  fact PoliticalCommunity(cosmos)
+  fact MemberOf(person, cosmos)
+  fact World(cosmos)
+
+countermodel nothing_common of world_is_state
+  note "The intellectual part is not common, so the chain never starts."
+  thing person: Human
+  thing mind: Thing
+  thing thinking: Thing
+  thing command: Thing
+  thing cosmos: Thing
+  denotes intellectual_part, mind
+  denotes reasoning_faculty, thinking
+  denotes commanding_reason, command
+  fact World(cosmos)
+
+countermodel mind_without_source of intellect_has_source
+  note "The three bodily parts have their sources and nothing comes from what is nothing, but the intellectual part has no source at all."
+  thing mind: Thing
+  thing flesh: Thing
+  thing moisture: Thing
+  thing heat: Thing
+  thing clay: Thing
+  thing sea: Thing
+  thing sun: Thing
+  denotes intellectual_part, mind
+  denotes earthly_part, flesh
+  denotes watery_part, moisture
+  denotes fiery_part, heat
+  fact Earth(clay)
+  fact ComesFrom(flesh, clay)
+  fact Element(sea)
+  fact ComesFrom(moisture, sea)
+  fact PeculiarTo(sun, heat)
+  fact ComesFrom(heat, sun)
+
+countermodel mind_from_elsewhere of faculties_from_community
+  note "The world is a state and a community of all, and the intellectual part has a source, but that source is something else."
+  thing person: Human
+  thing mind: Thing
+  thing thinking: Thing
+  thing lawfulness: Thing
+  thing cosmos: Thing
+  thing aether: Thing
+  denotes intellectual_part, mind
+  denotes reasoning_faculty, thinking
+  denotes capacity_for_law, lawfulness
+  fact World(cosmos)
+  fact InAMannerAState(cosmos)
+  fact PoliticalCommunity(cosmos)
+  fact MemberOf(person, cosmos)
+  fact ComesFrom(mind, aether)
