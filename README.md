@@ -22,8 +22,8 @@ After setup you can work offline. Optionally run `make link` to put an optimised
 From the repository root, check the quotations and run the first fifteen propositions through Lean.
 
 ```sh
-cargo run -- check-sources fixtures/ethics-lean/P1toP15.hn -I library --edition Elwes=fixtures/ethics/source/part-1.txt
-cargo run -- verify fixtures/ethics-lean/P1toP15.hn -I library -o target/ethics.json --html target/ethics.html --obligations target/ethics-lean
+cargo run -- check-sources fixtures/ethics-lean/PartOne.hn -I library --edition Elwes=fixtures/ethics/source/part-1.txt
+cargo run -- verify fixtures/ethics-lean/PartOne.hn -I library -o target/ethics.json --html target/ethics.html --obligations target/ethics-lean
 ```
 
 Open `target/ethics.html` and [follow P3 into the generated Lean](fixtures/ethics-lean/README.md#see-it). For an example using Rust alone, run `cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus`.

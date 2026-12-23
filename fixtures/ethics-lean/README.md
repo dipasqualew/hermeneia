@@ -10,7 +10,7 @@ The first fifteen propositions of Spinoza's *Ethics* as [typed modules](../../do
 | `Ethics.I.Unity.hn` | P12–P15 |
 | `Readings.Commitments.hn` | The principles that the editor adds, each with the gap it closes |
 | `Proofs.*.hn` | The proposed derivations, and one countermodel |
-| `P1toP15.hn` | The entry: the rules enabled and the grounds assumed |
+| `PartOne.hn` | The entry: the rules enabled and the grounds assumed |
 
 `Thing`, `Other`, `CauseOf`, `CausedFromOutside`, `PartOf` and `Divisible` come from [the library](../../docs/typed-modules.md#shared-vocabulary). It assumes nothing about them. What only Spinoza means stays here.
 
@@ -92,8 +92,8 @@ Each proposition is written as a denial: "there is no cause that has nothing in 
 [Install Lean](../../README.md#setup) once. Then, from the repository root:
 
 ```sh
-cargo run -- check-sources fixtures/ethics-lean/P1toP15.hn -I library --edition Elwes=fixtures/ethics/source/part-1.txt
-cargo run -- verify fixtures/ethics-lean/P1toP15.hn -I library -o target/ethics.json --text target/ethics.txt --html target/ethics.html --obligations target/ethics-lean
+cargo run -- check-sources fixtures/ethics-lean/PartOne.hn -I library --edition Elwes=fixtures/ethics/source/part-1.txt
+cargo run -- verify fixtures/ethics-lean/PartOne.hn -I library -o target/ethics.json --text target/ethics.txt --html target/ethics.html --obligations target/ethics-lean
 ```
 
 The second takes about half a minute.

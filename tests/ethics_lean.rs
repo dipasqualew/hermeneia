@@ -4,7 +4,7 @@ mod lean_cache;
 
 use serde_json::Value;
 
-const ENTRY: &str = "fixtures/ethics-lean/P1toP15.hn";
+const ENTRY: &str = "fixtures/ethics-lean/PartOne.hn";
 const FOLDER: &str = concat!(env!("CARGO_TARGET_TMPDIR"), "/ethics-lean");
 const PAGE: &str = concat!(env!("CARGO_TARGET_TMPDIR"), "/ethics-lean.html");
 
