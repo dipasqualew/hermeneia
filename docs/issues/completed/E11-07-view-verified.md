@@ -38,5 +38,6 @@ Open a saved `verify` report in a browser and see how the words, the formulas, t
 - [AS-42](../../assumptions.md) sets the rules for pages: no script, numbered anchors and escaped text. The fields are in [Typed modules](../../typed-modules.md#verifying).
 - A derivation is drawn in layers as inline SVG. The numbered list under it has the same content. Over 100 steps, only the list is shown.
 - The page takes “true” for the grounds and “false” for the claim from Lean's acceptance of a countermodel. It says neither of a rejected one. A thing lacks a predicate when no fact states it, and only predicates that the claim or scope uses are listed.
+- Added on request: `verify --html PAGE.html` writes the same page as `view` in the same run. After a failure to load the modules, the page shows the diagnostics. `view` opens those reports too.
 - A report that does not declare a claim, its evidence or a ground in scope is refused.
 - The code is in `src/view/verified.rs` (what is read), `verdict.rs` (the page) and `graph.rs` (the drawing). Pages for the saved `compile` and `check` fixtures were byte-identical before and after.

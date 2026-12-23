@@ -48,7 +48,7 @@ usage: hermeneia [-h] [--version]
        hermeneia check ENTRY.hn [-I LIBRARY] [-o REPORT.json]
        hermeneia resolve ENTRY.hn [-I LIBRARY] [-o RESOLVED.json]
        hermeneia verify ENTRY.hn [-I LIBRARY] [-o REPORT.json] [--text REPORT.txt]
-                         [--obligations DIR]
+                         [--html PAGE.html] [--obligations DIR]
        hermeneia compare BEFORE.json AFTER.json [-o COMPARISON.json]
        hermeneia hermeneutics list [-I DIR]
        hermeneia hermeneutics show ID|READING.hn [-I LIBRARY]
@@ -93,6 +93,7 @@ options of compile, check, resolve and verify:
 
 verify options:
   --text REPORT.txt    also write the report for people to a file
+  --html PAGE.html     also write the page that view would make from the report
   --obligations DIR    save the generated Lean files in this directory
 
 compare options:
@@ -800,17 +801,19 @@ fn run_resolve(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u
 struct VerifyArgs {
     entry: CompileArgs,
     text: Option<String>,
+    html: Option<String>,
     obligations: Option<String>,
 }
 
 impl VerifyArgs {
     fn parse(args: &[String]) -> Result<Self, String> {
-        let (mut text, mut obligations) = (None, None);
+        let (mut text, mut html, mut obligations) = (None, None, None);
         let mut others = vec![];
         let mut args = args.iter();
         while let Some(arg) = args.next() {
             match arg.as_str() {
                 "--text" => set_once(&mut text, option_value(arg, args.next())?, arg)?,
+                "--html" => set_once(&mut html, option_value(arg, args.next())?, arg)?,
                 "--obligations" => {
                     set_once(&mut obligations, option_value(arg, args.next())?, arg)?;
                 }
@@ -820,6 +823,7 @@ impl VerifyArgs {
         Ok(Self {
             entry: CompileArgs::parse(&others, true)?,
             text,
+            html,
             obligations,
         })
     }
@@ -844,6 +848,19 @@ fn run_verify(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8
         let message = outcome.message.clone().unwrap_or_default();
         let text = text.unwrap_or_else(|| format!("No claim was judged.\n{message}\n"));
         if let Err(error) = fs::write(path, text) {
+            let _ = writeln!(err, "hermeneia: error: cannot write to {path}: {error}");
+            outcome.code = outcome.code.max(EXIT_USAGE);
+        }
+    }
+    if let Some(path) = &args.html {
+        // The page is of the JSON, so it is the one that `view` makes from the saved report.
+        let named = args.entry.output.as_ref().unwrap_or(&args.entry.program);
+        let name = Path::new(named).file_name().unwrap_or_default();
+        let written = view::Saved::parse(&outcome.report).and_then(|report| {
+            let page = view::page(&report, &name.to_string_lossy());
+            fs::write(path, page).map_err(|error| error.to_string())
+        });
+        if let Err(error) = written {
             let _ = writeln!(err, "hermeneia: error: cannot write to {path}: {error}");
             outcome.code = outcome.code.max(EXIT_USAGE);
         }

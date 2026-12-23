@@ -4,7 +4,7 @@ A typed module is a `.hn` file for reconstructing an argument whose moves are to
 
 ```sh
 hermeneia resolve ENTRY.hn [-I LIBRARY] [-o RESOLVED.json]
-hermeneia verify ENTRY.hn [-I LIBRARY] [-o REPORT.json] [--text REPORT.txt] [--obligations DIR]
+hermeneia verify ENTRY.hn [-I LIBRARY] [-o REPORT.json] [--text REPORT.txt] [--html PAGE.html] [--obligations DIR]
 ```
 
 `resolve` settles every name, type, permission and ground, and prints the result as JSON. **It judges no claim.** The status `resolved` means that the reconstruction is well formed. [`verify`](#verifying) does the same, then has Lean judge each claim by the evidence offered for it.
@@ -164,7 +164,7 @@ The JSON report has the fields of [`resolve`](#the-result), with the `status` `c
 | `evidence[].scope`, `not_assumed`, `restate_target`, `definitions` | The scope, the cited grounds left out of it, those that say the same as the claim, and the definitions replaced. |
 | `evidence[].obligation` | The name of the Lean file, and a `map` from its lines to IDs, places in `.hn` files and quoted words. |
 
-`hermeneia view` turns this report into [a page](../README.md#usage). `compare` does not read it yet.
+`--html` writes this report as a page too, and `hermeneia view` turns a saved one into [a page](../README.md#usage). `compare` does not read it yet.
 
 ## Errors
 

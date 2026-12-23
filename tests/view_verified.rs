@@ -376,3 +376,47 @@ fn incomplete_reports_are_refused() {
         assert!(err.contains(message), "{err}");
     }
 }
+
+/// `verify --html` writes the page that `view` makes from the saved report, whatever happened.
+#[test]
+fn verify_writes_the_page_itself() {
+    for (name, program, code, shown) in [
+        (
+            "WithExistence",
+            fixture("WithExistence"),
+            0,
+            "claim, reached",
+        ),
+        (
+            "Entry",
+            "typed module Entry\nimport Missing\n".to_owned(),
+            1,
+            "missing_import",
+        ),
+        (
+            "Entry",
+            "typed module Entry\nnonsense\n".to_owned(),
+            1,
+            "syntax_error",
+        ),
+    ] {
+        let dir = folder("html");
+        let entry = dir.join(format!("{name}.hn"));
+        fs::write(&entry, program).unwrap();
+        let (json, html) = (dir.join("report.json"), dir.join("page.html"));
+        fs::write(&html, "an earlier page").unwrap();
+        let output = Command::new(env!("CARGO_BIN_EXE_hermeneia"))
+            .arg("verify")
+            .arg(&entry)
+            .args(["-I", FIXTURES, "-o"])
+            .arg(&json)
+            .arg("--html")
+            .arg(&html)
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(code));
+        let page = fs::read_to_string(&html).unwrap();
+        assert!(page.contains(shown), "{shown}");
+        assert_eq!(page, view("html", &fs::read_to_string(&json).unwrap()));
+    }
+}

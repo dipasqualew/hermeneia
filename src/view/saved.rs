@@ -281,6 +281,14 @@ impl Saved {
             ("syntax_error" | "declaration_error" | "read_error", "") if has("claims") => {
                 Content::Failure(read(report)?)
             }
+            // From `verify` or `resolve`, whose diagnostics name a module.
+            ("syntax_error" | "declaration_error" | "read_error", "")
+                if report["diagnostics"].as_array().is_some_and(|found| {
+                    !found.is_empty() && found.iter().all(|d| d.get("module").is_some())
+                }) =>
+            {
+                Content::Failure(read(report)?)
+            }
             _ => {
                 let found = match (status.as_str(), scope) {
                     ("", _) => "it has no `status`".to_owned(),
