@@ -1,6 +1,6 @@
-# Ethics I in Lean, P1–P15
+# Ethics I in Lean
 
-The first fifteen propositions of Spinoza's *Ethics* as [typed modules](../../docs/typed-modules.md), checked in Lean under `classical`. The text is [Elwes's translation](../ethics/source/README.md). [`fixtures/ethics/`](../ethics/README.md) is an earlier reading for the Rust checker. Neither uses the other's modules.
+All of Part I, from the definitions to P36 and the Appendix, of Spinoza's *Ethics* as [typed modules](../../docs/typed-modules.md), checked in Lean under `classical`. The text is [Elwes's translation](../ethics/source/README.md). [`fixtures/ethics/`](../ethics/README.md) is an earlier reading for the Rust checker. Neither uses the other's modules.
 
 | File | Contents |
 | - | - |
@@ -8,8 +8,12 @@ The first fifteen propositions of Spinoza's *Ethics* as [typed modules](../../do
 | `Ethics.I.Propositions.hn` | P1–P6 |
 | `Ethics.I.Existence.hn` | P7–P11 |
 | `Ethics.I.Unity.hn` | P12–P15 |
+| `Ethics.I.Production.hn` | P16–P20 |
+| `Ethics.I.Modes.hn` | P21–P29 |
+| `Ethics.I.Necessity.hn` | P30–P36 |
+| `Ethics.I.Appendix.hn` | The Appendix, in fourteen parts |
 | `Readings.Commitments.hn` | The principles that the editor adds, each with the gap it closes |
-| `Proofs.*.hn` | The proposed derivations, and one countermodel |
+| `Proofs.*.hn` | The proposed derivations and countermodels |
 | `PartOne.hn` | The entry: the rules enabled and the grounds assumed |
 
 `Thing`, `Other`, `CauseOf`, `CausedFromOutside`, `PartOf` and `Divisible` come from [the library](../../docs/typed-modules.md#shared-vocabulary). It assumes nothing about them. What only Spinoza means stays here.
@@ -17,6 +21,10 @@ The first fifteen propositions of Spinoza's *Ethics* as [typed modules](../../do
 ## Results
 
 `verified` means that the steps lead from these grounds to the formula. It does not show that the formula is the best reading of the words, or that an added principle is Spinoza's. **Most of these results need principles that the text does not state.** Several are close to what they help to prove, so read the third column first.
+
+Open claims are expected: a claim without a proof stays on the page as `unresolved`, with a Lean file that states it.
+
+### P1–P15
 
 | Claim | Used from the text | Added by the editor | Result |
 | - | - | - | - |
@@ -70,7 +78,17 @@ What the results show about the text:
 - **The three proofs of P11** are three derivations of one claim, each judged by itself. The first and the third use P7. The second uses P2. All say that whatever is God necessarily exists.
 - **P15 needs something to be God.** `something_is_god` says so. Without it, P1–P14 stand, but not the first corollary to P14 or P15.
 
+### P16–P36 and the Appendix
+
+P16–P36 are all `verified`, and so are some of the claims in their corollaries and notes and in the Appendix. The page lists every claim with its grounds and what it needs from the editor. Nearly all rest on added principles, some of them close to the step they supply.
+
+- **P16 carries the rest.** It needs `intellect_infers_properties`, that whatever an infinite intellect can grasp is a property inferred from the definition of God. P18, P29, P33 and P34 depend on it.
+- **`App6_perfection`** needs one principle besides its two premises: of two things, each is not more perfect than the other.
+- **Inferences that Spinoza rejects.** `App8_stone` and three others in the Appendix are `unwarranted_in_scope`. `App2_opinion`, that all things act for an end, is declared but not assumed.
+
 ## Where the reading stops
+
+In P1–P15:
 
 | Claim | What is missing |
 | - | - |
@@ -83,9 +101,11 @@ What the results show about the text:
 
 `P10_n_two_substances` is `unwarranted_in_scope`, as Spinoza says: it is an inference that he rejects.
 
-Left out: the opponents' three examples of unequal infinities, the remarks on how quantity is imagined and the replies that only repeat a proposition. They are in the text file.
+The open claims after P15 are listed first on the page. Where the text gives too little, the note on the claim says so. The others wait for a derivation.
 
-Each proposition is written as a denial: "there is no cause that has nothing in common with its effect". The calculus has no rule that concludes an `every`, but it can refute a supposed exception. It also has no `or` and no laws of identity, so four of the added principles only say how `Other` behaves.
+Left out of P1–P15: the opponents' three examples of unequal infinities, the remarks on how quantity is imagined and the replies that only repeat a proposition. They are in the text file.
+
+Each proposition is written as a denial: "there is no cause that has nothing in common with its effect". The calculus has no rule that concludes an `every`, but it can refute a supposed exception. It also has no `or` and no laws of identity, so some of the added principles only say how `Other` behaves.
 
 ## See it
 
@@ -96,7 +116,7 @@ cargo run -- check-sources fixtures/ethics-lean/PartOne.hn -I library --edition 
 cargo run -- verify fixtures/ethics-lean/PartOne.hn -I library -o target/ethics.json --text target/ethics.txt --html target/ethics.html --obligations target/ethics-lean
 ```
 
-The second takes about half a minute.
+The first run of the second takes about a minute. Later runs reuse what has not changed.
 
 Open `target/ethics.html`. To follow P3 from the words to Lean:
 
@@ -113,6 +133,8 @@ The page starts with an overview of the whole reading:
 - **Rules of the reconstruction.** How often the accepted derivations apply each rule. Select a rule for every step that applies it, with the claim it argues for and its line in the Lean file. The rule named in a step leads back here.
 
 To go back from P15, open it and follow the grounds in **Scope**: P15 uses P14, P14 uses P5, and P5 uses P4 and P1. **In the end it rests on** lists every premise and commitment behind it.
+
+To go from a late proposition to an early one, open P18. It uses `P17_dem_in_god`, which uses P15 and P14. For a checked step in the Appendix, open `App9_authority` and follow **Lean file**.
 
 To see where a sense from the library is used, with the words that it stands for:
 

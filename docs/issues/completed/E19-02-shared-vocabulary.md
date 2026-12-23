@@ -32,7 +32,7 @@ Start with E19-01’s “Write the next move” in `fixtures/ethics-lean/README.
 
 For [shared vocabulary](../../typed-modules.md#shared-vocabulary), see [one typed definition](../../../library/Std.Kinship.hn). Look for reuse in dependence or causation as the proofs need it. A Lean target without evidence carries no verdict of its own.
 
-- **The reading** is in [`fixtures/ethics-lean/`](../../../fixtures/ethics-lean/README.md), which says what each derivation uses and where the reading stops. P1–P8 and P10–P15 are `verified`. P9 and five claims from the notes and corollaries are open. The entry is now `P1toP15.hn`, and the derivations are in `Proofs.*` modules.
+- **The reading** is in [`fixtures/ethics-lean/`](../../../fixtures/ethics-lean/README.md), which says what each derivation uses and where the reading stops. P1–P8 and P10–P15 are `verified`. P9 and five claims from the notes and corollaries are open. The entry is now `PartOne.hn`, and the derivations are in `Proofs.*` modules.
 - **Many additions.** 26 commitments carry the reading. Some are close to what they help to prove, and each has a note on its gap. They were checked by a script, which is not kept, to be true together in a small model, so no result comes from a contradiction among them.
 - **P11 is one claim with three derivations.** Lean judges each by itself, and the page shows them side by side. All three check with added principles or premises read from the proof.
 - **The library** has `Std.Things`, `Std.Causation` and `Std.Parts`. `CausedFromOutside` is used by the corollary to P6 and the second note to P8, and `Divisible` by P12–P15. `In` and `ConceivedThrough` stay with Spinoza. The IDs of `Thing`, `Other` and `CauseOf` changed.

@@ -1,6 +1,6 @@
 # Backlog
 
-**Next issue · [E19-04 — Complete P16–P36 and the Appendix](pending/E19-04-complete-part-one.md)**
+**Next issue · [E19-05 — Find and reuse a concept from the complete reading](pending/E19-05-discovery.md)**
 
 ## Epic index
 

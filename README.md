@@ -2,7 +2,7 @@
 
 Hermeneia is a language and compiler for computational hermeneutics. Write a reading in `.hn`, check its steps against the grounds and rules you supply, then open the result as a self-contained HTML page.
 
-**Current work** · [Read Spinoza’s *Ethics* Part I through Lean](docs/issues/pending/E19-ethics-in-lean.md). [P1–P15](fixtures/ethics-lean/README.md) are translated. The earlier [Rust reading](fixtures/ethics/README.md) covers the same propositions.
+**Current work** · [Read Spinoza’s *Ethics* Part I through Lean](docs/issues/pending/E19-ethics-in-lean.md). [All of Part I](fixtures/ethics-lean/README.md) runs, with some claims still open. The earlier [Rust reading](fixtures/ethics/README.md) covers P1–P15.
 
 [Project brief](brief.md) · [Backlog](docs/issues/README.md) · [Past experiments](docs/issues/history.md)
 
@@ -19,7 +19,7 @@ After setup you can work offline. Optionally run `make link` to put an optimised
 
 ## Usage
 
-From the repository root, check the quotations and run the first fifteen propositions through Lean.
+From the repository root, check the quotations and run all of Part I through Lean.
 
 ```sh
 cargo run -- check-sources fixtures/ethics-lean/PartOne.hn -I library --edition Elwes=fixtures/ethics/source/part-1.txt

@@ -1,0 +1,486 @@
+typed module Proofs.P16toP20
+import Std.Things
+import Std.Causation
+import Ethics.I.Definitions
+import Ethics.I.Axioms
+import Ethics.I.Propositions
+import Ethics.I.Existence
+import Ethics.I.Unity
+import Ethics.I.Production
+import Ethics.I.Modes
+import Ethics.I.Necessity
+import Readings.Commitments
+
+derivation P16_dem of P16
+  adds intellect_infers_properties
+  note "A property inferred from a definition follows from it. That whatever an infinite intellect can grasp is such a property of God is added."
+  witness g: Thing
+  witness x: Thing
+  step contrary: some g1: Thing, some x1: Thing, God(g1) and WithinInfiniteIntellect(x1) and not FollowsFromNatureOf(x1, g1) by suppose
+  step case_of_g: some x1: Thing, God(g) and WithinInfiniteIntellect(x1) and not FollowsFromNatureOf(x1, g) by suppose
+  step case: God(g) and WithinInfiniteIntellect(x) and not FollowsFromNatureOf(x, g) by suppose
+  step together: God(g) and WithinInfiniteIntellect(x) by andElimLeft case
+  step not_follows_from_nature_of_x_g: not FollowsFromNatureOf(x, g) by andElimRight case
+  step intellect_infers_properties: every g1: Thing, every x1: Thing, God(g1) and WithinInfiniteIntellect(x1) implies PropertyOf(x1, g1) by ground intellect_infers_properties
+  step intellect_infers_properties_g: every x1: Thing, God(g) and WithinInfiniteIntellect(x1) implies PropertyOf(x1, g) by everyElim intellect_infers_properties with g
+  step intellect_infers_properties_g_x: God(g) and WithinInfiniteIntellect(x) implies PropertyOf(x, g) by everyElim intellect_infers_properties_g with x
+  step property_of_x_g: PropertyOf(x, g) by impliesElim intellect_infers_properties_g_x, together
+  step p16_dem_properties: every x1: Thing, every p: Thing, PropertyOf(p, x1) implies FollowsFromNatureOf(p, x1) by ground P16_dem_properties
+  step p16_dem_properties_g: every p: Thing, PropertyOf(p, g) implies FollowsFromNatureOf(p, g) by everyElim p16_dem_properties with g
+  step p16_dem_properties_g_x: PropertyOf(x, g) implies FollowsFromNatureOf(x, g) by everyElim p16_dem_properties_g with x
+  step follows_from_nature_of_x_g: FollowsFromNatureOf(x, g) by impliesElim p16_dem_properties_g_x, property_of_x_g
+  step absurd: not some g1: Thing, some x1: Thing, God(g1) and WithinInfiniteIntellect(x1) and not FollowsFromNatureOf(x1, g1) by notIntro contrary, follows_from_nature_of_x_g, not_follows_from_nature_of_x_g
+  step absurd_for_any_x: not some g1: Thing, some x1: Thing, God(g1) and WithinInfiniteIntellect(x1) and not FollowsFromNatureOf(x1, g1) by someElim case_of_g, case, absurd with x
+  step absurd_for_any_g: not some g1: Thing, some x1: Thing, God(g1) and WithinInfiniteIntellect(x1) and not FollowsFromNatureOf(x1, g1) by someElim contrary, case_of_g, absurd_for_any_x with g
+  step conclusion: not some g1: Thing, some x1: Thing, God(g1) and WithinInfiniteIntellect(x1) and not FollowsFromNatureOf(x1, g1) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation P16_C1_steps of P16_C1
+  adds follows_from_is_caused
+  note "By P16 such a thing follows from the nature of God. That he is then its cause is added."
+  witness g: Thing
+  witness x: Thing
+  step contrary: some g1: Thing, some x1: Thing, God(g1) and WithinInfiniteIntellect(x1) and not CauseOf(g1, x1) by suppose
+  step case_of_g: some x1: Thing, God(g) and WithinInfiniteIntellect(x1) and not CauseOf(g, x1) by suppose
+  step case: God(g) and WithinInfiniteIntellect(x) and not CauseOf(g, x) by suppose
+  step together: God(g) and WithinInfiniteIntellect(x) by andElimLeft case
+  step not_cause_of_g_x: not CauseOf(g, x) by andElimRight case
+  step suppose_follows_from_nature_of_x_g: FollowsFromNatureOf(x, g) by suppose
+  step follows_from_is_caused: every g1: Thing, every x1: Thing, FollowsFromNatureOf(x1, g1) implies CauseOf(g1, x1) by ground follows_from_is_caused
+  step follows_from_is_caused_g: every x1: Thing, FollowsFromNatureOf(x1, g) implies CauseOf(g, x1) by everyElim follows_from_is_caused with g
+  step follows_from_is_caused_g_x: FollowsFromNatureOf(x, g) implies CauseOf(g, x) by everyElim follows_from_is_caused_g with x
+  step cause_of_g_x: CauseOf(g, x) by impliesElim follows_from_is_caused_g_x, suppose_follows_from_nature_of_x_g
+  step not_follows_from_nature_of_x_g: not FollowsFromNatureOf(x, g) by notIntro suppose_follows_from_nature_of_x_g, cause_of_g_x, not_cause_of_g_x
+  step p16: not some g1: Thing, some x1: Thing, God(g1) and WithinInfiniteIntellect(x1) and not FollowsFromNatureOf(x1, g1) by ground P16
+  step together_3: God(g) and WithinInfiniteIntellect(x) and not FollowsFromNatureOf(x, g) by andIntro together, not_follows_from_nature_of_x_g
+  step exception_to_p16: some x1: Thing, God(g) and WithinInfiniteIntellect(x1) and not FollowsFromNatureOf(x1, g) by someIntro together_3 with x
+  step exception_to_p16_2: some g1: Thing, some x1: Thing, God(g1) and WithinInfiniteIntellect(x1) and not FollowsFromNatureOf(x1, g1) by someIntro exception_to_p16 with g
+  step absurd: not some g1: Thing, some x1: Thing, God(g1) and WithinInfiniteIntellect(x1) and not CauseOf(g1, x1) by notIntro contrary, exception_to_p16_2, p16
+  step absurd_for_any_x: not some g1: Thing, some x1: Thing, God(g1) and WithinInfiniteIntellect(x1) and not CauseOf(g1, x1) by someElim case_of_g, case, absurd with x
+  step absurd_for_any_g: not some g1: Thing, some x1: Thing, God(g1) and WithinInfiniteIntellect(x1) and not CauseOf(g1, x1) by someElim contrary, case_of_g, absurd_for_any_x with g
+  step conclusion: not some g1: Thing, some x1: Thing, God(g1) and WithinInfiniteIntellect(x1) and not CauseOf(g1, x1) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation P16_C3_steps of P16_C3
+  adds P6_C
+  note "The corollary to P6 says this of any substance."
+  witness g: Thing
+  step contrary: some g1: Thing, God(g1) and CausedFromOutside(g1) by suppose
+  step case: God(g) and CausedFromOutside(g) by suppose
+  step god_g: God(g) by andElimLeft case
+  step substance_g: Substance(g) by andElimLeft god_g
+  step caused_from_outside_g: CausedFromOutside(g) by andElimRight case
+  step p6_c: not some s: Thing, Substance(s) and CausedFromOutside(s) by ground P6_C
+  step together_2: Substance(g) and CausedFromOutside(g) by andIntro substance_g, caused_from_outside_g
+  step exception_to_p6_c: some s: Thing, Substance(s) and CausedFromOutside(s) by someIntro together_2 with g
+  step absurd: not some g1: Thing, God(g1) and CausedFromOutside(g1) by notIntro contrary, exception_to_p6_c, p6_c
+  step absurd_for_any_g: not some g1: Thing, God(g1) and CausedFromOutside(g1) by someElim contrary, case, absurd with g
+  step conclusion: not some g1: Thing, God(g1) and CausedFromOutside(g1) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation P17_dem_in_god_steps of P17_dem_in_god
+  adds necessary_is_actual, P14, in_the_same, P11
+  note "P15 puts x in something that is God, and P14 leaves no other than g."
+  witness g: Thing
+  witness x: Thing
+  witness h: Thing
+  step contrary: some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not In(x1, g1) by suppose
+  step case_of_g: some x1: Thing, God(g) and Exists(x1) and not In(x1, g) by suppose
+  step case: God(g) and Exists(x) and not In(x, g) by suppose
+  step together: God(g) and Exists(x) by andElimLeft case
+  step god_g: God(g) by andElimLeft together
+  step exists_x: Exists(x) by andElimRight together
+  step not_in_x_g: not In(x, g) by andElimRight case
+  step suppose_some_instance: some g1: Thing, God(g1) and In(x, g1) by suppose
+  step suppose_some: some g1: Thing, God(g1) and In(x, g1) by suppose
+  step case_of_h: God(h) and In(x, h) by suppose
+  step god_h: God(h) by andElimLeft case_of_h
+  step substance_h: Substance(h) by andElimLeft god_h
+  step in_x_h: In(x, h) by andElimRight case_of_h
+  step suppose_necessarily_exists_h: NecessarilyExists(h) by suppose
+  step necessary_is_actual: every x1: Thing, NecessarilyExists(x1) implies Exists(x1) by ground necessary_is_actual
+  step necessary_is_actual_h: NecessarilyExists(h) implies Exists(h) by everyElim necessary_is_actual with h
+  step exists_h: Exists(h) by impliesElim necessary_is_actual_h, suppose_necessarily_exists_h
+  step suppose_other_g_h: Other(g, h) by suppose
+  step p14: not some g1: Thing, some s: Thing, God(g1) and Substance(s) and Exists(s) and Other(g1, s) by ground P14
+  step together_4: God(g) and Substance(h) by andIntro god_g, substance_h
+  step together_5: God(g) and Substance(h) and Exists(h) by andIntro together_4, exists_h
+  step together_6: God(g) and Substance(h) and Exists(h) and Other(g, h) by andIntro together_5, suppose_other_g_h
+  step exception_to_p14: some s: Thing, God(g) and Substance(s) and Exists(s) and Other(g, s) by someIntro together_6 with h
+  step exception_to_p14_2: some g1: Thing, some s: Thing, God(g1) and Substance(s) and Exists(s) and Other(g1, s) by someIntro exception_to_p14 with g
+  step not_other_g_h: not Other(g, h) by notIntro suppose_other_g_h, exception_to_p14_2, p14
+  step in_the_same: every x1: Thing, every y: Thing, every z: Thing, not Other(y, z) and In(x1, z) implies In(x1, y) by ground in_the_same
+  step in_the_same_x: every y: Thing, every z: Thing, not Other(y, z) and In(x, z) implies In(x, y) by everyElim in_the_same with x
+  step in_the_same_x_g: every z: Thing, not Other(g, z) and In(x, z) implies In(x, g) by everyElim in_the_same_x with g
+  step in_the_same_x_g_h: not Other(g, h) and In(x, h) implies In(x, g) by everyElim in_the_same_x_g with h
+  step together_7: not Other(g, h) and In(x, h) by andIntro not_other_g_h, in_x_h
+  step in_x_g: In(x, g) by impliesElim in_the_same_x_g_h, together_7
+  step not_necessarily_exists_h: not NecessarilyExists(h) by notIntro suppose_necessarily_exists_h, in_x_g, not_in_x_g
+  step p11: not some g1: Thing, God(g1) and not NecessarilyExists(g1) by ground P11
+  step together_8: God(h) and not NecessarilyExists(h) by andIntro god_h, not_necessarily_exists_h
+  step exception_to_p11: some g1: Thing, God(g1) and not NecessarilyExists(g1) by someIntro together_8 with h
+  step absurd: not some g1: Thing, God(g1) and In(x, g1) by notIntro suppose_some, exception_to_p11, p11
+  step absurd_for_any_h: not some g1: Thing, God(g1) and In(x, g1) by someElim suppose_some_instance, case_of_h, absurd with h
+  step not_some_instance_3: not some g1: Thing, God(g1) and In(x, g1) by notIntro suppose_some_instance, suppose_some_instance, absurd_for_any_h
+  step p15: not some x1: Thing, Exists(x1) and not some g1: Thing, God(g1) and In(x1, g1) by ground P15
+  step together_9: Exists(x) and not some g1: Thing, God(g1) and In(x, g1) by andIntro exists_x, not_some_instance_3
+  step exception_to_p15: some x1: Thing, Exists(x1) and not some g1: Thing, God(g1) and In(x1, g1) by someIntro together_9 with x
+  step absurd_2: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not In(x1, g1) by notIntro contrary, exception_to_p15, p15
+  step absurd_for_any_x: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not In(x1, g1) by someElim case_of_g, case, absurd_2 with x
+  step absurd_for_any_g: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not In(x1, g1) by someElim contrary, case_of_g, absurd_for_any_x with g
+  step conclusion: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not In(x1, g1) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation P17_dem of P17
+  adds determiner_exists, not_determined_from_within, unconstrained_is_self_determined
+  note "Whatever determined God would be in him, so nothing else determines him. P16 is cited but not used."
+  witness g: Thing
+  witness y: Thing
+  step contrary: some g1: Thing, God(g1) and not (DeterminedBy(g1, g1) and not Constrained(g1)) by suppose
+  step case: God(g) and not (DeterminedBy(g, g) and not Constrained(g)) by suppose
+  step god_g: God(g) by andElimLeft case
+  step not_together: not (DeterminedBy(g, g) and not Constrained(g)) by andElimRight case
+  step suppose_constrained_g: Constrained(g) by suppose
+  step suppose_some: some y1: Thing, Other(y1, g) and DeterminedBy(g, y1) by suppose
+  step case_of_y: Other(y, g) and DeterminedBy(g, y) by suppose
+  step other_y_g: Other(y, g) by andElimLeft case_of_y
+  step determined_by_g_y: DeterminedBy(g, y) by andElimRight case_of_y
+  step determiner_exists: every x: Thing, every y1: Thing, DeterminedBy(x, y1) implies Exists(y1) by ground determiner_exists
+  step determiner_exists_g: every y1: Thing, DeterminedBy(g, y1) implies Exists(y1) by everyElim determiner_exists with g
+  step determiner_exists_g_y: DeterminedBy(g, y) implies Exists(y) by everyElim determiner_exists_g with y
+  step exists_y: Exists(y) by impliesElim determiner_exists_g_y, determined_by_g_y
+  step suppose_in_y_g: In(y, g) by suppose
+  step not_determined_from_within: every g1: Thing, every y1: Thing, God(g1) and Other(y1, g1) and In(y1, g1) implies not DeterminedBy(g1, y1) by ground not_determined_from_within
+  step not_determined_from_within_g: every y1: Thing, God(g) and Other(y1, g) and In(y1, g) implies not DeterminedBy(g, y1) by everyElim not_determined_from_within with g
+  step not_determined_from_within_g_y: God(g) and Other(y, g) and In(y, g) implies not DeterminedBy(g, y) by everyElim not_determined_from_within_g with y
+  step together_2: God(g) and Other(y, g) by andIntro god_g, other_y_g
+  step together_3: God(g) and Other(y, g) and In(y, g) by andIntro together_2, suppose_in_y_g
+  step not_determined_by_g_y: not DeterminedBy(g, y) by impliesElim not_determined_from_within_g_y, together_3
+  step not_in_y_g: not In(y, g) by notIntro suppose_in_y_g, determined_by_g_y, not_determined_by_g_y
+  step p17_dem_in_god: not some g1: Thing, some x: Thing, God(g1) and Exists(x) and not In(x, g1) by ground P17_dem_in_god
+  step together_4: God(g) and Exists(y) by andIntro god_g, exists_y
+  step together_5: God(g) and Exists(y) and not In(y, g) by andIntro together_4, not_in_y_g
+  step exception_to_p17_dem_in_god: some x: Thing, God(g) and Exists(x) and not In(x, g) by someIntro together_5 with y
+  step exception_to_p17_dem_in_god_2: some g1: Thing, some x: Thing, God(g1) and Exists(x) and not In(x, g1) by someIntro exception_to_p17_dem_in_god with g
+  step absurd: not some y1: Thing, Other(y1, g) and DeterminedBy(g, y1) by notIntro suppose_some, exception_to_p17_dem_in_god_2, p17_dem_in_god
+  step absurd_for_any_y: not some y1: Thing, Other(y1, g) and DeterminedBy(g, y1) by someElim suppose_constrained_g, case_of_y, absurd with y
+  step not_constrained_g: not Constrained(g) by notIntro suppose_constrained_g, suppose_constrained_g, absurd_for_any_y
+  step unconstrained_is_self_determined: every x: Thing, not Constrained(x) implies DeterminedBy(x, x) by ground unconstrained_is_self_determined
+  step unconstrained_is_self_determined_g: not Constrained(g) implies DeterminedBy(g, g) by everyElim unconstrained_is_self_determined with g
+  step determined_by_g_g: DeterminedBy(g, g) by impliesElim unconstrained_is_self_determined_g, not_constrained_g
+  step together_6: DeterminedBy(g, g) and not Constrained(g) by andIntro determined_by_g_g, not_constrained_g
+  step absurd_2: not some g1: Thing, God(g1) and not (DeterminedBy(g1, g1) and not Constrained(g1)) by notIntro contrary, together_6, not_together
+  step absurd_for_any_g: not some g1: Thing, God(g1) and not (DeterminedBy(g1, g1) and not Constrained(g1)) by someElim contrary, case, absurd_2 with g
+  step conclusion: not some g1: Thing, God(g1) and not (DeterminedBy(g1, g1) and not Constrained(g1)) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation P17_C1_steps of P17_C1
+  adds moving_is_determining
+  note "Such a cause would constrain God, against P17."
+  witness g: Thing
+  witness c: Thing
+  step contrary: some g1: Thing, some c1: Thing, God(g1) and Other(c1, g1) and MovesToAct(c1, g1) by suppose
+  step case_of_g: some c1: Thing, God(g) and Other(c1, g) and MovesToAct(c1, g) by suppose
+  step case: God(g) and Other(c, g) and MovesToAct(c, g) by suppose
+  step together: God(g) and Other(c, g) by andElimLeft case
+  step god_g: God(g) by andElimLeft together
+  step other_c_g: Other(c, g) by andElimRight together
+  step moves_to_act_c_g: MovesToAct(c, g) by andElimRight case
+  step moving_is_determining: every c1: Thing, every x: Thing, MovesToAct(c1, x) implies DeterminedBy(x, c1) by ground moving_is_determining
+  step moving_is_determining_c: every x: Thing, MovesToAct(c, x) implies DeterminedBy(x, c) by everyElim moving_is_determining with c
+  step moving_is_determining_c_g: MovesToAct(c, g) implies DeterminedBy(g, c) by everyElim moving_is_determining_c with g
+  step determined_by_g_c: DeterminedBy(g, c) by impliesElim moving_is_determining_c_g, moves_to_act_c_g
+  step suppose_together: DeterminedBy(g, g) and not Constrained(g) by suppose
+  step not_constrained_g: not Constrained(g) by andElimRight suppose_together
+  step together_3: Other(c, g) and DeterminedBy(g, c) by andIntro other_c_g, determined_by_g_c
+  step constrained_g: Constrained(g) by someIntro together_3 with c
+  step not_together: not (DeterminedBy(g, g) and not Constrained(g)) by notIntro suppose_together, constrained_g, not_constrained_g
+  step p17: not some g1: Thing, God(g1) and not (DeterminedBy(g1, g1) and not Constrained(g1)) by ground P17
+  step together_4: God(g) and not (DeterminedBy(g, g) and not Constrained(g)) by andIntro god_g, not_together
+  step exception_to_p17: some g1: Thing, God(g1) and not (DeterminedBy(g1, g1) and not Constrained(g1)) by someIntro together_4 with g
+  step absurd: not some g1: Thing, some c1: Thing, God(g1) and Other(c1, g1) and MovesToAct(c1, g1) by notIntro contrary, exception_to_p17, p17
+  step absurd_for_any_c: not some g1: Thing, some c1: Thing, God(g1) and Other(c1, g1) and MovesToAct(c1, g1) by someElim case_of_g, case, absurd with c
+  step absurd_for_any_g: not some g1: Thing, some c1: Thing, God(g1) and Other(c1, g1) and MovesToAct(c1, g1) by someElim contrary, case_of_g, absurd_for_any_c with g
+  step conclusion: not some g1: Thing, some c1: Thing, God(g1) and Other(c1, g1) and MovesToAct(c1, g1) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation P17_C2_free_steps of P17_C2_free
+  adds self_caused_by_nature_alone, P7
+  note "P17 gives the second half of D7. The first half comes from P7 rather than P11, with a principle that the proof of P24 states."
+  witness g: Thing
+  step contrary: some g1: Thing, God(g1) and not Free(g1) by suppose
+  step case: God(g) and not Free(g) by suppose
+  step god_g: God(g) by andElimLeft case
+  step substance_g: Substance(g) by andElimLeft god_g
+  step not_free_g: not Free(g) by andElimRight case
+  step suppose_essence_involves_existence_g: EssenceInvolvesExistence(g) by suppose
+  step self_caused_by_nature_alone: every x: Thing, SelfCaused(x) implies ExistsByItsNatureAlone(x) by ground self_caused_by_nature_alone
+  step self_caused_by_nature_alone_g: SelfCaused(g) implies ExistsByItsNatureAlone(g) by everyElim self_caused_by_nature_alone with g
+  step exists_by_its_nature_alone_g: ExistsByItsNatureAlone(g) by impliesElim self_caused_by_nature_alone_g, suppose_essence_involves_existence_g
+  step suppose_together: DeterminedBy(g, g) and not Constrained(g) by suppose
+  step determined_by_g_g: DeterminedBy(g, g) by andElimLeft suppose_together
+  step not_constrained_g: not Constrained(g) by andElimRight suppose_together
+  step together_2: ExistsByItsNatureAlone(g) and DeterminedBy(g, g) by andIntro exists_by_its_nature_alone_g, determined_by_g_g
+  step free_g: Free(g) by andIntro together_2, not_constrained_g
+  step not_together: not (DeterminedBy(g, g) and not Constrained(g)) by notIntro suppose_together, free_g, not_free_g
+  step p17: not some g1: Thing, God(g1) and not (DeterminedBy(g1, g1) and not Constrained(g1)) by ground P17
+  step together_3: God(g) and not (DeterminedBy(g, g) and not Constrained(g)) by andIntro god_g, not_together
+  step exception_to_p17: some g1: Thing, God(g1) and not (DeterminedBy(g1, g1) and not Constrained(g1)) by someIntro together_3 with g
+  step not_essence_involves_existence_g: not EssenceInvolvesExistence(g) by notIntro suppose_essence_involves_existence_g, exception_to_p17, p17
+  step p7: not some s: Thing, Substance(s) and not EssenceInvolvesExistence(s) by ground P7
+  step together_4: Substance(g) and not EssenceInvolvesExistence(g) by andIntro substance_g, not_essence_involves_existence_g
+  step exception_to_p7: some s: Thing, Substance(s) and not EssenceInvolvesExistence(s) by someIntro together_4 with g
+  step absurd: not some g1: Thing, God(g1) and not Free(g1) by notIntro contrary, exception_to_p7, p7
+  step absurd_for_any_g: not some g1: Thing, God(g1) and not Free(g1) by someElim contrary, case, absurd with g
+  step conclusion: not some g1: Thing, God(g1) and not Free(g1) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation P17_C2_steps of P17_C2
+  adds by_nature_alone_is_substance
+  note "What is free would be a second substance, against P14."
+  witness g: Thing
+  witness x: Thing
+  step contrary: some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and Other(g1, x1) and Free(x1) by suppose
+  step case_of_g: some x1: Thing, God(g) and Exists(x1) and Other(g, x1) and Free(x1) by suppose
+  step case: God(g) and Exists(x) and Other(g, x) and Free(x) by suppose
+  step together: God(g) and Exists(x) and Other(g, x) by andElimLeft case
+  step together_2: God(g) and Exists(x) by andElimLeft together
+  step god_g: God(g) by andElimLeft together_2
+  step exists_x: Exists(x) by andElimRight together_2
+  step other_g_x: Other(g, x) by andElimRight together
+  step free_x: Free(x) by andElimRight case
+  step together_4: ExistsByItsNatureAlone(x) and DeterminedBy(x, x) by andElimLeft free_x
+  step exists_by_its_nature_alone_x: ExistsByItsNatureAlone(x) by andElimLeft together_4
+  step by_nature_alone_is_substance: every x1: Thing, ExistsByItsNatureAlone(x1) implies Substance(x1) by ground by_nature_alone_is_substance
+  step by_nature_alone_is_substance_x: ExistsByItsNatureAlone(x) implies Substance(x) by everyElim by_nature_alone_is_substance with x
+  step substance_x: Substance(x) by impliesElim by_nature_alone_is_substance_x, exists_by_its_nature_alone_x
+  step p14: not some g1: Thing, some s: Thing, God(g1) and Substance(s) and Exists(s) and Other(g1, s) by ground P14
+  step together_6: God(g) and Substance(x) by andIntro god_g, substance_x
+  step together_7: God(g) and Substance(x) and Exists(x) by andIntro together_6, exists_x
+  step together_8: God(g) and Substance(x) and Exists(x) and Other(g, x) by andIntro together_7, other_g_x
+  step exception_to_p14: some s: Thing, God(g) and Substance(s) and Exists(s) and Other(g, s) by someIntro together_8 with x
+  step exception_to_p14_2: some g1: Thing, some s: Thing, God(g1) and Substance(s) and Exists(s) and Other(g1, s) by someIntro exception_to_p14 with g
+  step absurd: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and Other(g1, x1) and Free(x1) by notIntro contrary, exception_to_p14_2, p14
+  step absurd_for_any_x: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and Other(g1, x1) and Free(x1) by someElim case_of_g, case, absurd with x
+  step absurd_for_any_g: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and Other(g1, x1) and Free(x1) by someElim contrary, case_of_g, absurd_for_any_x with g
+  step conclusion: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and Other(g1, x1) and Free(x1) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation P17_n_intellect_steps of P17_n_intellect
+  note "Follows from the two premises that it cites."
+  witness g: Thing
+  witness i: Thing
+  witness h: Thing
+  step contrary: some g1: Thing, some i1: Thing, some h1: Thing, God(g1) and DivineIntellectOf(i1, g1) and ConstitutesEssenceOf(i1, g1) and HumanIntellect(h1) and not (DifferInEssence(i1, h1) and DifferInExistence(i1, h1)) by suppose
+  step case_of_g: some i1: Thing, some h1: Thing, God(g) and DivineIntellectOf(i1, g) and ConstitutesEssenceOf(i1, g) and HumanIntellect(h1) and not (DifferInEssence(i1, h1) and DifferInExistence(i1, h1)) by suppose
+  step case_of_i: some h1: Thing, God(g) and DivineIntellectOf(i, g) and ConstitutesEssenceOf(i, g) and HumanIntellect(h1) and not (DifferInEssence(i, h1) and DifferInExistence(i, h1)) by suppose
+  step case: God(g) and DivineIntellectOf(i, g) and ConstitutesEssenceOf(i, g) and HumanIntellect(h) and not (DifferInEssence(i, h) and DifferInExistence(i, h)) by suppose
+  step together: God(g) and DivineIntellectOf(i, g) and ConstitutesEssenceOf(i, g) and HumanIntellect(h) by andElimLeft case
+  step not_together: not (DifferInEssence(i, h) and DifferInExistence(i, h)) by andElimRight case
+  step p17_n_ours: every g1: Thing, every i1: Thing, every h1: Thing, God(g1) and DivineIntellectOf(i1, g1) and ConstitutesEssenceOf(i1, g1) and HumanIntellect(h1) implies CauseOf(i1, h1) and CauseOfEssence(i1, h1) by ground P17_n_ours
+  step p17_n_ours_g: every i1: Thing, every h1: Thing, God(g) and DivineIntellectOf(i1, g) and ConstitutesEssenceOf(i1, g) and HumanIntellect(h1) implies CauseOf(i1, h1) and CauseOfEssence(i1, h1) by everyElim p17_n_ours with g
+  step p17_n_ours_g_i: every h1: Thing, God(g) and DivineIntellectOf(i, g) and ConstitutesEssenceOf(i, g) and HumanIntellect(h1) implies CauseOf(i, h1) and CauseOfEssence(i, h1) by everyElim p17_n_ours_g with i
+  step p17_n_ours_g_i_h: God(g) and DivineIntellectOf(i, g) and ConstitutesEssenceOf(i, g) and HumanIntellect(h) implies CauseOf(i, h) and CauseOfEssence(i, h) by everyElim p17_n_ours_g_i with h
+  step together_5: CauseOf(i, h) and CauseOfEssence(i, h) by impliesElim p17_n_ours_g_i_h, together
+  step cause_of_i_h: CauseOf(i, h) by andElimLeft together_5
+  step cause_of_essence_i_h: CauseOfEssence(i, h) by andElimRight together_5
+  step p17_n_differ: every c: Thing, every x: Thing, (CauseOf(c, x) implies DifferInExistence(c, x)) and (CauseOfEssence(c, x) implies DifferInEssence(c, x)) by ground P17_n_differ
+  step p17_n_differ_i: every x: Thing, (CauseOf(i, x) implies DifferInExistence(i, x)) and (CauseOfEssence(i, x) implies DifferInEssence(i, x)) by everyElim p17_n_differ with i
+  step p17_n_differ_i_h: (CauseOf(i, h) implies DifferInExistence(i, h)) and (CauseOfEssence(i, h) implies DifferInEssence(i, h)) by everyElim p17_n_differ_i with h
+  step result_2: CauseOf(i, h) implies DifferInExistence(i, h) by andElimLeft p17_n_differ_i_h
+  step result_3: CauseOfEssence(i, h) implies DifferInEssence(i, h) by andElimRight p17_n_differ_i_h
+  step differ_in_existence_i_h: DifferInExistence(i, h) by impliesElim result_2, cause_of_i_h
+  step differ_in_essence_i_h: DifferInEssence(i, h) by impliesElim result_3, cause_of_essence_i_h
+  step together_6: DifferInEssence(i, h) and DifferInExistence(i, h) by andIntro differ_in_essence_i_h, differ_in_existence_i_h
+  step absurd: not some g1: Thing, some i1: Thing, some h1: Thing, God(g1) and DivineIntellectOf(i1, g1) and ConstitutesEssenceOf(i1, g1) and HumanIntellect(h1) and not (DifferInEssence(i1, h1) and DifferInExistence(i1, h1)) by notIntro contrary, together_6, not_together
+  step absurd_for_any_h: not some g1: Thing, some i1: Thing, some h1: Thing, God(g1) and DivineIntellectOf(i1, g1) and ConstitutesEssenceOf(i1, g1) and HumanIntellect(h1) and not (DifferInEssence(i1, h1) and DifferInExistence(i1, h1)) by someElim case_of_i, case, absurd with h
+  step absurd_for_any_i: not some g1: Thing, some i1: Thing, some h1: Thing, God(g1) and DivineIntellectOf(i1, g1) and ConstitutesEssenceOf(i1, g1) and HumanIntellect(h1) and not (DifferInEssence(i1, h1) and DifferInExistence(i1, h1)) by someElim case_of_g, case_of_i, absurd_for_any_h with i
+  step absurd_for_any_g: not some g1: Thing, some i1: Thing, some h1: Thing, God(g1) and DivineIntellectOf(i1, g1) and ConstitutesEssenceOf(i1, g1) and HumanIntellect(h1) and not (DifferInEssence(i1, h1) and DifferInExistence(i1, h1)) by someElim contrary, case_of_g, absurd_for_any_i with g
+  step conclusion: not some g1: Thing, some i1: Thing, some h1: Thing, God(g1) and DivineIntellectOf(i1, g1) and ConstitutesEssenceOf(i1, g1) and HumanIntellect(h1) and not (DifferInEssence(i1, h1) and DifferInExistence(i1, h1)) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation P18_dem_through_god_steps of P18_dem_through_god
+  adds necessary_is_actual, P14, conceived_through_the_same, P11
+  note "As for P17_dem_in_god."
+  witness g: Thing
+  witness x: Thing
+  witness h: Thing
+  step contrary: some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not ConceivedThrough(x1, g1) by suppose
+  step case_of_g: some x1: Thing, God(g) and Exists(x1) and not ConceivedThrough(x1, g) by suppose
+  step case: God(g) and Exists(x) and not ConceivedThrough(x, g) by suppose
+  step together: God(g) and Exists(x) by andElimLeft case
+  step god_g: God(g) by andElimLeft together
+  step exists_x: Exists(x) by andElimRight together
+  step not_conceived_through_x_g: not ConceivedThrough(x, g) by andElimRight case
+  step suppose_some_instance: some g1: Thing, God(g1) and ConceivedThrough(x, g1) by suppose
+  step suppose_some: some g1: Thing, God(g1) and ConceivedThrough(x, g1) by suppose
+  step case_of_h: God(h) and ConceivedThrough(x, h) by suppose
+  step god_h: God(h) by andElimLeft case_of_h
+  step substance_h: Substance(h) by andElimLeft god_h
+  step conceived_through_x_h: ConceivedThrough(x, h) by andElimRight case_of_h
+  step suppose_necessarily_exists_h: NecessarilyExists(h) by suppose
+  step necessary_is_actual: every x1: Thing, NecessarilyExists(x1) implies Exists(x1) by ground necessary_is_actual
+  step necessary_is_actual_h: NecessarilyExists(h) implies Exists(h) by everyElim necessary_is_actual with h
+  step exists_h: Exists(h) by impliesElim necessary_is_actual_h, suppose_necessarily_exists_h
+  step suppose_other_g_h: Other(g, h) by suppose
+  step p14: not some g1: Thing, some s: Thing, God(g1) and Substance(s) and Exists(s) and Other(g1, s) by ground P14
+  step together_4: God(g) and Substance(h) by andIntro god_g, substance_h
+  step together_5: God(g) and Substance(h) and Exists(h) by andIntro together_4, exists_h
+  step together_6: God(g) and Substance(h) and Exists(h) and Other(g, h) by andIntro together_5, suppose_other_g_h
+  step exception_to_p14: some s: Thing, God(g) and Substance(s) and Exists(s) and Other(g, s) by someIntro together_6 with h
+  step exception_to_p14_2: some g1: Thing, some s: Thing, God(g1) and Substance(s) and Exists(s) and Other(g1, s) by someIntro exception_to_p14 with g
+  step not_other_g_h: not Other(g, h) by notIntro suppose_other_g_h, exception_to_p14_2, p14
+  step conceived_through_the_same: every x1: Thing, every y: Thing, every z: Thing, not Other(y, z) and ConceivedThrough(x1, z) implies ConceivedThrough(x1, y) by ground conceived_through_the_same
+  step conceived_through_the_same_x: every y: Thing, every z: Thing, not Other(y, z) and ConceivedThrough(x, z) implies ConceivedThrough(x, y) by everyElim conceived_through_the_same with x
+  step conceived_through_the_same_x_g: every z: Thing, not Other(g, z) and ConceivedThrough(x, z) implies ConceivedThrough(x, g) by everyElim conceived_through_the_same_x with g
+  step conceived_through_the_same_x_g_h: not Other(g, h) and ConceivedThrough(x, h) implies ConceivedThrough(x, g) by everyElim conceived_through_the_same_x_g with h
+  step together_7: not Other(g, h) and ConceivedThrough(x, h) by andIntro not_other_g_h, conceived_through_x_h
+  step conceived_through_x_g: ConceivedThrough(x, g) by impliesElim conceived_through_the_same_x_g_h, together_7
+  step not_necessarily_exists_h: not NecessarilyExists(h) by notIntro suppose_necessarily_exists_h, conceived_through_x_g, not_conceived_through_x_g
+  step p11: not some g1: Thing, God(g1) and not NecessarilyExists(g1) by ground P11
+  step together_8: God(h) and not NecessarilyExists(h) by andIntro god_h, not_necessarily_exists_h
+  step exception_to_p11: some g1: Thing, God(g1) and not NecessarilyExists(g1) by someIntro together_8 with h
+  step absurd: not some g1: Thing, God(g1) and ConceivedThrough(x, g1) by notIntro suppose_some, exception_to_p11, p11
+  step absurd_for_any_h: not some g1: Thing, God(g1) and ConceivedThrough(x, g1) by someElim suppose_some_instance, case_of_h, absurd with h
+  step not_some_instance_3: not some g1: Thing, God(g1) and ConceivedThrough(x, g1) by notIntro suppose_some_instance, suppose_some_instance, absurd_for_any_h
+  step p15_conceived: not some x1: Thing, Exists(x1) and not some g1: Thing, God(g1) and ConceivedThrough(x1, g1) by ground P15_conceived
+  step together_9: Exists(x) and not some g1: Thing, God(g1) and ConceivedThrough(x, g1) by andIntro exists_x, not_some_instance_3
+  step exception_to_p15_conceived: some x1: Thing, Exists(x1) and not some g1: Thing, God(g1) and ConceivedThrough(x1, g1) by someIntro together_9 with x
+  step absurd_2: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not ConceivedThrough(x1, g1) by notIntro contrary, exception_to_p15_conceived, p15_conceived
+  step absurd_for_any_x: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not ConceivedThrough(x1, g1) by someElim case_of_g, case, absurd_2 with x
+  step absurd_for_any_g: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not ConceivedThrough(x1, g1) by someElim contrary, case_of_g, absurd_for_any_x with g
+  step conclusion: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not ConceivedThrough(x1, g1) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation P18_dem of P18
+  adds what_exists_is_conceivable
+  note "By P15 all things are in God, and by the corollary to P16 he is their cause. P14 is used through P17_dem_in_god."
+  witness g: Thing
+  witness x: Thing
+  step contrary: some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not IndwellingCauseOf(g1, x1) by suppose
+  step case_of_g: some x1: Thing, God(g) and Exists(x1) and not IndwellingCauseOf(g, x1) by suppose
+  step case: God(g) and Exists(x) and not IndwellingCauseOf(g, x) by suppose
+  step together: God(g) and Exists(x) by andElimLeft case
+  step god_g: God(g) by andElimLeft together
+  step exists_x: Exists(x) by andElimRight together
+  step not_indwelling_cause_of_g_x: not IndwellingCauseOf(g, x) by andElimRight case
+  step what_exists_is_conceivable: every x1: Thing, Exists(x1) implies WithinInfiniteIntellect(x1) by ground what_exists_is_conceivable
+  step what_exists_is_conceivable_x: Exists(x) implies WithinInfiniteIntellect(x) by everyElim what_exists_is_conceivable with x
+  step within_infinite_intellect_x: WithinInfiniteIntellect(x) by impliesElim what_exists_is_conceivable_x, exists_x
+  step suppose_cause_of_g_x: CauseOf(g, x) by suppose
+  step suppose_in_x_g: In(x, g) by suppose
+  step indwelling_cause_of_g_x: IndwellingCauseOf(g, x) by andIntro suppose_cause_of_g_x, suppose_in_x_g
+  step not_in_x_g: not In(x, g) by notIntro suppose_in_x_g, indwelling_cause_of_g_x, not_indwelling_cause_of_g_x
+  step p17_dem_in_god: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not In(x1, g1) by ground P17_dem_in_god
+  step together_3: God(g) and Exists(x) and not In(x, g) by andIntro together, not_in_x_g
+  step exception_to_p17_dem_in_god: some x1: Thing, God(g) and Exists(x1) and not In(x1, g) by someIntro together_3 with x
+  step exception_to_p17_dem_in_god_2: some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not In(x1, g1) by someIntro exception_to_p17_dem_in_god with g
+  step not_cause_of_g_x: not CauseOf(g, x) by notIntro suppose_cause_of_g_x, exception_to_p17_dem_in_god_2, p17_dem_in_god
+  step p16_c1: not some g1: Thing, some x1: Thing, God(g1) and WithinInfiniteIntellect(x1) and not CauseOf(g1, x1) by ground P16_C1
+  step together_4: God(g) and WithinInfiniteIntellect(x) by andIntro god_g, within_infinite_intellect_x
+  step together_5: God(g) and WithinInfiniteIntellect(x) and not CauseOf(g, x) by andIntro together_4, not_cause_of_g_x
+  step exception_to_p16_c1: some x1: Thing, God(g) and WithinInfiniteIntellect(x1) and not CauseOf(g, x1) by someIntro together_5 with x
+  step exception_to_p16_c1_2: some g1: Thing, some x1: Thing, God(g1) and WithinInfiniteIntellect(x1) and not CauseOf(g1, x1) by someIntro exception_to_p16_c1 with g
+  step absurd: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not IndwellingCauseOf(g1, x1) by notIntro contrary, exception_to_p16_c1_2, p16_c1
+  step absurd_for_any_x: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not IndwellingCauseOf(g1, x1) by someElim case_of_g, case, absurd with x
+  step absurd_for_any_g: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not IndwellingCauseOf(g1, x1) by someElim contrary, case_of_g, absurd_for_any_x with g
+  step conclusion: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not IndwellingCauseOf(g1, x1) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation P19_dem of P19
+  adds essence_is_definition
+  note "By P7 existence belongs to the nature of God, and so follows from his definition."
+  witness g: Thing
+  step contrary: some g1: Thing, God(g1) and not Eternal(g1) by suppose
+  step case: God(g) and not Eternal(g) by suppose
+  step god_g: God(g) by andElimLeft case
+  step substance_g: Substance(g) by andElimLeft god_g
+  step not_eternal_g: not Eternal(g) by andElimRight case
+  step suppose_essence_involves_existence_g: EssenceInvolvesExistence(g) by suppose
+  step essence_is_definition: every x: Thing, EssenceInvolvesExistence(x) implies ExistenceFollowsFromDefinition(x) by ground essence_is_definition
+  step essence_is_definition_g: EssenceInvolvesExistence(g) implies ExistenceFollowsFromDefinition(g) by everyElim essence_is_definition with g
+  step existence_follows_from_definition_g: ExistenceFollowsFromDefinition(g) by impliesElim essence_is_definition_g, suppose_essence_involves_existence_g
+  step not_essence_involves_existence_g: not EssenceInvolvesExistence(g) by notIntro suppose_essence_involves_existence_g, existence_follows_from_definition_g, not_eternal_g
+  step p7: not some s: Thing, Substance(s) and not EssenceInvolvesExistence(s) by ground P7
+  step together_2: Substance(g) and not EssenceInvolvesExistence(g) by andIntro substance_g, not_essence_involves_existence_g
+  step exception_to_p7: some s: Thing, Substance(s) and not EssenceInvolvesExistence(s) by someIntro together_2 with g
+  step absurd: not some g1: Thing, God(g1) and not Eternal(g1) by notIntro contrary, exception_to_p7, p7
+  step absurd_for_any_g: not some g1: Thing, God(g1) and not Eternal(g1) by someElim contrary, case, absurd with g
+  step conclusion: not some g1: Thing, God(g1) and not Eternal(g1) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation P19_attributes_steps of P19_attributes
+  adds attribute_as_eternal_as_substance
+  note "The eternity of God passes to his attributes. P7 is used through P19."
+  witness g: Thing
+  witness a: Attribute
+  step contrary: some g1: Thing, some a1: Attribute, God(g1) and AttributeOf(a1, g1) and not EternalAttribute(a1) by suppose
+  step case_of_g: some a1: Attribute, God(g) and AttributeOf(a1, g) and not EternalAttribute(a1) by suppose
+  step case: God(g) and AttributeOf(a, g) and not EternalAttribute(a) by suppose
+  step together: God(g) and AttributeOf(a, g) by andElimLeft case
+  step god_g: God(g) by andElimLeft together
+  step attribute_of_a_g: AttributeOf(a, g) by andElimRight together
+  step not_eternal_attribute_a: not EternalAttribute(a) by andElimRight case
+  step suppose_eternal_g: Eternal(g) by suppose
+  step attribute_as_eternal_as_substance: every s: Thing, every a1: Attribute, AttributeOf(a1, s) and Eternal(s) implies EternalAttribute(a1) by ground attribute_as_eternal_as_substance
+  step attribute_as_eternal_as_substance_g: every a1: Attribute, AttributeOf(a1, g) and Eternal(g) implies EternalAttribute(a1) by everyElim attribute_as_eternal_as_substance with g
+  step attribute_as_eternal_as_substance_g_a: AttributeOf(a, g) and Eternal(g) implies EternalAttribute(a) by everyElim attribute_as_eternal_as_substance_g with a
+  step together_3: AttributeOf(a, g) and Eternal(g) by andIntro attribute_of_a_g, suppose_eternal_g
+  step eternal_attribute_a: EternalAttribute(a) by impliesElim attribute_as_eternal_as_substance_g_a, together_3
+  step not_eternal_g: not Eternal(g) by notIntro suppose_eternal_g, eternal_attribute_a, not_eternal_attribute_a
+  step p19: not some g1: Thing, God(g1) and not Eternal(g1) by ground P19
+  step together_4: God(g) and not Eternal(g) by andIntro god_g, not_eternal_g
+  step exception_to_p19: some g1: Thing, God(g1) and not Eternal(g1) by someIntro together_4 with g
+  step absurd: not some g1: Thing, some a1: Attribute, God(g1) and AttributeOf(a1, g1) and not EternalAttribute(a1) by notIntro contrary, exception_to_p19, p19
+  step absurd_for_any_a: not some g1: Thing, some a1: Attribute, God(g1) and AttributeOf(a1, g1) and not EternalAttribute(a1) by someElim case_of_g, case, absurd with a
+  step absurd_for_any_g: not some g1: Thing, some a1: Attribute, God(g1) and AttributeOf(a1, g1) and not EternalAttribute(a1) by someElim contrary, case_of_g, absurd_for_any_a with g
+  step conclusion: not some g1: Thing, some a1: Attribute, God(g1) and AttributeOf(a1, g1) and not EternalAttribute(a1) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation P20_dem of P20
+  adds P10_n_some_attribute, eternal_attribute_explains_existence, same_ground_is_same_thing
+  note "An attribute that constitutes the essence of God is eternal, and so explains his existence too."
+  witness g: Thing
+  witness a: Attribute
+  step contrary: some g1: Thing, God(g1) and not ExistenceIsEssence(g1) by suppose
+  step case: God(g) and not ExistenceIsEssence(g) by suppose
+  step god_g: God(g) by andElimLeft case
+  step substance_g: Substance(g) by andElimLeft god_g
+  step not_existence_is_essence_g: not ExistenceIsEssence(g) by andElimRight case
+  step p10_n_some_attribute: every s: Thing, Substance(s) implies some a1: Attribute, AttributeOf(a1, s) by ground P10_n_some_attribute
+  step p10_n_some_attribute_g: Substance(g) implies some a1: Attribute, AttributeOf(a1, g) by everyElim p10_n_some_attribute with g
+  step some_attribute_of_a1_g: some a1: Attribute, AttributeOf(a1, g) by impliesElim p10_n_some_attribute_g, substance_g
+  step suppose_some: some a1: Attribute, AttributeOf(a1, g) by suppose
+  step case_of_a: AttributeOf(a, g) by suppose
+  step suppose_eternal_attribute_a: EternalAttribute(a) by suppose
+  step eternal_attribute_explains_existence: every x: Thing, every a1: Attribute, AttributeOf(a1, x) and EternalAttribute(a1) implies ExplainsExistence(a1, x) by ground eternal_attribute_explains_existence
+  step eternal_attribute_explains_existence_g: every a1: Attribute, AttributeOf(a1, g) and EternalAttribute(a1) implies ExplainsExistence(a1, g) by everyElim eternal_attribute_explains_existence with g
+  step eternal_attribute_explains_existence_g_a: AttributeOf(a, g) and EternalAttribute(a) implies ExplainsExistence(a, g) by everyElim eternal_attribute_explains_existence_g with a
+  step together_2: AttributeOf(a, g) and EternalAttribute(a) by andIntro case_of_a, suppose_eternal_attribute_a
+  step explains_existence_a_g: ExplainsExistence(a, g) by impliesElim eternal_attribute_explains_existence_g_a, together_2
+  step same_ground_is_same_thing: every x: Thing, every a1: Attribute, AttributeOf(a1, x) and ExplainsExistence(a1, x) implies ExistenceIsEssence(x) by ground same_ground_is_same_thing
+  step same_ground_is_same_thing_g: every a1: Attribute, AttributeOf(a1, g) and ExplainsExistence(a1, g) implies ExistenceIsEssence(g) by everyElim same_ground_is_same_thing with g
+  step same_ground_is_same_thing_g_a: AttributeOf(a, g) and ExplainsExistence(a, g) implies ExistenceIsEssence(g) by everyElim same_ground_is_same_thing_g with a
+  step together_3: AttributeOf(a, g) and ExplainsExistence(a, g) by andIntro case_of_a, explains_existence_a_g
+  step existence_is_essence_g: ExistenceIsEssence(g) by impliesElim same_ground_is_same_thing_g_a, together_3
+  step not_eternal_attribute_a: not EternalAttribute(a) by notIntro suppose_eternal_attribute_a, existence_is_essence_g, not_existence_is_essence_g
+  step p19_attributes: not some g1: Thing, some a1: Attribute, God(g1) and AttributeOf(a1, g1) and not EternalAttribute(a1) by ground P19_attributes
+  step together_4: God(g) and AttributeOf(a, g) by andIntro god_g, case_of_a
+  step together_5: God(g) and AttributeOf(a, g) and not EternalAttribute(a) by andIntro together_4, not_eternal_attribute_a
+  step exception_to_p19_attributes: some a1: Attribute, God(g) and AttributeOf(a1, g) and not EternalAttribute(a1) by someIntro together_5 with a
+  step exception_to_p19_attributes_2: some g1: Thing, some a1: Attribute, God(g1) and AttributeOf(a1, g1) and not EternalAttribute(a1) by someIntro exception_to_p19_attributes with g
+  step absurd: not some a1: Attribute, AttributeOf(a1, g) by notIntro suppose_some, exception_to_p19_attributes_2, p19_attributes
+  step absurd_for_any_a: not some a1: Attribute, AttributeOf(a1, g) by someElim some_attribute_of_a1_g, case_of_a, absurd with a
+  step absurd_2: not some g1: Thing, God(g1) and not ExistenceIsEssence(g1) by notIntro contrary, some_attribute_of_a1_g, absurd_for_any_a
+  step absurd_for_any_g: not some g1: Thing, God(g1) and not ExistenceIsEssence(g1) by someElim contrary, case, absurd_2 with g
+  step conclusion: not some g1: Thing, God(g1) and not ExistenceIsEssence(g1) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation P20_C2_steps of P20_C2
+  adds existence_changes_with_essence
+  note "A change in his existence would be a change in his essence."
+  witness g: Thing
+  step contrary: some g1: Thing, God(g1) and ChangeableInExistence(g1) by suppose
+  step case: God(g) and ChangeableInExistence(g) by suppose
+  step god_g: God(g) by andElimLeft case
+  step changeable_in_existence_g: ChangeableInExistence(g) by andElimRight case
+  step suppose_existence_is_essence_g: ExistenceIsEssence(g) by suppose
+  step existence_changes_with_essence: every x: Thing, ExistenceIsEssence(x) and ChangeableInExistence(x) implies ChangeableInEssence(x) by ground existence_changes_with_essence
+  step existence_changes_with_essence_g: ExistenceIsEssence(g) and ChangeableInExistence(g) implies ChangeableInEssence(g) by everyElim existence_changes_with_essence with g
+  step together_2: ExistenceIsEssence(g) and ChangeableInExistence(g) by andIntro suppose_existence_is_essence_g, changeable_in_existence_g
+  step changeable_in_essence_g: ChangeableInEssence(g) by impliesElim existence_changes_with_essence_g, together_2
+  step p20_c2_essence: every x: Thing, not ChangeableInEssence(x) by ground P20_C2_essence
+  step p20_c2_essence_g: not ChangeableInEssence(g) by everyElim p20_c2_essence with g
+  step not_existence_is_essence_g: not ExistenceIsEssence(g) by notIntro suppose_existence_is_essence_g, changeable_in_essence_g, p20_c2_essence_g
+  step p20: not some g1: Thing, God(g1) and not ExistenceIsEssence(g1) by ground P20
+  step together_3: God(g) and not ExistenceIsEssence(g) by andIntro god_g, not_existence_is_essence_g
+  step exception_to_p20: some g1: Thing, God(g1) and not ExistenceIsEssence(g1) by someIntro together_3 with g
+  step absurd: not some g1: Thing, God(g1) and ChangeableInExistence(g1) by notIntro contrary, exception_to_p20, p20
+  step absurd_for_any_g: not some g1: Thing, God(g1) and ChangeableInExistence(g1) by someElim contrary, case, absurd with g
+  step conclusion: not some g1: Thing, God(g1) and ChangeableInExistence(g1) by notIntro contrary, contrary, absurd_for_any_g

@@ -5,6 +5,11 @@ import Std.Parts
 import Ethics.I.Definitions
 import Ethics.I.Existence
 import Ethics.I.Unity
+import Ethics.I.Axioms
+import Ethics.I.Production
+import Ethics.I.Modes
+import Ethics.I.Necessity
+import Ethics.I.Appendix
 
 commitment ground_is_prior: every m: Thing, every s: Thing, DependsOn(m, s) implies PriorByNature(s, m)
   note "Added for P1. What a thing exists in and is conceived through is prior to it by nature. D3 and D5 do not say what priority is."
@@ -83,3 +88,120 @@ commitment conceived_through_the_same: every x: Thing, every y: Thing, every z: 
 
 commitment some_substance_is_extended: some s: Thing, Substance(s) and AttributeOf(Extension, s)
   note "Added for the note to P15. Extension is an attribute of some substance, as the opponents also grant."
+
+commitment intellect_infers_properties: every g: Thing, every x: Thing, God(g) and WithinInfiniteIntellect(x) implies PropertyOf(x, g)
+  note "Added for P16. Whatever an infinite intellect can grasp is a property inferred from the definition of God."
+
+commitment follows_from_is_caused: every g: Thing, every x: Thing, FollowsFromNatureOf(x, g) implies CauseOf(g, x)
+  note "Added for the first corollary to P16. What follows from the nature of a thing is caused by it."
+
+commitment what_exists_is_conceivable: every x: Thing, Exists(x) implies WithinInfiniteIntellect(x)
+  note "Added for P18 and later. P16 speaks of what an infinite intellect can grasp. This applies it to whatever exists."
+
+commitment necessary_is_actual: every x: Thing, NecessarilyExists(x) implies Exists(x)
+  note "Added for P17 and P18. What necessarily exists does exist."
+
+commitment determiner_exists: every x: Thing, every y: Thing, DeterminedBy(x, y) implies Exists(y)
+  note "Added for P17. Only what exists determines anything."
+
+commitment not_determined_from_within: every g: Thing, every y: Thing, God(g) and Other(y, g) and In(y, g) implies not DeterminedBy(g, y)
+  note "Added for P17. What is in God does not determine him. The text says only that nothing outside him does."
+
+commitment unconstrained_is_self_determined: every x: Thing, not Constrained(x) implies DeterminedBy(x, x)
+  note "Added for P17. What nothing else determines is determined by itself."
+
+commitment moving_is_determining: every c: Thing, every x: Thing, MovesToAct(c, x) implies DeterminedBy(x, c)
+  note "Added for the first corollary to P17."
+
+commitment self_caused_by_nature_alone: every x: Thing, SelfCaused(x) implies ExistsByItsNatureAlone(x)
+  note "Added for the second corollary to P17. The proof of P24 says so later."
+
+commitment by_nature_alone_is_substance: every x: Thing, ExistsByItsNatureAlone(x) implies Substance(x)
+  note "Added for the second corollary to P17. Only a substance exists by its own nature alone."
+
+commitment essence_is_definition: every x: Thing, EssenceInvolvesExistence(x) implies ExistenceFollowsFromDefinition(x)
+  note "Added for P19, which says that the two are `the same thing`."
+
+commitment attribute_as_eternal_as_substance: every s: Thing, every a: Attribute, AttributeOf(a, s) and Eternal(s) implies EternalAttribute(a)
+  note "Added for P19. The eternity of a substance belongs to each of its attributes."
+
+commitment eternal_attribute_explains_existence: every x: Thing, every a: Attribute, AttributeOf(a, x) and EternalAttribute(a) implies ExplainsExistence(a, x)
+  note "Added for P20. An eternal attribute explains the existence of what has it."
+
+commitment same_ground_is_same_thing: every x: Thing, every a: Attribute, AttributeOf(a, x) and ExplainsExistence(a, x) implies ExistenceIsEssence(x)
+  note "Added for P20. If what constitutes the essence also explains the existence, the two are one."
+
+commitment existence_changes_with_essence: every x: Thing, ExistenceIsEssence(x) and ChangeableInExistence(x) implies ChangeableInEssence(x)
+  note "Added for the second corollary to P20."
+
+commitment finite_is_given_without: every a: Attribute, every x: Thing, FollowsFromAttribute(x, a) and FiniteAfterItsKind(x) implies GivenWithout(a, x)
+  note "Added for P21. If what follows from an attribute were finite, the attribute would be given where it does not follow."
+
+commitment passing_is_given_without: every a: Attribute, every x: Thing, FollowsFromAttribute(x, a) and LimitedDuration(x) implies GivenWithout(a, x)
+  note "Added for P21. The same for what has a limited duration."
+
+commitment follows_as_modified: every a: Attribute, every m: Thing, every x: Thing, FollowsThrough(x, a, m) implies not GivenModifiedWithout(a, m, x)
+  note "Added for P22. The counterpart of the hypothesis in P21."
+
+commitment lesser_is_given_without: every a: Attribute, every m: Thing, every x: Thing, NecessaryAndInfinite(m) and FollowsThrough(x, a, m) and not NecessaryAndInfinite(x) implies GivenModifiedWithout(a, m, x)
+  note "Added for P22. The counterpart of the two principles added for P21."
+
+commitment infinite_mode_through_attribute: every g: Thing, every x: Thing, God(g) and ModeOf(x, g) and NecessaryAndInfinite(x) implies some a: Attribute, AttributeOf(a, g) and ConceivedAbsolutelyThrough(x, a)
+  note "Added for P23, whose proof says that such a mode `must necessarily be inferred` through an attribute."
+
+commitment always_is_necessary: every a: Attribute, every m: Thing, FollowsFromAttribute(m, a) and not LimitedDuration(m) implies NecessarilyExists(m)
+  note "Added for P23. What follows from an attribute and always exists does so necessarily."
+
+commitment own_nature_leaves_no_other_cause: every c: Thing, every x: Thing, ExistsByItsNatureAlone(x) and Other(c, x) implies not CauseOf(c, x)
+  note "Added for P24. What exists by its own nature alone is not produced by something else."
+
+commitment essence_known_through_cause: every g: Thing, every x: Thing, God(g) and not CauseOfEssence(g, x) implies not ConceivedThrough(x, g)
+  note "Added for P25. The proof draws this from A4, which says only the converse, and not of essences."
+
+commitment cause_of_condition_determines: every c: Thing, every d: Thing, every x: Thing, ConditionOf(d, x) and CauseOf(c, d) implies DeterminedBy(x, c)
+  note "Added for P26. The cause of what conditions a thing determines that thing."
+
+commitment determiner_is_cause: every x: Thing, every y: Thing, DeterminedBy(x, y) implies CauseOf(y, x)
+  note "Added for P27, so that A3 applies to what determines a thing."
+
+commitment unconditioned_need_not_follow: every x: Thing, every y: Thing, DeterminedBy(x, y) and CanUnconditionItself(x) implies not FollowsFrom(x, y)
+  note "Added for P27. What could undo its condition would not follow from it."
+
+commitment finite_or_infinite: every m: Thing, Exists(m) and not NecessaryAndInfinite(m) implies FiniteThing(m)
+  note "Added for P28 and P32. What exists is either necessary and infinite or finite and of limited duration."
+
+commitment modification_determines: every x: Thing, every a: Attribute, every m: Thing, FollowsThrough(x, a, m) implies Other(m, x) and DeterminedBy(x, m)
+  note "Added for P28. The modification through which a thing follows is something else, and determines it."
+
+commitment follows_is_not_contingent: every g: Thing, every x: Thing, God(g) and FollowsFromNatureOf(x, g) implies not Contingent(x)
+  note "Added for P29. What follows from the nature of God is not contingent."
+
+commitment thinking_mode_is_not_god: every g: Thing, every x: Thing, God(g) and ModeOfThinking(x) implies Other(g, x)
+  note "Added for P31 and P32. God is not a mode of thinking."
+
+commitment will_is_conditioned: every w: Thing, Exists(w) and Will(w) implies ConditionedToAct(w)
+  note "Added for P32. A will that exists is conditioned to act."
+
+commitment otherwise_means_another_nature: every g: Thing, every x: Thing, God(g) and FollowsFromNatureOf(x, g) and CouldHaveBeenOtherwise(x) implies CouldHaveAnotherNature(g)
+  note "Added for P33. The proof says this of things that follow from God."
+
+commitment cause_of_all_is_power: every g: Thing, God(g) and SelfCaused(g) and not (some x: Thing, WithinInfiniteIntellect(x) and not FollowsFromNatureOf(x, g)) implies PowerIsEssence(g)
+  note "Added for P34. If God and all things are from his essence alone, his power is his essence."
+
+commitment follows_from_god_is_necessary: every g: Thing, every x: Thing, God(g) and FollowsFromNatureOf(x, g) implies NecessarilyExists(x)
+  note "Added for P35. What follows from the nature of God necessarily exists."
+
+commitment mode_expresses_power: every g: Thing, every x: Thing, God(g) and ModeOf(x, g) implies ExpressesPowerOf(x, g)
+  note "Added for P36. A mode expresses the power of God."
+
+commitment expressed_power_has_effects: every g: Thing, every x: Thing, God(g) and PowerIsEssence(g) and ExpressesPowerOf(x, g) implies some e: Thing, FollowsFromNatureOf(e, x)
+  note "Added for P36. What expresses the power of God has some effect."
+
+commitment ends_need_free_will: every g: Thing, every x: Thing, every e: Thing, God(g) and Exists(x) and MadeForTheSakeOf(x, e) implies ActsFromFreeWill(g)
+  note "Added for the Appendix. If things were made for an end, God would act from free will."
+
+commitment more_perfect_one_way: every x: Thing, every y: Thing, MorePerfect(x, y) implies not MorePerfect(y, x)
+  note "Added for the Appendix. Of two things, each is not more perfect than the other."
+
+commitment god_lacks_nothing: every g: Thing, every e: Thing, God(g) implies not Lacks(g, e)
+  note "Added for the Appendix. The perfection of God leaves nothing for him to lack."

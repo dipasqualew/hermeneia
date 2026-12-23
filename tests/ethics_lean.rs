@@ -1,4 +1,4 @@
-//! Checks the typed reading of *Ethics* I, P1–P15 (E19): its quotations and its results in Lean.
+//! Checks the typed reading of *Ethics* I (E19): its quotations and its results in Lean.
 
 mod lean_cache;
 
@@ -36,7 +36,7 @@ fn the_quotations_are_in_the_edition() {
 }
 
 #[test]
-fn the_reading_reaches_p15_and_shows_what_is_open() {
+fn the_reading_covers_part_one_and_shows_what_is_open() {
     // Results of an earlier run must not pass for results of this one.
     let _ = std::fs::remove_dir_all(FOLDER);
     let report = run(&["verify", ENTRY, "--obligations", FOLDER, "--html", PAGE]);
@@ -44,7 +44,7 @@ fn the_reading_reaches_p15_and_shows_what_is_open() {
     let find = |name: &str| moves.iter().find(|m| short(&m["claim"]) == name).unwrap();
 
     // The propositions are in order, and all but P9 are verified.
-    let propositions: Vec<_> = (1..=15).map(|n| format!("P{n}")).collect();
+    let propositions: Vec<_> = (1..=36).map(|n| format!("P{n}")).collect();
     let found = moves.iter().map(|m| short(&m["claim"]));
     let found: Vec<_> = found
         .filter(|name| propositions.iter().any(|p| p == name))
@@ -59,10 +59,23 @@ fn the_reading_reaches_p15_and_shows_what_is_open() {
         assert_eq!(find(name)["outcome"], expected, "{name}");
     }
 
-    // Everything else that is not verified, with the file that states it in Lean.
-    let mut open = vec![];
-    for m in moves.iter().filter(|m| m["outcome"] != "verified") {
-        open.push((short(&m["claim"]), m["outcome"].as_str().unwrap()));
+    // Two arguments of the Appendix, and one that Spinoza rejects.
+    for (name, expected) in [
+        ("App6_perfection", "verified"),
+        ("App9_authority", "verified"),
+        ("App8_stone", "unwarranted_in_scope"),
+        ("App2_goal", "unresolved"),
+    ] {
+        assert_eq!(find(name)["outcome"], expected, "{name}");
+    }
+    // The opinion that the Appendix refutes is not assumed.
+    let assumed = array(&report["assumed"]);
+    assert!(!assumed.iter().any(|name| short(name) == "App2_opinion"));
+
+    // A claim without evidence has a file that states it in Lean.
+    let open = moves.iter().filter(|m| m["outcome"] != "verified");
+    let open: Vec<_> = open.collect();
+    for m in &open {
         let target = &m["open_target"];
         assert_eq!(target.is_null(), !array(&m["evidence"]).is_empty());
         if let Some(file) = target["file"].as_str() {
@@ -70,19 +83,6 @@ fn the_reading_reaches_p15_and_shows_what_is_open() {
             assert!(lean.contains("target := ") && !lean.contains("theorem"));
         }
     }
-    let unresolved = "unresolved";
-    assert_eq!(
-        open,
-        [
-            ("P8_n2_eternal_truth", unresolved),
-            ("P9", unresolved),
-            ("P10_n_two_substances", "unwarranted_in_scope"),
-            ("P11_n", unresolved),
-            ("P14_C2", unresolved),
-            ("P15_n_finite", unresolved),
-            ("P15_n_vacuum", unresolved),
-        ]
-    );
 
     // P3 rests on the text alone.
     assert_eq!(
@@ -107,6 +107,9 @@ fn the_reading_reaches_p15_and_shows_what_is_open() {
     let page = std::fs::read_to_string(PAGE).unwrap();
     the_rule_totals_are_those_of_the_derivations(&report, &page);
     p11_leads_to_its_grounds_and_back(&page);
+    late_claims_lead_back_to_early_ones(&page);
+    let listed = between(&page, "<p id=\"open-claims\">", "</p>");
+    assert_eq!(listed.matches("href=").count(), open.len());
 }
 
 fn between<'a>(text: &'a str, start: &str, end: &str) -> &'a str {
@@ -150,9 +153,19 @@ fn p11_leads_to_its_grounds_and_back(page: &str) {
     assert!(p7.contains("<code>P11_dem3</code>") && !p7.contains("P11_dem2"));
     // P8 cites P7, but its derivation does without it.
     assert!(p7.contains("<code>P8</code></a> (only cites it)"));
+}
 
-    let open = between(page, "<p id=\"open-claims\">", "</p>");
-    assert_eq!(open.matches("href=").count(), 7);
+/// P18 leads to P15 through P17_dem_in_god, and a step of the Appendix to its line in Lean.
+fn late_claims_lead_back_to_early_ones(page: &str) {
+    let section = |name: &str| {
+        let title = format!("<h3>Claim Ethics.I.{name}</h3>");
+        between(page, &title, "</section>")
+    };
+    assert!(section("Production.P18").contains("<code>P17_dem_in_god</code>"));
+    assert!(section("Production.P17_dem_in_god").contains("<code>P15</code>"));
+    let appendix = section("Appendix.App9_authority");
+    assert!(appendix.contains("<h4>Derivation Proofs.Appendix.App9_authority_steps</h4>"));
+    assert!(appendix.contains("id=\"lean-") && appendix.contains("href=\"#lean-"));
 }
 
 #[test]

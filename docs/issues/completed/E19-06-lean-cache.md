@@ -25,7 +25,7 @@ Run `verify` again after a small edit and wait only for the proofs that the edit
 
 ## Acceptance criteria
 
-- A second `verify` of `fixtures/ethics-lean/P1toP15.hn` starts Lean for no obligation and gives a byte-identical report.
+- A second `verify` of `fixtures/ethics-lean/PartOne.hn` starts Lean for no obligation and gives a byte-identical report.
 - After an edit to one derivation, Lean checks only the obligations whose generated text changed.
 - A change to the checker, the toolchain or the expected verdict makes every affected entry unusable. A damaged entry is checked again.
 - One documented option checks everything afresh.
@@ -41,4 +41,4 @@ With a full cache Lean might not be installed at all. Decide whether `verify` sh
 - **Without it.** `HERMENEIA_NO_CACHE=1` checks everything afresh.
 - **Lean is still needed.** `verify` asks for the pinned version each time, which is cheap. The checker is compiled only when an obligation has to be checked.
 - **Trust.** See AS-72.
-- **Tests** share a cache in `target/tmp`, which replaces their stand-in for `lean`. Tests of failures of Lean turn it off, and `only_what_changed_is_checked_again` in `tests/verify.rs` covers the acceptance criteria with a cache of its own. The times above are from `P1toP15.hn`, and the test uses a shorter chain.
+- **Tests** share a cache in `target/tmp`, which replaces their stand-in for `lean`. Tests of failures of Lean turn it off, and `only_what_changed_is_checked_again` in `tests/verify.rs` covers the acceptance criteria with a cache of its own. The times above are from this entry when it stopped at P15, and the test uses a shorter chain.

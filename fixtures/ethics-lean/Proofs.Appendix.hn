@@ -1,0 +1,203 @@
+typed module Proofs.Appendix
+import Std.Things
+import Std.Causation
+import Ethics.I.Definitions
+import Ethics.I.Axioms
+import Ethics.I.Propositions
+import Ethics.I.Existence
+import Ethics.I.Unity
+import Ethics.I.Production
+import Ethics.I.Modes
+import Ethics.I.Necessity
+import Ethics.I.Appendix
+import Readings.Commitments
+
+derivation App1_summary_steps of App1_summary
+  adds what_exists_is_conceivable
+  note "The results cited, taken together."
+  witness g: Thing
+  witness x: Thing
+  step contrary: some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not (NecessarilyExists(g1) and Free(g1) and IndwellingCauseOf(g1, x1) and FollowsFromNatureOf(x1, g1) and not ActsFromFreeWill(g1)) by suppose
+  step case_of_g: some x1: Thing, God(g) and Exists(x1) and not (NecessarilyExists(g) and Free(g) and IndwellingCauseOf(g, x1) and FollowsFromNatureOf(x1, g) and not ActsFromFreeWill(g)) by suppose
+  step case: God(g) and Exists(x) and not (NecessarilyExists(g) and Free(g) and IndwellingCauseOf(g, x) and FollowsFromNatureOf(x, g) and not ActsFromFreeWill(g)) by suppose
+  step together: God(g) and Exists(x) by andElimLeft case
+  step god_g: God(g) by andElimLeft together
+  step exists_x: Exists(x) by andElimRight together
+  step not_together: not (NecessarilyExists(g) and Free(g) and IndwellingCauseOf(g, x) and FollowsFromNatureOf(x, g) and not ActsFromFreeWill(g)) by andElimRight case
+  step what_exists_is_conceivable: every x1: Thing, Exists(x1) implies WithinInfiniteIntellect(x1) by ground what_exists_is_conceivable
+  step what_exists_is_conceivable_x: Exists(x) implies WithinInfiniteIntellect(x) by everyElim what_exists_is_conceivable with x
+  step within_infinite_intellect_x: WithinInfiniteIntellect(x) by impliesElim what_exists_is_conceivable_x, exists_x
+  step suppose_follows_from_nature_of_x_g: FollowsFromNatureOf(x, g) by suppose
+  step suppose_necessarily_exists_g: NecessarilyExists(g) by suppose
+  step suppose_free_g: Free(g) by suppose
+  step suppose_indwelling_cause_of_g_x: IndwellingCauseOf(g, x) by suppose
+  step suppose_acts_from_free_will_g: ActsFromFreeWill(g) by suppose
+  step p32_c1: not some g1: Thing, God(g1) and ActsFromFreeWill(g1) by ground P32_C1
+  step together_4: God(g) and ActsFromFreeWill(g) by andIntro god_g, suppose_acts_from_free_will_g
+  step exception_to_p32_c1: some g1: Thing, God(g1) and ActsFromFreeWill(g1) by someIntro together_4 with g
+  step not_acts_from_free_will_g: not ActsFromFreeWill(g) by notIntro suppose_acts_from_free_will_g, exception_to_p32_c1, p32_c1
+  step together_5: NecessarilyExists(g) and Free(g) by andIntro suppose_necessarily_exists_g, suppose_free_g
+  step together_6: NecessarilyExists(g) and Free(g) and IndwellingCauseOf(g, x) by andIntro together_5, suppose_indwelling_cause_of_g_x
+  step together_7: NecessarilyExists(g) and Free(g) and IndwellingCauseOf(g, x) and FollowsFromNatureOf(x, g) by andIntro together_6, suppose_follows_from_nature_of_x_g
+  step together_8: NecessarilyExists(g) and Free(g) and IndwellingCauseOf(g, x) and FollowsFromNatureOf(x, g) and not ActsFromFreeWill(g) by andIntro together_7, not_acts_from_free_will_g
+  step not_indwelling_cause_of_g_x: not IndwellingCauseOf(g, x) by notIntro suppose_indwelling_cause_of_g_x, together_8, not_together
+  step p18: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not IndwellingCauseOf(g1, x1) by ground P18
+  step together_9: God(g) and Exists(x) and not IndwellingCauseOf(g, x) by andIntro together, not_indwelling_cause_of_g_x
+  step exception_to_p18: some x1: Thing, God(g) and Exists(x1) and not IndwellingCauseOf(g, x1) by someIntro together_9 with x
+  step exception_to_p18_2: some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not IndwellingCauseOf(g1, x1) by someIntro exception_to_p18 with g
+  step not_free_g: not Free(g) by notIntro suppose_free_g, exception_to_p18_2, p18
+  step p17_c2_free: not some g1: Thing, God(g1) and not Free(g1) by ground P17_C2_free
+  step together_10: God(g) and not Free(g) by andIntro god_g, not_free_g
+  step exception_to_p17_c2_free: some g1: Thing, God(g1) and not Free(g1) by someIntro together_10 with g
+  step not_necessarily_exists_g: not NecessarilyExists(g) by notIntro suppose_necessarily_exists_g, exception_to_p17_c2_free, p17_c2_free
+  step p11: not some g1: Thing, God(g1) and not NecessarilyExists(g1) by ground P11
+  step together_11: God(g) and not NecessarilyExists(g) by andIntro god_g, not_necessarily_exists_g
+  step exception_to_p11: some g1: Thing, God(g1) and not NecessarilyExists(g1) by someIntro together_11 with g
+  step not_follows_from_nature_of_x_g: not FollowsFromNatureOf(x, g) by notIntro suppose_follows_from_nature_of_x_g, exception_to_p11, p11
+  step p16: not some g1: Thing, some x1: Thing, God(g1) and WithinInfiniteIntellect(x1) and not FollowsFromNatureOf(x1, g1) by ground P16
+  step together_12: God(g) and WithinInfiniteIntellect(x) by andIntro god_g, within_infinite_intellect_x
+  step together_13: God(g) and WithinInfiniteIntellect(x) and not FollowsFromNatureOf(x, g) by andIntro together_12, not_follows_from_nature_of_x_g
+  step exception_to_p16: some x1: Thing, God(g) and WithinInfiniteIntellect(x1) and not FollowsFromNatureOf(x1, g) by someIntro together_13 with x
+  step exception_to_p16_2: some g1: Thing, some x1: Thing, God(g1) and WithinInfiniteIntellect(x1) and not FollowsFromNatureOf(x1, g1) by someIntro exception_to_p16 with g
+  step absurd: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not (NecessarilyExists(g1) and Free(g1) and IndwellingCauseOf(g1, x1) and FollowsFromNatureOf(x1, g1) and not ActsFromFreeWill(g1)) by notIntro contrary, exception_to_p16_2, p16
+  step absurd_for_any_x: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not (NecessarilyExists(g1) and Free(g1) and IndwellingCauseOf(g1, x1) and FollowsFromNatureOf(x1, g1) and not ActsFromFreeWill(g1)) by someElim case_of_g, case, absurd with x
+  step absurd_for_any_g: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not (NecessarilyExists(g1) and Free(g1) and IndwellingCauseOf(g1, x1) and FollowsFromNatureOf(x1, g1) and not ActsFromFreeWill(g1)) by someElim contrary, case_of_g, absurd_for_any_x with g
+  step conclusion: not some g1: Thing, some x1: Thing, God(g1) and Exists(x1) and not (NecessarilyExists(g1) and Free(g1) and IndwellingCauseOf(g1, x1) and FollowsFromNatureOf(x1, g1) and not ActsFromFreeWill(g1)) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation App5_not_from_anger_steps of App5_not_from_anger
+  note "One pious person who meets with misfortune is enough."
+  witness p: Thing
+  step contrary: every p1: Thing, MeetsMisfortune(p1) implies not Pious(p1) by suppose
+  step app5_alike: some p1: Thing, Pious(p1) and MeetsMisfortune(p1) by ground App5_alike
+  step suppose_some: some p1: Thing, Pious(p1) and MeetsMisfortune(p1) by suppose
+  step case_of_p: Pious(p) and MeetsMisfortune(p) by suppose
+  step pious_p: Pious(p) by andElimLeft case_of_p
+  step meets_misfortune_p: MeetsMisfortune(p) by andElimRight case_of_p
+  step explanation_p: MeetsMisfortune(p) implies not Pious(p) by everyElim contrary with p
+  step not_pious_p: not Pious(p) by impliesElim explanation_p, meets_misfortune_p
+  step absurd: not some p1: Thing, Pious(p1) and MeetsMisfortune(p1) by notIntro suppose_some, pious_p, not_pious_p
+  step absurd_for_any_p: not some p1: Thing, Pious(p1) and MeetsMisfortune(p1) by someElim app5_alike, case_of_p, absurd with p
+  step conclusion: not every p1: Thing, MeetsMisfortune(p1) implies not Pious(p1) by notIntro contrary, app5_alike, absurd_for_any_p
+
+derivation App6_no_end_steps of App6_no_end
+  adds ends_need_free_will
+  note "God would act from free will, against the first corollary to P32. P16 is cited but not used."
+  witness g: Thing
+  witness x: Thing
+  witness e: Thing
+  step contrary: some g1: Thing, some x1: Thing, some e1: Thing, God(g1) and Exists(x1) and MadeForTheSakeOf(x1, e1) by suppose
+  step case_of_g: some x1: Thing, some e1: Thing, God(g) and Exists(x1) and MadeForTheSakeOf(x1, e1) by suppose
+  step case_of_x: some e1: Thing, God(g) and Exists(x) and MadeForTheSakeOf(x, e1) by suppose
+  step case: God(g) and Exists(x) and MadeForTheSakeOf(x, e) by suppose
+  step together: God(g) and Exists(x) by andElimLeft case
+  step god_g: God(g) by andElimLeft together
+  step ends_need_free_will: every g1: Thing, every x1: Thing, every e1: Thing, God(g1) and Exists(x1) and MadeForTheSakeOf(x1, e1) implies ActsFromFreeWill(g1) by ground ends_need_free_will
+  step ends_need_free_will_g: every x1: Thing, every e1: Thing, God(g) and Exists(x1) and MadeForTheSakeOf(x1, e1) implies ActsFromFreeWill(g) by everyElim ends_need_free_will with g
+  step ends_need_free_will_g_x: every e1: Thing, God(g) and Exists(x) and MadeForTheSakeOf(x, e1) implies ActsFromFreeWill(g) by everyElim ends_need_free_will_g with x
+  step ends_need_free_will_g_x_e: God(g) and Exists(x) and MadeForTheSakeOf(x, e) implies ActsFromFreeWill(g) by everyElim ends_need_free_will_g_x with e
+  step acts_from_free_will_g: ActsFromFreeWill(g) by impliesElim ends_need_free_will_g_x_e, case
+  step p32_c1: not some g1: Thing, God(g1) and ActsFromFreeWill(g1) by ground P32_C1
+  step together_3: God(g) and ActsFromFreeWill(g) by andIntro god_g, acts_from_free_will_g
+  step exception_to_p32_c1: some g1: Thing, God(g1) and ActsFromFreeWill(g1) by someIntro together_3 with g
+  step absurd: not some g1: Thing, some x1: Thing, some e1: Thing, God(g1) and Exists(x1) and MadeForTheSakeOf(x1, e1) by notIntro contrary, exception_to_p32_c1, p32_c1
+  step absurd_for_any_e: not some g1: Thing, some x1: Thing, some e1: Thing, God(g1) and Exists(x1) and MadeForTheSakeOf(x1, e1) by someElim case_of_x, case, absurd with e
+  step absurd_for_any_x: not some g1: Thing, some x1: Thing, some e1: Thing, God(g1) and Exists(x1) and MadeForTheSakeOf(x1, e1) by someElim case_of_g, case_of_x, absurd_for_any_e with x
+  step absurd_for_any_g: not some g1: Thing, some x1: Thing, some e1: Thing, God(g1) and Exists(x1) and MadeForTheSakeOf(x1, e1) by someElim contrary, case_of_g, absurd_for_any_x with g
+  step conclusion: not some g1: Thing, some x1: Thing, some e1: Thing, God(g1) and Exists(x1) and MadeForTheSakeOf(x1, e1) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation App6_perfection_steps of App6_perfection
+  adds more_perfect_one_way
+  note "Each would be more perfect than the other. The text takes for granted that this is absurd, and the added principle says so."
+  witness g: Thing
+  witness x: Thing
+  witness y: Thing
+  step contrary: some g1: Thing, some x1: Thing, some y1: Thing, God(g1) and ImmediatelyProducedBy(x1, g1) and ProducedThroughOthersBy(y1, g1) and MadeForTheSakeOf(x1, y1) by suppose
+  step case_of_g: some x1: Thing, some y1: Thing, God(g) and ImmediatelyProducedBy(x1, g) and ProducedThroughOthersBy(y1, g) and MadeForTheSakeOf(x1, y1) by suppose
+  step case_of_x: some y1: Thing, God(g) and ImmediatelyProducedBy(x, g) and ProducedThroughOthersBy(y1, g) and MadeForTheSakeOf(x, y1) by suppose
+  step case: God(g) and ImmediatelyProducedBy(x, g) and ProducedThroughOthersBy(y, g) and MadeForTheSakeOf(x, y) by suppose
+  step together: God(g) and ImmediatelyProducedBy(x, g) and ProducedThroughOthersBy(y, g) by andElimLeft case
+  step made_for_the_sake_of_x_y: MadeForTheSakeOf(x, y) by andElimRight case
+  step app6_immediate: every g1: Thing, every x1: Thing, every y1: Thing, God(g1) and ImmediatelyProducedBy(x1, g1) and ProducedThroughOthersBy(y1, g1) implies MorePerfect(x1, y1) by ground App6_immediate
+  step app6_immediate_g: every x1: Thing, every y1: Thing, God(g) and ImmediatelyProducedBy(x1, g) and ProducedThroughOthersBy(y1, g) implies MorePerfect(x1, y1) by everyElim app6_immediate with g
+  step app6_immediate_g_x: every y1: Thing, God(g) and ImmediatelyProducedBy(x, g) and ProducedThroughOthersBy(y1, g) implies MorePerfect(x, y1) by everyElim app6_immediate_g with x
+  step app6_immediate_g_x_y: God(g) and ImmediatelyProducedBy(x, g) and ProducedThroughOthersBy(y, g) implies MorePerfect(x, y) by everyElim app6_immediate_g_x with y
+  step more_perfect_x_y: MorePerfect(x, y) by impliesElim app6_immediate_g_x_y, together
+  step app6_most_excellent: every x1: Thing, every y1: Thing, MadeForTheSakeOf(x1, y1) implies MorePerfect(y1, x1) by ground App6_most_excellent
+  step app6_most_excellent_x: every y1: Thing, MadeForTheSakeOf(x, y1) implies MorePerfect(y1, x) by everyElim app6_most_excellent with x
+  step app6_most_excellent_x_y: MadeForTheSakeOf(x, y) implies MorePerfect(y, x) by everyElim app6_most_excellent_x with y
+  step more_perfect_y_x: MorePerfect(y, x) by impliesElim app6_most_excellent_x_y, made_for_the_sake_of_x_y
+  step more_perfect_one_way: every x1: Thing, every y1: Thing, MorePerfect(x1, y1) implies not MorePerfect(y1, x1) by ground more_perfect_one_way
+  step more_perfect_one_way_x: every y1: Thing, MorePerfect(x, y1) implies not MorePerfect(y1, x) by everyElim more_perfect_one_way with x
+  step more_perfect_one_way_x_y: MorePerfect(x, y) implies not MorePerfect(y, x) by everyElim more_perfect_one_way_x with y
+  step not_more_perfect_y_x: not MorePerfect(y, x) by impliesElim more_perfect_one_way_x_y, more_perfect_x_y
+  step absurd: not some g1: Thing, some x1: Thing, some y1: Thing, God(g1) and ImmediatelyProducedBy(x1, g1) and ProducedThroughOthersBy(y1, g1) and MadeForTheSakeOf(x1, y1) by notIntro contrary, more_perfect_y_x, not_more_perfect_y_x
+  step absurd_for_any_y: not some g1: Thing, some x1: Thing, some y1: Thing, God(g1) and ImmediatelyProducedBy(x1, g1) and ProducedThroughOthersBy(y1, g1) and MadeForTheSakeOf(x1, y1) by someElim case_of_x, case, absurd with y
+  step absurd_for_any_x: not some g1: Thing, some x1: Thing, some y1: Thing, God(g1) and ImmediatelyProducedBy(x1, g1) and ProducedThroughOthersBy(y1, g1) and MadeForTheSakeOf(x1, y1) by someElim case_of_g, case_of_x, absurd_for_any_y with x
+  step absurd_for_any_g: not some g1: Thing, some x1: Thing, some y1: Thing, God(g1) and ImmediatelyProducedBy(x1, g1) and ProducedThroughOthersBy(y1, g1) and MadeForTheSakeOf(x1, y1) by someElim contrary, case_of_g, absurd_for_any_x with g
+  step conclusion: not some g1: Thing, some x1: Thing, some y1: Thing, God(g1) and ImmediatelyProducedBy(x1, g1) and ProducedThroughOthersBy(y1, g1) and MadeForTheSakeOf(x1, y1) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation App7_perfection_steps of App7_perfection
+  adds god_lacks_nothing
+  note "God would lack what he acts for."
+  witness g: Thing
+  witness e: Thing
+  step contrary: some g1: Thing, some e1: Thing, God(g1) and ActsForTheSakeOf(g1, e1) by suppose
+  step case_of_g: some e1: Thing, God(g) and ActsForTheSakeOf(g, e1) by suppose
+  step case: God(g) and ActsForTheSakeOf(g, e) by suppose
+  step god_g: God(g) by andElimLeft case
+  step acts_for_the_sake_of_g_e: ActsForTheSakeOf(g, e) by andElimRight case
+  step app7_desire: every g1: Thing, every e1: Thing, ActsForTheSakeOf(g1, e1) implies Lacks(g1, e1) by ground App7_desire
+  step app7_desire_g: every e1: Thing, ActsForTheSakeOf(g, e1) implies Lacks(g, e1) by everyElim app7_desire with g
+  step app7_desire_g_e: ActsForTheSakeOf(g, e) implies Lacks(g, e) by everyElim app7_desire_g with e
+  step lacks_g_e: Lacks(g, e) by impliesElim app7_desire_g_e, acts_for_the_sake_of_g_e
+  step god_lacks_nothing: every g1: Thing, every e1: Thing, God(g1) implies not Lacks(g1, e1) by ground god_lacks_nothing
+  step god_lacks_nothing_g: every e1: Thing, God(g) implies not Lacks(g, e1) by everyElim god_lacks_nothing with g
+  step god_lacks_nothing_g_e: God(g) implies not Lacks(g, e) by everyElim god_lacks_nothing_g with e
+  step not_lacks_g_e: not Lacks(g, e) by impliesElim god_lacks_nothing_g_e, god_g
+  step absurd: not some g1: Thing, some e1: Thing, God(g1) and ActsForTheSakeOf(g1, e1) by notIntro contrary, lacks_g_e, not_lacks_g_e
+  step absurd_for_any_e: not some g1: Thing, some e1: Thing, God(g1) and ActsForTheSakeOf(g1, e1) by someElim case_of_g, case, absurd with e
+  step absurd_for_any_g: not some g1: Thing, some e1: Thing, God(g1) and ActsForTheSakeOf(g1, e1) by someElim contrary, case_of_g, absurd_for_any_e with g
+  step conclusion: not some g1: Thing, some e1: Thing, God(g1) and ActsForTheSakeOf(g1, e1) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation App9_authority_steps of App9_authority
+  note "The wonder that keeps up the authority goes when the ignorance does."
+  witness p: Thing
+  step contrary: some p1: Thing, AdoredInterpreter(p1) and IgnoranceRemoved(p1) and KeepsAuthority(p1) by suppose
+  step case: AdoredInterpreter(p) and IgnoranceRemoved(p) and KeepsAuthority(p) by suppose
+  step together: AdoredInterpreter(p) and IgnoranceRemoved(p) by andElimLeft case
+  step adored_interpreter_p: AdoredInterpreter(p) by andElimLeft together
+  step ignorance_removed_p: IgnoranceRemoved(p) by andElimRight together
+  step keeps_authority_p: KeepsAuthority(p) by andElimRight case
+  step app9_only_means: every p1: Thing, AdoredInterpreter(p1) and KeepsAuthority(p1) implies WonderRemains(p1) by ground App9_only_means
+  step app9_only_means_p: AdoredInterpreter(p) and KeepsAuthority(p) implies WonderRemains(p) by everyElim app9_only_means with p
+  step together_2: AdoredInterpreter(p) and KeepsAuthority(p) by andIntro adored_interpreter_p, keeps_authority_p
+  step wonder_remains_p: WonderRemains(p) by impliesElim app9_only_means_p, together_2
+  step app9_vanish: every p1: Thing, IgnoranceRemoved(p1) implies not WonderRemains(p1) by ground App9_vanish
+  step app9_vanish_p: IgnoranceRemoved(p) implies not WonderRemains(p) by everyElim app9_vanish with p
+  step not_wonder_remains_p: not WonderRemains(p) by impliesElim app9_vanish_p, ignorance_removed_p
+  step absurd: not some p1: Thing, AdoredInterpreter(p1) and IgnoranceRemoved(p1) and KeepsAuthority(p1) by notIntro contrary, wonder_remains_p, not_wonder_remains_p
+  step absurd_for_any_p: not some p1: Thing, AdoredInterpreter(p1) and IgnoranceRemoved(p1) and KeepsAuthority(p1) by someElim contrary, case, absurd with p
+  step conclusion: not some p1: Thing, AdoredInterpreter(p1) and IgnoranceRemoved(p1) and KeepsAuthority(p1) by notIntro contrary, contrary, absurd_for_any_p
+
+countermodel App8_stone_by_chance of App8_stone
+  note "A stone whose cause is unknown, and which fell for no end."
+  thing stone: Thing
+  fact CauseUnknown(stone)
+
+countermodel App8_body_unexplained of App8_body
+  note "The same for the human body."
+  thing body: Thing
+  fact CauseUnknown(body)
+
+countermodel App11_good_for_men of App11_good_in_itself
+  note "What conduces to health is called good, as the premise says, and is not good in itself."
+  thing man: Thing
+  thing health: Thing
+  fact Man(man)
+  fact ConducesToHealthOrWorship(health)
+  fact CallsGood(man, health)
+
+countermodel App14_offends_only_us of App14_imperfections
+  note "Something offends human senses and is not imperfect."
+  thing deformity: Thing
+  fact OffendsHumanSenses(deformity)

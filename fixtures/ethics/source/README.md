@@ -1,6 +1,6 @@
-# The text of Ethics I, P1–P15
+# The text of Ethics I
 
-The definitions, axioms and first fifteen propositions of Part I, with every reference they print. Everything can be read offline. The checker does not read these files, and a citation in them supports no step.
+All of Part I, from the definitions to P36 and the Appendix, with every reference it prints. [`fixtures/ethics-lean/`](../../ethics-lean/README.md) translates the whole of it and has the command to check it. Claims without a proof are expected there. Everything can be read offline. The checker does not read these files, and a citation in them supports no step.
 
 | File | Contents |
 | - | - |
@@ -24,6 +24,7 @@ The quotations of P1, D3 and D5 in the `.hn` files agree with this text. Those o
 | `I P1 dem`, `I P11 dem 2` | A demonstration, numbered when there are several |
 | `I P6 C`, `I P14 C1` | A corollary |
 | `I P10 n`, `I P8 n2` | A note |
+| `I App 6` | A part of the Appendix. The division into fourteen is ours. |
 
 - The corollary of P6 is printed as one paragraph. It is divided here into its statement and two demonstrations. The Latin gives the second its own heading, *Aliter*.
 - P9 has no demonstration in this edition, and `no_demonstration` says so. Its statement cites D4.
