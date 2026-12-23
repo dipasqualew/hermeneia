@@ -55,7 +55,7 @@ None. [E11-01](../completed/E11-01-open-report.md#notes) chose a local HTML page
 | ID | Title |
 | - | - |
 | E11-01 | [Open a saved report offline](../completed/E11-01-open-report.md) |
-| E11-02 | [Inspect a move alongside the words](E11-02-inspect-move.md) |
+| E11-02 | [Inspect a move alongside the words](../completed/E11-02-inspect-move.md) |
 | E11-03 | [Read a claim alongside its source](E11-03-inspect-claim.md) |
 | E11-04 | [Follow required premises and alternative proofs](E11-04-proof-paths.md) |
 | E11-05 | [Switch readings and trace a changed justification](E11-05-compare-readings.md) |

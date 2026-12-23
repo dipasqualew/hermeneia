@@ -164,24 +164,231 @@ fn the_claim_can_be_selected_in_the_reconstruction() {
     }
 }
 
+/// The part of a move about the atom it goes `From` or `To`, or its `Assessment`.
+fn part<'a>(item: &'a str, heading: &str) -> &'a str {
+    let rest = item
+        .split("<h4>")
+        .find(|part| part.starts_with(heading))
+        .unwrap_or_else(|| panic!("no {heading}"));
+    rest.split_once("</h4>").unwrap().1
+}
+
+/// The names of the moves in the list, in order.
+fn listed_moves(page: &str) -> Vec<&str> {
+    page.lines()
+        .filter(|line| line.starts_with("<li id=\"move-"))
+        .map(|line| between(line, "\">", "</a>").rsplit('>').next().unwrap())
+        .collect()
+}
+
+fn unassessed(page: &str) -> &str {
+    between(page, "<h2>Unassessed pairs</h2>", "<section")
+}
+
 #[test]
-fn a_disabled_rule_is_named() {
-    let page = view(&fixture(
-        "fixtures/backward-glance/expected.no-return-rule.report.json",
+fn a_marked_leap_and_a_licensed_move_show_their_evidence() {
+    let page = view(&fixture(&format!("{GLANCE}/report.json")));
+
+    let (_, licensed) = select(&page, "A1 → A2");
+    assert!(!licensed.contains("Inference markers"));
+    let warrant = part(licensed, "Assessment");
+    for (name, value) in [
+        ("Kind", "<code>narrative_consequence</code>"),
+        ("Rule", "<code>return_condition</code>"),
+        (
+            "Gloss",
+            "Looking back at the person being rescued before reaching daylight causes the rescuer \
+             to lose that person again.",
+        ),
+        (
+            "Condition",
+            "<code>looks_back_before_daylight(x, y) =&gt; loses_again(x, y)</code>",
+        ),
+        (
+            "Bindings",
+            "<code>x = Orpheus</code>, <code>y = Eurydice</code>",
+        ),
+        (
+            "Supporting atoms",
+            "<a href=\"#atom-1\">A1</a> <q dir=\"auto\">Orpheus looked back at Eurydice before \
+             they reached daylight.</q>",
+        ),
+    ] {
+        assert_eq!(field(warrant, name), value);
+    }
+
+    let (_, leap) = select(&page, "A2 → A3");
+    assert!(!part(leap, "From").contains("Inference markers"));
+    let markers = field(part(leap, "To"), "Inference markers");
+    assert!(markers.starts_with("<q dir=\"auto\">Therefore</q>."));
+    assert!(!part(leap, "Assessment").contains("<dt>Rule</dt>"));
+
+    assert_eq!(listed_moves(&page), ["A1 → A2", "A2 → A3"]);
+    assert!(unassessed(&page).contains("<li>From A1 to <a href=\"#atom-3\">A3</a></li>"));
+    assert_eq!(unassessed(&page).matches("<li>").count(), 1);
+
+    let (_, atom) = select(&page, "A2");
+    assert!(atom.contains(
+        "<p>Moves: <a href=\"#move-1\">A1 → A2</a>, <a href=\"#move-2\">A2 → A3</a></p>"
     ));
+}
+
+#[test]
+fn disabling_the_rule_changes_only_the_assessment() {
+    let program = fixture(&format!("{GLANCE}/program.hn"));
+    let compile = ["compile", &program, "--hermeneutic", "orpheus"];
+    let (_, report, _) =
+        hermeneia(&[&compile[..], &["--disable-rule", "return_condition"]].concat());
+    let control = view(&alone("disabled-rule", report));
     assert_eq!(
-        field(&page, "Disabled rules"),
+        field(&control, "Disabled rules"),
         "<code>return_condition</code>"
     );
-    assert!(select(&page, "A1 → A2").0.contains("hermeneutical_leap"));
+    let page = view(&fixture(&format!("{GLANCE}/report.json")));
+    for atom in ["A1", "A2", "A3"] {
+        assert_eq!(select(&control, atom), select(&page, atom));
+    }
+    for name in ["A1 → A2", "A2 → A3"] {
+        let (_, item) = select(&control, name);
+        for end in ["From", "To"] {
+            assert_eq!(part(item, end), part(select(&page, name).1, end));
+        }
+        let assessment = part(item, "Assessment");
+        assert_eq!(
+            field(assessment, "Outcome"),
+            "<code>hermeneutical_leap</code>"
+        );
+        assert_eq!(
+            field(assessment, "Reason"),
+            "No matching rule in orpheus v1"
+        );
+    }
+}
+
+#[test]
+fn doubts_and_warnings_stay_with_their_atoms() {
+    let page = view(&fixture("fixtures/translations/encheiridion/report.json"));
+    let atoms = ["A1", "A2", "A3", "A4", "A5"].map(|id| select(&page, id).1);
+    let having = |name: &str| atoms.map(|atom| atom.contains(&format!("<dt>{name}</dt>")));
+    assert_eq!(having("Uncertainties"), [true, false, true, true, true]);
+    assert_eq!(having("Warnings"), [true; 5]);
+    assert_eq!(
+        having("Inference markers"),
+        [false, false, false, true, true]
+    );
+    for atom in atoms {
+        assert_eq!(atom.matches("<code>W001</code>").count(), 1);
+    }
+    assert!(field(atoms[3], "Uncertainties").contains(
+        "<li>reference: &quot;it&quot; is taken to be death and &quot;so&quot; to be terrible.</li>"
+    ));
+    assert_eq!(
+        field(atoms[0], "Expression"),
+        "<code>not(disturbed_by(Men, &quot;the things which happen&quot;))</code>"
+    );
+
+    let moves = listed_moves(&page);
+    assert_eq!(moves, ["A1 → A2", "A2 → A3", "A3 → A4", "A4 → A5"]);
+    for name in moves {
+        assert!(select(&page, name).0.contains("hermeneutical_leap"));
+    }
+    let (_, item) = select(&page, "A3 → A4");
+    assert!(!part(item, "From").contains("Inference markers"));
+    let marker = field(part(item, "To"), "Inference markers");
+    assert!(marker.starts_with("<q dir=\"auto\">for</q>. The report does not say which atom"));
+    assert!(!page.contains("Supporting atoms"));
+    assert!(!page.contains("A4 → A3"));
+    assert!(
+        unassessed(&page).contains("No later atom is assessed as a ground for an earlier one.")
+    );
+}
+
+#[test]
+fn opaque_words_explain_an_indeterminate_move() {
+    let page = view(&fixture("fixtures/opaque/expected.report.json"));
+    for name in ["A1 → A2", "A2 → A3"] {
+        let (row, item) = select(&page, name);
+        assert!(row.contains("indeterminate"));
+        let assessment = part(item, "Assessment");
+        assert_eq!(field(assessment, "Outcome"), "<code>indeterminate</code>");
+        assert_eq!(
+            field(assessment, "Opaque atoms"),
+            "<a href=\"#atom-2\">A2</a> <q dir=\"auto\">The dark closed like water.</q>"
+        );
+        assert_eq!(
+            field(assessment, "Reason"),
+            "Cannot be assessed: A2 contains opaque text"
+        );
+    }
+    let (_, atom) = select(&page, "A2");
+    assert_eq!(
+        field(atom, "Expression"),
+        "<code>opaque(&quot;the dark closed like water&quot;)</code>"
+    );
+    assert!(
+        unassessed(&page)
+            .contains("<li>From A1 to <a href=\"#atom-3\">A3</a>, <a href=\"#atom-4\">A4</a></li>")
+    );
 }
 
 #[test]
 fn a_move_with_two_warrants_is_one_item() {
     let page = view(&fixture("fixtures/ship/expected.service.report.json"));
+    assert_eq!(page.matches("<li id=\"move-").count(), 14);
     let (_, item) = select(&page, "A9 → A10");
-    assert_eq!(item.matches("<dt>Rule</dt>").count(), 2);
-    assert_eq!(page.matches(">A9 → A10</a>").count(), 1);
+    let warrants: Vec<_> = part(item, "Assessment").split("<dl>").skip(1).collect();
+    assert_eq!(warrants.len(), 2);
+    for (warrant, kind, rule, gloss) in [
+        (
+            warrants[0],
+            "continuity_of_service",
+            "name_goes_with_work",
+            "The ground is the work.",
+        ),
+        (
+            warrants[1],
+            "continuity_of_record",
+            "entry_is_kept",
+            "The ground is what the clerks do.",
+        ),
+    ] {
+        assert_eq!(field(warrant, "Kind"), format!("<code>{kind}</code>"));
+        assert_eq!(field(warrant, "Rule"), format!("<code>{rule}</code>"));
+        assert!(field(warrant, "Gloss").starts_with(gloss));
+        assert_eq!(
+            field(warrant, "Bindings"),
+            "<code>x = Repaired</code>, <code>y = Original</code>"
+        );
+        assert!(field(warrant, "Supporting atoms").contains("without missing a season."));
+    }
+    // The two locations are told apart.
+    let from = part(item, "From");
+    assert_eq!(
+        field(from, "In the passage"),
+        "from character 395 up to, but not including, 473, counted from 0"
+    );
+    assert_eq!(field(from, "In the program"), "line 22, column 1");
+}
+
+#[test]
+fn moves_follow_the_atoms_and_not_the_file() {
+    let text = fs::read_to_string(fixture("fixtures/ship/expected.service.report.json")).unwrap();
+    let mut report: Value = serde_json::from_str(&text).unwrap();
+    report["relationships"].as_array_mut().unwrap().reverse();
+    // What a later version might leave out or not know.
+    report.as_object_mut().unwrap().remove("unassessed");
+    report["hermeneutic"]["rules"].as_array_mut().unwrap().pop();
+    let page = view_value("reversed", &report);
+    let original = view(&fixture("fixtures/ship/expected.service.report.json"));
+    assert_eq!(listed_moves(&page), listed_moves(&original));
+    assert_eq!(unassessed(&page), unassessed(&original));
+    let (_, item) = select(&page, "A9 → A10");
+    let first = part(item, "Assessment");
+    assert_eq!(field(first, "Rule"), "<code>entry_is_kept</code>");
+    assert_eq!(
+        field(first, "Gloss"),
+        "The report does not describe this rule."
+    );
 }
 
 #[test]

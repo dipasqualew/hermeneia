@@ -2,6 +2,7 @@
 //!
 //! Only what the page shows is read, so other fields can change freely.
 
+use std::collections::BTreeMap;
 use std::fmt;
 
 use serde::Deserialize;
@@ -45,14 +46,68 @@ pub(super) struct Hermeneutic {
     pub description: Option<String>,
     #[serde(default)]
     pub disabled_rules: Vec<String>,
+    #[serde(default)]
+    pub rules: Vec<Rule>,
+}
+
+#[derive(Debug, Deserialize)]
+pub(super) struct Rule {
+    pub name: String,
+    pub premise: Pattern,
+    pub conclusion: Pattern,
+    pub gloss: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+pub(super) struct Pattern {
+    pub predicate: String,
+    pub args: Vec<PatternArg>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub(super) enum PatternArg {
+    Variable(String),
+    Constant(String),
+}
+
+impl fmt::Display for Pattern {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let args: Vec<_> = self
+            .args
+            .iter()
+            .map(|arg| match arg {
+                PatternArg::Variable(name) | PatternArg::Constant(name) => name.as_str(),
+            })
+            .collect();
+        write!(f, "{}({})", self.predicate, args.join(", "))
+    }
 }
 
 #[derive(Debug, Deserialize)]
 pub(super) struct Atom {
     pub id: String,
     pub source: Option<String>,
+    pub source_span: Option<SourceSpan>,
+    #[serde(default)]
+    pub markers: Vec<String>,
+    #[serde(default)]
+    pub uncertainties: Vec<Uncertainty>,
     pub expression: Expression,
     pub span: Span,
+}
+
+/// Characters of the passage, counted from 0. `end` is exclusive.
+#[derive(Debug, Deserialize)]
+pub(super) struct SourceSpan {
+    pub start: u32,
+    pub end: u32,
+}
+
+#[derive(Debug, Deserialize)]
+pub(super) struct Uncertainty {
+    pub about: String,
+    pub note: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -117,7 +172,29 @@ pub(super) struct Relationship {
     pub to: String,
     pub kind: String,
     pub rule: Option<String>,
+    #[serde(default)]
+    pub bindings: BTreeMap<String, Binding>,
+    #[serde(default)]
+    pub supporting_atoms: Vec<String>,
+    #[serde(default)]
+    pub opaque_atoms: Vec<String>,
     pub reason: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(untagged)]
+pub(super) enum Binding {
+    Constant(String),
+    String { string: String },
+}
+
+impl fmt::Display for Binding {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Constant(name) => f.write_str(name),
+            Self::String { string } => f.write_str(&quoted(string)),
+        }
+    }
 }
 
 #[derive(Debug, Deserialize)]
