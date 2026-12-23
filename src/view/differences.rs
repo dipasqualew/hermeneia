@@ -14,11 +14,11 @@ use super::html::{
 use super::saved::{Claim, Content, Reconstruction, Saved};
 use crate::modules::compare::{Comparison, Difference, Sides, Support};
 
-const BEFORE: Side = Side {
+pub(super) const BEFORE: Side = Side {
     name: "Before",
     anchor: "before-",
 };
-const AFTER: Side = Side {
+pub(super) const AFTER: Side = Side {
     name: "After",
     anchor: "after-",
 };

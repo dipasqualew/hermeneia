@@ -15,7 +15,7 @@ A reader can pick a move or claim, follow its grounds and see what changes under
 
 ## Requirements covered
 
-R4 and R7. Present saved evidence in a small local viewer. E11-01 to E11-05 and E11-07 are complete. Resume at E11-08.
+R4 and R7. Present saved evidence in a small local viewer. E11-01 to E11-05, E11-07 and E11-08 are complete. Resume at E11-06.
 
 ## Dependencies
 
@@ -63,5 +63,5 @@ None. [E11-01](../completed/E11-01-open-report.md#notes) chose a local HTML page
 | E11-04 | [Follow required premises and alternative proofs](../completed/E11-04-proof-paths.md) |
 | E11-05 | [Switch readings and trace a changed justification](../completed/E11-05-compare-readings.md) |
 | E11-07 | [See a Lean verdict as a page](../completed/E11-07-view-verified.md) |
-| E11-08 | [Compare two Lean reports for the same claim](E11-08-compare-verdicts.md) |
+| E11-08 | [Compare two Lean reports for the same claim](../completed/E11-08-compare-verdicts.md) |
 | E11-06 | [Reproduce the reader walkthrough offline](E11-06-acceptance.md) |

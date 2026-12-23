@@ -3,6 +3,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
 
+use super::claims::{Side, joined};
 use super::graph::{Edge, Node, draw};
 use super::html::{code, escape, field, item, list, names, place, quotation};
 use super::verified::{
@@ -52,110 +53,60 @@ svg .open path:first-child { stroke-dasharray: 1 5; }
 /// Above this many steps, a drawing explains less than the list.
 const DRAWN_STEPS: usize = 100;
 
-struct Page<'a> {
-    names: Names<'a>,
-    index: BTreeMap<&'a str, &'a Declaration>,
+pub(super) struct Page<'a> {
+    pub(super) report: &'a Verification,
+    pub(super) names: Names<'a>,
+    pub(super) index: BTreeMap<&'a str, &'a Declaration>,
     /// Where the page describes each declaration.
     anchors: BTreeMap<&'a str, String>,
-    moves: &'a [Move],
     /// What waits for each claim, as HTML.
     waiting: BTreeMap<&'a str, Vec<String>>,
+    /// `None` when the page has only this report.
+    side: Option<Side>,
+    /// HTML to start the description of a claim with, by the claim's name.
+    pub(super) notes: BTreeMap<&'a str, String>,
 }
 
-/// A piece of evidence with the number of its anchors.
-struct Offered<'a> {
+/// A piece of evidence with its number, which its anchors contain.
+pub(super) struct Offered<'a> {
     n: usize,
+    /// Starts every anchor.
+    prefix: &'static str,
     claim: &'a Declaration,
-    evidence: &'a Evidence,
-    declaration: &'a Declaration,
+    pub(super) evidence: &'a Evidence,
+    pub(super) declaration: &'a Declaration,
 }
 
 /// What the page says about the whole report, and its results.
 pub(super) fn parts(v: &Verification) -> (String, String) {
-    let of = |wanted: fn(&Role) -> bool| -> Vec<&Declaration> {
-        v.declarations().filter(|d| wanted(&d.role)).collect()
-    };
-    let grounds = of(|r| matches!(r, Role::Premise { .. } | Role::Commitment { .. }));
-    let words = of(|r| {
+    let page = Page::new(v, None);
+    (page.about(), page.results())
+}
+
+fn declared(v: &Verification, wanted: fn(&Role) -> bool) -> Vec<&Declaration> {
+    v.declarations().filter(|d| wanted(&d.role)).collect()
+}
+
+pub(super) fn grounds(v: &Verification) -> Vec<&Declaration> {
+    declared(v, |r| {
+        matches!(r, Role::Premise { .. } | Role::Commitment { .. })
+    })
+}
+
+fn words(v: &Verification) -> Vec<&Declaration> {
+    declared(v, |r| {
         matches!(
             r,
             Role::Type | Role::Subject { .. } | Role::Primitive { .. } | Role::Definition { .. }
         )
-    });
-    let editions = of(|r| matches!(r, Role::Edition { .. }));
-
-    let mut anchors = BTreeMap::new();
-    for (kind, all) in [
-        ("ground", &grounds),
-        ("word", &words),
-        ("edition", &editions),
-    ] {
-        for (n, d) in all.iter().enumerate() {
-            anchors.insert(d.name.as_str(), format!("{kind}-{}", n + 1));
-        }
-    }
-    for (n, m) in v.moves.iter().enumerate() {
-        anchors.insert(&m.claim, format!("claim-{}", n + 1));
-    }
-    let evidence = v.moves.iter().flat_map(|m| &m.evidence);
-    for (n, e) in evidence.enumerate() {
-        anchors.insert(&e.name, format!("evidence-{}", n + 1));
-    }
-    let mut page = Page {
-        names: Names::new(v.declarations().map(|d| d.name.as_str())),
-        index: v.declarations().map(|d| (d.name.as_str(), d)).collect(),
-        anchors,
-        moves: &v.moves,
-        waiting: BTreeMap::new(),
-    };
-    for m in &v.moves {
-        for e in &m.evidence {
-            for claim in &e.waits_for {
-                let row = format!(
-                    "{} of {} (claim {})",
-                    page.link(&e.name),
-                    page.link(&m.claim),
-                    code(outcome_name(m.outcome))
-                );
-                page.waiting.entry(claim).or_default().push(row);
-            }
-        }
-    }
-
-    let mut results = list(
-        "Claims",
-        "claim",
-        "The report has no claims.",
-        v.moves
-            .iter()
-            .map(|m| (escape(&m.claim), outcome(m.outcome))),
-    );
-    let mut before = 0;
-    for (n, m) in v.moves.iter().enumerate() {
-        let title = format!("Claim {}", escape(&m.claim));
-        results += &item("claim", n, &title, &page.judged_move(m, before));
-        before += m.evidence.len();
-    }
-    for (title, kind, all) in [
-        ("Premises and commitments", "ground", &grounds),
-        ("Vocabulary", "word", &words),
-        ("Editions", "edition", &editions),
-    ] {
-        results += &list(
-            title,
-            kind,
-            "None.",
-            all.iter().map(|d| (escape(&d.name), page.summary(d))),
-        );
-        for (n, d) in all.iter().enumerate() {
-            results += &item(kind, n, &escape(&d.name), &page.described(d));
-        }
-    }
-    results += &modules(&v.modules);
-    (page.about(v), results)
+    })
 }
 
-fn outcome_name(outcome: Outcome) -> &'static str {
+fn editions(v: &Verification) -> Vec<&Declaration> {
+    declared(v, |r| matches!(r, Role::Edition { .. }))
+}
+
+pub(super) fn outcome_name(outcome: Outcome) -> &'static str {
     match outcome {
         Outcome::Verified => "verified",
         Outcome::UnwarrantedInScope => "unwarranted_in_scope",
@@ -166,7 +117,7 @@ fn outcome_name(outcome: Outcome) -> &'static str {
 }
 
 /// The outcome, and what it means. Only one of them is a leap.
-fn outcome(outcome: Outcome) -> String {
+pub(super) fn outcome(outcome: Outcome) -> String {
     let meaning = match outcome {
         Outcome::Verified => "A derivation leads from its scope to the claim.",
         Outcome::UnwarrantedInScope => {
@@ -179,7 +130,7 @@ fn outcome(outcome: Outcome) -> String {
     format!("{}. {meaning}", code(outcome_name(outcome)))
 }
 
-fn modules(modules: &[Module]) -> String {
+fn modules(title: &str, modules: &[Module]) -> String {
     let mut rows = String::new();
     for module in modules {
         let imports: Vec<_> = module.imports.iter().map(|i| i.name.clone()).collect();
@@ -190,10 +141,10 @@ fn modules(modules: &[Module]) -> String {
             names(&imports)
         );
     }
-    format!("<h2>Modules</h2>\n<ul>\n{rows}</ul>\n")
+    format!("<h2>{title}</h2>\n<ul>\n{rows}</ul>\n")
 }
 
-fn role(d: &Declaration) -> (&'static str, &'static str) {
+pub(super) fn role(d: &Declaration) -> (&'static str, &'static str) {
     match d.role {
         Role::Premise { .. } => ("premise", "premise of the text"),
         Role::Commitment { .. } => ("commitment", "commitment, added by the editor"),
@@ -208,6 +159,26 @@ fn role(d: &Declaration) -> (&'static str, &'static str) {
     }
 }
 
+/// The kind of evidence, as a heading.
+pub(super) fn evidence_kind(d: &Declaration) -> &'static str {
+    match d.role {
+        Role::Countermodel { .. } => "Countermodel",
+        _ => "Derivation",
+    }
+}
+
+/// How the evidence fared, and what that means.
+pub(super) fn attempt(attempt: Attempt) -> String {
+    let meaning = match attempt {
+        Attempt::Accepted => "Lean accepted it.",
+        Attempt::Rejected => "Lean found a problem in it. This settles nothing by itself.",
+        Attempt::Waiting => "It was not checked, because it relies on claims that are open.",
+        Attempt::TooLarge => "It was not checked, because it is too large.",
+        Attempt::BackendError => "Lean could not be run or failed, so there is no verdict.",
+    };
+    format!("{}. {meaning}", code(result(attempt)))
+}
+
 fn result(attempt: Attempt) -> &'static str {
     match attempt {
         Attempt::Accepted => "accepted",
@@ -218,18 +189,94 @@ fn result(attempt: Attempt) -> &'static str {
     }
 }
 
-/// A list of HTML items.
-fn joined(items: impl IntoIterator<Item = String>) -> String {
-    let items: Vec<_> = items.into_iter().collect();
-    if items.is_empty() {
-        "None".to_owned()
-    } else {
-        items.join(", ")
-    }
-}
-
 impl<'a> Page<'a> {
-    fn about(&self, v: &Verification) -> String {
+    pub(super) fn new(v: &'a Verification, side: Option<Side>) -> Self {
+        let mut page = Self {
+            report: v,
+            names: Names::new(v.declarations().map(|d| d.name.as_str())),
+            index: v.declarations().map(|d| (d.name.as_str(), d)).collect(),
+            anchors: BTreeMap::new(),
+            waiting: BTreeMap::new(),
+            side,
+            notes: BTreeMap::new(),
+        };
+        let kinds = [
+            ("ground", grounds(v)),
+            ("word", words(v)),
+            ("edition", editions(v)),
+        ];
+        for (kind, all) in kinds {
+            page.anchor(kind, all.iter().map(|d| d.name.as_str()));
+        }
+        page.anchor("claim", v.moves.iter().map(|m| m.claim.as_str()));
+        let evidence = v.moves.iter().flat_map(|m| &m.evidence);
+        page.anchor("evidence", evidence.map(|e| e.name.as_str()));
+        for m in &v.moves {
+            for e in &m.evidence {
+                for claim in &e.waits_for {
+                    let row = format!(
+                        "{} of {} (claim {})",
+                        page.link(&e.name),
+                        page.link(&m.claim),
+                        code(outcome_name(m.outcome))
+                    );
+                    page.waiting.entry(claim).or_default().push(row);
+                }
+            }
+        }
+        page
+    }
+
+    fn anchor(&mut self, kind: &str, names: impl Iterator<Item = &'a str>) {
+        for (n, name) in names.enumerate() {
+            let anchor = format!("{}{kind}-{}", self.prefix(), n + 1);
+            self.anchors.insert(name, anchor);
+        }
+    }
+
+    fn prefix(&self) -> &'static str {
+        self.side.map_or("", |side| side.anchor)
+    }
+
+    fn title(&self, title: &str) -> String {
+        match self.side {
+            Some(side) => format!("{} · {title}", side.name),
+            None => title.to_owned(),
+        }
+    }
+
+    pub(super) fn results(&self) -> String {
+        let v = self.report;
+        let kind = |kind: &str| format!("{}{kind}", self.prefix());
+        let mut results = list(
+            &self.title("Claims"),
+            &kind("claim"),
+            "The report has no claims.",
+            v.moves
+                .iter()
+                .map(|m| (escape(&m.claim), outcome(m.outcome))),
+        );
+        for (n, m) in v.moves.iter().enumerate() {
+            let title = self.title(&format!("Claim {}", escape(&m.claim)));
+            results += &item(&kind("claim"), n, &title, &self.judged_move(m));
+        }
+        for (title, name, all) in [
+            ("Premises and commitments", "ground", grounds(v)),
+            ("Vocabulary", "word", words(v)),
+            ("Editions", "edition", editions(v)),
+        ] {
+            let rows = all.iter().map(|d| (escape(&d.name), self.summary(d)));
+            results += &list(&self.title(title), &kind(name), "None.", rows);
+            for (n, d) in all.iter().enumerate() {
+                let title = self.title(&escape(&d.name));
+                results += &item(&kind(name), n, &title, &self.described(d));
+            }
+        }
+        results + &modules(&self.title("Modules"), &v.modules)
+    }
+
+    pub(super) fn about(&self) -> String {
+        let v = self.report;
         let mut about = field("Checker", &format!("Lean, {}", code(&v.lean)))
             + &field("Calculus", &code(&v.hermeneutic))
             + &field("Enabled rules", &names(&v.enabled_rules))
@@ -248,24 +295,28 @@ impl<'a> Page<'a> {
     }
 
     /// A formula with short names.
-    fn formula(&self, f: &Formula) -> String {
+    pub(super) fn formula(&self, f: &Formula) -> String {
         code(&self.names.short(&formula(f)))
     }
 
-    /// A declared name, which leads to its description.
-    fn link(&self, name: &str) -> String {
-        let shown = code(&self.names.short(name));
+    /// `words`, which lead to the description of a declared name.
+    pub(super) fn linked(&self, name: &str, words: &str) -> String {
         match self.anchors.get(name) {
-            Some(anchor) => format!("<a href=\"#{anchor}\">{shown}</a>"),
-            None => shown,
+            Some(anchor) => format!("<a href=\"#{anchor}\">{words}</a>"),
+            None => words.to_owned(),
         }
     }
 
-    fn links(&self, names: &[String]) -> String {
+    /// A declared name, which leads to its description.
+    pub(super) fn link(&self, name: &str) -> String {
+        self.linked(name, &code(&self.names.short(name)))
+    }
+
+    pub(super) fn links(&self, names: &[String]) -> String {
         joined(names.iter().map(|name| self.link(name)))
     }
 
-    fn quoted(&self, q: &Quotation) -> String {
+    pub(super) fn quoted(&self, q: &Quotation) -> String {
         format!(
             "<div class=\"quote\">{}{} {}, characters {} up to, but not including, {}</div>\n",
             quotation(&q.words),
@@ -348,7 +399,7 @@ impl<'a> Page<'a> {
     /// A claim where the trouble starts, with the first problem in each piece of its evidence.
     fn trouble(&self, name: &str) -> String {
         let mut shown = self.link(name);
-        let found = self.moves.iter().find(|m| m.claim == name);
+        let found = self.report.moves.iter().find(|m| m.claim == name);
         for e in found.iter().flat_map(|m| &m.evidence) {
             if let Some(problem) = &e.problem {
                 let step = problem.step.as_ref();
@@ -365,10 +416,29 @@ impl<'a> Page<'a> {
         shown
     }
 
-    /// `before` is how many pieces of evidence come before those of this move.
-    fn judged_move(&self, m: &'a Move, before: usize) -> String {
+    /// The evidence for a move of this report. It is numbered across all moves.
+    pub(super) fn evidence(&self, m: &'a Move) -> Vec<Offered<'a>> {
+        let earlier = self.report.moves.iter().take_while(|e| e.claim != m.claim);
+        let before: usize = earlier.map(|m| m.evidence.len()).sum();
+        let evidence = m.evidence.iter().enumerate();
+        evidence
+            .map(|(i, evidence)| Offered {
+                n: before + i + 1,
+                prefix: self.prefix(),
+                claim: self.index[m.claim.as_str()],
+                evidence,
+                declaration: self.index[evidence.name.as_str()],
+            })
+            .collect()
+    }
+
+    fn judged_move(&self, m: &'a Move) -> String {
         let claim = self.index[m.claim.as_str()];
-        let mut body = String::new();
+        let mut body = self
+            .notes
+            .get(m.claim.as_str())
+            .cloned()
+            .unwrap_or_default();
         if let Some(f) = claim.stated() {
             let _ = writeln!(body, "<p class=\"formula\">{}</p>", self.formula(f));
         }
@@ -411,36 +481,22 @@ impl<'a> Page<'a> {
         if m.evidence.is_empty() {
             body += "<h4>Evidence</h4>\n<p>None is offered.</p>\n";
         }
-        for (i, evidence) in m.evidence.iter().enumerate() {
-            body += &self.offered(&Offered {
-                n: before + i + 1,
-                claim,
-                evidence,
-                declaration: self.index[evidence.name.as_str()],
-            });
+        for offered in self.evidence(m) {
+            body += &self.offered(&offered);
         }
         body
     }
 
     fn offered(&self, o: &Offered) -> String {
         let (e, d) = (o.evidence, o.declaration);
-        let meaning = match e.attempt {
-            Attempt::Accepted => "Lean accepted it.",
-            Attempt::Rejected => "Lean found a problem in it. This settles nothing by itself.",
-            Attempt::Waiting => "It was not checked, because it relies on claims that are open.",
-            Attempt::TooLarge => "It was not checked, because it is too large.",
-            Attempt::BackendError => "Lean could not be run or failed, so there is no verdict.",
-        };
-        let heading = match d.role {
-            Role::Countermodel { .. } => "Countermodel",
-            _ => "Derivation",
-        };
         let mut body = format!(
-            "<div id=\"evidence-{}\">\n<h4>{heading} {}</h4>\n<dl>\n",
+            "<div id=\"{}evidence-{}\">\n<h4>{} {}</h4>\n<dl>\n",
+            o.prefix,
             o.n,
+            evidence_kind(d),
             escape(&e.name)
         );
-        body += &field("Result", &format!("{}. {meaning}", code(result(e.attempt))));
+        body += &field("Result", &attempt(e.attempt));
         if !e.waits_for.is_empty() {
             body += &field("Open claims", &self.links(&e.waits_for));
         }
@@ -586,7 +642,8 @@ impl<'a> Page<'a> {
             let users: Vec<_> = users.map(|s| s.id.clone()).collect();
             let _ = write!(
                 body,
-                "<li id=\"step-{}-{}\"{class}>{}: {}<br>\n{}",
+                "<li id=\"{}step-{}-{}\"{class}>{}: {}<br>\n{}",
+                o.prefix,
                 o.n,
                 i + 1,
                 code(&step.id),
@@ -708,7 +765,7 @@ impl<'a> Page<'a> {
                 name: step.id.clone(),
                 text: self.names.short(&formula(&step.concludes)),
                 class,
-                link: Some(format!("step-{}-{}", o.n, i + 1)),
+                link: Some(format!("{}step-{}-{}", o.prefix, o.n, i + 1)),
             });
         }
         let accepted = o.evidence.attempt == Attempt::Accepted;
@@ -834,7 +891,7 @@ impl<'a> Page<'a> {
         )
     }
 
-    fn fact(&self, fact: &Fact) -> String {
+    pub(super) fn fact(&self, fact: &Fact) -> String {
         let fact = format!("{}({})", fact.predicate, fact.things.join(", "));
         code(&self.names.short(&fact))
     }
@@ -874,7 +931,8 @@ impl<'a> Page<'a> {
             };
             let _ = writeln!(
                 rows,
-                "<tr id=\"lean-{}-{}\"><td>{}</td><td>{} {name}</td><td>{}</td></tr>",
+                "<tr id=\"{}lean-{}-{}\"><td>{}</td><td>{} {name}</td><td>{}</td></tr>",
+                o.prefix,
                 o.n,
                 i + 1,
                 origin.line,
@@ -908,18 +966,24 @@ fn part(rule: &str, place: usize) -> Option<&'static str> {
 
 impl Offered<'_> {
     /// A step of this derivation, which leads to its row in the list.
-    fn step(&self, id: &str) -> String {
+    pub(super) fn step(&self, id: &str) -> String {
         let steps = match &self.declaration.role {
             Role::Derivation { steps, .. } => &steps[..],
             _ => &[],
         };
         match steps.iter().position(|s| s.id == id) {
-            Some(i) => format!("<a href=\"#step-{}-{}\">{}</a>", self.n, i + 1, code(id)),
+            Some(i) => format!(
+                "<a href=\"#{}step-{}-{}\">{}</a>",
+                self.prefix,
+                self.n,
+                i + 1,
+                code(id)
+            ),
             None => code(id),
         }
     }
 
-    fn steps(&self, ids: &[String]) -> String {
+    pub(super) fn steps(&self, ids: &[String]) -> String {
         let word = if ids.len() == 1 { "step" } else { "steps" };
         let ids = ids.iter().map(|id| self.step(id));
         format!("{word} {}", joined(ids))
@@ -937,7 +1001,8 @@ impl Offered<'_> {
         let mut found = map.enumerate();
         match found.find(|(_, origin)| origin.item == item && origin.id == id) {
             Some((i, origin)) => format!(
-                "At {written}, <a href=\"#lean-{}-{}\">line {} of the Lean file</a>",
+                "At {written}, <a href=\"#{}lean-{}-{}\">line {} of the Lean file</a>",
+                self.prefix,
                 self.n,
                 i + 1,
                 origin.line

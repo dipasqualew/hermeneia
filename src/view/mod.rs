@@ -1,5 +1,5 @@
 //! The reader: turns a saved report into one page that a browser can open offline.
-//! Two reports from `check` can share a page that compares them.
+//! Two reports from `check`, or two from `verify`, can share a page that compares them.
 
 mod claims;
 mod differences;
@@ -8,11 +8,13 @@ mod html;
 mod proof;
 mod saved;
 mod verdict;
+mod verdicts;
 mod verified;
 
 pub use differences::page as comparison_page;
 pub use html::page;
 pub use saved::Saved;
+pub use verdicts::page as verdict_comparison_page;
 
 /// `text` with every character that could steer a terminal or reorder a line written as an escape,
 /// such as `\u{1b}`. Line breaks and tabs stay.

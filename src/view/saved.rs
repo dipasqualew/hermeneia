@@ -328,6 +328,12 @@ pub(super) struct Link {
 }
 
 impl Saved {
+    /// Whether the report is one in which Lean judged the claims, or failed to.
+    #[must_use]
+    pub fn is_verification(&self) -> bool {
+        matches!(self.content, Content::Verification(_))
+    }
+
     /// Reads a report that `compile`, `check` or `verify` saved, whether or not the run succeeded.
     ///
     /// # Errors

@@ -80,7 +80,8 @@ commands:
                        judging its claims
   verify               judge the claims of a typed reconstruction with Lean
   view                 turn a saved report from compile, check or verify into a page to read in a
-                       browser, or two reports from check into a page that compares them
+                       browser, or two reports from check, or two from verify, into a page that
+                       compares them
   vocabulary           look up the types, subjects and predicate senses of typed modules, by
                        name or by the words that describe them
 
@@ -598,6 +599,20 @@ fn view_file(args: &ViewArgs) -> Result<Outcome, String> {
     let text = load(path)?;
     let page = if let Some(after) = &args.after {
         let after_text = load(after)?;
+        let reports = [parse(path, &text), parse(after, &after_text)];
+        let from_lean =
+            |r: &Result<view::Saved, _>| r.as_ref().is_ok_and(view::Saved::is_verification);
+        if reports.iter().any(from_lean) {
+            let [before, saved_after] = reports;
+            let reports = [&before?, &saved_after?];
+            let page = view::verdict_comparison_page(reports, [&name(path), &name(after)]);
+            return Ok(Outcome {
+                code: EXIT_OK,
+                report: page
+                    .map_err(|error| format!("cannot compare {path} with {after}: {error}"))?,
+                message: None,
+            });
+        }
         with_comparison([path, after], [&text, &after_text], |found| {
             let reports = [parse(path, &text)?, parse(after, &after_text)?];
             view::comparison_page(

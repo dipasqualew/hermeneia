@@ -42,7 +42,7 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-**Next issue · [E11-08 — Compare two Lean reports for the same claim](pending/E11-08-compare-verdicts.md).** The classical milestone is complete: one command replays all seven checks, and [the review](../demo/E14.md) lists the decisions that need a person. The reader is under way.
+**Next issue · [E11-06 — Reproduce the reader walkthrough offline](pending/E11-06-acceptance.md).** The classical milestone is complete: one command replays all seven checks, and [the review](../demo/E14.md) lists the decisions that need a person. The reader is under way.
 
 Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10, E13 and E14 are complete. [Decision 002](../decisions/002-lean-derivability.md) sets the [classical milestone](../../brief.md#milestone-requirements). [Decision 001](../decisions/001-reconstructions.md) explains the existing reconstruction path.
 
@@ -68,7 +68,7 @@ Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10, E
 
 ## After the classical milestone
 
-The reader can now [compare Rust reconstructions](completed/E11-05-compare-readings.md). Finish the [Lean comparison](pending/E11-08-compare-verdicts.md) before the [offline walkthrough](pending/E11-06-acceptance.md).
+The reader can now compare [Rust reconstructions](completed/E11-05-compare-readings.md) and [Lean reports](completed/E11-08-compare-verdicts.md). Finish the [offline walkthrough](pending/E11-06-acceptance.md) next.
 
 The next question is how much work it takes to learn something from an unfamiliar passage. E15 measures the repairs needed on a known example. E16 freezes the rules and tests independent readings of fresh passages. E12 uses those findings to review narration before E17 chooses a second hermeneutic. E4 then versions the reports and E6 checks the complete workflow from a fresh clone.
 

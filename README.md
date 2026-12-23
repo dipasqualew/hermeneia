@@ -133,6 +133,14 @@ For a report from `verify`, the page also draws each derivation from its grounds
 cargo run -- view report.json -o verdict.html
 ```
 
+Two reports from `verify` can share a page too, such as [Aristotle's conversion with and without existence](docs/demo/E13.md#3-what-changed):
+
+```sh
+cargo run -- view target/without.json target/with.json -o comparison.html
+```
+
+For each claim that both reports have, the page first says whether it is the same question: the same calculus, formula, quoted words and senses. Then it compares the outcomes, the grounds assumed and used, and the evidence, with links into both reports. It says what differs and not what caused it. A claim that Lean did not judge has nothing to compare.
+
 [`fixtures/ethics/README.md`](fixtures/ethics/README.md) shows how far P1–P15 are supported under different selections. [`fixtures/ethics/source/`](fixtures/ethics/source/README.md) has the text of the *Ethics* that these modules reconstruct, with the references it prints.
 
 If claims, definitions or imports are circular, `check` exits with `1` but still reports every claim, and rejects only the [circular evidence](docs/modules.md#circular-evidence).

@@ -206,7 +206,7 @@ The JSON report has the fields of [`resolve`](#the-result), with the `status` `c
 | `evidence[].scope`, `not_assumed`, `not_verified`, `restate_target`, `definitions` | The scope, the cited grounds left out of it, the earlier claims in it that are not verified, those that say the same as the claim, and the definitions replaced. |
 | `evidence[].obligation` | The name of the Lean file, and a `map` from its lines to IDs, places in `.hn` files and quoted words. |
 
-`--html` writes this report as a page too, and `hermeneia view` turns a saved one into [a page](../README.md#usage). `compare` does not read it yet.
+`--html` writes this report as a page too, and `hermeneia view` turns a saved one into [a page](../README.md#usage). Give `view` two of them to [compare the same claims](../README.md#usage). `compare` reads only reports from `check`.
 
 ### Several entries at once
 
