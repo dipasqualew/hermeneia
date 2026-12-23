@@ -24,11 +24,12 @@ section.item { border-top: 1px solid; padding: 0 .75rem .75rem; }
 :target { outline: 3px solid Highlight; }
 ";
 
-/// The page for a report. `file` is the name to show for it.
+/// The page for a report. `file` is the name to show for it. `lean` is where the generated Lean
+/// files are, as a relative URL from the page, if they were saved.
 #[must_use]
-pub fn page(report: &Saved, file: &str) -> String {
+pub fn page(report: &Saved, file: &str, lean: Option<&str>) -> String {
     let (about, results) = match &report.content {
-        Content::Verification(verification) => verdict::parts(verification),
+        Content::Verification(verification) => verdict::parts(verification, lean),
         Content::Narration(narration) => narration_parts(narration),
         Content::Reconstruction(reconstruction) => {
             let page = claims::Page::new(reconstruction, None);

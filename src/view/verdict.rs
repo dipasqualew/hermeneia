@@ -65,6 +65,8 @@ pub(super) struct Page<'a> {
     waiting: BTreeMap<&'a str, Vec<String>>,
     /// `None` when the page has only this report.
     side: Option<Side>,
+    /// The folder of the generated files, as a link from the page.
+    lean: Option<String>,
     /// HTML to start the description of a claim with, by the claim's name.
     pub(super) notes: BTreeMap<&'a str, String>,
 }
@@ -80,8 +82,10 @@ pub(super) struct Offered<'a> {
 }
 
 /// What the page says about the whole report, and its results.
-pub(super) fn parts(v: &Verification) -> (String, String) {
-    let page = Page::new(v, None);
+/// `lean` is where the generated files are, as a link from the page, if they were saved.
+pub(super) fn parts(v: &Verification, lean: Option<&str>) -> (String, String) {
+    let mut page = Page::new(v, None);
+    page.lean = lean.map(str::to_owned);
     (page.about(), page.overview() + &page.results())
 }
 
@@ -219,6 +223,7 @@ impl<'a> Page<'a> {
             rules: rules(v),
             waiting: BTreeMap::new(),
             side,
+            lean: None,
             notes: BTreeMap::new(),
         };
         let kinds = [
@@ -264,7 +269,7 @@ impl<'a> Page<'a> {
     }
 
     /// A rule, which leads to the other places that apply it.
-    fn rule(&self, rule: &str) -> String {
+    pub(super) fn rule(&self, rule: &str) -> String {
         let n = self.rules.iter().position(|r| *r == rule);
         match (self.side, n) {
             (None, Some(n)) => format!("<a href=\"#rule-{}\">{}</a>", n + 1, code(rule)),
@@ -383,7 +388,7 @@ impl<'a> Page<'a> {
     }
 
     /// One line about a declaration that is not evidence.
-    fn summary(&self, d: &Declaration) -> String {
+    pub(super) fn summary(&self, d: &Declaration) -> String {
         let detail = match &d.role {
             Role::Subject { kind } => code(&self.names.short(kind)),
             Role::Primitive { parameters } => code(&self.parameters(d, parameters)),
@@ -427,7 +432,7 @@ impl<'a> Page<'a> {
             }
             body += "</dl>\n";
         }
-        let dependents = self.dependents_field(&d.name);
+        let dependents = self.dependents_field(&d.name) + &self.uses_field(&d.name);
         if !dependents.is_empty() {
             let _ = write!(body, "<dl>\n{dependents}</dl>\n");
         }
@@ -525,7 +530,7 @@ impl<'a> Page<'a> {
                 body,
                 "<p>{} states this claim in Lean and proves nothing. \
                  <code>verify --obligations</code> saves it.</p>",
-                code(&target.file)
+                self.file(&target.file)
             );
         }
         for offered in self.evidence(m) {
@@ -700,6 +705,10 @@ impl<'a> Page<'a> {
             );
             if !users.is_empty() {
                 let _ = write!(body, " Used by {}.", o.steps(&users));
+            }
+            let senses = self.senses(step);
+            if !senses.is_empty() {
+                let _ = write!(body, " Senses: {senses}.");
             }
             if i + 1 == steps.len() {
                 body += " This is the last step, which has to conclude the claim.";
@@ -993,8 +1002,20 @@ impl<'a> Page<'a> {
              <code>verify --obligations</code> saves.</p>\n<div class=\"wide\">\n<table>\n\
              <tr><th>Line</th><th>What it states</th><th>Written at</th></tr>\n{rows}</table>\n\
              </div>\n",
-            code(&obligation.file)
+            self.file(&obligation.file)
         )
+    }
+
+    /// The name of a generated file, which opens it if it was saved.
+    fn file(&self, file: &str) -> String {
+        match &self.lean {
+            Some(folder) => format!(
+                "<a href=\"{}\">{}</a>",
+                escape(&format!("{folder}/{file}")),
+                code(file)
+            ),
+            None => code(file),
+        }
     }
 }
 

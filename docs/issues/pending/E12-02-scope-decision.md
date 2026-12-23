@@ -16,7 +16,7 @@ Decide which problems call for better translation, an explicit reconstruction, r
 
 ## Tasks
 
-- [ ] Review the rough translations and open moves in [Part I](E19-ethics-in-lean.md). Identify which recurring problems affected a reader’s understanding and which were isolated to a single example.
+- [ ] Review the rough translations and open moves in [Part I](../completed/E19-ethics-in-lean.md). Identify which recurring problems affected a reader’s understanding and which were isolated to a single example.
 - [ ] Rank candidate changes by observed cases, interpretive value and risk to existing reports. Include retaining the present scope as an option.
 - [ ] For any proposal changing R1–R4, record the precise difference under Flagged in `docs/assumptions.md` and ask before implementation. Test approved changes against the adjacent controls or document why no extension is needed.
 - [ ] Identify a recurring question for E17 and the distinctions the report must preserve in E4.

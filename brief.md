@@ -2,7 +2,7 @@
 
 ## MVP · Read a complete work
 
-Turn a text into an ordered narrative of claims and inferences under a named set of rules. Generate Lean, run the checks and let a reader explore the result. The first complete work is [Spinoza’s *Ethics*, Part I](docs/issues/pending/E19-ethics-in-lean.md). The [existing P1–P15 reconstruction](fixtures/ethics/README.md) gives us a starting point.
+Turn a text into an ordered narrative of claims and inferences under a named set of rules. Generate Lean, run the checks and let a reader explore the result. The first complete work is [Spinoza’s *Ethics*, Part I](docs/issues/completed/E19-ethics-in-lean.md). The [existing P1–P15 reconstruction](fixtures/ethics/README.md) gives us a starting point.
 
 - Translate the definitions, axioms, all 36 propositions and their demonstrations, corollaries, explanations, notes and Appendix. Use [typed `.hn` modules](docs/typed-modules.md) with explicit grounds and the existing classical rules. A person or model can supply the first reading.
 - Show the whole argument visually. From a passage, follow its dependencies into a proof and the generated Lean. From a rule, see how often it was applied and visit the steps that used it.

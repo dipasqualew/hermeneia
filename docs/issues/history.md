@@ -17,6 +17,7 @@
 | E11 | [Explore a reading offline](completed/E11-reader.md) | R4, R7 | [Demo](../demo/E11.md) |
 | E15 | [From prose to a reviewed Lean reconstruction](completed/E15-typed-translation.md) | R3–R7 | [Demo](../demo/E15.md) |
 | E16 | [Test the same rules on unfamiliar arguments](completed/E16-blind-trial.md) | R1, R3–R7 | [Demo](../demo/E16.md) |
+| E19 | [Read all of Spinoza’s *Ethics* I through Lean](completed/E19-ethics-in-lean.md) | R1, R3–R7 | [Walkthrough](../../fixtures/ethics-lean/README.md) |
 
 ## Related examples
 

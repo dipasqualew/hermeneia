@@ -2,7 +2,7 @@
 
 Hermeneia is a language and compiler for computational hermeneutics. Write a reading in `.hn`, check its steps against the grounds and rules you supply, then open the result as a self-contained HTML page.
 
-**Current work** · [Read Spinoza’s *Ethics* Part I through Lean](docs/issues/pending/E19-ethics-in-lean.md). [All of Part I](fixtures/ethics-lean/README.md) runs, with some claims still open. The earlier [Rust reading](fixtures/ethics/README.md) covers P1–P15.
+**The first complete work** · [Spinoza’s *Ethics* Part I through Lean](docs/issues/completed/E19-ethics-in-lean.md). [All of Part I](fixtures/ethics-lean/README.md) runs, with some claims still open. The earlier [Rust reading](fixtures/ethics/README.md) covers P1–P15.
 
 [Project brief](brief.md) · [Backlog](docs/issues/README.md) · [Past experiments](docs/issues/history.md)
 
@@ -19,14 +19,13 @@ After setup you can work offline. Optionally run `make link` to put an optimised
 
 ## Usage
 
-From the repository root, check the quotations and run all of Part I through Lean.
+From the repository root, check the quotations and run all of Part I through Lean. This works offline and writes the page, the reports and the generated Lean.
 
 ```sh
-cargo run -- check-sources fixtures/ethics-lean/PartOne.hn -I library --edition Elwes=fixtures/ethics/source/part-1.txt
-cargo run -- verify fixtures/ethics-lean/PartOne.hn -I library -o target/ethics.json --html target/ethics.html --obligations target/ethics-lean
+make ethics
 ```
 
-Open `target/ethics.html` and [follow P3 into the generated Lean](fixtures/ethics-lean/README.md#see-it). For an example using Rust alone, run `cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus`.
+Open [`target/ethics.html`](target/ethics.html). [Follow P3 into the generated Lean](fixtures/ethics-lean/README.md#see-it), or [start from a word and reuse its sense](fixtures/ethics-lean/README.md#from-a-word-to-a-checked-step). For an example using Rust alone, run `cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus`.
 
 ### Choose a workflow
 

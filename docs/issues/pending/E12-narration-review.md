@@ -19,7 +19,7 @@ R1, R2, R4 and R7. Evaluate the current scope against actual passages before ext
 
 ## Dependencies
 
-Resume with E12-02 after [the complete Ethics reading](E19-ethics-in-lean.md). [E12-01](../completed/E12-01-scope-controls.md) is already complete. Use the open moves and translation choices in Part I to judge which limits matter in practice.
+Resume with E12-02 after [the complete Ethics reading](../completed/E19-ethics-in-lean.md). [E12-01](../completed/E12-01-scope-controls.md) is already complete. Use the open moves and translation choices in Part I to judge which limits matter in practice.
 
 E14 supplies checked derivations and countermodels. E10 supplies the ship readings. E11 makes the translations and their grounds inspectable, and [its walkthrough](../../demo/E11.md#about-the-scope-of-inference-for-e12) records three questions about scope. E16 supplies independent attempts under frozen rules, including cases the existing representation could not capture, and [five questions about scope](../../demo/E16.md#8-questions-for-e12).
 

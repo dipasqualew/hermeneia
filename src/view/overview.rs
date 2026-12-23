@@ -7,8 +7,8 @@ use super::claims::joined;
 use super::html::{code, escape, field, item};
 use super::verdict::{Offered, Page, attempt_name, outcome_name};
 use super::verified::{Attempt, Declaration, Move, Role};
-use crate::modules::typed::verify::Outcome;
-use crate::modules::typed::{Reason, Step};
+use crate::modules::typed::verify::{Outcome, formula, term};
+use crate::modules::typed::{CLASSICAL, Reason, Step};
 
 pub(super) const STYLE: &str = "\
 .arc path { fill: none; stroke: var(--ink, GrayText); stroke-width: 1.5; }
@@ -64,6 +64,41 @@ fn links(m: &Move) -> Vec<Link<'_>> {
     links
 }
 
+/// What a rule does, in plain words, then exactly, and how to write it.
+fn explained(name: &str) -> String {
+    let Some(rule) = CLASSICAL.rules.iter().find(|r| r.name == name) else {
+        return String::new();
+    };
+    let plain = match name {
+        "andIntro" => "If two things hold, they hold together.",
+        "impliesElim" => {
+            "If one thing brings another with it, and the first holds, so does the second."
+        }
+        "everyElim" => "What holds of everything holds of this thing.",
+        "someIntro" => "What holds of this thing holds of something.",
+        "someElim" => {
+            "Something fits a description. Call it w. A conclusion that needs to know nothing \
+             else about w holds."
+        }
+        "andElimLeft" => "If two things hold together, the first holds.",
+        "andElimRight" => "If two things hold together, the second holds.",
+        "notIntro" => "What leads to a contradiction is not so.",
+        _ => "",
+    };
+    let exact = rule.licenses.split('`').enumerate();
+    let exact = exact.map(|(i, s)| if i % 2 == 1 { code(s) } else { escape(s) });
+    let subject = if rule.names_subject { " with NAME" } else { "" };
+    let form = format!(
+        "step ID: FORMULA by {name} {}{subject}",
+        rule.steps.join(", ")
+    );
+    format!(
+        "<p>{plain}</p>\n<dl>\n{}{}</dl>\n",
+        field("Exactly", &exact.collect::<String>()),
+        field("To write it", &code(&form))
+    )
+}
+
 fn is_commitment(d: &Declaration) -> bool {
     matches!(d.role, Role::Commitment { .. })
 }
@@ -73,7 +108,9 @@ impl<'a> Page<'a> {
         if self.report.moves.is_empty() {
             return String::new();
         }
-        self.dependencies() + &self.rules()
+        let contents = "<p><a href=\"#overview\">Dependencies</a> · <a href=\"#rules\">Rules</a> · \
+                        <a href=\"#index\">Index of senses</a></p>\n";
+        contents.to_owned() + &self.dependencies() + &self.rules() + &self.sense_index()
     }
 
     /// Premises of the text and claims, in the order of the reading.
@@ -288,7 +325,8 @@ impl<'a> Page<'a> {
                 100.0 * real(total) / real(most.max(1)),
                 count(others)
             );
-            let mut body = format!("<p>Applications in accepted derivations: {total}</p>\n");
+            let mut body = explained(rule) + &self.example(rule, accepted);
+            let _ = writeln!(body, "<p>Applications in accepted derivations: {total}</p>");
             body += &self.applications(accepted);
             if !others.is_empty() {
                 let _ = writeln!(
@@ -307,6 +345,61 @@ impl<'a> Page<'a> {
              <div class=\"wide\">\n<table class=\"bars\">\n<tr><th>Rule</th><th></th>\
              <th>Accepted</th><th>In attempts that did not check</th></tr>\n{rows}</table>\n</div>\n\
              {items}"
+        )
+    }
+
+    /// The shortest application of a rule in a checked proof, as written, with the steps it cites.
+    fn example(&self, rule: &str, accepted: &[Applied]) -> String {
+        let written = |s: &Step| {
+            let reason = match &s.reason {
+                Reason::Ground { ground } => format!("ground {ground}"),
+                Reason::Suppose => "suppose".to_owned(),
+                Reason::Rule {
+                    rule,
+                    steps,
+                    subject,
+                } => {
+                    let subject = subject.as_ref().map(|t| format!(" with {}", term(t)));
+                    format!("{rule} {}{}", steps.join(", "), subject.unwrap_or_default())
+                }
+            };
+            let line = format!("step {}: {} by {reason}", s.id, formula(&s.concludes));
+            self.names.short(&line)
+        };
+        let mut found: Vec<(&Offered, &Step, String)> = vec![];
+        for Applied { offered, .. } in accepted {
+            let Role::Derivation { steps, .. } = &offered.declaration.role else {
+                continue;
+            };
+            for step in steps {
+                let Reason::Rule {
+                    rule: r,
+                    steps: cited,
+                    ..
+                } = &step.reason
+                else {
+                    continue;
+                };
+                if r == rule {
+                    let lines = steps
+                        .iter()
+                        .filter(|s| cited.contains(&s.id) || s.id == step.id);
+                    let lines: Vec<_> = lines.map(written).collect();
+                    found.push((offered, step, lines.join("\n")));
+                }
+            }
+        }
+        let Some((o, step, lines)) = found.iter().min_by_key(|(_, _, lines)| lines.len()) else {
+            return String::new();
+        };
+        format!(
+            "<p>For example, {} of {}, for {}, with the steps that it cites:</p>\n<pre>{}</pre>\n\
+             <p>Senses: {}</p>\n",
+            o.step(&step.id),
+            self.link(&o.evidence.name),
+            self.link(&o.claim.name),
+            escape(lines),
+            self.senses(step)
         )
     }
 

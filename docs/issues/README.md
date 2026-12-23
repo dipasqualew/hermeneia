@@ -1,6 +1,6 @@
 # Backlog
 
-**Next issue · [E19-05 — Find and reuse a concept from the complete reading](pending/E19-05-discovery.md)**
+**Next issue · [E18-01 — Run Hermeneia from a local web page](pending/E18-01-local-runner.md)**
 
 ## Epic index
 
@@ -8,7 +8,6 @@ Choose the lowest priority number whose dependencies are complete, first for the
 
 | Priority | Epic | Requirements |
 | - | - | - |
-| 14 | [E19 · Read Spinoza’s *Ethics* I through Lean](pending/E19-ethics-in-lean.md) · end of the [MVP](../../brief.md#mvp--read-a-complete-work) | R1, R3–R7 |
 | 15 | [E18 · Run and edit CLI workflows in a local web app](pending/E18-webapp.md) | R1–R7 |
 | 16 | [E12 · Test the limits of narration](pending/E12-narration-review.md) | R1, R2, R4, R7 |
 | 17 | [E17 · Test a second hermeneutic](pending/E17-second-hermeneutic.md) | R1, R4–R7 |

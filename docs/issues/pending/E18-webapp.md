@@ -19,7 +19,7 @@ R1–R3 cover choosing and editing readings, compiling narrations and reviewing 
 
 ## Dependencies
 
-[E11](../completed/E11-reader.md) supplies the offline reader and comparisons. [E15](../completed/E15-typed-translation.md) supplies typed translation and source checks. Start after [E19](E19-ethics-in-lean.md). Reuse its complete reading, rule map and vocabulary index when opening the Ethics in the app. Use the [E4 contract](E4-report-and-acceptance.md) when available.
+[E11](../completed/E11-reader.md) supplies the offline reader and comparisons. [E15](../completed/E15-typed-translation.md) supplies typed translation and source checks. Start after [E19](../completed/E19-ethics-in-lean.md). Reuse its complete reading, rule map and vocabulary index when opening the Ethics in the app. Use the [E4 contract](E4-report-and-acceptance.md) when available.
 
 ## Frontend and testing
 

@@ -163,9 +163,8 @@ fn both_formats_agree_and_the_obligations_are_kept() {
         let folder = format!("out/{}", entry.split('/').nth(1).unwrap());
         let report = corpus.json(&format!("{folder}/report.json"));
         let text = corpus.read(&format!("{folder}/report.txt"));
-        let page = corpus.read(&format!("{folder}/report.html"));
+        let mut page = corpus.read(&format!("{folder}/report.html"));
         let (_, viewed, _) = corpus.run(&["view", &format!("{folder}/report.json")]);
-        assert_eq!(page, viewed);
         for m in array(&report["moves"]) {
             let claim = m["claim"].as_str().unwrap().rsplit('.').next().unwrap();
             let outcome = m["outcome"].as_str().unwrap();
@@ -181,7 +180,13 @@ fn both_formats_agree_and_the_obligations_are_kept() {
             let imports = lean.lines().filter(|l| l.contains("import"));
             assert_eq!(imports.collect::<Vec<_>>(), ["import Hermeneia.Check"]);
             obligations += 1;
+            // Only the page saved with the files links to them.
+            let name = format!("<code>{file}</code>");
+            let link = format!("<a href=\"./obligations/{file}\">{name}</a>");
+            assert!(page.contains(&link));
+            page = page.replace(&link, &name);
         }
+        assert_eq!(page, viewed);
     }
     assert_eq!(obligations, 7);
 }

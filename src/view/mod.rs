@@ -5,6 +5,7 @@ mod claims;
 mod differences;
 mod graph;
 mod html;
+mod index;
 mod overview;
 mod proof;
 mod saved;

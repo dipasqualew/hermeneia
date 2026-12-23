@@ -18,7 +18,7 @@ Let someone new reproduce the original examples and the research experiments aft
 
 - [ ] Update the README with setup, the narration and typed handoffs, the review steps, the offline reader and report documentation.
 - [ ] Provide one acceptance command and run it in CI with schema validation and pinned Lean. Test the documented path in a clean clone or container.
-- [ ] Reproduce [the Part I reading](E19-ethics-in-lean.md) and its visual overview.
+- [ ] Reproduce [the Part I reading](../completed/E19-ethics-in-lean.md) and its visual overview.
 - [ ] Replay E1 and its control, E5 and E7–E10, the seven classical checks, E11 comparisons, E15 translations, E16 counts and the E17 contrast. Exercise a premise change without a Rust rebuild.
 
 ## Acceptance criteria

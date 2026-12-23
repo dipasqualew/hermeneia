@@ -758,7 +758,7 @@ fn view_file(args: &ViewArgs) -> Result<Outcome, String> {
             )
         })?
     } else {
-        view::page(&parse(path, &text)?, &name(path))
+        view::page(&parse(path, &text)?, &name(path), None)
     };
     Ok(Outcome {
         code: EXIT_OK,
@@ -1122,11 +1122,16 @@ fn verify_and_write(args: &VerifyArgs, err: &mut impl Write) -> Result<Outcome, 
         }
     }
     if let Some(path) = &args.html {
-        // The page is of the JSON, so it is the one that `view` makes from the saved report.
+        // The page is of the JSON, so it is the one that `view` makes from the saved report, except
+        // that it links to the Lean files saved with it.
         let named = args.entry.output.as_ref().unwrap_or(&args.entry.program);
         let name = Path::new(named).file_name().unwrap_or_default();
         let written = view::Saved::parse(&outcome.report).and_then(|report| {
-            let page = view::page(&report, &name.to_string_lossy());
+            let lean = args
+                .obligations
+                .as_deref()
+                .and_then(|dir| beside(path, dir));
+            let page = view::page(&report, &name.to_string_lossy(), lean.as_deref());
             fs::write(path, page).map_err(|error| error.to_string())
         });
         if let Err(error) = written {
@@ -1135,6 +1140,21 @@ fn verify_and_write(args: &VerifyArgs, err: &mut impl Write) -> Result<Outcome, 
         }
     }
     Ok(outcome)
+}
+
+/// The URL of `folder` from a page, if it is under the folder of the page.
+fn beside(page: &str, folder: &str) -> Option<String> {
+    let base = Path::new(page).parent()?;
+    let folder = Path::new(folder).strip_prefix(base).ok()?.to_str()?;
+    let mut url = "./".to_owned();
+    for byte in folder.bytes() {
+        if byte.is_ascii_alphanumeric() || b"-_./".contains(&byte) {
+            url.push(char::from(byte));
+        } else {
+            let _ = std::fmt::Write::write_fmt(&mut url, format_args!("%{byte:02X}"));
+        }
+    }
+    Some(url)
 }
 
 /// The arguments of `hermeneia replay`.

@@ -1,7 +1,18 @@
 BIN := $(CURDIR)/target/release/hermeneia
 LINK := $(HOME)/.local/bin/hermeneia
 
-.PHONY: build link
+.PHONY: build link ethics
+
+ETHICS := fixtures/ethics-lean/PartOne.hn -I library
+
+# Check all of Ethics I offline, and write the page, the reports, the vocabulary and the Lean files.
+ethics:
+	cargo build --locked --offline
+	rm -rf target/ethics-lean
+	target/debug/hermeneia check-sources $(ETHICS) --edition Elwes=fixtures/ethics/source/part-1.txt -o target/ethics-sources.json
+	target/debug/hermeneia vocabulary -I library -I fixtures/ethics-lean -o target/ethics-vocabulary.txt
+	target/debug/hermeneia verify $(ETHICS) -o target/ethics.json --text target/ethics.txt --html target/ethics.html --obligations target/ethics-lean
+	@echo "Open target/ethics.html"
 
 # Build the optimised binary.
 build:

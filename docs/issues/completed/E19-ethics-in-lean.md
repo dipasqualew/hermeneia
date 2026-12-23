@@ -41,9 +41,9 @@ Which concepts recur with the same meaning? Decide as the passages are translate
 
 | ID | Title |
 | - | - |
-| E19-01 | [Translate P1–P3 and open the results in the reader](../completed/E19-01-first-propositions.md) |
-| E19-02 | [Reach P15 and extract a small standard library](../completed/E19-02-shared-vocabulary.md) |
-| E19-03 | [Visualise dependencies and rule use across propositions](../completed/E19-03-rule-map.md) |
-| E19-04 | [Complete P16–P36 and the Appendix](../completed/E19-04-complete-part-one.md) |
+| E19-01 | [Translate P1–P3 and open the results in the reader](E19-01-first-propositions.md) |
+| E19-02 | [Reach P15 and extract a small standard library](E19-02-shared-vocabulary.md) |
+| E19-03 | [Visualise dependencies and rule use across propositions](E19-03-rule-map.md) |
+| E19-04 | [Complete P16–P36 and the Appendix](E19-04-complete-part-one.md) |
 | E19-05 | [Find and reuse a concept from the complete reading](E19-05-discovery.md) |
-| E19-06 | [Reuse Lean results when nothing has changed](../completed/E19-06-lean-cache.md) |
+| E19-06 | [Reuse Lean results when nothing has changed](E19-06-lean-cache.md) |

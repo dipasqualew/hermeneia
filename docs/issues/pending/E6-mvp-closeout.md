@@ -11,7 +11,7 @@ depends_on: [E4, E5, E14, E15, E16, E17]
 
 ## User outcome
 
-After the [Part I MVP](E19-ethics-in-lean.md), someone new to the project can reproduce the book, the classical corpus and the original examples from a fresh clone. That includes compiling the reference passage, running the control experiment, generating a translation packet and recompiling the saved model translations. They can also read an honest account of what the MVP does not yet do against R1–R7.
+After the [Part I MVP](../completed/E19-ethics-in-lean.md), someone new to the project can reproduce the book, the classical corpus and the original examples from a fresh clone. That includes compiling the reference passage, running the control experiment, generating a translation packet and recompiling the saved model translations. They can also read an honest account of what the MVP does not yet do against R1–R7.
 
 ## Requirements covered
 

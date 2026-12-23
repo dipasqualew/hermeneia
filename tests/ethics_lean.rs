@@ -107,6 +107,7 @@ fn the_reading_covers_part_one_and_shows_what_is_open() {
     let page = std::fs::read_to_string(PAGE).unwrap();
     the_rule_totals_are_those_of_the_derivations(&report, &page);
     p11_leads_to_its_grounds_and_back(&page);
+    a_word_leads_to_a_sense_its_uses_and_lean(&page);
     late_claims_lead_back_to_early_ones(&page);
     let listed = between(&page, "<p id=\"open-claims\">", "</p>");
     assert_eq!(listed.matches("href=").count(), open.len());
@@ -132,6 +133,8 @@ fn the_rule_totals_are_those_of_the_derivations(report: &Value, page: &str) {
         let total = applies.count();
         let title = format!("<h3>Rule <code>{rule}</code></h3>");
         let section = between(page, &title, "</section>");
+        assert!(section.contains("To write it</dt>") && section.contains("For example"));
+        let (_, section) = section.split_once("<p>Applications in").unwrap();
         assert!(total > 1, "{rule}");
         assert!(section.contains(&format!("accepted derivations: {total}</p>")));
         assert_eq!(section.matches("href=\"#step-").count(), total, "{rule}");
@@ -155,7 +158,20 @@ fn p11_leads_to_its_grounds_and_back(page: &str) {
     assert!(p7.contains("<code>P8</code></a> (only cites it)"));
 }
 
-/// P18 leads to P15 through P17_dem_in_god, and a step of the Appendix to its line in Lean.
+/// `divisible` is in the index, with its module, uses in several sections and a checked step.
+fn a_word_leads_to_a_sense_its_uses_and_lean(page: &str) {
+    let index = between(page, "<h2 id=\"index\">", "</table>");
+    let row = between(index, "<br>divisible</td>", "</tr>");
+    assert!(row.contains("<code>import Std.Parts</code>"));
+    assert!(row.contains("<code>P12</code>") && row.contains("<code>P15_n_reply</code>"));
+    let sense = between(page, "<h3>Std.Parts.Divisible</h3>", "</section>");
+    assert!(sense.contains("substance can be divided") && sense.contains("A checked step: <a"));
+    let file = "23-Proofs.P12toP15.P13_C_steps.lean";
+    assert!(page.contains(&format!("<a href=\"./ethics-lean/{file}\">")));
+    assert!(std::path::Path::new(FOLDER).join(file).exists());
+}
+
+/// P18 leads to P15 through `P17_dem_in_god`, and a step of the Appendix to its line in Lean.
 fn late_claims_lead_back_to_early_ones(page: &str) {
     let section = |name: &str| {
         let title = format!("<h3>Claim Ethics.I.{name}</h3>");

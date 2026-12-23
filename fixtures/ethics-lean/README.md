@@ -112,11 +112,10 @@ Each proposition is written as a denial: "there is no cause that has nothing in 
 [Install Lean](../../README.md#setup) once. Then, from the repository root:
 
 ```sh
-cargo run -- check-sources fixtures/ethics-lean/PartOne.hn -I library --edition Elwes=fixtures/ethics/source/part-1.txt
-cargo run -- verify fixtures/ethics-lean/PartOne.hn -I library -o target/ethics.json --text target/ethics.txt --html target/ethics.html --obligations target/ethics-lean
+make ethics
 ```
 
-The first run of the second takes about a minute. Later runs reuse what has not changed.
+It runs `check-sources`, `vocabulary` and `verify`, and prints each command. The first run takes about a minute. Later runs reuse what has not changed.
 
 Open `target/ethics.html`. To follow P3 from the words to Lean:
 
@@ -127,10 +126,11 @@ Open `target/ethics.html`. To follow P3 from the words to Lean:
 5. **The contradiction.** `notIntro` denies the supposition in `absurd`. The last three steps carry this from x and y to any two things.
 6. **Lean.** The table under **Lean file** gives the line of each step in `target/ethics-lean/3-Proofs.P1toP6.P3_dem.lean`.
 
-The page starts with an overview of the whole reading:
+The page starts with an overview of the whole reading. File names open the generated Lean in `target/ethics-lean`, though some browsers download it instead.
 
 - **Dependencies.** Arrows between the premises and claims in order, then a table with what each depends on and what depends on it. The open claims are listed first. From P11, open one of its three demonstrations, follow P7, and **What depends on it** leads back to P11 and to the others.
-- **Rules of the reconstruction.** How often the accepted derivations apply each rule. Select a rule for every step that applies it, with the claim it argues for and its line in the Lean file. The rule named in a step leads back here.
+- **Rules of the reconstruction.** How often the accepted derivations apply each rule. Select a rule for what it does, how to write it, an example from a checked proof and every step that applies it, with the claim it argues for and its line in the Lean file. The rule named in a step leads back here.
+- **Index of senses.** Every type, subject and predicate, with its meaning, the module to import and the claims that use it.
 
 To go back from P15, open it and follow the grounds in **Scope**: P15 uses P14, P14 uses P5, and P5 uses P4 and P1. **In the end it rests on** lists every premise and commitment behind it.
 
@@ -142,6 +142,29 @@ To see where a sense from the library is used, with the words that it stands for
 cargo run -- vocabulary CausedFromOutside -I library -I fixtures/ethics-lean
 ```
 
+## From a word to a checked step
+
+The corollary to P13 says that "no substance, and consequently no extended substance, in so far as it is substance, is divisible". To translate it:
+
+1. **Find the word.** Search the index on the page for `divisible`, or run `cargo run -- vocabulary divisible -I library -I fixtures/ethics-lean`. `Divisible(x)` means that x has a part that it is other than. P12 and the note to P15 use it too.
+2. **Import it.** The index gives `import Std.Parts`. [`Ethics.I.Unity`](Ethics.I.Unity.hn) has that line, and nothing is copied.
+3. **State the claim.**
+
+   ```hn
+   claim P13_C: not some s: Thing, Substance(s) and AttributeOf(Extension, s) and Divisible(s)
+   ```
+
+4. **Argue for it.** An extended substance is a substance, so P12 covers it. [`P13_C_steps`](Proofs.P12toP15.hn) supposes an exception and takes it apart. This step applies `andElimRight`, "if two things hold together, the second holds":
+
+   ```hn
+   step case: Substance(s) and AttributeOf(Extension, s) and Divisible(s) by suppose
+   step s_is_divided: Divisible(s) by andElimRight case
+   ```
+
+5. **Follow it into Lean.** On the page, open `P13_C`, then the step `s_is_divided`. It links to the rule, to the sense and to its line in `23-Proofs.P12toP15.P13_C_steps.lean`.
+
+To do the same with another passage, look up its words and follow the steps below. If no sense fits, declare a `primitive` next to the claim.
+
 ## Write the next move
 
 1. Find the passage in [`part-1.txt`](../ethics/source/part-1.txt), and add a claim to the module of its section. The span can be wrong for now:
@@ -151,6 +174,6 @@ cargo run -- vocabulary CausedFromOutside -I library -I fixtures/ethics-lean
      source "by a part of substance, nothing else can be understood than finite substance" at 0..1 in Elwes "I P13 n"
    ```
 
-2. Run `check-sources` as above. It reports where the words are. Correct the span.
-3. Run `verify` as above. The claim is on the page as `unresolved`, which is a fine place to leave it. `target/ethics-lean/open-Ethics.I.Unity.P13_n_part.lean` states it in Lean.
+2. Run `make ethics`, which stops at `check-sources`. It reports where the words are. Correct the span.
+3. Run `make ethics` again. The claim is on the page as `unresolved`, which is a fine place to leave it. `target/ethics-lean/open-Ethics.I.Unity.P13_n_part.lean` states it in Lean.
 4. To argue for it, add `from` with the axioms or earlier claims that the text cites, and a `derivation` in the `Proofs` module. The one for P3 is a pattern to copy. If a step needs a principle that the text does not state, declare it in `Readings.Commitments.hn`, `assume` it in the entry and name it under `adds`.

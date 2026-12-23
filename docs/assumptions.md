@@ -22,7 +22,7 @@ Find a decision by ID with `rg '^\| AS-54 ' docs/assumptions.md docs/assumptions
 | - | - | - | - |
 | AS-66 | The local web app runs the installed Hermeneia binary on the same machine. A review keeps the passage, modules, settings, reports and any generated Lean together for each run. Sentence boundaries aid navigation. Only the recorded source evidence and checker results establish links and verdicts. The standalone reader remains available offline. | Yes | E18 |
 | AS-67 | **Decided by the product owner.** Build the web app with Vite, TypeScript, React and Material UI components. Require Playwright end-to-end tests only for happy paths through critical user journeys. | By product decision | E18, E18-01, E18-08 |
-| AS-68 | Use Spinoza’s *Ethics* Part I as the first complete work because E9 supplies the opening text and a reconstruction. Translate it into typed modules under the existing classical rules. A single provisional reading with visible open steps is enough for the MVP. Keep the adjacent narration and Rust examples intact. | Yes | [E19](issues/pending/E19-ethics-in-lean.md), E12 |
+| AS-68 | Use Spinoza’s *Ethics* Part I as the first complete work because E9 supplies the opening text and a reconstruction. Translate it into typed modules under the existing classical rules. A single provisional reading with visible open steps is enough for the MVP. Keep the adjacent narration and Rust examples intact. | Yes | [E19](issues/completed/E19-ethics-in-lean.md), E12 |
 | AS-69 | Use the offline reader and existing vocabulary lookup for Part I. Build shared definitions where the text needs them. The full local web app, accuracy studies and report standardisation follow the complete visual reading. | Yes | E19, E18, E12, E4 |
 
 ## Product decisions
