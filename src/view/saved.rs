@@ -286,6 +286,10 @@ pub(super) struct Fact {
     pub result: Literal,
     pub via: String,
     pub declaration: Option<String>,
+    /// What each parameter of the declaration stands for here.
+    pub bindings: BTreeMap<String, String>,
+    /// One group for each required premise. The facts in a group are alternatives.
+    pub inputs: Vec<Vec<usize>>,
     pub verified: bool,
     pub rests_on: Grounds,
 }

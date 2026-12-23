@@ -151,7 +151,7 @@ Each claim in the `check` report has a list of `facts`: its hypotheses, then wha
 | `verified` | Whether every group has a verified fact and, in an application of a claim, that claim is verified. |
 | `rests_on` | What the routes behind this fact lead to, through any number of earlier claims. `assumptions` lists the enabled assumptions they use. `unresolved` lists the claims without any warrant where a route ends. |
 
-To follow a path:
+To follow a path by hand (`hermeneia view` makes the same links on a page):
 
 1. Start from an ID in `warrants` and look it up in the `facts` of the same claim.
 2. Every group in `inputs` is needed. Choose one ID from each, and repeat until you reach hypotheses.

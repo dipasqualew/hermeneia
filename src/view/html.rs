@@ -19,6 +19,7 @@ dt { font-weight: bold; }
 dd { margin: 0 0 .5rem 1rem; }
 blockquote { margin: .5rem 0; padding-left: 1rem; border-left: 3px solid; white-space: pre-wrap; }
 li { padding: .15rem .3rem; }
+div.fact { border-left: 1px solid; padding-left: .75rem; margin: 1rem 0; }
 section.item { border-top: 1px solid; padding: 0 .75rem .75rem; }
 :target { outline: 3px solid Highlight; }
 ";

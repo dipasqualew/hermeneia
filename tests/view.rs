@@ -302,7 +302,172 @@ fn what_a_report_leaves_out_is_said_to_be_missing() {
     let (_, item) = select(&page, "Elsewhere.Claim");
     assert!(item.contains("The report does not declare this claim"));
     let (_, item) = select(&page, "LoveDestroys.Argument.LoveAlwaysDestroys");
-    assert_eq!(field(item, "Fact 99"), "Not in this claim's facts.");
+    assert_eq!(
+        text(field(item, "Missing")),
+        "Fact 99, which is missing from LoveDestroys.Argument.LoveAlwaysDestroys"
+    );
+}
+
+/// The fact with this number in the item of a claim. Its anchor must be in that item.
+fn fact<'a>(page: &'a str, claim: &str, id: usize) -> &'a str {
+    let (_, item) = select(page, claim);
+    let start = format!("<h5>Fact {id}: ");
+    let mut facts = item.split("<div class=\"fact\" ");
+    let found = facts.find(|part| part.contains(&start));
+    let found = found.unwrap_or_else(|| panic!("no fact {id} in {claim}"));
+    between(found, "\">", "</div>")
+}
+
+/// Follows the link with this text in `part` to a fact.
+fn follow<'a>(page: &'a str, part: &str, name: &str) -> &'a str {
+    let (before, _) = part.split_once(&format!("\">{name}</a>")).unwrap();
+    let id = before.rsplit("href=\"#").next().unwrap();
+    between(page, &format!("<div class=\"fact\" id=\"{id}\">"), "</div>")
+}
+
+/// The required premises of a fact, each with its standing and its alternatives, without tags.
+fn premises(fact: &str) -> Vec<(String, Vec<String>)> {
+    let list = between(fact, "<ol>\n", "</ol>");
+    let groups = list.split("</ul>\n</li>\n").filter(|g| !g.is_empty());
+    let groups = groups.map(|group| {
+        let (premise, supports) = group.split_once("<ul>\n").unwrap();
+        let supports = supports.split("</li>\n").filter(|s| !s.is_empty());
+        (
+            text(premise).trim().to_owned(),
+            supports.map(text).collect(),
+        )
+    });
+    groups.collect()
+}
+
+#[test]
+fn a_part_of_p15_is_followed_to_p4_and_back_to_the_alternatives() {
+    let (_, page) = view_check("walk", "fixtures/ethics/WithUnity.hn");
+    let being = "Ethics.I.Unity.P15_dem_mode_being";
+    let warrants = part(select(&page, being).1, "Warrants");
+    assert!(text(field(warrants, "Definitions used")).contains("Ethics.I.Definitions.ModeOf"));
+    let ninth = follow(&page, field(warrants, "Follow the proof"), "Fact 9");
+    let steps = part(select(&page, being).1, "Written steps");
+    assert_eq!(ninth, follow(&page, steps, "Fact 9"));
+    assert!(field(ninth, "Written at").contains("line 112"));
+
+    let eighth = follow(&page, field(ninth, "Required premises"), "Fact 8");
+    assert_eq!(
+        field(eighth, "Bindings"),
+        "<code>g = g</code>, <code>s = s</code>"
+    );
+    let earlier = field(eighth, "Earlier claim");
+    assert!(text(earlier).starts_with("Ethics.I.Unity.P14_dem_granted, conditional."));
+
+    // P14 needs four premises. Only the second has alternatives.
+    let p14 = follow(&page, earlier, "Fact 9");
+    assert!(field(p14, "Written at").contains("line 77"));
+    let groups = premises(p14);
+    let counts: Vec<_> = groups.iter().map(|(_, supports)| supports.len()).collect();
+    assert_eq!(counts, [1, 3, 1, 1]);
+    let (premise, alternatives) = &groups[1];
+    assert_eq!(
+        premise,
+        "Ethics.I.Definitions.NecessarilyExists(g): satisfied by a verified support. \
+         3 alternative supports:"
+    );
+    for (support, name, standing) in [
+        (&alternatives[0], "P11_dem1", "not verified"),
+        (&alternatives[1], "P11_dem1_directly", "verified"),
+        (&alternatives[2], "P11_dem2", "not verified"),
+    ] {
+        let expected = format!("by the claim Ethics.I.Existence.{name}: {standing}");
+        assert!(support.contains(&expected), "{support}");
+        let ends = support.contains("ends at a claim without a warrant");
+        assert_eq!(ends, standing == "not verified");
+    }
+    assert!(groups[3].0.contains("not satisfied by a verified support"));
+
+    // One branch stops at P4, which says why.
+    let p5 = follow(&page, field(p14, "Required premises"), "Fact 8");
+    let p5 = follow(&page, field(p5, "Earlier claim"), "Fact 5");
+    let p4 = follow(&page, field(p5, "Required premises"), "Fact 4");
+    let end = text(field(p4, "Earlier claim"));
+    assert!(end.starts_with("Ethics.I.Substance.P4_dem, indeterminate. The route ends there"));
+    assert!(end.contains("The checker has no cases and no such exhaustive claims."));
+
+    // The way back, from claim to claim and to the verified alternative.
+    let back = part(select(&page, "Ethics.I.Substance.P4_dem").1, "Applied by");
+    assert_eq!(follow(&page, back, "Fact 4"), p4);
+    let back = part(
+        select(&page, "Ethics.I.Unity.P14_dem_granted").1,
+        "Applied by",
+    );
+    assert_eq!(follow(&page, back, "Fact 8"), eighth);
+    let direct = follow(&page, field(p14, "Required premises"), "Fact 6");
+    assert!(text(field(direct, "Earlier claim")).contains("P11_dem1_directly, verified."));
+}
+
+#[test]
+fn a_joint_step_shows_its_premises_and_not_the_combinations() {
+    let (_, page) = view_check("joint", "fixtures/proof-paths/Paths.hn");
+    let joint = fact(&page, "Paths.Joint", 6);
+    let groups = premises(joint);
+    assert_eq!(groups.len(), 2);
+    for ((premise, supports), name) in groups.iter().zip(["Root(p)", "Stem(q)"]) {
+        assert!(premise.contains(name) && premise.contains(": satisfied by a verified support"));
+        assert_eq!(supports.len(), 2);
+        assert!(supports[0].contains(": verified"));
+        assert!(supports[1].contains(": not verified"));
+    }
+    // One verified route, down to a hypothesis.
+    let grows = follow(&page, joint, "Fact 2");
+    let end = follow(&page, field(grows, "Required premises"), "Fact 0");
+    assert!(field(end, "Required premises").contains("ends at this hypothesis"));
+    // One that ends at the gap, through a claim that has none of its own.
+    let pending = follow(&page, joint, "Fact 5");
+    let pending = follow(&page, field(pending, "Earlier claim"), "Fact 2");
+    let gap = follow(&page, field(pending, "Required premises"), "Fact 1");
+    assert!(field(gap, "Earlier claim").contains("The route ends there"));
+
+    // An unused step, and a shared proof that is described once.
+    let unused = fact(&page, "Paths.Earlier.Tall", 1);
+    assert!(field(unused, "Used by").starts_with("None. It is on no route to the target"));
+    let tall = select(&page, "Paths.Earlier.Tall").1;
+    assert!(!field(tall, "Assumptions used").contains("Unused"));
+    assert_eq!(
+        page.matches("<h3>Claim Paths.Earlier.Shared</h3>").count(),
+        1
+    );
+    let reuse = fact(&page, "Paths.Reuse", 2);
+    assert_eq!(
+        field(reuse, "Bindings"),
+        "<code>p = b</code>, <code>q = a</code>"
+    );
+    assert_eq!(
+        follow(&page, field(reuse, "Earlier claim"), "Fact 6"),
+        joint
+    );
+}
+
+#[test]
+fn a_broken_link_is_named_in_its_own_claim() {
+    let entry = fixture("fixtures/proof-paths/Paths.hn");
+    let (_, report, _) = hermeneia(&["check", &entry]);
+    let mut report: Value = serde_json::from_str(&report).unwrap();
+    let claims = report["claims"].as_array_mut().unwrap();
+    let find = |claims: &[Value], name: &str| claims.iter().position(|c| c["claim"] == name);
+    let joint = find(claims, "Paths.Joint").unwrap();
+    // `Tall` has a fact 2 as well, which must not stand in for the missing one.
+    claims[joint]["facts"].as_array_mut().unwrap().remove(2);
+    let tall = find(claims, "Paths.Earlier.Tall").unwrap();
+    claims[tall]["warrants"] = json!([7]);
+    let page = view_value("broken-link", &report);
+
+    let missing = "Fact 2, which is missing from Paths.Joint";
+    let sixth = fact(&page, "Paths.Joint", 6);
+    let (premise, supports) = &premises(sixth)[0];
+    assert!(premise.contains("no verified support found, and the report is missing one"));
+    assert_eq!(supports[0], missing);
+    // The numbers after the gap still lead to the right facts.
+    assert!(follow(&page, sixth, "Fact 3").contains("<h5>Fact 3: "));
+    let fourth = text(field(fact(&page, "Paths.Joint", 4), "Earlier claim"));
+    assert!(fourth.ends_with("Fact 7, which is missing from Paths.Earlier.Tall"));
 }
 
 /// The part of an item under a heading, such as the atom that a move goes `From`.

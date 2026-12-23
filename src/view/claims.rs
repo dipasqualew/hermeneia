@@ -7,12 +7,14 @@ use std::fmt::Write;
 use super::html::{
     code, diagnostics, diagnostics_section, escape, field, item, list, names, place, quotation,
 };
+use super::proof::{Definitions, definitions, fact_link};
 use super::saved::{Claim, Declaration, Fact, Proposition, Reconstruction, Step};
 use crate::modules::Literal;
 
-struct Page<'a> {
-    report: &'a Reconstruction,
-    index: BTreeMap<&'a str, &'a Declaration>,
+pub(super) struct Page<'a> {
+    pub(super) report: &'a Reconstruction,
+    pub(super) index: BTreeMap<&'a str, &'a Declaration>,
+    pub(super) definitions: Definitions<'a>,
     /// Where the page describes each declaration.
     anchors: BTreeMap<&'a str, String>,
 }
@@ -31,6 +33,7 @@ pub(super) fn parts(report: &Reconstruction) -> (String, String) {
     let mut page = Page {
         report,
         index: BTreeMap::new(),
+        definitions: definitions(report),
         anchors: BTreeMap::new(),
     };
     for d in declarations() {
@@ -69,7 +72,7 @@ pub(super) fn parts(report: &Reconstruction) -> (String, String) {
     }
     for (n, claim) in report.claims.iter().enumerate() {
         let title = format!("Claim {}", escape(&claim.name));
-        results += &item("claim", n, &title, &page.claim(claim));
+        results += &item("claim", n, &title, &page.claim(n, claim));
     }
     for (title, kind, all) in [
         ("Assumptions", "assumption", &assumptions),
@@ -95,7 +98,7 @@ fn locator(d: &Declaration) -> Option<&str> {
     Some(locator)
 }
 
-fn joined(items: impl IntoIterator<Item = String>) -> String {
+pub(super) fn joined(items: impl IntoIterator<Item = String>) -> String {
     let items: Vec<_> = items.into_iter().collect();
     if items.is_empty() {
         "None".to_owned()
@@ -138,7 +141,7 @@ impl<'a> Page<'a> {
     }
 
     /// A declared name, which leads to its description.
-    fn link(&self, name: &str) -> String {
+    pub(super) fn link(&self, name: &str) -> String {
         match self.anchors.get(name) {
             Some(anchor) => format!("<a href=\"#{anchor}\">{}</a>", code(name)),
             None => code(name),
@@ -146,7 +149,11 @@ impl<'a> Page<'a> {
     }
 
     fn links(&self, names: &[String]) -> String {
-        joined(names.iter().map(|name| self.link(name)))
+        joined(self.each(names))
+    }
+
+    pub(super) fn each(&self, names: &[String]) -> Vec<String> {
+        names.iter().map(|name| self.link(name)).collect()
     }
 
     /// The words that a declaration quotes, on one line.
@@ -268,7 +275,7 @@ impl<'a> Page<'a> {
         format!("<ul>\n{rows}</ul>\n")
     }
 
-    fn claim(&self, claim: &Claim) -> String {
+    fn claim(&self, n: usize, claim: &Claim) -> String {
         let declaration = self.index.get(claim.name.as_str()).copied();
         let mut body = match declaration {
             Some(d) => self.origin(d, &self.demonstrates(d)),
@@ -297,12 +304,15 @@ impl<'a> Page<'a> {
             body += &field("Diagnostics", &diagnostics(&claim.diagnostics));
         }
         body += "</dl>\n<h4>Warrants for the target</h4>\n";
-        body += &self.warrants(claim);
+        body += &self.warrants(n, claim);
         if let Some(d) = declaration {
             body += "<h4>Written steps</h4>\n";
-            body += &self.steps(claim, d);
+            body += &self.steps(n, claim, d);
         }
-        body
+        body += "<h4>Proof, fact by fact</h4>\n";
+        body += &self.proof(n, claim);
+        body += "<h4>Applied by</h4>\n";
+        body + &self.applied_by(&claim.name)
     }
 
     /// Whether the claim is a demonstration. Only worth saying where there are propositions.
@@ -323,7 +333,7 @@ impl<'a> Page<'a> {
         field("Demonstrates", &value)
     }
 
-    fn warrants(&self, claim: &Claim) -> String {
+    fn warrants(&self, n: usize, claim: &Claim) -> String {
         if claim.warrants.is_empty() {
             return if claim.target.is_none() {
                 "<p>None. Without a target, nothing can be a warrant.</p>\n"
@@ -337,16 +347,20 @@ impl<'a> Page<'a> {
             .to_owned();
         for id in &claim.warrants {
             body += "<dl>\n";
-            if let Some(fact) = claim.facts.iter().find(|fact| fact.id == *id) {
+            if let Some(i) = claim.facts.iter().position(|fact| fact.id == *id) {
+                let fact = &claim.facts[i];
                 let name = format!("Fact {id}, from line {}", fact.line);
                 body += &field(&name, &self.fact(fact));
+                body += &field("Follow the proof", &fact_link(n, claim, *id));
                 body += &field("Assumptions used", &self.links(&fact.rests_on.assumptions));
+                let definitions = self.definitions[n][i].iter().map(|name| self.link(name));
+                body += &field("Definitions used", &joined(definitions));
                 body += &field(
                     "Unresolved claims on its routes",
                     &self.links(&fact.rests_on.unresolved),
                 );
             } else {
-                body += &field(&format!("Fact {id}"), "Not in this claim's facts.");
+                body += &field("Missing", &fact_link(n, claim, *id));
             }
             body += "</dl>\n";
         }
@@ -354,7 +368,12 @@ impl<'a> Page<'a> {
     }
 
     /// The result of a fact, where it comes from and its standing.
-    fn fact(&self, fact: &Fact) -> String {
+    pub(super) fn fact(&self, fact: &Fact) -> String {
+        format!("{} {}", code(&fact.result.to_string()), self.support(fact))
+    }
+
+    /// Where a fact comes from and its standing.
+    pub(super) fn support(&self, fact: &Fact) -> String {
         let by = match &fact.declaration {
             Some(name) => format!("by the {} {}", escape(&fact.via), self.link(name)),
             None => format!("as a {}", escape(&fact.via)),
@@ -364,11 +383,11 @@ impl<'a> Page<'a> {
         } else {
             "not verified, because it relies on a claim that is not"
         };
-        format!("{} {by}: {standing}", code(&fact.result.to_string()))
+        format!("{by}: {standing}")
     }
 
     /// Each step as written, with what came of it.
-    fn steps(&self, claim: &Claim, d: &Declaration) -> String {
+    fn steps(&self, n: usize, claim: &Claim, d: &Declaration) -> String {
         if d.steps.is_empty() {
             return "<p>None.</p>\n".to_owned();
         }
@@ -384,8 +403,8 @@ impl<'a> Page<'a> {
                 };
                 let _ = writeln!(
                     results,
-                    "<li>Fact {}: {}{target}</li>",
-                    fact.id,
+                    "<li>{}: {}{target}</li>",
+                    fact_link(n, claim, fact.id),
                     self.fact(fact)
                 );
             }
@@ -419,7 +438,7 @@ impl<'a> Page<'a> {
         format!("<ol>\n{rows}</ol>\n")
     }
 
-    fn step(&self, step: &Step) -> String {
+    pub(super) fn step(&self, step: &Step) -> String {
         match (&step.rule, &step.input) {
             (Some(rule), _) => {
                 let rule = if rule == "*" {

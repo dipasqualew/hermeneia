@@ -32,7 +32,7 @@ Find what a reconstruction claims, which words it cites and how far the written 
 
 ## Notes
 
-See [decision 001](../../decisions/001-reconstructions.md). A quotation, a citation and an enabled principle each tell the reader something different. [E11-04](../pending/E11-04-proof-paths.md) follows the steps behind each warrant.
+See [decision 001](../../decisions/001-reconstructions.md). A quotation, a citation and an enabled principle each tell the reader something different. [E11-04](E11-04-proof-paths.md) follows the steps behind each warrant.
 
 [E11-07](E11-07-view-verified.md) did the task on the E13 reports and meets the first criterion. The other tasks are about `check` reports.
 

@@ -57,6 +57,9 @@ struct Page<'a> {
     index: BTreeMap<&'a str, &'a Declaration>,
     /// Where the page describes each declaration.
     anchors: BTreeMap<&'a str, String>,
+    moves: &'a [Move],
+    /// What waits for each claim, as HTML.
+    waiting: BTreeMap<&'a str, Vec<String>>,
 }
 
 /// A piece of evidence with the number of its anchors.
@@ -98,11 +101,26 @@ pub(super) fn parts(v: &Verification) -> (String, String) {
     for (n, e) in evidence.enumerate() {
         anchors.insert(&e.name, format!("evidence-{}", n + 1));
     }
-    let page = Page {
+    let mut page = Page {
         names: Names::new(v.declarations().map(|d| d.name.as_str())),
         index: v.declarations().map(|d| (d.name.as_str(), d)).collect(),
         anchors,
+        moves: &v.moves,
+        waiting: BTreeMap::new(),
     };
+    for m in &v.moves {
+        for e in &m.evidence {
+            for claim in &e.waits_for {
+                let row = format!(
+                    "{} of {} (claim {})",
+                    page.link(&e.name),
+                    page.link(&m.claim),
+                    code(outcome_name(m.outcome))
+                );
+                page.waiting.entry(claim).or_default().push(row);
+            }
+        }
+    }
 
     let mut results = list(
         "Claims",
@@ -137,25 +155,28 @@ pub(super) fn parts(v: &Verification) -> (String, String) {
     (page.about(v), results)
 }
 
+fn outcome_name(outcome: Outcome) -> &'static str {
+    match outcome {
+        Outcome::Verified => "verified",
+        Outcome::UnwarrantedInScope => "unwarranted_in_scope",
+        Outcome::RejectedStep => "rejected_step",
+        Outcome::Unresolved => "unresolved",
+        Outcome::NotJudged => "not_judged",
+    }
+}
+
 /// The outcome, and what it means. Only one of them is a leap.
 fn outcome(outcome: Outcome) -> String {
-    let (name, meaning) = match outcome {
-        Outcome::Verified => (
-            "verified",
-            "A derivation leads from its scope to the claim.",
-        ),
-        Outcome::UnwarrantedInScope => (
-            "unwarranted_in_scope",
-            "A hermeneutical leap, relative to the grounds in the scope.",
-        ),
-        Outcome::RejectedStep => (
-            "rejected_step",
-            "The derivation offered does not hold. Another one still might.",
-        ),
-        Outcome::Unresolved => ("unresolved", "Nothing settles the claim."),
-        Outcome::NotJudged => ("not_judged", "No verdict, because Lean did not give one."),
+    let meaning = match outcome {
+        Outcome::Verified => "A derivation leads from its scope to the claim.",
+        Outcome::UnwarrantedInScope => {
+            "A hermeneutical leap, relative to the grounds in the scope."
+        }
+        Outcome::RejectedStep => "The derivation offered does not hold. Another one still might.",
+        Outcome::Unresolved => "Nothing settles the claim.",
+        Outcome::NotJudged => "No verdict, because Lean did not give one.",
     };
-    format!("{}. {meaning}", code(name))
+    format!("{}. {meaning}", code(outcome_name(outcome)))
 }
 
 fn modules(modules: &[Module]) -> String {
@@ -324,6 +345,26 @@ impl<'a> Page<'a> {
         body + &self.origin(d)
     }
 
+    /// A claim where the trouble starts, with the first problem in each piece of its evidence.
+    fn trouble(&self, name: &str) -> String {
+        let mut shown = self.link(name);
+        let found = self.moves.iter().find(|m| m.claim == name);
+        for e in found.iter().flat_map(|m| &m.evidence) {
+            if let Some(problem) = &e.problem {
+                let step = problem.step.as_ref();
+                let step = step.map_or_else(String::new, |id| format!("step {}, ", code(id)));
+                let at = &problem.location;
+                let _ = write!(
+                    shown,
+                    " ({} has a problem: {step}{})",
+                    self.link(&e.name),
+                    place(Some(&at.module), at.span)
+                );
+            }
+        }
+        shown
+    }
+
     /// `before` is how many pieces of evidence come before those of this move.
     fn judged_move(&self, m: &'a Move, before: usize) -> String {
         let claim = self.index[m.claim.as_str()];
@@ -339,7 +380,14 @@ impl<'a> Page<'a> {
             body += &field("Settled by", &self.link(name));
         }
         if !m.held_up_by.is_empty() {
-            body += &field("The trouble starts at", &self.links(&m.held_up_by));
+            let starts = m.held_up_by.iter().map(|name| self.trouble(name));
+            body += &field("The trouble starts at", &joined(starts));
+        }
+        if let Some(waiting) = self.waiting.get(m.claim.as_str()) {
+            body += &field(
+                "Evidence that waits for this claim",
+                &joined(waiting.clone()),
+            );
         }
         if !m.rests_on.is_empty() {
             body += &field("In the end it rests on", &self.links(&m.rests_on));

@@ -3,6 +3,7 @@
 mod claims;
 mod graph;
 mod html;
+mod proof;
 mod saved;
 mod verdict;
 mod verified;

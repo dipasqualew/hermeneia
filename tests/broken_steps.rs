@@ -144,6 +144,50 @@ fn a_broken_step_is_followed_across_files() {
     assert_eq!(run.page.matches(link).count(), 2);
 }
 
+/// From the broken application forward to what waits for it, and on to a proof that does not.
+#[test]
+fn the_page_leads_from_the_broken_step_to_an_independent_proof() {
+    let page = altered("page", &[]).page;
+    let claim = |name: &str| {
+        let (_, item) = page.split_once(&format!("<h3>Claim {name}</h3>")).unwrap();
+        item.split_once("</section>").unwrap().0
+    };
+    let field = |name: &str, title: &str| {
+        let (_, value) = claim(name).split_once(&format!("<dt>{title}</dt>\n<dd>"))?;
+        Some(value.split_once("</dd>").unwrap().0)
+    };
+    // Only the first broken step has a problem of its own.
+    assert_eq!(page.matches("<p class=\"problem\">").count(), 1);
+    let away = claim(AWAY);
+    assert!(away.contains("<p class=\"problem\">") && away.contains("line 18, column 3"));
+    assert!(away.contains("of the Lean file"));
+    assert_eq!(field(AWAY, "The trouble starts at"), None);
+    for name in [MISSED, "Voyage.sought"] {
+        let start = field(name, "The trouble starts at").unwrap();
+        assert!(start.starts_with("<a href=\"#claim-1\"><code>away</code></a>"));
+        assert!(start.contains(
+            "has a problem: step <code>gone</code>, <code>Voyage.Departure</code> line 18, column 3"
+        ));
+    }
+    for (name, evidence, next, outcome) in [
+        (AWAY, "by_absence", "missed", "unresolved"),
+        (MISSED, "by_loss", "sought", "unresolved"),
+        ("Voyage.sought", "by_search", "sung", "verified"),
+    ] {
+        let waiting = field(name, "Evidence that waits for this claim").unwrap();
+        for shown in [evidence, next, outcome] {
+            assert!(
+                waiting.contains(&format!("<code>{shown}</code>")),
+                "{waiting}"
+            );
+        }
+        assert_eq!(waiting.matches("(claim ").count(), 1);
+    }
+    let settled = field("Voyage.sung", "Settled by").unwrap();
+    assert!(settled.contains("<code>by_sailing</code>"));
+    assert_eq!(field("Voyage.sung", "The trouble starts at"), None);
+}
+
 #[test]
 fn another_route_settles_the_claim_without_the_broken_one() {
     let run = altered("route", &[]);
