@@ -2,7 +2,9 @@
 
 A language and compiler for computational hermeneutics. See [`brief.md`](brief.md) for the product brief and [`docs/issues/`](docs/issues/README.md) for the backlog.
 
-**Latest milestone** · [Check ancient arguments under one declared classical logic](brief.md). [One command replays all seven checks](docs/demo/E14.md), and the same page reviews the results. [Aristotle's five conversions](fixtures/aristotle/README.md) and [Plato's two moves about the dog](fixtures/euthydemus/README.md) run from `.hn` through Lean to a report, and [a walkthrough](docs/demo/E13.md) follows two of them. Their shared vocabulary [can be looked up and reused](docs/typed-modules.md#shared-vocabulary). A broken step is [traced through later conclusions](fixtures/broken-steps/README.md).
+**Current goal** · [Translate and visualise all of Spinoza’s *Ethics* Part I](docs/issues/pending/E19-ethics-in-lean.md). Start with [P1–P3](docs/issues/pending/E19-01-first-propositions.md). The [existing P1–P15 reading](fixtures/ethics/README.md) runs in the Rust checker. The planned Lean reading will show how the arguments depend on one another, which inference rules they use and where to find the shared definitions.
+
+**Completed milestone** · [Check ancient arguments under one declared classical logic](brief.md#milestone-requirements). [One command replays all seven checks](docs/demo/E14.md), and the same page reviews the results. [Aristotle's five conversions](fixtures/aristotle/README.md) and [Plato's two moves about the dog](fixtures/euthydemus/README.md) run from `.hn` through Lean to a report, and [a walkthrough](docs/demo/E13.md) follows two of them. Their shared vocabulary [can be looked up and reused](docs/typed-modules.md#shared-vocabulary). A broken step is [traced through later conclusions](fixtures/broken-steps/README.md).
 
 ## Setup
 

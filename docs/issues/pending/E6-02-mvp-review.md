@@ -1,6 +1,6 @@
 ---
 id: E6-02
-title: "Review the MVP against the brief and trial evidence"
+title: "Review the full workflow against the brief and trial evidence"
 type: issue
 epic: E6
 priority: 2
@@ -8,7 +8,7 @@ requirements: [R1, R2, R3, R4, R5, R6, R7]
 depends_on: [E6-01]
 ---
 
-# E6-02 · Review the MVP against the brief and trial evidence
+# E6-02 · Review the full workflow against the brief and trial evidence
 
 ## Goal
 
@@ -18,7 +18,7 @@ Show which requirements the release meets and what the experiments actually esta
 
 - [ ] Write `docs/mvp-review.md` and link it from the README. Map each R1–R7 acceptance case to named tests, saved examples and any manual checks.
 - [ ] Revisit FL-1 to FL-3, the E7 reading limits and E12 decisions. Record the remaining limits of each checker and supported proof forms.
-- [ ] Summarise reviewer effort, disagreements, evidence of transfer and failed predictions. Cite E16 and E17 records.
+- [ ] Include the Part I results and open moves. Summarise reviewer effort, disagreements, evidence of transfer and failed predictions. Cite E16 and E17 records.
 
 ## Acceptance criteria
 

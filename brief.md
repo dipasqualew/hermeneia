@@ -1,6 +1,18 @@
 # Hermeneia · Project brief
 
-**Classical milestone** · Write reconstructions of ancient arguments in `.hn`, compile each claimed move to Lean under one declared classical logic and show which steps check, which fail and why.
+## MVP · Read a complete work
+
+Turn a text into an ordered narrative of claims and inferences under a named set of rules. Generate Lean, run the checks and let a reader explore the result. The first complete work is [Spinoza’s *Ethics*, Part I](docs/issues/pending/E19-ethics-in-lean.md). The [existing P1–P15 reconstruction](fixtures/ethics/README.md) gives us a starting point.
+
+- Translate the definitions, axioms, all 36 propositions and their demonstrations, corollaries, explanations, notes and Appendix. Use [typed `.hn` modules](docs/typed-modules.md) with explicit grounds and the existing classical rules. A person or model can supply the first reading.
+- Show the whole argument visually. From a passage, follow its dependencies into a proof and the generated Lean. From a rule, see how often it was applied and visit the steps that used it.
+- Build a small standard library from concepts the work needs. Let a contributor find one using the words of the text, see where it is used and import it into another passage.
+
+**Done when** one command regenerates the complete reading and visualisation offline, and a reader can follow those paths. We can ship a provisional interpretation with open proofs. Label assumptions and gaps as we go. Defer accuracy studies, competing systems, a general editing app and project-wide acceptance work until a reader can use the complete result.
+
+## Completed classical milestone
+
+Write reconstructions of ancient arguments in `.hn`, compile each claimed move to Lean under one declared classical logic and show which steps check, which fail and why.
 
 [E13](docs/issues/completed/E13-existential-import.md) delivers two runs of one passage. [E14](docs/issues/completed/E14-ancient-corpus.md) expands that same pipeline to seven checks. Both are complete, and [the review](docs/demo/E14.md) has the results. The [README](README.md) describes the current commands.
 
@@ -62,7 +74,7 @@ Use modern classical first-order logic throughout. Record historical and editori
 
 **Exit criteria.** One documented command runs all seven checks from `.hn` through pinned Lean offline after setup. Compare with `AncientFixtures.lean` if available, otherwise reconstruct independent references from the editions. Investigate discrepancies with the expected four derivations and three countermodels. Generated proofs must never import the answers. Exercise changes to premises and cited rules without rebuilding Rust, denied permissions, broken proofs and downstream dependencies. Report results by passage, limitations, migration and decisions needing review.
 
-Defer a second hermeneutic, translations between systems, broad library expansion, proof search, automatic countermodel discovery and automatic selection of interpretations. The [backlog](docs/issues/README.md) schedules the remaining reader and report work after the corpus.
+The [backlog](docs/issues/README.md) builds on this corpus with a complete reading of Part I. Translations between systems, broad library expansion, proof search, automatic countermodel discovery and automatic selection of interpretations remain outside the MVP.
 
 ## Four product requirements
 

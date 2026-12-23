@@ -5,7 +5,7 @@ type: issue
 epic: E18
 priority: 1
 requirements: [R2, R4, R5]
-depends_on: [E11-07, E15-02]
+depends_on: [E11-07, E15-02, E19-05]
 ---
 
 # E18-01 · Run Hermeneia from a local web page

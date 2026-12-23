@@ -2,7 +2,7 @@
 id: E4
 title: "Report contract and acceptance suite"
 type: epic
-priority: 16
+priority: 18
 requirements: [R2, R4, R5, R7]
 depends_on: [E2, E3, E10, E12, E14, E17]
 ---
@@ -21,6 +21,7 @@ A reader or downstream tool can rely on a documented and versioned JSON report. 
 
 ## Dependencies
 
+- [E19](E19-ethics-in-lean.md) supplies the complete Part I reading. Preserve its dependency links and rule counts when versioning the reports.
 - E14 supplies the seven-case reports. E12 reviews their interpretation alongside earlier scopes.
 - E17 supplies a second judgement. E15 and E16 supply reviewed translations and trial records that must remain replayable across report versions.
 - E10 supplies the cross-tradition evidence cases.

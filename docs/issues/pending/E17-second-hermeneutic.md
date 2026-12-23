@@ -2,7 +2,7 @@
 id: E17
 title: "Test a second hermeneutic on the same words"
 type: epic
-priority: 15
+priority: 17
 requirements: [R1, R4, R5, R6, R7]
 depends_on: [E12, E14]
 ---
@@ -19,7 +19,7 @@ R1 and R5 require explicit selection and checked rule applications. R4, R6 and R
 
 ## Dependencies
 
-E12 supplies the observed limits and candidate questions. E14 supplies the classical baseline and failure controls. This work follows the completed [classical milestone](../../../brief.md#corpus-and-acceptance).
+E12 supplies the observed limits and candidate questions from the completed Part I reading and earlier cases. E14 supplies the classical baseline and failure controls. This work follows the completed [classical milestone](../../../brief.md#corpus-and-acceptance).
 
 ## Acceptance tests
 

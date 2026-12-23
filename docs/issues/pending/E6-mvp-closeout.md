@@ -1,17 +1,17 @@
 ---
 id: E6
-title: "Reproducible workflow and MVP review"
+title: "Full workflow replay and requirements review"
 type: epic
-priority: 17
+priority: 19
 requirements: [R1, R2, R3, R4, R5, R6, R7]
 depends_on: [E4, E5, E14, E15, E16, E17]
 ---
 
-# E6 · Reproducible workflow and MVP review
+# E6 · Full workflow replay and requirements review
 
 ## User outcome
 
-Someone new to the project can follow the README from a fresh clone through the classical corpus and the original examples. That includes compiling the reference passage, running the control experiment, generating a translation packet and recompiling the saved model translations. They can also read an honest account of what the MVP does not yet do against R1–R7.
+After the [Part I MVP](E19-ethics-in-lean.md), someone new to the project can reproduce the book, the classical corpus and the original examples from a fresh clone. That includes compiling the reference passage, running the control experiment, generating a translation packet and recompiling the saved model translations. They can also read an honest account of what the MVP does not yet do against R1–R7.
 
 ## Requirements covered
 
@@ -37,6 +37,7 @@ R1–R7 (verification and documentation).
 | Case | Observable result |
 | - | - |
 | Fresh clone | A person (or a clean container) follows the README and gets the documented output for the reference and control runs. |
+| Ethics I | Reproduce the complete visual reading, its rule counts and vocabulary links from the saved modules. |
 | Ancient corpus | After pinned toolchain setup, replay all seven checks offline. Match both report formats to E14 and reproduce a premise change without a Rust rebuild. |
 | Research workflow | From a clean checkout, replay the Epictetus pair, reproduce the trial counts and inspect the two hermeneutics. The review separates measured results from open research questions. |
 | Full suite | Every acceptance case in the brief maps to a passing test. A table in `docs/mvp-review.md` cross-references them. |
@@ -56,4 +57,4 @@ R1–R7 (verification and documentation).
 | ID | Title |
 | - | - |
 | E6-01 | [Replay the complete workflow from a fresh clone](E6-01-clean-replay.md) |
-| E6-02 | [Review the MVP against the brief and trial evidence](E6-02-mvp-review.md) |
+| E6-02 | [Review the full workflow against the brief and trial evidence](E6-02-mvp-review.md) |

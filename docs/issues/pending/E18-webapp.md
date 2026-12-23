@@ -2,9 +2,9 @@
 id: E18
 title: "Run Hermeneia and review a passage in a local web app"
 type: epic
-priority: 18
+priority: 15
 requirements: [R1, R2, R3, R4, R5, R6, R7]
-depends_on: [E11, E15]
+depends_on: [E11, E15, E19]
 ---
 
 # E18 · Run Hermeneia and review a passage in a local web app
@@ -19,7 +19,7 @@ R1–R3 cover choosing and editing readings, compiling narrations and reviewing 
 
 ## Dependencies
 
-[E11](../completed/E11-reader.md) supplies the offline reader and comparisons. [E15](../completed/E15-typed-translation.md) supplies typed translation and source checks. Both are complete. Start with the installed CLI and its existing reports. Use the [E4 contract](E4-report-and-acceptance.md) when available.
+[E11](../completed/E11-reader.md) supplies the offline reader and comparisons. [E15](../completed/E15-typed-translation.md) supplies typed translation and source checks. Start after [E19](E19-ethics-in-lean.md). Reuse its complete reading, rule map and vocabulary index when opening the Ethics in the app. Use the [E4 contract](E4-report-and-acceptance.md) when available.
 
 ## Frontend and testing
 
