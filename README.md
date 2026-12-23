@@ -2,7 +2,7 @@
 
 A language and compiler for computational hermeneutics. See [`brief.md`](brief.md) for the product brief and [`docs/issues/`](docs/issues/README.md) for the backlog.
 
-**Next milestone** · [Check ancient arguments under one declared classical logic](brief.md). The [Aristotle pair](docs/issues/pending/E13-existential-import.md) comes first, followed by the [seven-check corpus](docs/issues/pending/E14-ancient-corpus.md). Its source, two [independent Lean references](fixtures/aristotle/README.md) and the [Lean checker](docs/decisions/002-lean-derivability.md#the-fragment-as-implemented) are ready. Both runs can be written in [typed modules](docs/typed-modules.md), but the compiler does not send them to the checker yet.
+**Next milestone** · [Check ancient arguments under one declared classical logic](brief.md). The [Aristotle pair](docs/demo/E13.md) runs from `.hn` through Lean to a report. The [seven-check corpus](docs/issues/pending/E14-ancient-corpus.md) is next.
 
 ## Setup
 
@@ -12,7 +12,7 @@ Requires a stable Rust toolchain (1.100 or newer), installed with [rustup](https
 cargo build
 ```
 
-The tests also run [Lean](https://lean-lang.org/), in the version that `lean-toolchain` pins. Install [elan](https://github.com/leanprover/elan), then download that version once. After that no network is needed. The `hermeneia` commands do not use Lean yet.
+The `verify` command and the tests run [Lean](https://lean-lang.org/), in the version that `lean-toolchain` pins. Install [elan](https://github.com/leanprover/elan), then download that version once. After that no network is needed. No other command uses Lean.
 
 ```sh
 elan toolchain install "$(cat lean-toolchain)"
@@ -90,6 +90,12 @@ cargo run -- compare before.json after.json
 cargo run -- resolve fixtures/aristotle/WithExistence.hn
 ```
 
+`verify` has Lean judge those claims by the evidence offered for them. It prints JSON. `--text` also writes a report for people, and `--obligations` saves the Lean files that were checked. [`docs/demo/E13.md`](docs/demo/E13.md) walks through both runs of the pair:
+
+```sh
+cargo run -- verify fixtures/aristotle/WithExistence.hn -o report.json --text report.txt --obligations obligations
+```
+
 `view` turns a report saved by `compile` or `check` into one HTML page. Open the page in any browser:
 
 ```sh
@@ -115,9 +121,10 @@ cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus -
 
 | Exit code | Meaning |
 | - | - |
-| `0` | The program compiled, even if every move is a leap or `indeterminate`. |
-| `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_mismatch` for a narration whose header names another hermeneutic or version, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check` and `resolve`. After a cycle, the `check` report still has the claims. `hermeneutics list`, `hermeneutics show` and `packet` have no report: they name the faulty reading on stderr. `check-translation` also exits with `1` when the evidence does not agree with the passage, with the status `defects_found`. |
+| `0` | The program compiled, even if every move is a leap or `indeterminate`. `verify` judged the claims, whatever it found. |
+| `1` | The program, reading or reconstruction has an error. The report gives its location. Its `status` is `syntax_error` for a narration, `hermeneutic_mismatch` for a narration whose header names another hermeneutic or version, `hermeneutic_error` for a reading given to `compile`, and `syntax_error` or `declaration_error` for `check`, `resolve` and `verify`. After a cycle, the `check` report still has the claims. `hermeneutics list`, `hermeneutics show` and `packet` have no report: they name the faulty reading on stderr. `check-translation` also exits with `1` when the evidence does not agree with the passage, with the status `defects_found`. |
 | `2` | Usage error, a file that could not be read or written, two reports that cannot be compared, or a file that `view` cannot show. `view` exits with `0` for any report it can show, including one of an error. |
+| `3` | `verify` could not run Lean, or Lean failed. The report has `status: backend_error`, and the claims concerned are `not_judged`. |
 | `70` | Internal compiler error. The report has `status: internal_error`. |
 
 ## Development

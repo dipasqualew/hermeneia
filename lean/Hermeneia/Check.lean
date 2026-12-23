@@ -525,4 +525,72 @@ theorem Move.unwarranted {m : Move} (c : Countermodel)
         exact (c.truth_iff a []).mp (by simpa [eq] using this)
       simp_all
 
+/-! ## Findings
+
+What a check found, as one line of JSON for the compiler to explain. A finding is a diagnostic. Only
+the audit gives a verdict. -/
+
+def Term.text (depth : Nat) : Term → String
+  | .bound n => if n < depth then s!"_{depth - n}" else "?"
+  | .subject s => s.name
+
+/-- The formula as in `.hn`. Variables are numbered from the outermost, because their names are not
+kept. `_1` cannot be the name of anything else. -/
+def Formula.text (depth : Nat := 0) : Formula → String
+  | .holds p args => s!"{p}({", ".intercalate (args.map (Term.text depth))})"
+  | .and a b => s!"{part a (a.text depth)} and {part b (b.text depth)}"
+  | .implies a b => s!"{part a (a.text depth)} implies {part b (b.text depth)}"
+  | .not a => s!"not {part a (a.text depth)}"
+  | .every t a => s!"every _{depth + 1}: {t}, {a.text (depth + 1)}"
+  | .some t a => s!"some _{depth + 1}: {t}, {a.text (depth + 1)}"
+where
+  part : Formula → String → String
+    | .holds .., text | .not _, text => text
+    | _, text => s!"({text})"
+
+def Rule.name : Rule → String
+  | .andIntro => "andIntro"
+  | .impliesElim => "impliesElim"
+  | .everyElim => "everyElim"
+  | .someIntro => "someIntro"
+  | .someElim => "someElim"
+
+/-- What went wrong, then the particulars in the order of the constructor. -/
+def Problem.words : Problem → List String
+  | .duplicateId id => ["duplicate_id", id]
+  | .unknownGround id => ["unknown_ground", id]
+  | .undeclaredType s => ["undeclared_type", s.name, s.type]
+  | .illTyped place a => ["ill_typed", place, a.text]
+  | .noSteps => ["no_steps"]
+  | .ruleNotEnabled step rule => ["rule_not_enabled", step, rule.name]
+  | .groundNotCited step ground => ["ground_not_cited", step, ground]
+  | .stepNotAvailable step cited => ["step_not_available", step, cited]
+  | .wrongForm step cited expected actual => ["wrong_form", step, cited, expected, actual.text]
+  | .wrongType step expected actual => ["wrong_type", step, expected, actual]
+  | .mismatch step expected actual => ["mismatch", step, expected.text, actual.text]
+  | .notAnAssumption step cited => ["not_a_supposition", step, cited]
+  | .witnessNotFresh step w a => ["witness_not_fresh", step, w.name, a.text]
+  | .assumptionNotDischarged step => ["supposition_not_discharged", step]
+  | .wrongConclusion step expected actual =>
+    ["wrong_conclusion", step, expected.text, actual.text]
+  | .emptyType type => ["empty_type", type]
+  | .noDenotation s => ["no_denotation", s.name]
+  | .badFact p args => "bad_fact" :: p :: args
+  | .groundFalse id => ["ground_false", id]
+  | .targetTrue => ["target_true"]
+
+/-- Names have no characters that Lean and JSON quote differently. -/
+def finding (words : List String) : String := s!"[{", ".intercalate (words.map (·.quote))}]"
+
+/-- `accepted` with the grounds that the derivation uses, or the problem. -/
+def Move.derivationFinding (m : Move) (evidence : List Step) : String :=
+  finding <| match m.checkDerivation evidence with
+    | .ok used => "accepted" :: used
+    | .error problem => problem.words
+
+def Move.countermodelFinding (m : Move) (c : Countermodel) : String :=
+  finding <| match m.checkCountermodel c with
+    | .ok () => ["accepted"]
+    | .error problem => problem.words
+
 end Hermeneia

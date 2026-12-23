@@ -1,6 +1,6 @@
 # 002 · Check derivability in one declared classical fragment
 
-Planning decision for [E13](../issues/pending/E13-existential-import.md) and [E14](../issues/pending/E14-ancient-corpus.md). The Lean checker is [implemented](#the-fragment-as-implemented). [Typed modules](../typed-modules.md) express a reconstruction in `.hn`. Lowering them to Lean is pending. [Decision 001](001-reconstructions.md) still describes the Rust reconstruction checker.
+Planning decision for [E13](../issues/completed/E13-existential-import.md) and [E14](../issues/pending/E14-ancient-corpus.md). The Lean checker is [implemented](#the-fragment-as-implemented). [Typed modules](../typed-modules.md) express a reconstruction in `.hn`. `hermeneia verify` [lowers them to Lean](#from-hn-to-an-obligation). [Decision 001](001-reconstructions.md) still describes the Rust reconstruction checker.
 
 ## Why change the checker?
 
@@ -78,4 +78,13 @@ The audit runs nothing from the obligation. It requires that
 - the kernel accepts every declaration again
 - the verdict depends only on `propext`, `Classical.choice` and `Quot.sound`, the axioms of Lean's own classical logic. An unfinished proof adds `sorryAx`, and `native_decide` an axiom that trusts compiled code. Both are refused, as is any axiom that the file declares.
 
-What remains trusted is Lean's kernel, the three files in `lean/Hermeneia/`, and that `move` says what the author wrote. E13-04 must make that last link inspectable.
+What remains trusted is Lean's kernel, the three files in `lean/Hermeneia/`, and that `move` says what the author wrote. That last link can be inspected in the saved obligation and its map.
+
+### From `.hn` to an obligation
+
+E13-04 added `hermeneia verify`, in `src/modules/typed/verify/`. [Typed modules](../typed-modules.md#verifying) describes its outcomes and report.
+
+- **One file for each piece of evidence.** It has the claim, the cited grounds, the enabled rules and the evidence, and only the vocabulary these use. A comment gives each ground and the target as in `.hn`. Every name is a plain identifier, so nothing an author writes becomes Lean code.
+- **The checker is part of the binary.** Each run compiles it in a new temporary folder, with only that folder on Lean's search path. So no file nearby, and no reference proof, can take part.
+- **Offline.** elan downloads a missing toolchain when asked to run it. `verify` first asks elan what is installed, and stops if the pinned version is not there.
+- **Two sources of information.** The audit alone accepts evidence. What the checker prints explains a rejection, and names the grounds behind an accepted derivation. If the two disagree, that is a failure of the backend.

@@ -31,6 +31,8 @@ pub const EXIT_OK: u8 = 0;
 pub const EXIT_SYNTAX: u8 = 1;
 /// The command line is wrong, or a file it names cannot be read or written.
 pub const EXIT_USAGE: u8 = 2;
+/// Lean, which `verify` needs, could not be run or failed.
+pub const EXIT_BACKEND: u8 = 3;
 /// The compiler itself failed.
 pub const EXIT_INTERNAL: u8 = 70;
 
@@ -45,6 +47,8 @@ usage: hermeneia [-h] [--version]
                          [--disable-rule NAME]... [-o REPORT.json]
        hermeneia check ENTRY.hn [-I LIBRARY] [-o REPORT.json]
        hermeneia resolve ENTRY.hn [-I LIBRARY] [-o RESOLVED.json]
+       hermeneia verify ENTRY.hn [-I LIBRARY] [-o REPORT.json] [--text REPORT.txt]
+                         [--obligations DIR]
        hermeneia compare BEFORE.json AFTER.json [-o COMPARISON.json]
        hermeneia hermeneutics list [-I DIR]
        hermeneia hermeneutics show ID|READING.hn [-I LIBRARY]
@@ -68,6 +72,7 @@ commands:
                        a narration program for one reading
   resolve              resolve the names, types and grounds of a typed reconstruction, without
                        judging its claims
+  verify               judge the claims of a typed reconstruction with Lean
   view                 turn a saved report from compile or check into a page to read in a browser
 
 options:
@@ -81,9 +86,13 @@ compile options:
   --disable-rule NAME  switch off one of its rules, for control experiments and tests;
                        can be repeated, and the report records it
 
-options of compile, check and resolve:
+options of compile, check, resolve and verify:
   -I LIBRARY           a second directory for imports, after the entry module's own
   -o REPORT.json       write the report to a file instead of stdout
+
+verify options:
+  --text REPORT.txt    also write the report for people to a file
+  --obligations DIR    save the generated Lean files in this directory
 
 compare options:
   -o COMPARISON.json   write the comparison to a file instead of stdout
@@ -135,6 +144,7 @@ pub fn run(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
             }
         }
         Some("resolve") => run_resolve(&args[1..], out, err),
+        Some("verify") => run_verify(&args[1..], out, err),
         Some("check-translation") => run_check_translation(&args[1..], out, err),
         Some("compare") => run_compare(&args[1..], out, err),
         Some("hermeneutics") => run_hermeneutics(&args[1..], out, err),
@@ -784,6 +794,93 @@ fn run_resolve(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u
     }
 }
 
+/// The arguments of `hermeneia verify`.
+#[derive(Debug, PartialEq, Eq)]
+struct VerifyArgs {
+    entry: CompileArgs,
+    text: Option<String>,
+    obligations: Option<String>,
+}
+
+impl VerifyArgs {
+    fn parse(args: &[String]) -> Result<Self, String> {
+        let (mut text, mut obligations) = (None, None);
+        let mut others = vec![];
+        let mut args = args.iter();
+        while let Some(arg) = args.next() {
+            match arg.as_str() {
+                "--text" => set_once(&mut text, option_value(arg, args.next())?, arg)?,
+                "--obligations" => {
+                    set_once(&mut obligations, option_value(arg, args.next())?, arg)?;
+                }
+                _ => others.push(arg.clone()),
+            }
+        }
+        Ok(Self {
+            entry: CompileArgs::parse(&others, true)?,
+            text,
+            obligations,
+        })
+    }
+}
+
+fn run_verify(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
+    if args.iter().any(|arg| arg == "-h" || arg == "--help") {
+        return print_help(out);
+    }
+    let args = match VerifyArgs::parse(args) {
+        Ok(args) => args,
+        Err(message) => return usage_error(&message, err),
+    };
+    let mut text = None;
+    let result = catch_internal_errors(|| verify_file(&args, &mut text));
+    let mut outcome = match result {
+        Ok(outcome) => outcome,
+        Err(message) => return usage_error(&message, err),
+    };
+    if let Some(path) = &args.text {
+        // After a failure the file says so, rather than keep the report of an earlier run.
+        let message = outcome.message.clone().unwrap_or_default();
+        let text = text.unwrap_or_else(|| format!("No claim was judged.\n{message}\n"));
+        if let Err(error) = fs::write(path, text) {
+            let _ = writeln!(err, "hermeneia: error: cannot write to {path}: {error}");
+            outcome.code = outcome.code.max(EXIT_USAGE);
+        }
+    }
+    deliver(&outcome, args.entry.output.as_deref(), out, err)
+}
+
+/// Judges a typed reconstruction. `text` gets the report for people. The error is a usage error's
+/// message.
+fn verify_file(args: &VerifyArgs, text: &mut Option<String>) -> Result<Outcome, String> {
+    let library = args.entry.library.as_deref().map(Path::new);
+    let reconstruction = match Reconstruction::load(Path::new(&args.entry.program), library) {
+        Ok(reconstruction) => reconstruction,
+        Err(errors) => return Ok(module_failure(&errors)),
+    };
+    let report = reconstruction.verify();
+    if let Some(folder) = &args.obligations {
+        let write = || {
+            fs::create_dir_all(folder)?;
+            report
+                .obligations()
+                .try_for_each(|o| fs::write(Path::new(folder).join(&o.file), &o.lean))
+        };
+        write().map_err(|error| format!("cannot write to {folder}: {error}"))?;
+    }
+    *text = Some(report.text());
+    let backend = report.backend_error();
+    Ok(Outcome {
+        code: if backend.is_some() {
+            EXIT_BACKEND
+        } else {
+            EXIT_OK
+        },
+        message: backend.map(|reason| format!("hermeneia: error: {reason}")),
+        report: to_json(&report),
+    })
+}
+
 /// A resolved reconstruction. The status says that it is well formed, never that a claim holds.
 #[derive(Serialize)]
 struct Resolved {
@@ -803,11 +900,16 @@ fn resolve_file(args: &CompileArgs) -> Outcome {
             }),
             message: None,
         },
-        Err(errors) => failure(
-            &errors,
-            |status| serde_json::json!({"status":status,"diagnostics":errors}),
-        ),
+        Err(errors) => module_failure(&errors),
     }
+}
+
+/// The outcome when a typed reconstruction cannot be resolved.
+fn module_failure(errors: &[Diagnostic]) -> Outcome {
+    failure(
+        errors,
+        |status| serde_json::json!({"status":status,"diagnostics":errors}),
+    )
 }
 
 /// The outcome when modules cannot be used. `report` gets the status.

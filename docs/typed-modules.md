@@ -4,9 +4,10 @@ A typed module is a `.hn` file for reconstructing an argument whose moves are to
 
 ```sh
 hermeneia resolve ENTRY.hn [-I LIBRARY] [-o RESOLVED.json]
+hermeneia verify ENTRY.hn [-I LIBRARY] [-o REPORT.json] [--text REPORT.txt] [--obligations DIR]
 ```
 
-`resolve` settles every name, type, permission and ground, and prints the result as JSON. **It judges no claim.** The status `resolved` means that the reconstruction is well formed. Running the evidence through Lean is [E13-04](issues/pending/E13-04-paired-runs.md).
+`resolve` settles every name, type, permission and ground, and prints the result as JSON. **It judges no claim.** The status `resolved` means that the reconstruction is well formed. [`verify`](#verifying) does the same, then has Lean judge each claim by the evidence offered for it.
 
 Typed modules are separate from the [modules](modules.md) that `compile` and `check` read, whose syntax is unchanged. The first line tells them apart, `typed module NAME` or `module NAME`, and neither kind can import the other. No existing file needs to change.
 
@@ -132,6 +133,38 @@ operand     = "not" operand
 | `moves` | Each claim with its grounds in `from` and the `evidence` offered for it, or an empty list. |
 
 A ground has a `role`, and a `standing`: `assumed`, `not_assumed`, or `claimed` for an earlier claim, which stands or falls with its own evidence. The exit codes are those of `check`.
+
+## Verifying
+
+`verify` turns each piece of evidence into a Lean file, has the [checker](decisions/002-lean-derivability.md#obligations-and-the-audit) judge it, and reports the outcome of each claim. It needs the pinned Lean ([setup](../README.md#setup)), and no network. [The walkthrough](demo/E13.md) shows two complete reports.
+
+| Outcome | Meaning |
+| - | - |
+| `verified` | A derivation checked, under the enabled rules and from the grounds in its scope. |
+| `unwarranted_in_scope` | A countermodel checked, so no derivation leads from the grounds in its scope to the claim. This is a hermeneutical leap, relative to those grounds. |
+| `rejected_step` | The derivation has a step that does not hold, and nothing else settles the claim. This does not show a leap. |
+| `unresolved` | Nothing settles the claim: there is no evidence, the countermodel is not one, or the evidence needs an earlier claim that is not verified. |
+| `not_judged` | Lean could not be run or failed. The `status` is then `backend_error` and the exit code `3`. |
+
+If a claim has several pieces of evidence, each is judged, and one accepted derivation is enough. A countermodel can be accepted beside it, because its scope can be smaller.
+
+- **Scope.** Evidence is judged on the grounds in `from` and `adds`, without any that the entry does not assume. Other assumed grounds are listed in `not_considered`.
+- **Earlier claims.** A derivation can use one only once it is verified. A countermodel has to make it true, whether or not it is verified.
+- **Definitions are abbreviations.** Each is replaced by its formula before anything is checked, so no step has to unfold one. Evidence that becomes too large is reported as `too_large` and the claim is `unresolved`.
+
+The JSON report has the fields of [`resolve`](#the-result), with the `status` `checked` or `backend_error`, the pinned toolchain in `lean`, and more in `moves`:
+
+| Field | Meaning |
+| - | - |
+| `outcome`, `settled_by`, `reason` | The outcome, the evidence that settles it, and why. |
+| `rests_on` | The premises and commitments behind a verified claim, through earlier claims. |
+| `evidence[].result` | `accepted`, `rejected`, `waiting` (`for` lists the open claims), `too_large` or `backend_error`. |
+| `evidence[].used`, `rules` | Each ground that a derivation uses, with the steps that cite it and the steps that consume those. The rules it applies. |
+| `evidence[].problem` | The first thing wrong: a `code`, a `message`, the `step`, what was `expected` and found (`actual`), and the place. Bound variables are called `_1`, `_2` and so on, from the outermost. |
+| `evidence[].scope`, `not_assumed`, `restate_target`, `definitions` | The scope, the cited grounds left out of it, those that say the same as the claim, and the definitions replaced. |
+| `evidence[].obligation` | The name of the Lean file, and a `map` from its lines to IDs, places in `.hn` files and quoted words. |
+
+`view` and `compare` do not read these reports yet.
 
 ## Errors
 

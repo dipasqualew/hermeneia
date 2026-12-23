@@ -42,9 +42,9 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-**Next issue · [E13-04 — Run the pair from source to report](pending/E13-04-paired-runs.md).** Both runs of the [pair](../../fixtures/aristotle/README.md) now resolve from [typed modules](../typed-modules.md), and the [Lean checker](../decisions/002-lean-derivability.md#the-fragment-as-implemented) is ready. Connect the two and report the verdicts before extending the same pipeline to all seven checks.
+**Next issue · [E14-01 — Complete the Aristotle conversions](pending/E14-01-conversions.md).** The [first pair](../demo/E13.md) runs from `.hn` through Lean to a report. Extend the same pipeline to the other three conversions in the passage, adding only the rules they need.
 
-Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9 and E10 are complete. [Decision 002](../decisions/002-lean-derivability.md) sets the [next milestone](../../brief.md#milestone-requirements). [Decision 001](../decisions/001-reconstructions.md) explains the existing reconstruction path.
+Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9, E10 and E13 are complete. [Decision 002](../decisions/002-lean-derivability.md) sets the [next milestone](../../brief.md#milestone-requirements). [Decision 001](../decisions/001-reconstructions.md) explains the existing reconstruction path.
 
 | ID | Epic | Requirements |
 | - | - | - |
@@ -56,7 +56,7 @@ Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9 and E10
 | E9 | [Trace Ethics I, Propositions I–XV](completed/E9-ethics.md) | R1, R2, R4 |
 | E10 | [Grow the library across traditions](completed/E10-library.md) | R1, R2, R4 |
 | E5 | [LLM translation packet and handoff](completed/E5-llm-translation.md) | R3 |
-| E13 | [Check Aristotle’s conversion with and without existential import](pending/E13-existential-import.md) | R1, R3–R7 |
+| E13 | [Check Aristotle’s conversion with and without existential import](completed/E13-existential-import.md) | R1, R3–R7 |
 | E14 | [Reproduce seven ancient inferences under one logic](pending/E14-ancient-corpus.md) | R1, R3–R7 |
 | E11 | [Explore a reading offline](pending/E11-reader.md) | R4, R7 |
 | E12 | [Test the limits of narration](pending/E12-narration-review.md) | R1, R2, R4, R7 |

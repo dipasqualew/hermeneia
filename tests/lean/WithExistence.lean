@@ -1,6 +1,6 @@
 /-
-Aristotle's conversion with the existence commitment, given directly to the checker. The compiler
-will generate files of this form from `.hn` (E13-04). The reading is in fixtures/aristotle/README.md.
+Aristotle's conversion with the existence commitment, given directly to the checker. `hermeneia verify`
+generates files of this form from `.hn`. The reading is in fixtures/aristotle/README.md.
 -/
 import Hermeneia.Check
 open Hermeneia

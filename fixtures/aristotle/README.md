@@ -1,6 +1,6 @@
 # Aristotle's conversion of the universal affirmative
 
-One inference, checked twice under one classical logic. "Every B is A" yields "some A is B" when some B exists. Without that commitment there is a countermodel. The Lean checker accepts evidence for both runs, written by hand in [`tests/lean/`](../../tests/lean). The pair is also written in `.hn`, but Hermeneia does not send that to Lean yet: `expected.json` says what [E13](../../docs/issues/pending/E13-existential-import.md) should find.
+One inference, checked twice under one classical logic. "Every B is A" yields "some A is B" when some B exists. Without that commitment there is a countermodel. Both runs are written in `.hn`, and [`docs/demo/E13.md`](../../docs/demo/E13.md) follows them to their reports. The same evidence, written by hand for the Lean checker, is in [`tests/lean/`](../../tests/lean).
 
 | File | Contents | Kind |
 | - | - | - |
@@ -25,14 +25,14 @@ lean -DwarningAsError=true fixtures/aristotle/reference/Conversion.lean
 
 No output and exit code `0` mean that both proofs check. `cargo test --offline --test aristotle_reference` runs the same check, and also that a damaged proof fails.
 
-## Resolve the reconstructions
+## Verify the reconstructions
 
 ```sh
-cargo run -- resolve fixtures/aristotle/WithExistence.hn
-cargo run -- resolve fixtures/aristotle/WithoutExistence.hn
+cargo run -- verify fixtures/aristotle/WithExistence.hn
+cargo run -- verify fixtures/aristotle/WithoutExistence.hn
 ```
 
-[Typed modules](../../docs/typed-modules.md) explains the syntax and the result. Both runs have the same shared modules, claim, premise and rules. The first also has `assume some_B_exists` and offers a derivation, where the second offers a countermodel. Neither command says whether the evidence is right.
+[Typed modules](../../docs/typed-modules.md) explains the syntax and the result. Both runs have the same shared modules, claim, premise and rules. The first also has `assume some_B_exists` and offers a derivation, where the second offers a countermodel. The first claim comes out `verified` and the second `unwarranted_in_scope`.
 
 ## Source
 

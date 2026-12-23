@@ -1,10 +1,11 @@
 //! Typed reconstructions: arguments whose moves are to be checked under a named calculus.
 //!
-//! This resolves names, types, scope, permissions and grounds. It gives no verdict on any claim:
-//! only the Lean checker does (decision 002).
+//! Loading resolves names, types, scope, permissions and grounds, and gives no verdict on any claim.
+//! [`verify`] has the Lean checker judge them (decision 002).
 
 mod parse;
 mod resolve;
+pub mod verify;
 
 use std::collections::BTreeMap;
 use std::path::Path;

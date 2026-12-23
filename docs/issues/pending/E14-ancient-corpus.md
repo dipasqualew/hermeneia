@@ -19,7 +19,7 @@ R1, R3 and R4 preserve explicit selection, editable translation and inspection. 
 
 ## Dependencies
 
-[E13](E13-existential-import.md) supplies the working pair, the classical calculus, pinned Lean and the report path. Extend these through the same compiler.
+[E13](../completed/E13-existential-import.md) supplies the working pair, the classical calculus, pinned Lean and the report path. Extend these through the same compiler.
 
 ## Acceptance tests
 
