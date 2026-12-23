@@ -2,6 +2,7 @@
 //! saved reports (E11-06).
 
 mod common;
+mod lean_cache;
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -54,7 +55,7 @@ static WALK: LazyLock<Walk> = LazyLock::new(|| {
     for command in commands {
         let args = command.strip_prefix(BINARY).expect("only our binary");
         let args: Vec<_> = args.split_whitespace().collect();
-        let mut run = Command::new(env!("CARGO_BIN_EXE_hermeneia"));
+        let mut run = lean_cache::hermeneia();
         let mut reports = Vec::new();
         if args[0] == "view" {
             let [inputs @ .., "-o", page] = &args[1..] else {

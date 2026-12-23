@@ -1,5 +1,8 @@
 //! Checks the source, the independent references and the reports for the two moves about the dog in
 //! Plato's *Euthydemus* 298d-e (E14-02).
+
+mod lean_cache;
+
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -51,7 +54,7 @@ fn verify(test: &str, program: &str) -> (Value, String, String) {
     for module in ["Euthydemus.Terms.hn", "Euthydemus.Dog.hn"] {
         fs::copy(Path::new(FIXTURES).join(module), dir.join(module)).unwrap();
     }
-    let output = Command::new(env!("CARGO_BIN_EXE_hermeneia"))
+    let output = lean_cache::hermeneia()
         .args(["verify", entry.to_str().unwrap(), "-I", "library"])
         .arg("-o")
         .arg(dir.join("report.json"))

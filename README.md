@@ -60,3 +60,9 @@ cargo test                                  # run the tests
 cargo clippy --all-targets -- -D warnings   # lint
 cargo fmt                                   # format
 ```
+
+Integration tests reuse successful Lean compilations and audits under
+`target/tmp/lean-cache`. They still check the pinned version and regenerate
+each report. Changes to a proof, the checker, the audit or the Lean version
+invalidate the affected results. Run `HERMENEIA_TEST_NO_CACHE=1 cargo test --offline`
+to bypass the cache. The regular CLI and direct Lean tests always run Lean afresh.

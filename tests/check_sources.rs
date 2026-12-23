@@ -1,8 +1,9 @@
 //! Checks typed modules against local editions, and what the check leaves to a reviewer (E15-02).
 
+mod lean_cache;
+
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
 use serde_json::{Value, json};
 
@@ -12,7 +13,7 @@ const SUMMARY: &str = "Summary=fixtures/typed-review/summary.txt";
 
 /// Runs the binary from the root of the repository. Returns its exit code, stdout and stderr.
 fn run(args: &[&str]) -> (i32, String, String) {
-    let output = Command::new(env!("CARGO_BIN_EXE_hermeneia"))
+    let output = lean_cache::hermeneia()
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .args(args)
         .output()

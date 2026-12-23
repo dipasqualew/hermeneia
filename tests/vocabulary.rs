@@ -1,7 +1,10 @@
 //! Looks up the shared vocabulary, and reuses it across files (E14-03).
+
+mod lean_cache;
+
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Output};
+use std::process::Output;
 
 use serde_json::{Value, json};
 
@@ -14,10 +17,7 @@ const OWNS: &str = "Std.Ownership.Owns";
 const FATHER_OF: &str = "Std.Kinship.FatherOf";
 
 fn hermeneia(args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_hermeneia"))
-        .args(args)
-        .output()
-        .unwrap()
+    lean_cache::hermeneia().args(args).output().unwrap()
 }
 
 fn text(bytes: Vec<u8>) -> String {

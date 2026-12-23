@@ -1,11 +1,12 @@
 //! Generates packets for typed reconstructions, and tries what they teach on the resolver and the
 //! checker (E15-01).
 
+mod lean_cache;
+
 use std::collections::BTreeMap;
 use std::fmt::Write;
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
 use serde_json::{Value, json};
 
@@ -24,7 +25,7 @@ const RULES: [&str; 8] = [
 
 /// Runs the binary from the root of the repository. Returns its exit code, stdout and stderr.
 fn run(args: &[&str]) -> (i32, String, String) {
-    let output = Command::new(env!("CARGO_BIN_EXE_hermeneia"))
+    let output = lean_cache::hermeneia()
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .args(args)
         .output()

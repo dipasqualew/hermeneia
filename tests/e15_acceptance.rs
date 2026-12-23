@@ -2,11 +2,12 @@
 //! follows the recorded walkthrough (E15-04).
 
 mod common;
+mod lean_cache;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Output};
+use std::process::Output;
 
 use serde_json::Value;
 
@@ -26,7 +27,7 @@ fn read(path: impl AsRef<Path>) -> String {
 }
 
 fn hermeneia(dir: &Path, args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_hermeneia"))
+    lean_cache::hermeneia()
         .current_dir(dir)
         .args(args)
         .output()

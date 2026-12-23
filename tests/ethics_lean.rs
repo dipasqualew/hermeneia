@@ -1,6 +1,6 @@
 //! Checks the typed reading of *Ethics* I, P1–P15 (E19): its quotations and its results in Lean.
 
-use std::process::Command;
+mod lean_cache;
 
 use serde_json::Value;
 
@@ -8,7 +8,7 @@ const ENTRY: &str = "fixtures/ethics-lean/P1toP15.hn";
 const FOLDER: &str = concat!(env!("CARGO_TARGET_TMPDIR"), "/ethics-lean");
 
 fn run(args: &[&str]) -> Value {
-    let output = Command::new(env!("CARGO_BIN_EXE_hermeneia"))
+    let output = lean_cache::hermeneia()
         .args(args)
         .args(["-I", "library"])
         .output()

@@ -1,7 +1,9 @@
 //! Replays the seven checks with one command, and edits copies of them (E14-05).
+
+mod lean_cache;
+
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
 use serde_json::{Value, json};
 
@@ -47,7 +49,7 @@ impl Corpus {
 
     /// Runs `hermeneia` here. Returns the exit code, stdout and stderr.
     fn run(&self, args: &[&str]) -> (i32, String, String) {
-        let output = Command::new(env!("CARGO_BIN_EXE_hermeneia"))
+        let output = lean_cache::hermeneia()
             .args(args)
             .current_dir(&self.0)
             .output()

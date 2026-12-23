@@ -1,5 +1,7 @@
 //! Compares two saved reports from `verify` on one page with `hermeneia view` (E11-08).
 
+mod lean_cache;
+
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -47,7 +49,7 @@ fn folder(test: &str) -> PathBuf {
 fn verified(test: &str, name: &str, program: &str, path: Option<&str>) -> Value {
     let entry = folder(&format!("{test}-program")).join(format!("{name}.hn"));
     fs::write(&entry, program).unwrap();
-    let mut command = Command::new(env!("CARGO_BIN_EXE_hermeneia"));
+    let mut command = lean_cache::hermeneia();
     command.arg("verify").arg(&entry).args(["-I", FIXTURES]);
     if let Some(path) = path {
         command.env("PATH", path);

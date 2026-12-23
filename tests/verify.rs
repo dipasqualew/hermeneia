@@ -1,9 +1,14 @@
 //! Runs Aristotle's conversions, altered copies of them and a chain of claims from source to report
 //! (E13-04, E14-01).
+
+#[cfg(unix)]
+#[path = "lean_cache/test.rs"]
+mod cache_test;
+mod lean_cache;
+
 use std::fmt::Write;
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
 use serde_json::{Value, json};
 
@@ -48,7 +53,7 @@ impl Run {
 
 /// Verifies `entry`, and puts the output in `dir`. `path` replaces the search path for programs.
 fn run(entry: &Path, dir: &Path, path: Option<&Path>) -> Run {
-    let mut command = Command::new(env!("CARGO_BIN_EXE_hermeneia"));
+    let mut command = lean_cache::hermeneia();
     command
         .args(["verify", entry.to_str().unwrap(), "-I", FIXTURES])
         .arg("-o")

@@ -1,8 +1,10 @@
 //! Follows a broken step through later claims in other files, and tells apart the ways in which a
 //! move can go without a verdict (E14-04).
+
+mod lean_cache;
+
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
 use serde_json::{Value, json};
 
@@ -40,7 +42,7 @@ struct Run {
 
 /// Verifies the entry in `dir`. `programs` comes first in the search path.
 fn verify(dir: &Path, code: i32, programs: Option<&Path>) -> Run {
-    let mut command = Command::new(env!("CARGO_BIN_EXE_hermeneia"));
+    let mut command = lean_cache::hermeneia();
     command.arg("verify").arg(dir.join("Voyage.hn"));
     let outputs = ["report.json", "report.txt", "report.html"].map(|name| dir.join(name));
     for (option, path) in ["-o", "--text", "--html"].iter().zip(&outputs) {

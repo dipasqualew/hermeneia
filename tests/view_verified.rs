@@ -1,5 +1,7 @@
 //! Opens reports from `verify` as a page with `hermeneia view` (E11-07).
 
+mod lean_cache;
+
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -69,7 +71,7 @@ fn verified(test: &str, name: &str, program: &str, path: Option<&str>) -> (Value
     let dir = folder(test);
     let entry = dir.join(format!("{name}.hn"));
     fs::write(&entry, program).unwrap();
-    let mut command = Command::new(env!("CARGO_BIN_EXE_hermeneia"));
+    let mut command = lean_cache::hermeneia();
     command.arg("verify").arg(&entry).args(["-I", FIXTURES]);
     if let Some(path) = path {
         command.env("PATH", path);
@@ -405,7 +407,7 @@ fn verify_writes_the_page_itself() {
         fs::write(&entry, program).unwrap();
         let (json, html) = (dir.join("report.json"), dir.join("page.html"));
         fs::write(&html, "an earlier page").unwrap();
-        let output = Command::new(env!("CARGO_BIN_EXE_hermeneia"))
+        let output = lean_cache::hermeneia()
             .arg("verify")
             .arg(&entry)
             .args(["-I", FIXTURES, "-o"])

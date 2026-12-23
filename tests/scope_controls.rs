@@ -1,6 +1,8 @@
 //! Removes premises and compares what narrations and claims notice (E12-01).
+
+mod lean_cache;
+
 use std::fs;
-use std::process::Command;
 
 use serde_json::Value;
 
@@ -8,10 +10,7 @@ const REVIEW: &str = include_str!("../docs/demo/E12.md");
 const LEAP: &str = "hermeneutical_leap";
 
 fn run(args: &[&str]) -> Value {
-    let out = Command::new(env!("CARGO_BIN_EXE_hermeneia"))
-        .args(args)
-        .output()
-        .unwrap();
+    let out = lean_cache::hermeneia().args(args).output().unwrap();
     let error = String::from_utf8_lossy(&out.stderr);
     serde_json::from_slice(&out.stdout).unwrap_or_else(|_| panic!("{args:?}: {error}"))
 }
