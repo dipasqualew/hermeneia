@@ -1,3 +1,7 @@
+# This is a prototype
+
+Be nimble. The aim is a complete, complex example that works end to end, not a perfect edition or reading. Take the shortest route to the issue's goal, leave hard parts open with a one-line note, and skip scholarly checks, extra tooling and polish that nobody asked for. If something turns into a rabbit hole, drop it and move on.
+
 # Working on an issue
 
 Given an ID, read just its file, e.g. `cat docs/issues/pending/E19-02-*.md`.
