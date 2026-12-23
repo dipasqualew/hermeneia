@@ -27,4 +27,4 @@ Show which intended inferences adjacent narration actually assesses and what exp
 
 ## Notes
 
-Record predictions before running controls. Leave the frozen E16 records untouched.
+The cases and questions from E16 are in [its review](../../demo/E16.md#8-questions-for-e12). Record predictions before running controls. Leave the frozen E16 records untouched.

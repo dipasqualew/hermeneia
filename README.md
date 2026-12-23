@@ -88,6 +88,8 @@ cargo test --offline --test e5_acceptance
 cargo test --offline --test e15_acceptance
 ```
 
+[`docs/demo/E16.md`](docs/demo/E16.md) compares two independent reconstructions of each of four unfamiliar passages, made under frozen rules.
+
 `check` checks the explicit steps of a formal reconstruction. `-I DIR` adds a second directory for imports to `check` or `compile`:
 
 ```sh
