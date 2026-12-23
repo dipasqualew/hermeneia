@@ -52,7 +52,7 @@ fn verified(test: &str, name: &str, program: &str, path: Option<&str>) -> Value 
     let mut command = lean_cache::hermeneia();
     command.arg("verify").arg(&entry).args(["-I", FIXTURES]);
     if let Some(path) = path {
-        command.env("PATH", path);
+        command.env("PATH", path).env("HERMENEIA_NO_CACHE", "1");
     }
     serde_json::from_slice(&command.output().unwrap().stdout).unwrap()
 }

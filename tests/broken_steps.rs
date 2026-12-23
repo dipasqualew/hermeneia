@@ -54,6 +54,7 @@ fn verify(dir: &Path, code: i32, programs: Option<&Path>) -> Run {
             .into_iter()
             .chain(std::env::split_paths(&path));
         command.env("PATH", std::env::join_paths(all).unwrap());
+        command.env("HERMENEIA_NO_CACHE", "1");
     }
     let output = command.output().unwrap();
     let messages = String::from_utf8(output.stderr).unwrap();

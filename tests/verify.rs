@@ -1,9 +1,6 @@
 //! Runs Aristotle's conversions, altered copies of them and a chain of claims from source to report
 //! (E13-04, E14-01).
 
-#[cfg(unix)]
-#[path = "lean_cache/test.rs"]
-mod cache_test;
 mod lean_cache;
 
 use std::fmt::Write;
@@ -63,7 +60,7 @@ fn run(entry: &Path, dir: &Path, path: Option<&Path>) -> Run {
         .arg("--obligations")
         .arg(dir.join("lean"));
     if let Some(path) = path {
-        command.env("PATH", path);
+        command.env("PATH", path).env("HERMENEIA_NO_CACHE", "1");
     }
     let output = command.output().unwrap();
     assert_eq!(String::from_utf8(output.stdout).unwrap(), "");
@@ -536,6 +533,94 @@ fn a_failure_of_lean_is_no_verdict() {
         let messages = judge("liar", &[("lean", &liar)]);
         assert!(messages.contains("auditing the verdict"), "{messages}");
     }
+}
+
+/// Counts the obligations that Lean compiles, with a cache of its own.
+#[cfg(unix)]
+#[test]
+fn only_what_changed_is_checked_again() {
+    use std::os::unix::fs::PermissionsExt;
+
+    let dir = folder("cache");
+    let path = std::env::var_os("PATH").unwrap();
+    let real = std::env::split_paths(&path)
+        .map(|folder| folder.join("lean"))
+        .find(|lean| lean.is_file())
+        .unwrap();
+    let programs = dir.join("bin");
+    fs::create_dir(&programs).unwrap();
+    let lean = programs.join("lean");
+    let calls = dir.join("calls");
+    let script = format!(
+        "#!/bin/sh\nif test \"$5\" = Obligation.lean; then\n  echo >> '{}'\n  \
+         if test -f '{}'; then exit 1; fi\nfi\nexec '{}' \"$@\"\n",
+        calls.display(),
+        dir.join("fail").display(),
+        real.display()
+    );
+    fs::write(&lean, script).unwrap();
+    fs::set_permissions(&lean, fs::Permissions::from_mode(0o755)).unwrap();
+    let search =
+        std::env::join_paths([programs].into_iter().chain(std::env::split_paths(&path))).unwrap();
+
+    let entry = dir.join("Chain.hn");
+    let run = |program: &str, afresh: bool, checked: usize| {
+        fs::write(&entry, program).unwrap();
+        fs::write(&calls, "").unwrap();
+        let mut command = lean_cache::hermeneia();
+        command
+            .arg("verify")
+            .arg(&entry)
+            .env("PATH", &search)
+            .env("XDG_CACHE_HOME", &dir);
+        if afresh {
+            command.env("HERMENEIA_NO_CACHE", "1");
+        }
+        let output = command.output().unwrap();
+        assert_eq!(fs::read_to_string(&calls).unwrap().len(), checked);
+        (output.status.code(), output.stdout)
+    };
+    let first = run(CHAIN, false, 4);
+    assert_eq!(first.0, Some(0));
+    assert_eq!(run(CHAIN, false, 0), first);
+    assert_eq!(run(CHAIN, true, 4), first);
+
+    // A rejected finding is kept too. The claim that then waits is not checked.
+    let broken = CHAIN.replace("impliesElim if, is", "impliesElim is, if");
+    let rejected = run(&broken, false, 1);
+    assert_eq!(run(&broken, false, 0), rejected);
+
+    // An entry made from any other input, and a damaged one, are checked again.
+    let entries = || {
+        let files = fs::read_dir(dir.join("hermeneia/lean")).unwrap();
+        files.map(|file| file.unwrap().path()).collect::<Vec<_>>()
+    };
+    assert_eq!(entries().len(), 5);
+    let kept: Vec<_> = entries()
+        .into_iter()
+        .map(|path| (fs::read(&path).unwrap(), path))
+        .collect();
+    for input in 0..7 {
+        for (text, path) in &kept {
+            let mut value: Value = serde_json::from_slice(text).unwrap();
+            value[0][input] = json!("another");
+            fs::write(path, value.to_string()).unwrap();
+        }
+        // One full round shows that they are replaced. In the others Lean fails when asked, and
+        // the claim that waits for another is not tried.
+        if input == 0 {
+            assert_eq!(run(CHAIN, false, 4), first);
+            assert_eq!(run(CHAIN, false, 0), first);
+        } else {
+            fs::write(dir.join("fail"), "").unwrap();
+            assert_eq!(run(CHAIN, false, 3).0, Some(3), "input {input}");
+            fs::remove_file(dir.join("fail")).unwrap();
+        }
+    }
+    for (text, path) in &kept {
+        fs::write(path, &text[..text.len() / 2]).unwrap();
+    }
+    assert_eq!(run(CHAIN, false, 4), first);
 }
 
 #[test]
