@@ -1,4 +1,4 @@
-//! Replays the saved typed exchange about Epictetus without a model (E15-03).
+//! What the saved typed exchange about Epictetus shows (E15-03). `e15_acceptance` replays it.
 
 use std::fs;
 use std::path::Path;
@@ -7,7 +7,6 @@ use std::process::Command;
 use serde_json::{Value, json};
 
 const DIR: &str = "fixtures/typed-translations/encheiridion";
-const PASSAGE: &str = "fixtures/translations/encheiridion/passage.txt";
 const MODULES: [&str; 5] = [
     "Terms",
     "Argument",
@@ -38,30 +37,9 @@ fn run(args: &[&str]) -> String {
     String::from_utf8(output.stdout).unwrap()
 }
 
-/// The saved report of `entry`, after checking that both commands still give what was saved.
-fn replayed(version: &str, entry: &str) -> Value {
-    let program = format!("{DIR}/{version}/Encheiridion5.{entry}.hn");
-    let edition = format!("Long={PASSAGE}");
-    let sources = run(&[
-        "check-sources",
-        &program,
-        "-I",
-        "library",
-        "--edition",
-        &edition,
-    ]);
-    assert_eq!(
-        sources,
-        read(&format!("{DIR}/{version}/{entry}.check.json"))
-    );
-    let sources: Value = serde_json::from_str(&sources).unwrap();
-    assert_eq!(sources["status"], "passed");
-
-    let report = run(&["verify", &program, "-I", "library"]);
-    assert_eq!(
-        report,
-        read(&format!("{DIR}/{version}/{entry}.report.json"))
-    );
+/// The saved report of `entry`. `e15_acceptance` checks that `verify` still gives it.
+fn saved(version: &str, entry: &str) -> Value {
+    let report = read(&format!("{DIR}/{version}/{entry}.report.json"));
     serde_json::from_str(&report).unwrap()
 }
 
@@ -100,12 +78,12 @@ fn the_review_changed_two_files() {
 }
 
 #[test]
-fn both_versions_replay_with_the_same_outcomes() {
+fn both_versions_have_the_same_outcomes() {
     let leap = "unwarranted_in_scope";
     for version in ["original", "reviewed"] {
-        assert_eq!(outcomes(&replayed(version, "AsWritten")), [leap, leap]);
+        assert_eq!(outcomes(&saved(version, "AsWritten")), [leap, leap]);
         assert_eq!(
-            outcomes(&replayed(version, "WithSocrates")),
+            outcomes(&saved(version, "WithSocrates")),
             ["verified", leap]
         );
     }
@@ -114,10 +92,7 @@ fn both_versions_replay_with_the_same_outcomes() {
 /// The conditional is the only ground of the text, and the runs differ by the commitment alone.
 #[test]
 fn the_reviewed_runs_differ_by_one_commitment() {
-    let [without, with] = ["AsWritten", "WithSocrates"].map(|entry| {
-        let report = read(&format!("{DIR}/reviewed/{entry}.report.json"));
-        serde_json::from_str::<Value>(&report).unwrap()
-    });
+    let [without, with] = ["AsWritten", "WithSocrates"].map(|entry| saved("reviewed", entry));
     for field in ["hermeneutic", "enabled_rules"] {
         assert_eq!(without[field], with[field]);
     }

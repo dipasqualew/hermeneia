@@ -82,6 +82,12 @@ cargo run -- check-sources fixtures/aristotle/WithExistence.hn --edition Jenkins
 cargo test --offline --test e5_acceptance
 ```
 
+[`docs/demo/E15.md`](docs/demo/E15.md) goes from a passage to a typed reconstruction that a model wrote and a reviewer checked, compares its two runs in the reader, and counts who supplied what. Replay it without a model:
+
+```sh
+cargo test --offline --test e15_acceptance
+```
+
 `check` checks the explicit steps of a formal reconstruction. `-I DIR` adds a second directory for imports to `check` or `compile`:
 
 ```sh

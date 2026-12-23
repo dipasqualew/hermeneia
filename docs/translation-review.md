@@ -194,6 +194,39 @@ Use [the format above](#3-record-the-review), with these changes:
 
 [The worked review of a reversed relation](../fixtures/typed-review/review.md) finds a premise that is quoted exactly, passes the source check, is `verified` and says the reverse of its words.
 
+## 5. Recording the work
+
+A saved exchange with a model has its own directory in `fixtures/typed-translations/`, with the files that [AS-63](assumptions.md) lists. Its `edits.md` says how much of the result the model wrote and how much a person did. Copy [the one about Epictetus](../fixtures/typed-translations/encheiridion/edits.md), and use these sections:
+
+| Section | Contents |
+| - | - |
+| First attempt | A row for each claim of each entry in `original/`, before any change |
+| After review | The same for `reviewed/` |
+| Changes | A row for each declaration that differs, then the totals by kind |
+| Who supplied what | Items kept, changed, added and removed. Name each commitment and proof step, and who added it. Give the time that the review took, or say that it was not recorded. |
+| Replay | One `sh` block, with a command for every saved `.json` file |
+
+**Results.** *Source check* is the `status` of `check-sources`, *Resolution* that of `resolve`, and *Outcome* that of the claim in `verify`. *Evidence* lists each derivation or countermodel with its `result`, or `none`. If an entry does not resolve, it has one row with `-` in the last three columns. Say below the table what each diagnostic was, and list rejected evidence and open claims there too. **Never leave out a failure because the review repaired it.**
+
+**Changes.** Name the declaration as `Module.name`, without the first part that all the modules share. For the lines of an entry that have no name, such as `enable`, write `Module.settings`. Give the one kind that says best why it changed:
+
+| Kind | What changed |
+| - | - |
+| quotation | Words, a span, an edition or a locator |
+| syntax | Grammar, a name, an import or a type, so that the module resolves |
+| meaning | A formula or a sense |
+| grounds | What a claim cites |
+| evidence | A derivation or a countermodel |
+| commitment | An extra premise, added, changed or removed |
+| settings | A rule enabled or a ground assumed |
+| note | Only an explanation |
+
+*Fault* is `yes` if the original was wrong, and `no` if the reviewer preferred something else. **This is the reviewer's judgement.** The totals include the kinds with none.
+
+**Who supplied what.** An item is *changed* if any line of its declaration differs, and *kept* if none does. A proof step has the name of its derivation, and a fact or setting is its own text, so an altered fact counts as one removed and one added. Imports and editions are not counted. The premises and claims are formulas that someone wrote for the author's words, so they are counted here too.
+
+`cargo test --offline --test e15_acceptance` finds each exchange by itself, runs its replay and compares the results and the counts with the files. It cannot check a kind, a fault or a reason.
+
 ## Worked examples
 
 [The worked review](../fixtures/translation-review/review.md) finds an invented reason that passes the source check. [Its controls](../fixtures/translation-review/README.md) show each defect. [Those for typed modules](../fixtures/typed-review/README.md) do the same for `check-sources`.

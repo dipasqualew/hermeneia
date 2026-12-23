@@ -34,13 +34,13 @@ Model API integration, automatic selection of a reading, automatic repair, gener
 
 ## Open questions
 
-Which part of the work still falls to a person after the model returns a syntactically valid program?
+None. Which part of the work still falls to a person? [The walkthrough](../../demo/E15.md#6-what-still-falls-to-a-person) answers for one known passage: choosing the question and its grounds, judging an added premise, and saying what a formula loses. E16 asks it of unfamiliar ones.
 
 ## Issues
 
 | ID | Title |
 | - | - |
-| E15-01 | [Generate a packet for typed reconstructions](../completed/E15-01-typed-packet.md) |
-| E15-02 | [Check typed quotations and review interpretation](../completed/E15-02-typed-source-review.md) |
-| E15-03 | [Reconstruct Epictetus with and without an added premise](../completed/E15-03-epictetus.md) |
+| E15-01 | [Generate a packet for typed reconstructions](E15-01-typed-packet.md) |
+| E15-02 | [Check typed quotations and review interpretation](E15-02-typed-source-review.md) |
+| E15-03 | [Reconstruct Epictetus with and without an added premise](E15-03-epictetus.md) |
 | E15-04 | [Replay a reviewed translation and measure the work](E15-04-typed-replay.md) |
