@@ -229,10 +229,9 @@ fn the_guide_quotes_the_fixtures() {
         "WithExistence",
         "WithoutExistence",
     ];
-    let fixtures: Vec<_> = names
-        .iter()
-        .map(|name| fs::read_to_string(fixture(name)).unwrap())
-        .collect();
+    let ethics = PathBuf::from("fixtures/ethics-lean/Ethics.I.Propositions.hn");
+    let paths = names.iter().map(|name| fixture(name)).chain([ethics]);
+    let fixtures: Vec<_> = paths.map(|p| fs::read_to_string(p).unwrap()).collect();
     let mut count = 0;
     for example in GUIDE.split("```hn\n").skip(1) {
         let (example, _) = example.split_once("```").unwrap();
@@ -242,5 +241,5 @@ fn the_guide_quotes_the_fixtures() {
         );
         count += 1;
     }
-    assert_eq!(count, 5);
+    assert_eq!(count, 6);
 }

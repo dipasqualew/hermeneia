@@ -1,0 +1,7 @@
+typed module Std.Things
+
+type Thing
+  note "Anything that can be spoken of. It need not exist."
+
+primitive Other(x: Thing, y: Thing)
+  note "x is other than y. Nothing is assumed about it, not even that it holds both ways."

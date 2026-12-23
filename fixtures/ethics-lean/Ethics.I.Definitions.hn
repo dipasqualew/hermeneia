@@ -1,4 +1,5 @@
 typed module Ethics.I.Definitions
+import Std.Things
 
 edition Elwes
   work "Ethics, Part I"
@@ -6,15 +7,36 @@ edition Elwes
   url "https://en.wikisource.org/w/index.php?title=Ethics_(Spinoza)/Part_1&oldid=12611360"
   passage "../ethics/source/part-1.txt"
 
-type Thing
-  note "Whatever Spinoza speaks of: substances, their modifications, causes and effects."
+primitive Exists(x: Thing)
+  source "Everything which exists" at 2088..2111 in Elwes "I A1"
+  note "x actually exists. Kept apart from having an essence that involves existence."
+
+primitive NecessarilyExists(x: Thing)
+  source "necessarily exists" at 13687..13705 in Elwes "I P11"
+
+primitive EssenceInvolvesExistence(x: Thing)
+  source "the essence involves existence" at 61..91 in Elwes "I D1"
+  note "P7 says the same as `existence belongs to the nature of` a substance."
+
+primitive ConceivableAsNonExisting(x: Thing)
+  source "can be conceived as non-existing" at 2781..2813 in Elwes "I A7"
+
+define SelfCaused(x: Thing) := EssenceInvolvesExistence(x)
+  source "By that which is self-caused, I mean that of which the essence involves existence, or that of which the nature is only conceivable as existent." at 10..153 in Elwes "I D1"
+  note "D1. The second description is taken to repeat the first. It is not `CauseOf(x, x)`."
+
+primitive SameNature(x: Thing, y: Thing)
+  source "of the same nature" at 247..265 in Elwes "I D2"
+
+primitive CanLimit(limiter: Thing, limited: Thing)
+  source "it can be limited by another thing" at 212..246 in Elwes "I D2"
+
+define FiniteAfterItsKind(x: Thing) := some y: Thing, Other(x, y) and SameNature(x, y) and CanLimit(y, x)
+  source "A thing is called finite after its kind, when it can be limited by another thing of the same nature" at 166..265 in Elwes "I D2"
+  note "D2. `Infinite` is read as `not finite after its kind`."
 
 type Attribute
   note "What the intellect perceives of a substance (D4). A type of its own, so an attribute is never mistaken for a thing that has it."
-
-primitive Other(x: Thing, y: Thing)
-  source "something other than itself" at 874..901 in Elwes "I D5"
-  note "x is other than y. Nothing is assumed about it, not even that it holds both ways."
 
 primitive In(x: Thing, y: Thing)
   source "that which is in itself" at 500..523 in Elwes "I D3"
@@ -52,6 +74,59 @@ primitive HaveInCommon(x: Thing, y: Thing)
   source "have nothing in common" at 2545..2567 in Elwes "I A5"
   note "x and y have something in common. The text speaks of its denial. Kept apart from sharing an attribute, because P2 argues from one to the other."
 
-primitive CauseOf(cause: Thing, effect: Thing)
-  source "one the cause of the other" at 3328..3354 in Elwes "I P3"
-  note "The cause comes first, then the effect."
+primitive ConsistsInInfiniteAttributes(x: Thing)
+  source "consisting in infinite attributes" at 979..1012 in Elwes "I D6"
+  note "Left unanalysed: the formulas cannot count."
+
+primitive ExpressesInfiniteEssence(a: Attribute)
+  source "each expresses eternal and infinite essentiality" at 1023..1071 in Elwes "I D6"
+
+define AbsolutelyInfinite(x: Thing) := ConsistsInInfiniteAttributes(x) and every a: Attribute, AttributeOf(a, x) implies ExpressesInfiniteEssence(a)
+  source "infinite attributes, of which each expresses eternal and infinite essentiality" at 993..1071 in Elwes "I D6"
+
+define God(g: Thing) := Substance(g) and AbsolutelyInfinite(g)
+  source "By God, I mean a being absolutely infinite—that is, a substance consisting in infinite attributes" at 915..1012 in Elwes "I D6"
+  note "D6. Says what it is to be God, not that anything is."
+
+premise D6_exp: every g: Thing, every s: Thing, every a: Attribute, AbsolutelyInfinite(g) and Substance(s) and AttributeOf(a, s) implies AttributeOf(a, g)
+  source "that which is absolutely infinite, contains in its essence whatever expresses reality, and involves no negation" at 1240..1351 in Elwes "I D6 exp"
+  note "Read as in P14, where `no attribute that expresses the essence of substance can be denied` of God: any attribute of any substance."
+
+primitive ExistsByItsNatureAlone(x: Thing)
+  source "exists solely by the necessity of its own nature" at 1399..1447 in Elwes "I D7"
+
+primitive DeterminedBy(x: Thing, y: Thing)
+  source "is determined by" at 1473..1489 in Elwes "I D7"
+  note "y determines x to exist or act."
+
+define Free(x: Thing) := ExistsByItsNatureAlone(x) and DeterminedBy(x, x) and not some y: Thing, Other(y, x) and DeterminedBy(x, y)
+  source "That thing is called free, which exists solely by the necessity of its own nature, and of which the action is determined by itself alone." at 1366..1503 in Elwes "I D7"
+  note "D7. Not used before P17."
+
+define Constrained(x: Thing) := some y: Thing, Other(y, x) and DeterminedBy(x, y)
+  source "that thing is necessary, or rather constrained, which is determined by something external to itself" at 1523..1622 in Elwes "I D7"
+  note "D7. The `fixed and definite method` is left out."
+
+primitive ExistenceFollowsFromDefinition(x: Thing)
+  source "existence itself, in so far as it is conceived necessarily to follow solely from the definition" at 1712..1807 in Elwes "I D8"
+
+define Eternal(x: Thing) := ExistenceFollowsFromDefinition(x)
+  source "By eternity, I mean existence itself, in so far as it is conceived necessarily to follow solely from the definition of that which is eternal." at 1692..1833 in Elwes "I D8"
+  note "D8. Said of the thing that is eternal, and not of its existence."
+
+primitive ExplainedByDuration(x: Thing)
+  source "explained by means of continuance or time" at 1970..2011 in Elwes "I D8 exp"
+
+premise D8_exp: every x: Thing, Eternal(x) implies not ExplainedByDuration(x)
+  source "cannot be explained by means of continuance or time" at 1960..2011 in Elwes "I D8 exp"
+
+primitive Distinguishes(d: Thing, x: Thing, y: Thing)
+  source "by which several things may be distinguished one from the other" at 4023..4086 in Elwes "I P4 dem"
+  note "d is what x and y are distinguished by."
+
+define DistinguishedByAttributes(x: Thing, y: Thing) := some d: Thing, Substance(d) and Distinguishes(d, x, y)
+  source "the substances, or, in other words (see Ax. iv.), their attributes" at 4095..4161 in Elwes "I P4 dem"
+  note "Follows the demonstration, which puts the attributes for the substances."
+
+define DistinguishedByModes(x: Thing, y: Thing) := some d: Thing, (some s: Thing, ModeOf(d, s)) and Distinguishes(d, x, y)
+  source "by the difference of their modifications" at 3701..3741 in Elwes "I P4"

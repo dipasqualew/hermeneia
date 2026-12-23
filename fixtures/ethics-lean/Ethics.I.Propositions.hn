@@ -1,4 +1,6 @@
 typed module Ethics.I.Propositions
+import Std.Things
+import Std.Causation
 import Ethics.I.Definitions
 import Ethics.I.Axioms
 
@@ -17,3 +19,37 @@ claim P3: not some x: Thing, some y: Thing, not HaveInCommon(x, y) and CauseOf(x
   source "If they have nothing in common, it follows that one cannot be apprehended by means of the other (Ax. v.), and, therefore, one cannot be the cause of the other (Ax. iv.)." at 3375..3544 in Elwes "I P3 dem"
   from A5, A4
   note "No cause has nothing in common with its effect. x and y stand for any two things, so either may be the cause."
+
+claim P4_dem_what_exists: not some x: Thing, Exists(x) and not Substance(x) and not some s: Thing, ModeOf(x, s)
+  source "Everything which exists, exists either in itself or in something else (Ax. i.),—that is (by Deff. iii. and v.), nothing is granted in addition to the understanding, except substance and its modifications." at 3762..3966 in Elwes "I P4 dem"
+  from A1
+  note "A step of the demonstration that later ones repeat: nothing exists that is neither a substance nor a mode of one. `In addition to the understanding` is left out."
+
+claim P4: not some x: Thing, some y: Thing, Other(x, y) and not DistinguishedByAttributes(x, y) and not DistinguishedByModes(x, y)
+  source "Two or more distinct things are distinguished one from the other, either by the difference of the attributes of the substances, or by the difference of their modifications." at 3570..3742 in Elwes "I P4"
+  source "Nothing is, therefore, given besides the understanding, by which several things may be distinguished one from the other, except the substances, or, in other words (see Ax. iv.), their attributes and modifications." at 3967..4180 in Elwes "I P4 dem"
+  from A1, P4_dem_what_exists, A4
+  note "The demonstration prints `Ax. iv.` where the Latin has D4."
+
+claim P5: not some s: Thing, some t: Thing, Substance(s) and Substance(t) and Other(s, t) and ShareAnAttribute(s, t)
+  source "There cannot exist in the universe two or more substances having the same nature or attribute." at 4205..4299 in Elwes "I P5"
+  source "If only by the difference of their attributes, it will be granted that there cannot be more than one with an identical attribute." at 4512..4641 in Elwes "I P5 dem"
+  source "it follows that setting the modifications aside, and considering substance in itself, that is truly, (Deff. iii. and vi.), there cannot be conceived one substance different from another" at 4751..4936 in Elwes "I P5 dem"
+  from P4, P1
+
+claim P6: not some s: Thing, some t: Thing, Substance(s) and Substance(t) and Other(s, t) and CauseOf(s, t)
+  source "One substance cannot be produced by another substance." at 5055..5109 in Elwes "I P6"
+  source "It is impossible that there should be in the universe two substances with an identical attribute, i.e. which have anything common to them both (Prop. ii.), and, therefore (Prop. iii.), one cannot be the cause of the other, neither can one be produced by the other." at 5129..5393 in Elwes "I P6 dem"
+  from P5, P2, P3
+  note "Being produced is read as having a cause. The Latin also cites P5, whose words the demonstration repeats."
+
+claim P6_C_dem1: not some c: Thing, some s: Thing, Substance(s) and Other(c, s) and CauseOf(c, s) and Exists(c) and not some t: Thing, ModeOf(c, t)
+  source "For in the universe nothing is granted, save substances and their modifications (as appears from Ax. i. and Deff. iii. and v.). Now (by the last Prop.) substance cannot be produced by another substance, therefore it cannot be produced by anything external to itself." at 5523..5789 in Elwes "I P6 C dem 1"
+  from A1, P4_dem_what_exists, P6
+  note "Where the first proof stops: an existing outside cause of a substance could only be a mode. The text does not say why a mode is excluded, so this is less than the corollary."
+
+claim P6_C: not some s: Thing, Substance(s) and CausedFromOutside(s)
+  source "Hence it follows that a substance cannot be produced by anything external to itself." at 5422..5506 in Elwes "I P6 C"
+  source "For, if substance be produced by an external cause, the knowledge of it would depend on the knowledge of its cause (Ax. iv.), and (by Def. iii.) it would itself not be substance." at 5885..6063 in Elwes "I P6 C dem 2"
+  from A4
+  note "Proved by the second proof, which needs neither P5 nor P6."

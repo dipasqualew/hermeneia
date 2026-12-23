@@ -4426,7 +4426,54 @@
         "Marcus.Argument.nothing_to_nothing",
         "Marcus.Argument.no_other_source"
       ],
-      "evidence": []
+      "evidence": [],
+      "open_target": {
+        "file": "open-Marcus.Argument.world_if_members.lean",
+        "map": [
+          {
+            "line": 13,
+            "item": "ground",
+            "id": "Marcus.Argument.no_other_community",
+            "module": "Marcus.Argument",
+            "span": {
+              "line": 19,
+              "column": 1,
+              "end_line": 21,
+              "end_column": 229
+            },
+            "sources": [
+              {
+                "words": "For of what other common political community will any one say that the whole human race are members?",
+                "start": 389,
+                "end": 489,
+                "edition": "Marcus.Terms.Long",
+                "locator": "IV.4"
+              }
+            ]
+          },
+          {
+            "line": 17,
+            "item": "target",
+            "id": "Marcus.Argument.world_if_members",
+            "module": "Marcus.Argument",
+            "span": {
+              "line": 23,
+              "column": 1,
+              "end_line": 26,
+              "end_column": 161
+            },
+            "sources": [
+              {
+                "words": "if this is so, the world is in a manner a state",
+                "start": 340,
+                "end": 387,
+                "edition": "Marcus.Terms.Long",
+                "locator": "IV.4"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "claim": "Marcus.Argument.world_is_state",

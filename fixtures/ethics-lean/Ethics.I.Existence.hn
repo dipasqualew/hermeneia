@@ -1,0 +1,113 @@
+typed module Ethics.I.Existence
+import Std.Things
+import Std.Causation
+import Ethics.I.Definitions
+import Ethics.I.Axioms
+import Ethics.I.Propositions
+
+claim P7: not some s: Thing, Substance(s) and not EssenceInvolvesExistence(s)
+  source "Existence belongs to the nature of substances." at 6083..6129 in Elwes "I P7"
+  source "Substance cannot be produced by anything external (Corollary, Prop vi.), it must, therefore, be its own cause—that is, its essence necessarily involves existence, or existence belongs to its nature." at 6149..6347 in Elwes "I P7 dem"
+  from P6_C
+
+claim P8: not some s: Thing, Substance(s) and FiniteAfterItsKind(s)
+  source "Every substance is necessarily infinite." at 6368..6408 in Elwes "I P8"
+  source "It does not exist as finite, for (by Def. ii.) it would then be limited by something else of the same kind, which would also necessarily exist (Prop. vii.) ; and there would be two substances with an identical attribute, which is absurd (Prop. v.)." at 6615..6863 in Elwes "I P8 dem"
+  from P7, P5
+
+claim P8_n1: not some s: Thing, Substance(s) and FiniteAfterItsKind(s)
+  source "As finite existence involves a partial negation, and infinite existence is the absolute affirmation of the given nature, it follows (solely from Prop. vii.) that every substance is necessarily infinite." at 6923..7125 in Elwes "I P8 n1"
+  from P7
+  note "The same conclusion as P8, by another route."
+
+claim P8_n2_eternal_truth: not some s: Thing, Substance(s) and not Exists(s)
+  source "for a person to say that he has a clear and distinct—that is, a true—idea of a substance, but that he is not sure whether such substance exists, would be the same as if he said that he had a true idea, but was not sure whether or no it was false" at 8964..9209 in Elwes "I P8 n2"
+  source "the existence of substance as its essence is an eternal truth" at 9444..9505 in Elwes "I P8 n2"
+  from A6, P7
+  note "Open. The text goes from a true idea of a substance to its existence. That needs an account of having an idea, and of its being true although its object does not exist, as with modes."
+
+premise P8_n2_number: every x: Thing, every y: Thing, Other(x, y) and SameNature(x, y) implies not EssenceInvolvesExistence(x)
+  source "No definition implies or expresses a certain number of individuals, inasmuch as it expresses nothing beyond the nature of the thing defined." at 9878..10018 in Elwes "I P8 n2"
+  note "The use made of this in the note: where there are several of one nature, that nature does not account for the existence of any of them."
+
+premise P8_n2_cause: every x: Thing, Exists(x) and not EssenceInvolvesExistence(x) implies CausedFromOutside(x)
+  source "There is necessarily for each individual existent thing a cause why it should exist." at 10174..10258 in Elwes "I P8 n2"
+  source "This cause of existence must either be contained in the nature and definition of the thing defined, or must be postulated apart from such definition." at 10263..10412 in Elwes "I P8 n2"
+  note "A cause contained in the nature is read as an essence that involves existence."
+
+claim P8_n2_several: not some x: Thing, some y: Thing, Exists(x) and Other(x, y) and SameNature(x, y) and not CausedFromOutside(x)
+  source "Hence we may lay down the absolute rule, that everything which may consist of several individuals must have an external cause." at 11325..11451 in Elwes "I P8 n2"
+  from P8_n2_number, P8_n2_cause
+  note "The example of the twenty men, in general."
+
+claim P8_n2_one: not some s: Thing, some t: Thing, Substance(s) and Other(s, t) and SameNature(s, t)
+  source "But from its definition (as we have shown, notes ii., iii.), we cannot infer the existence of several substances ; therefore it follows that there is only one substance of the same nature." at 11658..11846 in Elwes "I P8 n2"
+  from P7, P8_n2_number
+  note "Close to P5, but proved without it."
+
+primitive MoreReality(x: Thing, y: Thing)
+  source "The more reality or being a thing has" at 11872..11909 in Elwes "I P9"
+  note "x has more reality than y."
+
+primitive MoreAttributes(x: Thing, y: Thing)
+  source "the greater the number of its attributes" at 11911..11951 in Elwes "I P9"
+  note "x has more attributes than y."
+
+claim P9: not some x: Thing, some y: Thing, MoreReality(x, y) and not MoreAttributes(x, y)
+  source "The more reality or being a thing has, the greater the number of its attributes (Def. iv.)." at 11872..11963 in Elwes "I P9"
+  note "Open. The text only cites D4, which compares nothing. A principle that closed the gap would be P9 itself."
+
+primitive ConceivedThroughItself(a: Attribute)
+  source "must be conceived through itself" at 12029..12061 in Elwes "I P10"
+  note "Said of an attribute. `ConceivedThrough` is said of things."
+
+claim P10: not some s: Thing, some a: Attribute, Substance(s) and AttributeOf(a, s) and not ConceivedThroughItself(a)
+  source "Each particular attribute of the one substance must be conceived through itself." at 11982..12062 in Elwes "I P10"
+  source "An attribute is that which the intellect perceives of substance, as constituting its essence (Def. iv.), and, therefore, must be conceived through itself (Def. iii.)." at 12083..12249 in Elwes "I P10 dem"
+
+primitive OtherAttribute(a: Attribute, b: Attribute)
+  source "two attributes are, in fact, conceived as distinct" at 12305..12355 in Elwes "I P10 n"
+
+claim P10_n_two_substances: not some s: Thing, some a: Attribute, some b: Attribute, AttributeOf(a, s) and AttributeOf(b, s) and ConceivedThroughItself(a) and ConceivedThroughItself(b) and OtherAttribute(a, b)
+  source "yet we cannot, therefore, conclude that they constitute two entities, or two different substances" at 12399..12496 in Elwes "I P10 n"
+  note "The inference that Spinoza rejects: attributes conceived apart never belong to one thing. The countermodel agrees with him."
+
+premise P10_n_some_attribute: every s: Thing, Substance(s) implies some a: Attribute, AttributeOf(a, s)
+  source "each and every entity must be conceived under some attribute" at 12895..12955 in Elwes "I P10 n"
+  note "Taken of substances only. P14 needs it."
+
+primitive OwnNaturePrevents(x: Thing)
+  source "the reason for the non-existence of a square circle is indicated in its nature" at 14381..14459 in Elwes "I P11 dem 2"
+
+primitive Prevents(c: Thing, x: Thing)
+  source "which prevents it from existing, or annuls its existence" at 14201..14257 in Elwes "I P11 dem 2"
+  note "c keeps x from existing."
+
+premise P11_reason: every x: Thing, not NecessarilyExists(x) implies not (not OwnNaturePrevents(x) and not some c: Thing, Other(c, x) and Prevents(c, x))
+  source "This reason or cause must either be contained in the nature of the thing in question, or be external to it." at 14259..14366 in Elwes "I P11 dem 2"
+  source "a thing necessarily exists, if no cause or reason be granted which prevents its existence" at 14990..15079 in Elwes "I P11 dem 2"
+
+premise P11_no_contradiction: every g: Thing, God(g) implies not OwnNaturePrevents(g)
+  source "To make such an affirmation about a being absolutely infinite and supremely perfect is absurd" at 15924..16017 in Elwes "I P11 dem 2"
+
+premise P11_power: every g: Thing, every n: Thing, God(g) and not NecessarilyExists(g) implies not NecessarilyExists(n)
+  source "If, then, that which necessarily exists is nothing but finite beings, such finite beings are more powerful than a being absolutely infinite, which is obviously absurd ; therefore, either nothing exists, or else a being absolutely infinite necessarily exists also." at 16362..16625 in Elwes "I P11 dem 3"
+  note "If God did not necessarily exist, nothing would. The comparison of powers behind this is not analysed."
+
+premise P11_we_exist: some x: Thing, Exists(x)
+  source "Now we exist either in ourselves, or in something else which necessarily exists" at 16626..16705 in Elwes "I P11 dem 3"
+  note "The only premise from experience."
+
+claim P11: not some g: Thing, God(g) and not NecessarilyExists(g)
+  source "God, or substance, consisting of infinite attributes, of which each expresses eternal and infinite essentiality, necessarily exists." at 13574..13706 in Elwes "I P11"
+  source "If this be denied, conceive, if possible, that God does not exist : then his essence does not involve existence. But this (Prop. vii.) is absurd." at 13729..13874 in Elwes "I P11 dem 1"
+  source "therefore, neither in the nature of God, nor externally to his nature, can a cause or reason be assigned which would annul his existence" at 16020..16156 in Elwes "I P11 dem 2"
+  source "Therefore a being absolutely infinite-in other words, God (Def. vi.)—necessarily exists." at 16738..16826 in Elwes "I P11 dem 3"
+  from P7
+  note "Has three separate derivations, one for each proof. Says that whatever is God necessarily exists. That something is God is added in P14 and P15."
+
+claim P11_n: not some g: Thing, God(g) and not NecessarilyExists(g)
+  source "in proportion as reality increases in the nature of a thing, so also will it increase its strength for existence. Therefore a being absolutely infinite, such as God, has from himself an absolutely infinite power of existence, and hence he does absolutely exist" at 17119..17379 in Elwes "I P11 n"
+  source "whatsoever perfection is possessed by substance is due to no external cause ; wherefore the existence of substance must arise solely from its own nature" at 18597..18749 in Elwes "I P11 n"
+  from P6_C
+  note "Open. This is the third proof without the premise that we exist. It needs a scale of reality and power, and a step from the greatest power to existence."

@@ -1,0 +1,279 @@
+typed module Proofs.P1toP6
+import Std.Things
+import Std.Causation
+import Ethics.I.Definitions
+import Ethics.I.Axioms
+import Ethics.I.Propositions
+import Readings.Commitments
+
+derivation P1_dem of P1
+  adds ground_is_prior
+  note "Suppose a modification whose substance is not prior to it. By D5 it depends on that substance, and the added principle makes the substance prior."
+  witness m: Thing
+  witness s: Thing
+  step contrary: some m1: Thing, some s1: Thing, ModeOf(m1, s1) and not PriorByNature(s1, m1) by suppose
+  step such_a_mode: some s1: Thing, ModeOf(m, s1) and not PriorByNature(s1, m) by suppose
+  step case: ModeOf(m, s) and not PriorByNature(s, m) by suppose
+  step m_is_mode: ModeOf(m, s) by andElimLeft case
+  step depends: DependsOn(m, s) by andElimRight m_is_mode
+  step principle: every m1: Thing, every s1: Thing, DependsOn(m1, s1) implies PriorByNature(s1, m1) by ground ground_is_prior
+  step principle_m: every s1: Thing, DependsOn(m, s1) implies PriorByNature(s1, m) by everyElim principle with m
+  step principle_ms: DependsOn(m, s) implies PriorByNature(s, m) by everyElim principle_m with s
+  step prior: PriorByNature(s, m) by impliesElim principle_ms, depends
+  step not_prior: not PriorByNature(s, m) by andElimRight case
+  step absurd: not some m1: Thing, some s1: Thing, ModeOf(m1, s1) and not PriorByNature(s1, m1) by notIntro contrary, prior, not_prior
+  step absurd_for_m: not some m1: Thing, some s1: Thing, ModeOf(m1, s1) and not PriorByNature(s1, m1) by someElim such_a_mode, case, absurd with s
+  step absurd_for_any: not some m1: Thing, some s1: Thing, ModeOf(m1, s1) and not PriorByNature(s1, m1) by someElim contrary, such_a_mode, absurd_for_m with m
+  step conclusion: not some m1: Thing, some s1: Thing, ModeOf(m1, s1) and not PriorByNature(s1, m1) by notIntro contrary, contrary, absurd_for_any
+
+derivation P2_dem of P2
+  adds nothing_else_shared
+  note "Suppose two such substances with something in common. By D3 the first is not conceived through the second, and the added principle leaves them nothing in common."
+  witness s: Thing
+  witness t: Thing
+  step contrary: some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and not ShareAnAttribute(s1, t1) and HaveInCommon(s1, t1) by suppose
+  step such_a_substance: some t1: Thing, Substance(s) and Substance(t1) and Other(s, t1) and not ShareAnAttribute(s, t1) and HaveInCommon(s, t1) by suppose
+  step case: Substance(s) and Substance(t) and Other(s, t) and not ShareAnAttribute(s, t) and HaveInCommon(s, t) by suppose
+  step in_common: HaveInCommon(s, t) by andElimRight case
+  step apart: Substance(s) and Substance(t) and Other(s, t) and not ShareAnAttribute(s, t) by andElimLeft case
+  step none_shared: not ShareAnAttribute(s, t) by andElimRight apart
+  step two_substances: Substance(s) and Substance(t) and Other(s, t) by andElimLeft apart
+  step s_other_than_t: Other(s, t) by andElimRight two_substances
+  step substances: Substance(s) and Substance(t) by andElimLeft two_substances
+  step s_is_substance: Substance(s) by andElimLeft substances
+  step independent: not some y: Thing, Other(s, y) and ConceivedThrough(s, y) by andElimRight s_is_substance
+  step through_t: ConceivedThrough(s, t) by suppose
+  step other_and_through: Other(s, t) and ConceivedThrough(s, t) by andIntro s_other_than_t, through_t
+  step through_another: some y: Thing, Other(s, y) and ConceivedThrough(s, y) by someIntro other_and_through with t
+  step not_through_t: not ConceivedThrough(s, t) by notIntro through_t, through_another, independent
+  step no_attribute: Substance(s) and Substance(t) and not ShareAnAttribute(s, t) by andIntro substances, none_shared
+  step condition: Substance(s) and Substance(t) and not ShareAnAttribute(s, t) and not ConceivedThrough(s, t) by andIntro no_attribute, not_through_t
+  step principle: every s1: Thing, every t1: Thing, Substance(s1) and Substance(t1) and not ShareAnAttribute(s1, t1) and not ConceivedThrough(s1, t1) implies not HaveInCommon(s1, t1) by ground nothing_else_shared
+  step principle_s: every t1: Thing, Substance(s) and Substance(t1) and not ShareAnAttribute(s, t1) and not ConceivedThrough(s, t1) implies not HaveInCommon(s, t1) by everyElim principle with s
+  step principle_st: Substance(s) and Substance(t) and not ShareAnAttribute(s, t) and not ConceivedThrough(s, t) implies not HaveInCommon(s, t) by everyElim principle_s with t
+  step nothing_in_common: not HaveInCommon(s, t) by impliesElim principle_st, condition
+  step absurd: not some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and not ShareAnAttribute(s1, t1) and HaveInCommon(s1, t1) by notIntro contrary, in_common, nothing_in_common
+  step absurd_for_s: not some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and not ShareAnAttribute(s1, t1) and HaveInCommon(s1, t1) by someElim such_a_substance, case, absurd with t
+  step absurd_for_any: not some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and not ShareAnAttribute(s1, t1) and HaveInCommon(s1, t1) by someElim contrary, such_a_substance, absurd_for_s with s
+  step conclusion: not some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and not ShareAnAttribute(s1, t1) and HaveInCommon(s1, t1) by notIntro contrary, contrary, absurd_for_any
+
+derivation P3_dem of P3
+  note "Suppose a cause with nothing in common with its effect. By A5 the effect is not conceived through the cause. By A4 it is. Nothing is added."
+  witness x: Thing
+  witness y: Thing
+  step contrary: some x1: Thing, some y1: Thing, not HaveInCommon(x1, y1) and CauseOf(x1, y1) by suppose
+  step such_a_cause: some y1: Thing, not HaveInCommon(x, y1) and CauseOf(x, y1) by suppose
+  step case: not HaveInCommon(x, y) and CauseOf(x, y) by suppose
+  step nothing_in_common: not HaveInCommon(x, y) by andElimLeft case
+  step axiom_5: every x1: Thing, every y1: Thing, not HaveInCommon(x1, y1) implies not ConceivedThrough(x1, y1) and not ConceivedThrough(y1, x1) by ground A5
+  step axiom_5_x: every y1: Thing, not HaveInCommon(x, y1) implies not ConceivedThrough(x, y1) and not ConceivedThrough(y1, x) by everyElim axiom_5 with x
+  step axiom_5_xy: not HaveInCommon(x, y) implies not ConceivedThrough(x, y) and not ConceivedThrough(y, x) by everyElim axiom_5_x with y
+  step neither_through_other: not ConceivedThrough(x, y) and not ConceivedThrough(y, x) by impliesElim axiom_5_xy, nothing_in_common
+  step not_through_cause: not ConceivedThrough(y, x) by andElimRight neither_through_other
+  step x_causes_y: CauseOf(x, y) by andElimRight case
+  step axiom_4: every c: Thing, every e: Thing, CauseOf(c, e) implies ConceivedThrough(e, c) by ground A4
+  step axiom_4_x: every e: Thing, CauseOf(x, e) implies ConceivedThrough(e, x) by everyElim axiom_4 with x
+  step axiom_4_xy: CauseOf(x, y) implies ConceivedThrough(y, x) by everyElim axiom_4_x with y
+  step through_cause: ConceivedThrough(y, x) by impliesElim axiom_4_xy, x_causes_y
+  step absurd: not some x1: Thing, some y1: Thing, not HaveInCommon(x1, y1) and CauseOf(x1, y1) by notIntro contrary, through_cause, not_through_cause
+  step absurd_for_x: not some x1: Thing, some y1: Thing, not HaveInCommon(x1, y1) and CauseOf(x1, y1) by someElim such_a_cause, case, absurd with y
+  step absurd_for_any: not some x1: Thing, some y1: Thing, not HaveInCommon(x1, y1) and CauseOf(x1, y1) by someElim contrary, such_a_cause, absurd_for_x with x
+  step conclusion: not some x1: Thing, some y1: Thing, not HaveInCommon(x1, y1) and CauseOf(x1, y1) by notIntro contrary, contrary, absurd_for_any
+
+derivation P4_dem_what_exists_steps of P4_dem_what_exists
+  adds in_itself_is_substance, in_another_is_mode
+  note "Suppose something that exists and is neither. By A1 it is in itself or in something else. The added principles make it a substance or a mode."
+  witness x: Thing
+  step contrary: some x1: Thing, Exists(x1) and not Substance(x1) and not some s: Thing, ModeOf(x1, s) by suppose
+  step case: Exists(x) and not Substance(x) and not some s: Thing, ModeOf(x, s) by suppose
+  step case_a: Exists(x) and not Substance(x) by andElimLeft case
+  step exists: Exists(x) by andElimLeft case_a
+  step not_substance: not Substance(x) by andElimRight case_a
+  step not_mode: not some s: Thing, ModeOf(x, s) by andElimRight case
+  step a1: every x1: Thing, Exists(x1) implies not (not In(x1, x1) and not some y: Thing, Other(x1, y) and In(x1, y)) by ground A1
+  step a1_x: Exists(x) implies not (not In(x, x) and not some y: Thing, Other(x, y) and In(x, y)) by everyElim a1 with x
+  step somewhere: not (not In(x, x) and not some y: Thing, Other(x, y) and In(x, y)) by impliesElim a1_x, exists
+  step suppose_in_itself: In(x, x) by suppose
+  step in_itself_is_substance: every x1: Thing, In(x1, x1) implies Substance(x1) by ground in_itself_is_substance
+  step in_itself_is_substance_x: In(x, x) implies Substance(x) by everyElim in_itself_is_substance with x
+  step is_substance: Substance(x) by impliesElim in_itself_is_substance_x, suppose_in_itself
+  step not_in_itself: not In(x, x) by notIntro suppose_in_itself, is_substance, not_substance
+  step suppose_in_another: some y: Thing, Other(x, y) and In(x, y) by suppose
+  step in_another_is_mode: every x1: Thing, (some y: Thing, Other(x1, y) and In(x1, y)) implies some s: Thing, ModeOf(x1, s) by ground in_another_is_mode
+  step in_another_is_mode_x: (some y: Thing, Other(x, y) and In(x, y)) implies some s: Thing, ModeOf(x, s) by everyElim in_another_is_mode with x
+  step is_mode: some s: Thing, ModeOf(x, s) by impliesElim in_another_is_mode_x, suppose_in_another
+  step not_in_another: not some y: Thing, Other(x, y) and In(x, y) by notIntro suppose_in_another, is_mode, not_mode
+  step nowhere: not In(x, x) and not some y: Thing, Other(x, y) and In(x, y) by andIntro not_in_itself, not_in_another
+  step absurd: not some x1: Thing, Exists(x1) and not Substance(x1) and not some s: Thing, ModeOf(x1, s) by notIntro contrary, nowhere, somewhere
+  step absurd_for_any_x: not some x1: Thing, Exists(x1) and not Substance(x1) and not some s: Thing, ModeOf(x1, s) by someElim contrary, case, absurd with x
+  step conclusion: not some x1: Thing, Exists(x1) and not Substance(x1) and not some s: Thing, ModeOf(x1, s) by notIntro contrary, contrary, absurd_for_any_x
+
+derivation P4_dem of P4
+  adds distinguished_by_something
+  note "Whatever distinguishes two things exists, so it is a substance or a mode. A4 is not used. The added principle says that something does distinguish them."
+  witness x: Thing
+  witness y: Thing
+  witness d: Thing
+  step contrary: some x1: Thing, some y1: Thing, Other(x1, y1) and not DistinguishedByAttributes(x1, y1) and not DistinguishedByModes(x1, y1) by suppose
+  step case_of_x: some y1: Thing, Other(x, y1) and not DistinguishedByAttributes(x, y1) and not DistinguishedByModes(x, y1) by suppose
+  step case: Other(x, y) and not DistinguishedByAttributes(x, y) and not DistinguishedByModes(x, y) by suppose
+  step case_a: Other(x, y) and not DistinguishedByAttributes(x, y) by andElimLeft case
+  step distinct: Other(x, y) by andElimLeft case_a
+  step not_by_attributes: not DistinguishedByAttributes(x, y) by andElimRight case_a
+  step not_by_modes: not DistinguishedByModes(x, y) by andElimRight case
+  step distinguished_by_something: every x1: Thing, every y1: Thing, Other(x1, y1) implies some d1: Thing, Exists(d1) and Distinguishes(d1, x1, y1) by ground distinguished_by_something
+  step distinguished_by_something_x: every y1: Thing, Other(x, y1) implies some d1: Thing, Exists(d1) and Distinguishes(d1, x, y1) by everyElim distinguished_by_something with x
+  step distinguished_by_something_x_y: Other(x, y) implies some d1: Thing, Exists(d1) and Distinguishes(d1, x, y) by everyElim distinguished_by_something_x with y
+  step by_something: some d1: Thing, Exists(d1) and Distinguishes(d1, x, y) by impliesElim distinguished_by_something_x_y, distinct
+  step suppose_by_nothing: some d1: Thing, Exists(d1) and Distinguishes(d1, x, y) by suppose
+  step distinguisher: Exists(d) and Distinguishes(d, x, y) by suppose
+  step d_exists: Exists(d) by andElimLeft distinguisher
+  step d_distinguishes: Distinguishes(d, x, y) by andElimRight distinguisher
+  step suppose_d_substance: Substance(d) by suppose
+  step substance_distinguishes: Substance(d) and Distinguishes(d, x, y) by andIntro suppose_d_substance, d_distinguishes
+  step by_attributes: some d1: Thing, Substance(d1) and Distinguishes(d1, x, y) by someIntro substance_distinguishes with d
+  step d_not_substance: not Substance(d) by notIntro suppose_d_substance, by_attributes, not_by_attributes
+  step suppose_d_mode: some s: Thing, ModeOf(d, s) by suppose
+  step mode_distinguishes: (some s: Thing, ModeOf(d, s)) and Distinguishes(d, x, y) by andIntro suppose_d_mode, d_distinguishes
+  step by_modes: some d1: Thing, (some s: Thing, ModeOf(d1, s)) and Distinguishes(d1, x, y) by someIntro mode_distinguishes with d
+  step d_not_mode: not some s: Thing, ModeOf(d, s) by notIntro suppose_d_mode, by_modes, not_by_modes
+  step d_is_neither_a: Exists(d) and not Substance(d) by andIntro d_exists, d_not_substance
+  step d_is_neither: Exists(d) and not Substance(d) and not some s: Thing, ModeOf(d, s) by andIntro d_is_neither_a, d_not_mode
+  step p4_dem_what_exists: not some x1: Thing, Exists(x1) and not Substance(x1) and not some s: Thing, ModeOf(x1, s) by ground P4_dem_what_exists
+  step exception_to_p4_dem_what_exists: some x1: Thing, Exists(x1) and not Substance(x1) and not some s: Thing, ModeOf(x1, s) by someIntro d_is_neither with d
+  step distinguisher_absurd: not some d1: Thing, Exists(d1) and Distinguishes(d1, x, y) by notIntro suppose_by_nothing, exception_to_p4_dem_what_exists, p4_dem_what_exists
+  step distinguisher_absurd_for_any_d: not some d1: Thing, Exists(d1) and Distinguishes(d1, x, y) by someElim suppose_by_nothing, distinguisher, distinguisher_absurd with d
+  step by_nothing: not some d1: Thing, Exists(d1) and Distinguishes(d1, x, y) by notIntro suppose_by_nothing, suppose_by_nothing, distinguisher_absurd_for_any_d
+  step absurd: not some x1: Thing, some y1: Thing, Other(x1, y1) and not DistinguishedByAttributes(x1, y1) and not DistinguishedByModes(x1, y1) by notIntro contrary, by_something, by_nothing
+  step absurd_for_any_y: not some x1: Thing, some y1: Thing, Other(x1, y1) and not DistinguishedByAttributes(x1, y1) and not DistinguishedByModes(x1, y1) by someElim case_of_x, case, absurd with y
+  step absurd_for_any_x: not some x1: Thing, some y1: Thing, Other(x1, y1) and not DistinguishedByAttributes(x1, y1) and not DistinguishedByModes(x1, y1) by someElim contrary, case_of_x, absurd_for_any_y with x
+  step conclusion: not some x1: Thing, some y1: Thing, Other(x1, y1) and not DistinguishedByAttributes(x1, y1) and not DistinguishedByModes(x1, y1) by notIntro contrary, contrary, absurd_for_any_x
+
+derivation P5_dem of P5
+  adds attributes_differ_entirely, modes_set_aside
+  note "By P4, two substances would differ by attributes or by modes. The first case rules out a shared attribute. The second is set aside because of P1."
+  witness s: Thing
+  witness t: Thing
+  step contrary: some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and ShareAnAttribute(s1, t1) by suppose
+  step case_of_s: some t1: Thing, Substance(s) and Substance(t1) and Other(s, t1) and ShareAnAttribute(s, t1) by suppose
+  step case: Substance(s) and Substance(t) and Other(s, t) and ShareAnAttribute(s, t) by suppose
+  step case_a: Substance(s) and Substance(t) and Other(s, t) by andElimLeft case
+  step substances: Substance(s) and Substance(t) by andElimLeft case_a
+  step distinct: Other(s, t) by andElimRight case_a
+  step attribute_shared: ShareAnAttribute(s, t) by andElimRight case
+  step suppose_by_attributes: DistinguishedByAttributes(s, t) by suppose
+  step differ_by_attributes: Substance(s) and Substance(t) and DistinguishedByAttributes(s, t) by andIntro substances, suppose_by_attributes
+  step attributes_differ_entirely: every s1: Thing, every t1: Thing, Substance(s1) and Substance(t1) and DistinguishedByAttributes(s1, t1) implies not ShareAnAttribute(s1, t1) by ground attributes_differ_entirely
+  step attributes_differ_entirely_s: every t1: Thing, Substance(s) and Substance(t1) and DistinguishedByAttributes(s, t1) implies not ShareAnAttribute(s, t1) by everyElim attributes_differ_entirely with s
+  step attributes_differ_entirely_s_t: Substance(s) and Substance(t) and DistinguishedByAttributes(s, t) implies not ShareAnAttribute(s, t) by everyElim attributes_differ_entirely_s with t
+  step none_shared: not ShareAnAttribute(s, t) by impliesElim attributes_differ_entirely_s_t, differ_by_attributes
+  step not_by_attributes: not DistinguishedByAttributes(s, t) by notIntro suppose_by_attributes, attribute_shared, none_shared
+  step p1: not some m: Thing, some s1: Thing, ModeOf(m, s1) and not PriorByNature(s1, m) by ground P1
+  step modes_set_aside: (not some m: Thing, some s1: Thing, ModeOf(m, s1) and not PriorByNature(s1, m)) implies every s1: Thing, every t1: Thing, Substance(s1) and Substance(t1) implies not DistinguishedByModes(s1, t1) by ground modes_set_aside
+  step modes_do_not_count: every s1: Thing, every t1: Thing, Substance(s1) and Substance(t1) implies not DistinguishedByModes(s1, t1) by impliesElim modes_set_aside, p1
+  step modes_do_not_count_s: every t1: Thing, Substance(s) and Substance(t1) implies not DistinguishedByModes(s, t1) by everyElim modes_do_not_count with s
+  step modes_do_not_count_s_t: Substance(s) and Substance(t) implies not DistinguishedByModes(s, t) by everyElim modes_do_not_count_s with t
+  step not_by_modes: not DistinguishedByModes(s, t) by impliesElim modes_do_not_count_s_t, substances
+  step indistinct_a: Other(s, t) and not DistinguishedByAttributes(s, t) by andIntro distinct, not_by_attributes
+  step indistinct: Other(s, t) and not DistinguishedByAttributes(s, t) and not DistinguishedByModes(s, t) by andIntro indistinct_a, not_by_modes
+  step p4: not some x: Thing, some y: Thing, Other(x, y) and not DistinguishedByAttributes(x, y) and not DistinguishedByModes(x, y) by ground P4
+  step exception_to_p4_a: some y: Thing, Other(s, y) and not DistinguishedByAttributes(s, y) and not DistinguishedByModes(s, y) by someIntro indistinct with t
+  step exception_to_p4: some x: Thing, some y: Thing, Other(x, y) and not DistinguishedByAttributes(x, y) and not DistinguishedByModes(x, y) by someIntro exception_to_p4_a with s
+  step absurd: not some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and ShareAnAttribute(s1, t1) by notIntro contrary, exception_to_p4, p4
+  step absurd_for_any_t: not some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and ShareAnAttribute(s1, t1) by someElim case_of_s, case, absurd with t
+  step absurd_for_any_s: not some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and ShareAnAttribute(s1, t1) by someElim contrary, case_of_s, absurd_for_any_t with s
+  step conclusion: not some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and ShareAnAttribute(s1, t1) by notIntro contrary, contrary, absurd_for_any_s
+
+derivation P6_dem of P6
+  note "P5 leaves the two substances no shared attribute, P2 then leaves them nothing in common, and P3 excludes a cause. Nothing is added here, but P2 and P5 rest on additions."
+  witness s: Thing
+  witness t: Thing
+  step contrary: some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and CauseOf(s1, t1) by suppose
+  step case_of_s: some t1: Thing, Substance(s) and Substance(t1) and Other(s, t1) and CauseOf(s, t1) by suppose
+  step case: Substance(s) and Substance(t) and Other(s, t) and CauseOf(s, t) by suppose
+  step distinct_substances: Substance(s) and Substance(t) and Other(s, t) by andElimLeft case
+  step s_causes_t: CauseOf(s, t) by andElimRight case
+  step suppose_attribute_shared: ShareAnAttribute(s, t) by suppose
+  step two_with_one_attribute: Substance(s) and Substance(t) and Other(s, t) and ShareAnAttribute(s, t) by andIntro distinct_substances, suppose_attribute_shared
+  step p5: not some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and ShareAnAttribute(s1, t1) by ground P5
+  step exception_to_p5_a: some t1: Thing, Substance(s) and Substance(t1) and Other(s, t1) and ShareAnAttribute(s, t1) by someIntro two_with_one_attribute with t
+  step exception_to_p5: some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and ShareAnAttribute(s1, t1) by someIntro exception_to_p5_a with s
+  step no_attribute_shared: not ShareAnAttribute(s, t) by notIntro suppose_attribute_shared, exception_to_p5, p5
+  step suppose_something_in_common: HaveInCommon(s, t) by suppose
+  step apart_yet_in_common_a: Substance(s) and Substance(t) and Other(s, t) and not ShareAnAttribute(s, t) by andIntro distinct_substances, no_attribute_shared
+  step apart_yet_in_common: Substance(s) and Substance(t) and Other(s, t) and not ShareAnAttribute(s, t) and HaveInCommon(s, t) by andIntro apart_yet_in_common_a, suppose_something_in_common
+  step p2: not some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and not ShareAnAttribute(s1, t1) and HaveInCommon(s1, t1) by ground P2
+  step exception_to_p2_a: some t1: Thing, Substance(s) and Substance(t1) and Other(s, t1) and not ShareAnAttribute(s, t1) and HaveInCommon(s, t1) by someIntro apart_yet_in_common with t
+  step exception_to_p2: some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and not ShareAnAttribute(s1, t1) and HaveInCommon(s1, t1) by someIntro exception_to_p2_a with s
+  step nothing_in_common: not HaveInCommon(s, t) by notIntro suppose_something_in_common, exception_to_p2, p2
+  step cause_without_common: not HaveInCommon(s, t) and CauseOf(s, t) by andIntro nothing_in_common, s_causes_t
+  step p3: not some x: Thing, some y: Thing, not HaveInCommon(x, y) and CauseOf(x, y) by ground P3
+  step exception_to_p3_a: some y: Thing, not HaveInCommon(s, y) and CauseOf(s, y) by someIntro cause_without_common with t
+  step exception_to_p3: some x: Thing, some y: Thing, not HaveInCommon(x, y) and CauseOf(x, y) by someIntro exception_to_p3_a with s
+  step absurd: not some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and CauseOf(s1, t1) by notIntro contrary, exception_to_p3, p3
+  step absurd_for_any_t: not some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and CauseOf(s1, t1) by someElim case_of_s, case, absurd with t
+  step absurd_for_any_s: not some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and CauseOf(s1, t1) by someElim contrary, case_of_s, absurd_for_any_t with s
+  step conclusion: not some s1: Thing, some t1: Thing, Substance(s1) and Substance(t1) and Other(s1, t1) and CauseOf(s1, t1) by notIntro contrary, contrary, absurd_for_any_s
+
+derivation P6_C_dem1_steps of P6_C_dem1
+  note "By P6 the cause is not a substance, so by P4_dem_what_exists it would have to be a mode."
+  witness c: Thing
+  witness s: Thing
+  step contrary: some c1: Thing, some s1: Thing, Substance(s1) and Other(c1, s1) and CauseOf(c1, s1) and Exists(c1) and not some t: Thing, ModeOf(c1, t) by suppose
+  step case_of_c: some s1: Thing, Substance(s1) and Other(c, s1) and CauseOf(c, s1) and Exists(c) and not some t: Thing, ModeOf(c, t) by suppose
+  step case: Substance(s) and Other(c, s) and CauseOf(c, s) and Exists(c) and not some t: Thing, ModeOf(c, t) by suppose
+  step case_a: Substance(s) and Other(c, s) and CauseOf(c, s) and Exists(c) by andElimLeft case
+  step case_b: Substance(s) and Other(c, s) and CauseOf(c, s) by andElimLeft case_a
+  step case_c: Substance(s) and Other(c, s) by andElimLeft case_b
+  step s_is_substance: Substance(s) by andElimLeft case_c
+  step c_is_outside: Other(c, s) by andElimRight case_c
+  step c_causes_s: CauseOf(c, s) by andElimRight case_b
+  step c_exists: Exists(c) by andElimRight case_a
+  step c_not_mode: not some t: Thing, ModeOf(c, t) by andElimRight case
+  step suppose_c_substance: Substance(c) by suppose
+  step substance_from_substance_a: Substance(c) and Substance(s) by andIntro suppose_c_substance, s_is_substance
+  step substance_from_substance_b: Substance(c) and Substance(s) and Other(c, s) by andIntro substance_from_substance_a, c_is_outside
+  step substance_from_substance: Substance(c) and Substance(s) and Other(c, s) and CauseOf(c, s) by andIntro substance_from_substance_b, c_causes_s
+  step p6: not some s1: Thing, some t: Thing, Substance(s1) and Substance(t) and Other(s1, t) and CauseOf(s1, t) by ground P6
+  step exception_to_p6_a: some t: Thing, Substance(c) and Substance(t) and Other(c, t) and CauseOf(c, t) by someIntro substance_from_substance with s
+  step exception_to_p6: some s1: Thing, some t: Thing, Substance(s1) and Substance(t) and Other(s1, t) and CauseOf(s1, t) by someIntro exception_to_p6_a with c
+  step c_not_substance: not Substance(c) by notIntro suppose_c_substance, exception_to_p6, p6
+  step c_is_neither_a: Exists(c) and not Substance(c) by andIntro c_exists, c_not_substance
+  step c_is_neither: Exists(c) and not Substance(c) and not some t: Thing, ModeOf(c, t) by andIntro c_is_neither_a, c_not_mode
+  step p4_dem_what_exists: not some x: Thing, Exists(x) and not Substance(x) and not some s1: Thing, ModeOf(x, s1) by ground P4_dem_what_exists
+  step exception_to_p4_dem_what_exists: some x: Thing, Exists(x) and not Substance(x) and not some s1: Thing, ModeOf(x, s1) by someIntro c_is_neither with c
+  step absurd: not some c1: Thing, some s1: Thing, Substance(s1) and Other(c1, s1) and CauseOf(c1, s1) and Exists(c1) and not some t: Thing, ModeOf(c1, t) by notIntro contrary, exception_to_p4_dem_what_exists, p4_dem_what_exists
+  step absurd_for_any_s: not some c1: Thing, some s1: Thing, Substance(s1) and Other(c1, s1) and CauseOf(c1, s1) and Exists(c1) and not some t: Thing, ModeOf(c1, t) by someElim case_of_c, case, absurd with s
+  step absurd_for_any_c: not some c1: Thing, some s1: Thing, Substance(s1) and Other(c1, s1) and CauseOf(c1, s1) and Exists(c1) and not some t: Thing, ModeOf(c1, t) by someElim contrary, case_of_c, absurd_for_any_s with c
+  step conclusion: not some c1: Thing, some s1: Thing, Substance(s1) and Other(c1, s1) and CauseOf(c1, s1) and Exists(c1) and not some t: Thing, ModeOf(c1, t) by notIntro contrary, contrary, absurd_for_any_c
+
+derivation P6_C_dem2 of P6_C
+  adds other_both_ways
+  note "The second proof. By A4 a substance with an outside cause is conceived through that cause, which D3 excludes."
+  witness s: Thing
+  witness c: Thing
+  step contrary: some s1: Thing, Substance(s1) and CausedFromOutside(s1) by suppose
+  step case: Substance(s) and CausedFromOutside(s) by suppose
+  step s_is_substance: Substance(s) by andElimLeft case
+  step from_outside: CausedFromOutside(s) by andElimRight case
+  step independent: not some y: Thing, Other(s, y) and ConceivedThrough(s, y) by andElimRight s_is_substance
+  step suppose_from_outside: CausedFromOutside(s) by suppose
+  step cause: Other(c, s) and CauseOf(c, s) by suppose
+  step c_is_outside: Other(c, s) by andElimLeft cause
+  step c_causes_s: CauseOf(c, s) by andElimRight cause
+  step a4: every c1: Thing, every e: Thing, CauseOf(c1, e) implies ConceivedThrough(e, c1) by ground A4
+  step a4_c: every e: Thing, CauseOf(c, e) implies ConceivedThrough(e, c) by everyElim a4 with c
+  step a4_c_s: CauseOf(c, s) implies ConceivedThrough(s, c) by everyElim a4_c with s
+  step through_cause: ConceivedThrough(s, c) by impliesElim a4_c_s, c_causes_s
+  step other_both_ways: every x: Thing, every y: Thing, Other(x, y) implies Other(y, x) by ground other_both_ways
+  step other_both_ways_c: every y: Thing, Other(c, y) implies Other(y, c) by everyElim other_both_ways with c
+  step other_both_ways_c_s: Other(c, s) implies Other(s, c) by everyElim other_both_ways_c with s
+  step s_other_than_c: Other(s, c) by impliesElim other_both_ways_c_s, c_is_outside
+  step other_and_through: Other(s, c) and ConceivedThrough(s, c) by andIntro s_other_than_c, through_cause
+  step through_another: some y: Thing, Other(s, y) and ConceivedThrough(s, y) by someIntro other_and_through with c
+  step cause_absurd: not CausedFromOutside(s) by notIntro suppose_from_outside, through_another, independent
+  step cause_absurd_for_any_c: not CausedFromOutside(s) by someElim suppose_from_outside, cause, cause_absurd with c
+  step not_from_outside: not CausedFromOutside(s) by notIntro suppose_from_outside, suppose_from_outside, cause_absurd_for_any_c
+  step absurd: not some s1: Thing, Substance(s1) and CausedFromOutside(s1) by notIntro contrary, from_outside, not_from_outside
+  step absurd_for_any_s: not some s1: Thing, Substance(s1) and CausedFromOutside(s1) by someElim contrary, case, absurd with s
+  step conclusion: not some s1: Thing, Substance(s1) and CausedFromOutside(s1) by notIntro contrary, contrary, absurd_for_any_s

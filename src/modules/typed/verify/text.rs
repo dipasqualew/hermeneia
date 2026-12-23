@@ -191,6 +191,9 @@ impl Page<'_> {
                 &format!("The text gives: {}", self.names.list(&names(m.from))),
             );
         }
+        if let Some(target) = &m.open_target {
+            self.line(1, &format!("Lean target, not proved: {}", target.file));
+        }
         for e in &m.evidence {
             self.evidence(e);
         }

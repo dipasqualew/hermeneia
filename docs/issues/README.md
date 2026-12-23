@@ -1,6 +1,6 @@
 # Backlog
 
-**Next issue · [E19-02 — Reach P15 and extract a small standard library](pending/E19-02-shared-vocabulary.md)**
+**Next issue · [E19-03 — Visualise dependencies and rule use across propositions](pending/E19-03-rule-map.md)**
 
 ## Epic index
 

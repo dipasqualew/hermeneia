@@ -125,6 +125,9 @@ pub struct JudgedMove<'a> {
     /// Grounds that the entry assumes, but that nothing here cites or rests on.
     pub not_considered: Vec<&'a str>,
     pub evidence: Vec<Judged<'a>>,
+    /// If no evidence has a file, one that states the move. Lean is not run on it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub open_target: Option<Obligation<'a>>,
 }
 
 /// The report. All but `moves` is as `resolve` gives it.
@@ -154,8 +157,10 @@ impl Verification<'_> {
 
     /// Every generated file.
     pub fn obligations(&self) -> impl Iterator<Item = &Obligation<'_>> {
-        let evidence = self.moves.iter().flat_map(|m| &m.evidence);
-        evidence.filter_map(|e| e.obligation.as_ref())
+        self.moves.iter().flat_map(|m| {
+            let evidence = m.evidence.iter().filter_map(|e| e.obligation.as_ref());
+            evidence.chain(&m.open_target)
+        })
     }
 
     /// The report for people.
@@ -342,8 +347,25 @@ impl<'a> Judge<'a, '_> {
             from: &m.from,
             rests_on,
             not_considered,
+            open_target: self.open_target(m, &evidence),
             evidence,
         }
+    }
+
+    fn open_target(&self, m: &'a Move, evidence: &[Judged<'a>]) -> Option<Obligation<'a>> {
+        if evidence.iter().any(|e| e.obligation.is_some()) {
+            return None;
+        }
+        let assumed = m.from.iter().filter(|g| g.standing != Standing::NotAssumed);
+        let statement = Statement {
+            claim: self.index[m.claim.as_str()],
+            rules: &self.of.enabled_rules,
+            scope: &unique(assumed.map(|g| g.name.as_str())),
+            uncited: &[],
+        };
+        let file = format!("open-{}.lean", m.claim);
+        let lowered = obligation(self.index, &statement, None, file).ok()?;
+        Some(lowered.obligation)
     }
 
     /// The claims at the start of each chain that the evidence waits for.
@@ -458,7 +480,7 @@ impl<'a> Judge<'a, '_> {
             uncited: &uncited,
         };
         let file = format!("{file}-{}.lean", e.name);
-        let Ok(lowered) = obligation(self.index, &statement, d, file) else {
+        let Ok(lowered) = obligation(self.index, &statement, Some(d), file) else {
             return judged;
         };
         judged.restate_target = lowered.restate_target.into_iter().collect();

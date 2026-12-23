@@ -113,8 +113,18 @@ Senses that belong to no single work are typed modules in [`library/`](../librar
 | `Std.Kinds` | The type `Creature`, for people and other animals |
 | `Std.Ownership` | `Owns(owner, owned)` |
 | `Std.Kinship` | `FatherOf(father, child)`, and `IsAFather(x)`, defined from it |
+| `Std.Things` | The type `Thing`, for anything that can be spoken of, and `Other(x, y)`: x is other than y |
+| `Std.Causation` | `CauseOf(cause, effect)`, and `CausedFromOutside(x)`: something other than x is a cause of it |
+| `Std.Parts` | `PartOf(part, whole)`, and `Divisible(x)`: x has a part that it is other than |
 
 These modules have no premises, quotations or selections. Premises, subjects and the words quoted stay with the work, as in [`fixtures/euthydemus/`](../fixtures/euthydemus/README.md). An import is not passed on, so a module that names `Creature` imports `Std.Kinds` itself.
+
+To use one, import its module and the one with its types, then run the command with `-I library`. [`Ethics.I.Propositions`](../fixtures/ethics-lean/Ethics.I.Propositions.hn) says `CausedFromOutside(s)` of a substance after these lines:
+
+```hn
+import Std.Things
+import Std.Causation
+```
 
 To add a sense, declare it in a module of your own, as a `primitive` or built from others with `define`. If two imported modules have a sense with the same name, use the full name. [`fixtures/vocabulary/`](../fixtures/vocabulary/README.md) does both.
 
@@ -218,6 +228,7 @@ The JSON report has the fields of [`resolve`](#the-result), with the `status` `c
 | `outcome`, `settled_by`, `reason` | The outcome, the evidence that settles it, and why. |
 | `held_up_by` | For a claim whose evidence waits, the claims where the trouble starts. |
 | `rests_on` | The premises and commitments behind a verified claim, through earlier claims. |
+| `open_target` | For a claim that no evidence has a Lean file for, the `file` that states it and a `map` as below. `--obligations` saves the file. It has no proof, Lean is not run on it, and it is no verdict. |
 | `evidence[].result` | `accepted`, `rejected`, `waiting` (`for` lists the open claims), `too_large` or `backend_error`. |
 | `evidence[].used`, `rules` | Each ground that a derivation uses, with the steps that cite it and the steps that consume those. The rules it applies. |
 | `evidence[].problem` | The first thing wrong: a `code`, a `message`, the `step`, what was `expected` and found (`actual`), and the place. Bound variables are called `_1`, `_2` and so on, from the outermost. |

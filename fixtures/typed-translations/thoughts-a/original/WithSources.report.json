@@ -2277,7 +2277,166 @@
         "MarcusIV4.Argument.nothing_from_nothing",
         "MarcusIV4.Argument.nothing_to_nothing"
       ],
-      "evidence": []
+      "evidence": [],
+      "open_target": {
+        "file": "open-MarcusIV4.Argument.chain.lean",
+        "map": [
+          {
+            "line": 13,
+            "item": "ground",
+            "id": "MarcusIV4.Argument.intellect_to_reason",
+            "module": "MarcusIV4.Argument",
+            "span": {
+              "line": 4,
+              "column": 1,
+              "end_line": 6,
+              "end_column": 115
+            },
+            "sources": [
+              {
+                "words": "If our intellectual part is common, the reason also, in respect of which we are rational beings, is common",
+                "start": 0,
+                "end": 106,
+                "edition": "MarcusIV4.Terms.Long",
+                "locator": "book IV, section 4, sentence 1"
+              }
+            ]
+          },
+          {
+            "line": 15,
+            "item": "ground",
+            "id": "MarcusIV4.Argument.reason_to_command",
+            "module": "MarcusIV4.Argument",
+            "span": {
+              "line": 8,
+              "column": 1,
+              "end_line": 10,
+              "end_column": 82
+            },
+            "sources": [
+              {
+                "words": "if this is so, common also is the reason which commands us what to do, and what not to do",
+                "start": 108,
+                "end": 197,
+                "edition": "MarcusIV4.Terms.Long",
+                "locator": "book IV, section 4, sentence 1"
+              }
+            ]
+          },
+          {
+            "line": 17,
+            "item": "ground",
+            "id": "MarcusIV4.Argument.command_to_law",
+            "module": "MarcusIV4.Argument",
+            "span": {
+              "line": 12,
+              "column": 1,
+              "end_line": 13,
+              "end_column": 106
+            },
+            "sources": [
+              {
+                "words": "if this is so, there is a common law also",
+                "start": 199,
+                "end": 240,
+                "edition": "MarcusIV4.Terms.Long",
+                "locator": "book IV, section 4, sentence 1"
+              }
+            ]
+          },
+          {
+            "line": 19,
+            "item": "ground",
+            "id": "MarcusIV4.Argument.law_to_citizens",
+            "module": "MarcusIV4.Argument",
+            "span": {
+              "line": 15,
+              "column": 1,
+              "end_line": 17,
+              "end_column": 155
+            },
+            "sources": [
+              {
+                "words": "if this is so, we are fellow-citizens",
+                "start": 242,
+                "end": 279,
+                "edition": "MarcusIV4.Terms.Long",
+                "locator": "book IV, section 4, sentence 1"
+              }
+            ]
+          },
+          {
+            "line": 21,
+            "item": "ground",
+            "id": "MarcusIV4.Argument.citizens_to_members",
+            "module": "MarcusIV4.Argument",
+            "span": {
+              "line": 19,
+              "column": 1,
+              "end_line": 21,
+              "end_column": 210
+            },
+            "sources": [
+              {
+                "words": "if this is so, we are members of some political community",
+                "start": 281,
+                "end": 338,
+                "edition": "MarcusIV4.Terms.Long",
+                "locator": "book IV, section 4, sentence 1"
+              }
+            ]
+          },
+          {
+            "line": 23,
+            "item": "ground",
+            "id": "MarcusIV4.Argument.no_other_community",
+            "module": "MarcusIV4.Argument",
+            "span": {
+              "line": 23,
+              "column": 1,
+              "end_line": 25,
+              "end_column": 370
+            },
+            "sources": [
+              {
+                "words": "For of what other common political community will any one say that the whole human race are members?",
+                "start": 389,
+                "end": 489,
+                "edition": "MarcusIV4.Terms.Long",
+                "locator": "book IV, section 4, sentence 2"
+              }
+            ]
+          },
+          {
+            "line": 27,
+            "item": "target",
+            "id": "MarcusIV4.Argument.chain",
+            "module": "MarcusIV4.Argument",
+            "span": {
+              "line": 27,
+              "column": 1,
+              "end_line": 31,
+              "end_column": 200
+            },
+            "sources": [
+              {
+                "words": "If our intellectual part is common",
+                "start": 0,
+                "end": 34,
+                "edition": "MarcusIV4.Terms.Long",
+                "locator": "book IV, section 4, sentence 1"
+              },
+              {
+                "words": "if this is so, the world is in a manner a state.",
+                "start": 340,
+                "end": 388,
+                "edition": "MarcusIV4.Terms.Long",
+                "locator": "book IV, section 4, sentence 1"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "claim": "MarcusIV4.Argument.world_is_state",
@@ -2326,7 +2485,159 @@
         "MarcusIV4.Argument.nothing_from_nothing",
         "MarcusIV4.Argument.nothing_to_nothing"
       ],
-      "evidence": []
+      "evidence": [],
+      "open_target": {
+        "file": "open-MarcusIV4.Argument.world_is_state.lean",
+        "map": [
+          {
+            "line": 13,
+            "item": "ground",
+            "id": "MarcusIV4.Argument.intellect_to_reason",
+            "module": "MarcusIV4.Argument",
+            "span": {
+              "line": 4,
+              "column": 1,
+              "end_line": 6,
+              "end_column": 115
+            },
+            "sources": [
+              {
+                "words": "If our intellectual part is common, the reason also, in respect of which we are rational beings, is common",
+                "start": 0,
+                "end": 106,
+                "edition": "MarcusIV4.Terms.Long",
+                "locator": "book IV, section 4, sentence 1"
+              }
+            ]
+          },
+          {
+            "line": 15,
+            "item": "ground",
+            "id": "MarcusIV4.Argument.reason_to_command",
+            "module": "MarcusIV4.Argument",
+            "span": {
+              "line": 8,
+              "column": 1,
+              "end_line": 10,
+              "end_column": 82
+            },
+            "sources": [
+              {
+                "words": "if this is so, common also is the reason which commands us what to do, and what not to do",
+                "start": 108,
+                "end": 197,
+                "edition": "MarcusIV4.Terms.Long",
+                "locator": "book IV, section 4, sentence 1"
+              }
+            ]
+          },
+          {
+            "line": 17,
+            "item": "ground",
+            "id": "MarcusIV4.Argument.command_to_law",
+            "module": "MarcusIV4.Argument",
+            "span": {
+              "line": 12,
+              "column": 1,
+              "end_line": 13,
+              "end_column": 106
+            },
+            "sources": [
+              {
+                "words": "if this is so, there is a common law also",
+                "start": 199,
+                "end": 240,
+                "edition": "MarcusIV4.Terms.Long",
+                "locator": "book IV, section 4, sentence 1"
+              }
+            ]
+          },
+          {
+            "line": 19,
+            "item": "ground",
+            "id": "MarcusIV4.Argument.law_to_citizens",
+            "module": "MarcusIV4.Argument",
+            "span": {
+              "line": 15,
+              "column": 1,
+              "end_line": 17,
+              "end_column": 155
+            },
+            "sources": [
+              {
+                "words": "if this is so, we are fellow-citizens",
+                "start": 242,
+                "end": 279,
+                "edition": "MarcusIV4.Terms.Long",
+                "locator": "book IV, section 4, sentence 1"
+              }
+            ]
+          },
+          {
+            "line": 21,
+            "item": "ground",
+            "id": "MarcusIV4.Argument.citizens_to_members",
+            "module": "MarcusIV4.Argument",
+            "span": {
+              "line": 19,
+              "column": 1,
+              "end_line": 21,
+              "end_column": 210
+            },
+            "sources": [
+              {
+                "words": "if this is so, we are members of some political community",
+                "start": 281,
+                "end": 338,
+                "edition": "MarcusIV4.Terms.Long",
+                "locator": "book IV, section 4, sentence 1"
+              }
+            ]
+          },
+          {
+            "line": 23,
+            "item": "ground",
+            "id": "MarcusIV4.Argument.no_other_community",
+            "module": "MarcusIV4.Argument",
+            "span": {
+              "line": 23,
+              "column": 1,
+              "end_line": 25,
+              "end_column": 370
+            },
+            "sources": [
+              {
+                "words": "For of what other common political community will any one say that the whole human race are members?",
+                "start": 389,
+                "end": 489,
+                "edition": "MarcusIV4.Terms.Long",
+                "locator": "book IV, section 4, sentence 2"
+              }
+            ]
+          },
+          {
+            "line": 27,
+            "item": "target",
+            "id": "MarcusIV4.Argument.world_is_state",
+            "module": "MarcusIV4.Argument",
+            "span": {
+              "line": 33,
+              "column": 1,
+              "end_line": 36,
+              "end_column": 137
+            },
+            "sources": [
+              {
+                "words": "the world is in a manner a state",
+                "start": 355,
+                "end": 387,
+                "edition": "MarcusIV4.Terms.Long",
+                "locator": "book IV, section 4, sentence 1"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "claim": "MarcusIV4.Argument.intellect_has_source",

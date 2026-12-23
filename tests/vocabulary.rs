@@ -280,5 +280,5 @@ fn the_typed_library_holds_only_vocabulary() {
             assert!(allowed.contains(&word), "{line}");
         }
     }
-    assert_eq!(modules, 3);
+    assert_eq!(modules, 6);
 }

@@ -1,0 +1,8 @@
+typed module Std.Parts
+import Std.Things
+
+primitive PartOf(part: Thing, whole: Thing)
+  note "The part comes first, then the whole. It does not say whether the part can exist alone."
+
+define Divisible(x: Thing) := some part: Thing, Other(x, part) and PartOf(part, x)
+  note "x has a part that it is other than."

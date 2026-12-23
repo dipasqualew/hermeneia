@@ -1,0 +1,8 @@
+typed module Std.Causation
+import Std.Things
+
+primitive CauseOf(cause: Thing, effect: Thing)
+  note "The cause comes first, then the effect. Producing and creating count as causing. It does not say that everything has a cause."
+
+define CausedFromOutside(x: Thing) := some cause: Thing, Other(cause, x) and CauseOf(cause, x)
+  note "Something other than x is a cause of x."

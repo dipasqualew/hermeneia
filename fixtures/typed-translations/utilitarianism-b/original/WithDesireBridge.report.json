@@ -1933,7 +1933,75 @@
         "Mill.Argument.end_must_be_acknowledged",
         "Mill.Argument.each_desires_own"
       ],
-      "evidence": []
+      "evidence": [],
+      "open_target": {
+        "file": "open-Mill.Argument.desire_only_evidence.lean",
+        "map": [
+          {
+            "line": 13,
+            "item": "ground",
+            "id": "Mill.Argument.sight_only_proof",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 4,
+              "column": 1,
+              "end_line": 6,
+              "end_column": 94
+            },
+            "sources": [
+              {
+                "words": "The only proof capable of being given that an object is visible, is that people actually see it.",
+                "start": 0,
+                "end": 96,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "ch. IV, para. 3, sentence 1"
+              }
+            ]
+          },
+          {
+            "line": 15,
+            "item": "ground",
+            "id": "Mill.Argument.hearing_only_proof",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 8,
+              "column": 1,
+              "end_line": 10,
+              "end_column": 131
+            },
+            "sources": [
+              {
+                "words": "The only proof that a sound is audible, is that people hear it",
+                "start": 97,
+                "end": 159,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "ch. IV, para. 3, sentence 2"
+              }
+            ]
+          },
+          {
+            "line": 19,
+            "item": "target",
+            "id": "Mill.Argument.desire_only_evidence",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 12,
+              "column": 1,
+              "end_line": 15,
+              "end_column": 204
+            },
+            "sources": [
+              {
+                "words": "In like manner, I apprehend, the sole evidence it is possible to produce that anything is desirable, is that people do actually desire it.",
+                "start": 208,
+                "end": 346,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "ch. IV, para. 3, sentence 3"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "claim": "Mill.Argument.general_desirable",
@@ -1956,7 +2024,61 @@
         "Mill.Argument.hearing_only_proof",
         "Mill.Argument.end_must_be_acknowledged"
       ],
-      "evidence": []
+      "evidence": [],
+      "open_target": {
+        "file": "open-Mill.Argument.general_desirable.lean",
+        "map": [
+          {
+            "line": 13,
+            "item": "ground",
+            "id": "Mill.Argument.each_desires_own",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 21,
+              "column": 1,
+              "end_line": 24,
+              "end_column": 82
+            },
+            "sources": [
+              {
+                "words": "each person, so far as he believes it to be attainable, desires his own happiness",
+                "start": 602,
+                "end": 683,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "ch. IV, para. 3, sentence 5"
+              },
+              {
+                "words": "This, however, being a fact",
+                "start": 685,
+                "end": 712,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "ch. IV, para. 3, sentence 6"
+              }
+            ]
+          },
+          {
+            "line": 17,
+            "item": "target",
+            "id": "Mill.Argument.general_desirable",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 26,
+              "column": 1,
+              "end_line": 29,
+              "end_column": 157
+            },
+            "sources": [
+              {
+                "words": "No reason can be given why the general happiness is desirable",
+                "start": 527,
+                "end": 588,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "ch. IV, para. 3, sentence 5"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "claim": "Mill.Argument.own_good",
@@ -1984,7 +2106,89 @@
         "Mill.Argument.hearing_only_proof",
         "Mill.Argument.end_must_be_acknowledged"
       ],
-      "evidence": []
+      "evidence": [],
+      "open_target": {
+        "file": "open-Mill.Argument.own_good.lean",
+        "map": [
+          {
+            "line": 13,
+            "item": "ground",
+            "id": "Mill.Argument.desire_only_evidence",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 12,
+              "column": 1,
+              "end_line": 15,
+              "end_column": 204
+            },
+            "sources": [
+              {
+                "words": "In like manner, I apprehend, the sole evidence it is possible to produce that anything is desirable, is that people do actually desire it.",
+                "start": 208,
+                "end": 346,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "ch. IV, para. 3, sentence 3"
+              }
+            ]
+          },
+          {
+            "line": 15,
+            "item": "ground",
+            "id": "Mill.Argument.each_desires_own",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 21,
+              "column": 1,
+              "end_line": 24,
+              "end_column": 82
+            },
+            "sources": [
+              {
+                "words": "each person, so far as he believes it to be attainable, desires his own happiness",
+                "start": 602,
+                "end": 683,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "ch. IV, para. 3, sentence 5"
+              },
+              {
+                "words": "This, however, being a fact",
+                "start": 685,
+                "end": 712,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "ch. IV, para. 3, sentence 6"
+              }
+            ]
+          },
+          {
+            "line": 19,
+            "item": "target",
+            "id": "Mill.Argument.own_good",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 31,
+              "column": 1,
+              "end_line": 35,
+              "end_column": 299
+            },
+            "sources": [
+              {
+                "words": "that happiness is a good",
+                "start": 812,
+                "end": 836,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "ch. IV, para. 3, sentence 6"
+              },
+              {
+                "words": "that each person's happiness is a good to that person",
+                "start": 838,
+                "end": 891,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "ch. IV, para. 3, sentence 6"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "claim": "Mill.Argument.general_good",
@@ -2343,7 +2547,82 @@
         "Mill.Argument.end_must_be_acknowledged",
         "Mill.Argument.each_desires_own"
       ],
-      "evidence": []
+      "evidence": [],
+      "open_target": {
+        "file": "open-Mill.Argument.happiness_an_end.lean",
+        "map": [
+          {
+            "line": 13,
+            "item": "ground",
+            "id": "Mill.Argument.own_good",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 31,
+              "column": 1,
+              "end_line": 35,
+              "end_column": 299
+            },
+            "sources": [
+              {
+                "words": "that happiness is a good",
+                "start": 812,
+                "end": 836,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "ch. IV, para. 3, sentence 6"
+              },
+              {
+                "words": "that each person's happiness is a good to that person",
+                "start": 838,
+                "end": 891,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "ch. IV, para. 3, sentence 6"
+              }
+            ]
+          },
+          {
+            "line": 15,
+            "item": "ground",
+            "id": "Mill.Argument.general_good",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 37,
+              "column": 1,
+              "end_line": 40,
+              "end_column": 75
+            },
+            "sources": [
+              {
+                "words": "and the general happiness, therefore, a good to the aggregate of all persons.",
+                "start": 893,
+                "end": 970,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "ch. IV, para. 3, sentence 6"
+              }
+            ]
+          },
+          {
+            "line": 19,
+            "item": "target",
+            "id": "Mill.Argument.happiness_an_end",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 42,
+              "column": 1,
+              "end_line": 45,
+              "end_column": 118
+            },
+            "sources": [
+              {
+                "words": "Happiness has made out its title as one of the ends of conduct",
+                "start": 971,
+                "end": 1033,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "ch. IV, para. 3, sentence 7"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "claim": "Mill.Argument.criterion_of_morality",
@@ -2367,7 +2646,54 @@
         "Mill.Argument.end_must_be_acknowledged",
         "Mill.Argument.each_desires_own"
       ],
-      "evidence": []
+      "evidence": [],
+      "open_target": {
+        "file": "open-Mill.Argument.criterion_of_morality.lean",
+        "map": [
+          {
+            "line": 13,
+            "item": "ground",
+            "id": "Mill.Argument.happiness_an_end",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 42,
+              "column": 1,
+              "end_line": 45,
+              "end_column": 118
+            },
+            "sources": [
+              {
+                "words": "Happiness has made out its title as one of the ends of conduct",
+                "start": 971,
+                "end": 1033,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "ch. IV, para. 3, sentence 7"
+              }
+            ]
+          },
+          {
+            "line": 17,
+            "item": "target",
+            "id": "Mill.Argument.criterion_of_morality",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 47,
+              "column": 1,
+              "end_line": 49,
+              "end_column": 24
+            },
+            "sources": [
+              {
+                "words": "and consequently one of the criteria of morality.",
+                "start": 1035,
+                "end": 1084,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "ch. IV, para. 3, sentence 7"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

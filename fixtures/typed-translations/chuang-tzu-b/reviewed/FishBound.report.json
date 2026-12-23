@@ -1740,7 +1740,89 @@
         "Hao.Additions.non_fish_shut_out",
         "Hao.Argument.hui_asked"
       ],
-      "evidence": []
+      "evidence": [],
+      "open_target": {
+        "file": "open-Hao.Argument.hui_it_follows.lean",
+        "map": [
+          {
+            "line": 13,
+            "item": "ground",
+            "id": "Hao.Argument.chuang_not_fish",
+            "module": "Hao.Argument",
+            "span": {
+              "line": 8,
+              "column": 1,
+              "end_line": 10,
+              "end_column": 50
+            },
+            "sources": [
+              {
+                "words": "You not being a fish yourself",
+                "start": 168,
+                "end": 197,
+                "edition": "Hao.Terms.Giles",
+                "locator": "chapter XVII, speech 2"
+              }
+            ]
+          },
+          {
+            "line": 15,
+            "item": "ground",
+            "id": "Hao.Argument.hui_not_chuang",
+            "module": "Hao.Argument",
+            "span": {
+              "line": 12,
+              "column": 1,
+              "end_line": 15,
+              "end_column": 44
+            },
+            "sources": [
+              {
+                "words": "you not being I",
+                "start": 289,
+                "end": 304,
+                "edition": "Hao.Terms.Giles",
+                "locator": "chapter XVII, speech 3"
+              },
+              {
+                "words": "I, not being you",
+                "start": 372,
+                "end": 388,
+                "edition": "Hao.Terms.Giles",
+                "locator": "chapter XVII, speech 4"
+              }
+            ]
+          },
+          {
+            "line": 19,
+            "item": "target",
+            "id": "Hao.Argument.hui_it_follows",
+            "module": "Hao.Argument",
+            "span": {
+              "line": 35,
+              "column": 1,
+              "end_line": 39,
+              "end_column": 185
+            },
+            "sources": [
+              {
+                "words": "If I, not being you, cannot know what you know",
+                "start": 369,
+                "end": 415,
+                "edition": "Hao.Terms.Giles",
+                "locator": "chapter XVII, speech 4"
+              },
+              {
+                "words": "it follows that you, not being a fish, cannot know in what consists the pleasure of fishes.",
+                "start": 434,
+                "end": 525,
+                "edition": "Hao.Terms.Giles",
+                "locator": "chapter XVII, speech 4"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "claim": "Hao.Argument.hui_knew_chuang_knew",

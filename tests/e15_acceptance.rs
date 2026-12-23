@@ -364,6 +364,10 @@ fn workspace() -> PathBuf {
     for from in ["library", "fixtures/translations/encheiridion", &reviewed] {
         copy(&root().join(from), &dir.join(from));
     }
+    // The library has grown since the model was given its packet.
+    for added in ["Things", "Causation", "Parts"] {
+        fs::remove_file(dir.join(format!("library/Std.{added}.hn"))).unwrap();
+    }
     dir
 }
 
@@ -422,7 +426,7 @@ fn the_walkthrough_matches_real_output() {
     assert_eq!(edits.len(), 3);
     assert!(DEMO.contains(&format!("```text\n{messages}```\n")));
 
-    // The model was given what the packet command prints now.
+    // The model was given what the packet command prints for the library of that time.
     assert_eq!(
         read(dir.join("target/e15-packet.md")),
         read(

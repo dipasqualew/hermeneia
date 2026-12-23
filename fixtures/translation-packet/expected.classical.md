@@ -56,6 +56,14 @@ A rule that drops a supposition cites the `suppose` step as its `supposition`, t
 These types, subjects and predicates are declared already. Each group begins with the line that imports it:
 
 ```text
+import Std.Causation
+  also import Std.Things to name what these are built from
+  primitive Std.Causation.CauseOf(cause: Std.Things.Thing, effect: Std.Things.Thing)
+    note: The cause comes first, then the effect. Producing and creating count as causing. It does not say that everything has a cause.
+  definition Std.Causation.CausedFromOutside(x: Std.Things.Thing)
+    stands for: some cause: Std.Things.Thing, Std.Things.Other(cause, x) and Std.Causation.CauseOf(cause, x)
+    note: Something other than x is a cause of x.
+
 import Std.Kinds
   type Std.Kinds.Creature
     note: People and other animals alike. One type for all, so that a word such as `father` can be tried on any of them without a type error.
@@ -72,6 +80,20 @@ import Std.Ownership
   also import Std.Kinds to name what these are built from
   primitive Std.Ownership.Owns(owner: Std.Kinds.Creature, owned: Std.Kinds.Creature)
     note: The possessive of property, as in `your dog`. Owning something says nothing about kinship. The owner comes first.
+
+import Std.Parts
+  also import Std.Things to name what these are built from
+  primitive Std.Parts.PartOf(part: Std.Things.Thing, whole: Std.Things.Thing)
+    note: The part comes first, then the whole. It does not say whether the part can exist alone.
+  definition Std.Parts.Divisible(x: Std.Things.Thing)
+    stands for: some part: Std.Things.Thing, Std.Things.Other(x, part) and Std.Parts.PartOf(part, x)
+    note: x has a part that it is other than.
+
+import Std.Things
+  type Std.Things.Thing
+    note: Anything that can be spoken of. It need not exist.
+  primitive Std.Things.Other(x: Std.Things.Thing, y: Std.Things.Thing)
+    note: x is other than y. Nothing is assumed about it, not even that it holds both ways.
 ```
 
 - Use one when its meaning is what the passage says, and declare your own when it is not. Two senses of one word are two predicates.

@@ -481,6 +481,14 @@ impl<'a> Page<'a> {
         if m.evidence.is_empty() {
             body += "<h4>Evidence</h4>\n<p>None is offered.</p>\n";
         }
+        if let Some(target) = &m.open_target {
+            let _ = writeln!(
+                body,
+                "<p>{} states this claim in Lean and proves nothing. \
+                 <code>verify --obligations</code> saves it.</p>",
+                code(&target.file)
+            );
+        }
         for offered in self.evidence(m) {
             body += &self.offered(&offered);
         }

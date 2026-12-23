@@ -1,0 +1,293 @@
+typed module Proofs.P7toP11
+import Std.Things
+import Std.Causation
+import Ethics.I.Definitions
+import Ethics.I.Axioms
+import Ethics.I.Propositions
+import Ethics.I.Existence
+import Readings.Commitments
+
+derivation P7_dem of P7
+  adds uncaused_is_self_caused
+  note "By the corollary to P6 nothing else causes a substance. The added principle makes it its own cause, which by D1 means that its essence involves existence."
+  witness s: Thing
+  step contrary: some s1: Thing, Substance(s1) and not EssenceInvolvesExistence(s1) by suppose
+  step case: Substance(s) and not EssenceInvolvesExistence(s) by suppose
+  step s_is_substance: Substance(s) by andElimLeft case
+  step existence_not_involved: not EssenceInvolvesExistence(s) by andElimRight case
+  step suppose_from_outside: CausedFromOutside(s) by suppose
+  step substance_from_outside: Substance(s) and CausedFromOutside(s) by andIntro s_is_substance, suppose_from_outside
+  step p6_c: not some s1: Thing, Substance(s1) and CausedFromOutside(s1) by ground P6_C
+  step exception_to_p6_c: some s1: Thing, Substance(s1) and CausedFromOutside(s1) by someIntro substance_from_outside with s
+  step not_from_outside: not CausedFromOutside(s) by notIntro suppose_from_outside, exception_to_p6_c, p6_c
+  step uncaused_is_self_caused: every x: Thing, not CausedFromOutside(x) implies SelfCaused(x) by ground uncaused_is_self_caused
+  step uncaused_is_self_caused_s: not CausedFromOutside(s) implies SelfCaused(s) by everyElim uncaused_is_self_caused with s
+  step self_caused: SelfCaused(s) by impliesElim uncaused_is_self_caused_s, not_from_outside
+  step absurd: not some s1: Thing, Substance(s1) and not EssenceInvolvesExistence(s1) by notIntro contrary, self_caused, existence_not_involved
+  step absurd_for_any_s: not some s1: Thing, Substance(s1) and not EssenceInvolvesExistence(s1) by someElim contrary, case, absurd with s
+  step conclusion: not some s1: Thing, Substance(s1) and not EssenceInvolvesExistence(s1) by notIntro contrary, contrary, absurd_for_any_s
+
+derivation P8_dem of P8
+  adds same_nature_as_substance
+  note "A finite substance would be limited by another of the same nature, against P5. P7 is cited for the existence of that other substance, but P5 excludes it whether or not it exists."
+  witness s: Thing
+  witness y: Thing
+  step contrary: some s1: Thing, Substance(s1) and FiniteAfterItsKind(s1) by suppose
+  step case: Substance(s) and FiniteAfterItsKind(s) by suppose
+  step s_is_substance: Substance(s) by andElimLeft case
+  step s_is_finite: FiniteAfterItsKind(s) by andElimRight case
+  step suppose_finite: FiniteAfterItsKind(s) by suppose
+  step limit: Other(s, y) and SameNature(s, y) and CanLimit(y, s) by suppose
+  step limit_a: Other(s, y) and SameNature(s, y) by andElimLeft limit
+  step y_is_another: Other(s, y) by andElimLeft limit_a
+  step of_one_nature: SameNature(s, y) by andElimRight limit_a
+  step nature_of_substance: Substance(s) and SameNature(s, y) by andIntro s_is_substance, of_one_nature
+  step same_nature_as_substance: every s1: Thing, every y1: Thing, Substance(s1) and SameNature(s1, y1) implies Substance(y1) and ShareAnAttribute(s1, y1) by ground same_nature_as_substance
+  step same_nature_as_substance_s: every y1: Thing, Substance(s) and SameNature(s, y1) implies Substance(y1) and ShareAnAttribute(s, y1) by everyElim same_nature_as_substance with s
+  step same_nature_as_substance_s_y: Substance(s) and SameNature(s, y) implies Substance(y) and ShareAnAttribute(s, y) by everyElim same_nature_as_substance_s with y
+  step y_likewise: Substance(y) and ShareAnAttribute(s, y) by impliesElim same_nature_as_substance_s_y, nature_of_substance
+  step y_is_substance: Substance(y) by andElimLeft y_likewise
+  step attribute_shared: ShareAnAttribute(s, y) by andElimRight y_likewise
+  step two_with_one_attribute_a: Substance(s) and Substance(y) by andIntro s_is_substance, y_is_substance
+  step two_with_one_attribute_b: Substance(s) and Substance(y) and Other(s, y) by andIntro two_with_one_attribute_a, y_is_another
+  step two_with_one_attribute: Substance(s) and Substance(y) and Other(s, y) and ShareAnAttribute(s, y) by andIntro two_with_one_attribute_b, attribute_shared
+  step p5: not some s1: Thing, some t: Thing, Substance(s1) and Substance(t) and Other(s1, t) and ShareAnAttribute(s1, t) by ground P5
+  step exception_to_p5_a: some t: Thing, Substance(s) and Substance(t) and Other(s, t) and ShareAnAttribute(s, t) by someIntro two_with_one_attribute with y
+  step exception_to_p5: some s1: Thing, some t: Thing, Substance(s1) and Substance(t) and Other(s1, t) and ShareAnAttribute(s1, t) by someIntro exception_to_p5_a with s
+  step limit_absurd: not FiniteAfterItsKind(s) by notIntro suppose_finite, exception_to_p5, p5
+  step limit_absurd_for_any_y: not FiniteAfterItsKind(s) by someElim suppose_finite, limit, limit_absurd with y
+  step not_finite: not FiniteAfterItsKind(s) by notIntro suppose_finite, suppose_finite, limit_absurd_for_any_y
+  step absurd: not some s1: Thing, Substance(s1) and FiniteAfterItsKind(s1) by notIntro contrary, s_is_finite, not_finite
+  step absurd_for_any_s: not some s1: Thing, Substance(s1) and FiniteAfterItsKind(s1) by someElim contrary, case, absurd with s
+  step conclusion: not some s1: Thing, Substance(s1) and FiniteAfterItsKind(s1) by notIntro contrary, contrary, absurd_for_any_s
+
+derivation P8_n1_steps of P8_n1
+  adds no_partial_negation
+  note "If s were finite, its essence would not involve existence, against P7. Uses P7 alone, as the note says, with one added principle."
+  witness s: Thing
+  step contrary: some s1: Thing, Substance(s1) and FiniteAfterItsKind(s1) by suppose
+  step case: Substance(s) and FiniteAfterItsKind(s) by suppose
+  step s_is_substance: Substance(s) by andElimLeft case
+  step s_is_finite: FiniteAfterItsKind(s) by andElimRight case
+  step suppose_existence_involved: EssenceInvolvesExistence(s) by suppose
+  step no_partial_negation: every x: Thing, EssenceInvolvesExistence(x) implies not FiniteAfterItsKind(x) by ground no_partial_negation
+  step no_partial_negation_s: EssenceInvolvesExistence(s) implies not FiniteAfterItsKind(s) by everyElim no_partial_negation with s
+  step not_finite: not FiniteAfterItsKind(s) by impliesElim no_partial_negation_s, suppose_existence_involved
+  step existence_not_involved: not EssenceInvolvesExistence(s) by notIntro suppose_existence_involved, s_is_finite, not_finite
+  step substance_without_existence: Substance(s) and not EssenceInvolvesExistence(s) by andIntro s_is_substance, existence_not_involved
+  step p7: not some s1: Thing, Substance(s1) and not EssenceInvolvesExistence(s1) by ground P7
+  step exception_to_p7: some s1: Thing, Substance(s1) and not EssenceInvolvesExistence(s1) by someIntro substance_without_existence with s
+  step absurd: not some s1: Thing, Substance(s1) and FiniteAfterItsKind(s1) by notIntro contrary, exception_to_p7, p7
+  step absurd_for_any_s: not some s1: Thing, Substance(s1) and FiniteAfterItsKind(s1) by someElim contrary, case, absurd with s
+  step conclusion: not some s1: Thing, Substance(s1) and FiniteAfterItsKind(s1) by notIntro contrary, contrary, absurd_for_any_s
+
+derivation P8_n2_several_steps of P8_n2_several
+  note "The nature that x shares does not account for its existence, so the cause is outside it. Nothing is added."
+  witness x: Thing
+  witness y: Thing
+  step contrary: some x1: Thing, some y1: Thing, Exists(x1) and Other(x1, y1) and SameNature(x1, y1) and not CausedFromOutside(x1) by suppose
+  step case_of_x: some y1: Thing, Exists(x) and Other(x, y1) and SameNature(x, y1) and not CausedFromOutside(x) by suppose
+  step case: Exists(x) and Other(x, y) and SameNature(x, y) and not CausedFromOutside(x) by suppose
+  step case_a: Exists(x) and Other(x, y) and SameNature(x, y) by andElimLeft case
+  step case_b: Exists(x) and Other(x, y) by andElimLeft case_a
+  step x_exists: Exists(x) by andElimLeft case_b
+  step distinct: Other(x, y) by andElimRight case_b
+  step of_one_nature: SameNature(x, y) by andElimRight case_a
+  step no_outside_cause: not CausedFromOutside(x) by andElimRight case
+  step one_of_several: Other(x, y) and SameNature(x, y) by andIntro distinct, of_one_nature
+  step p8_n2_number: every x1: Thing, every y1: Thing, Other(x1, y1) and SameNature(x1, y1) implies not EssenceInvolvesExistence(x1) by ground P8_n2_number
+  step p8_n2_number_x: every y1: Thing, Other(x, y1) and SameNature(x, y1) implies not EssenceInvolvesExistence(x) by everyElim p8_n2_number with x
+  step p8_n2_number_x_y: Other(x, y) and SameNature(x, y) implies not EssenceInvolvesExistence(x) by everyElim p8_n2_number_x with y
+  step not_in_its_nature: not EssenceInvolvesExistence(x) by impliesElim p8_n2_number_x_y, one_of_several
+  step exists_not_by_nature: Exists(x) and not EssenceInvolvesExistence(x) by andIntro x_exists, not_in_its_nature
+  step p8_n2_cause: every x1: Thing, Exists(x1) and not EssenceInvolvesExistence(x1) implies CausedFromOutside(x1) by ground P8_n2_cause
+  step p8_n2_cause_x: Exists(x) and not EssenceInvolvesExistence(x) implies CausedFromOutside(x) by everyElim p8_n2_cause with x
+  step outside_cause: CausedFromOutside(x) by impliesElim p8_n2_cause_x, exists_not_by_nature
+  step absurd: not some x1: Thing, some y1: Thing, Exists(x1) and Other(x1, y1) and SameNature(x1, y1) and not CausedFromOutside(x1) by notIntro contrary, outside_cause, no_outside_cause
+  step absurd_for_any_y: not some x1: Thing, some y1: Thing, Exists(x1) and Other(x1, y1) and SameNature(x1, y1) and not CausedFromOutside(x1) by someElim case_of_x, case, absurd with y
+  step absurd_for_any_x: not some x1: Thing, some y1: Thing, Exists(x1) and Other(x1, y1) and SameNature(x1, y1) and not CausedFromOutside(x1) by someElim contrary, case_of_x, absurd_for_any_y with x
+  step conclusion: not some x1: Thing, some y1: Thing, Exists(x1) and Other(x1, y1) and SameNature(x1, y1) and not CausedFromOutside(x1) by notIntro contrary, contrary, absurd_for_any_x
+
+derivation P8_n2_one_steps of P8_n2_one
+  note "With several of one nature, the essence of s would not involve existence, against P7."
+  witness s: Thing
+  witness t: Thing
+  step contrary: some s1: Thing, some t1: Thing, Substance(s1) and Other(s1, t1) and SameNature(s1, t1) by suppose
+  step case_of_s: some t1: Thing, Substance(s) and Other(s, t1) and SameNature(s, t1) by suppose
+  step case: Substance(s) and Other(s, t) and SameNature(s, t) by suppose
+  step case_a: Substance(s) and Other(s, t) by andElimLeft case
+  step s_is_substance: Substance(s) by andElimLeft case_a
+  step distinct: Other(s, t) by andElimRight case_a
+  step of_one_nature: SameNature(s, t) by andElimRight case
+  step one_of_several: Other(s, t) and SameNature(s, t) by andIntro distinct, of_one_nature
+  step p8_n2_number: every x: Thing, every y: Thing, Other(x, y) and SameNature(x, y) implies not EssenceInvolvesExistence(x) by ground P8_n2_number
+  step p8_n2_number_s: every y: Thing, Other(s, y) and SameNature(s, y) implies not EssenceInvolvesExistence(s) by everyElim p8_n2_number with s
+  step p8_n2_number_s_t: Other(s, t) and SameNature(s, t) implies not EssenceInvolvesExistence(s) by everyElim p8_n2_number_s with t
+  step not_in_its_nature: not EssenceInvolvesExistence(s) by impliesElim p8_n2_number_s_t, one_of_several
+  step substance_without_existence: Substance(s) and not EssenceInvolvesExistence(s) by andIntro s_is_substance, not_in_its_nature
+  step p7: not some s1: Thing, Substance(s1) and not EssenceInvolvesExistence(s1) by ground P7
+  step exception_to_p7: some s1: Thing, Substance(s1) and not EssenceInvolvesExistence(s1) by someIntro substance_without_existence with s
+  step absurd: not some s1: Thing, some t1: Thing, Substance(s1) and Other(s1, t1) and SameNature(s1, t1) by notIntro contrary, exception_to_p7, p7
+  step absurd_for_any_t: not some s1: Thing, some t1: Thing, Substance(s1) and Other(s1, t1) and SameNature(s1, t1) by someElim case_of_s, case, absurd with t
+  step absurd_for_any_s: not some s1: Thing, some t1: Thing, Substance(s1) and Other(s1, t1) and SameNature(s1, t1) by someElim contrary, case_of_s, absurd_for_any_t with s
+  step conclusion: not some s1: Thing, some t1: Thing, Substance(s1) and Other(s1, t1) and SameNature(s1, t1) by notIntro contrary, contrary, absurd_for_any_s
+
+derivation P10_dem of P10
+  adds attribute_conceived_as_substance
+  note "By D3 the substance is conceived through itself. The added principle passes this on to its attributes."
+  witness s: Thing
+  witness a: Attribute
+  step contrary: some s1: Thing, some a1: Attribute, Substance(s1) and AttributeOf(a1, s1) and not ConceivedThroughItself(a1) by suppose
+  step case_of_s: some a1: Attribute, Substance(s) and AttributeOf(a1, s) and not ConceivedThroughItself(a1) by suppose
+  step case: Substance(s) and AttributeOf(a, s) and not ConceivedThroughItself(a) by suppose
+  step case_a: Substance(s) and AttributeOf(a, s) by andElimLeft case
+  step s_is_substance: Substance(s) by andElimLeft case_a
+  step a_of_s: AttributeOf(a, s) by andElimRight case_a
+  step not_through_itself: not ConceivedThroughItself(a) by andElimRight case
+  step case_c: In(s, s) and ConceivedThrough(s, s) by andElimLeft s_is_substance
+  step s_through_itself: ConceivedThrough(s, s) by andElimRight case_c
+  step attribute_of_such: AttributeOf(a, s) and ConceivedThrough(s, s) by andIntro a_of_s, s_through_itself
+  step attribute_conceived_as_substance: every s1: Thing, every a1: Attribute, AttributeOf(a1, s1) and ConceivedThrough(s1, s1) implies ConceivedThroughItself(a1) by ground attribute_conceived_as_substance
+  step attribute_conceived_as_substance_s: every a1: Attribute, AttributeOf(a1, s) and ConceivedThrough(s, s) implies ConceivedThroughItself(a1) by everyElim attribute_conceived_as_substance with s
+  step attribute_conceived_as_substance_s_a: AttributeOf(a, s) and ConceivedThrough(s, s) implies ConceivedThroughItself(a) by everyElim attribute_conceived_as_substance_s with a
+  step through_itself: ConceivedThroughItself(a) by impliesElim attribute_conceived_as_substance_s_a, attribute_of_such
+  step absurd: not some s1: Thing, some a1: Attribute, Substance(s1) and AttributeOf(a1, s1) and not ConceivedThroughItself(a1) by notIntro contrary, through_itself, not_through_itself
+  step absurd_for_any_a: not some s1: Thing, some a1: Attribute, Substance(s1) and AttributeOf(a1, s1) and not ConceivedThroughItself(a1) by someElim case_of_s, case, absurd with a
+  step absurd_for_any_s: not some s1: Thing, some a1: Attribute, Substance(s1) and AttributeOf(a1, s1) and not ConceivedThroughItself(a1) by someElim contrary, case_of_s, absurd_for_any_a with s
+  step conclusion: not some s1: Thing, some a1: Attribute, Substance(s1) and AttributeOf(a1, s1) and not ConceivedThroughItself(a1) by notIntro contrary, contrary, absurd_for_any_s
+
+countermodel P10_n_one_substance of P10_n_two_substances
+  note "One substance, extended and thinking. Each attribute is conceived through itself."
+  thing substance: Thing
+  thing extension: Attribute
+  thing thought: Attribute
+  fact AttributeOf(extension, substance)
+  fact AttributeOf(thought, substance)
+  fact ConceivedThroughItself(extension)
+  fact ConceivedThroughItself(thought)
+  fact OtherAttribute(extension, thought)
+
+derivation P11_dem1 of P11
+  adds contingent_is_conceivable_as_not, A7
+  note "The first proof. If God does not necessarily exist, he can be conceived as not existing. By A7 his essence does not involve existence, against P7. The Latin cites A7 here."
+  witness g: Thing
+  step contrary: some g1: Thing, God(g1) and not NecessarilyExists(g1) by suppose
+  step case: God(g) and not NecessarilyExists(g) by suppose
+  step case_a: God(g) by andElimLeft case
+  step g_is_substance: Substance(g) by andElimLeft case_a
+  step not_necessary: not NecessarilyExists(g) by andElimRight case
+  step contingent_is_conceivable_as_not: every x: Thing, not NecessarilyExists(x) implies ConceivableAsNonExisting(x) by ground contingent_is_conceivable_as_not
+  step contingent_is_conceivable_as_not_g: not NecessarilyExists(g) implies ConceivableAsNonExisting(g) by everyElim contingent_is_conceivable_as_not with g
+  step g_conceivable_as_not: ConceivableAsNonExisting(g) by impliesElim contingent_is_conceivable_as_not_g, not_necessary
+  step a7: every x: Thing, ConceivableAsNonExisting(x) implies not EssenceInvolvesExistence(x) by ground A7
+  step a7_g: ConceivableAsNonExisting(g) implies not EssenceInvolvesExistence(g) by everyElim a7 with g
+  step g_existence_not_involved: not EssenceInvolvesExistence(g) by impliesElim a7_g, g_conceivable_as_not
+  step g_without_existence: Substance(g) and not EssenceInvolvesExistence(g) by andIntro g_is_substance, g_existence_not_involved
+  step p7: not some s: Thing, Substance(s) and not EssenceInvolvesExistence(s) by ground P7
+  step exception_to_p7: some s: Thing, Substance(s) and not EssenceInvolvesExistence(s) by someIntro g_without_existence with g
+  step absurd: not some g1: Thing, God(g1) and not NecessarilyExists(g1) by notIntro contrary, exception_to_p7, p7
+  step absurd_for_any_g: not some g1: Thing, God(g1) and not NecessarilyExists(g1) by someElim contrary, case, absurd with g
+  step conclusion: not some g1: Thing, God(g1) and not NecessarilyExists(g1) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation P11_dem2 of P11
+  adds P11_reason, P11_no_contradiction, preventer_is_apart, P2, no_power_without_common
+  note "The second proof. A reason against God’s existence would be in his nature, which is absurd, or in another substance, which by P2 has nothing in common with him. P7 is not used."
+  witness g: Thing
+  witness c: Thing
+  step contrary: some g1: Thing, God(g1) and not NecessarilyExists(g1) by suppose
+  step case: God(g) and not NecessarilyExists(g) by suppose
+  step g_is_god: God(g) by andElimLeft case
+  step not_necessary: not NecessarilyExists(g) by andElimRight case
+  step g_is_substance: Substance(g) by andElimLeft g_is_god
+  step p11_reason: every x: Thing, not NecessarilyExists(x) implies not (not OwnNaturePrevents(x) and not some c1: Thing, Other(c1, x) and Prevents(c1, x)) by ground P11_reason
+  step p11_reason_g: not NecessarilyExists(g) implies not (not OwnNaturePrevents(g) and not some c1: Thing, Other(c1, g) and Prevents(c1, g)) by everyElim p11_reason with g
+  step some_reason: not (not OwnNaturePrevents(g) and not some c1: Thing, Other(c1, g) and Prevents(c1, g)) by impliesElim p11_reason_g, not_necessary
+  step p11_no_contradiction: every g1: Thing, God(g1) implies not OwnNaturePrevents(g1) by ground P11_no_contradiction
+  step p11_no_contradiction_g: God(g) implies not OwnNaturePrevents(g) by everyElim p11_no_contradiction with g
+  step not_from_his_nature: not OwnNaturePrevents(g) by impliesElim p11_no_contradiction_g, g_is_god
+  step suppose_from_outside: some c1: Thing, Other(c1, g) and Prevents(c1, g) by suppose
+  step reason: Other(c, g) and Prevents(c, g) by suppose
+  step c_is_outside: Other(c, g) by andElimLeft reason
+  step c_prevents: Prevents(c, g) by andElimRight reason
+  step outside_reason_a: God(g) and Other(c, g) by andIntro g_is_god, c_is_outside
+  step outside_reason: God(g) and Other(c, g) and Prevents(c, g) by andIntro outside_reason_a, c_prevents
+  step preventer_is_apart: every g1: Thing, every c1: Thing, God(g1) and Other(c1, g1) and Prevents(c1, g1) implies Substance(c1) and not ShareAnAttribute(c1, g1) by ground preventer_is_apart
+  step preventer_is_apart_g: every c1: Thing, God(g) and Other(c1, g) and Prevents(c1, g) implies Substance(c1) and not ShareAnAttribute(c1, g) by everyElim preventer_is_apart with g
+  step preventer_is_apart_g_c: God(g) and Other(c, g) and Prevents(c, g) implies Substance(c) and not ShareAnAttribute(c, g) by everyElim preventer_is_apart_g with c
+  step another_nature: Substance(c) and not ShareAnAttribute(c, g) by impliesElim preventer_is_apart_g_c, outside_reason
+  step c_is_substance: Substance(c) by andElimLeft another_nature
+  step no_attribute_shared: not ShareAnAttribute(c, g) by andElimRight another_nature
+  step suppose_something_in_common: HaveInCommon(c, g) by suppose
+  step apart_yet_in_common_a: Substance(c) and Substance(g) by andIntro c_is_substance, g_is_substance
+  step apart_yet_in_common_b: Substance(c) and Substance(g) and Other(c, g) by andIntro apart_yet_in_common_a, c_is_outside
+  step apart_yet_in_common_c: Substance(c) and Substance(g) and Other(c, g) and not ShareAnAttribute(c, g) by andIntro apart_yet_in_common_b, no_attribute_shared
+  step apart_yet_in_common: Substance(c) and Substance(g) and Other(c, g) and not ShareAnAttribute(c, g) and HaveInCommon(c, g) by andIntro apart_yet_in_common_c, suppose_something_in_common
+  step p2: not some s: Thing, some t: Thing, Substance(s) and Substance(t) and Other(s, t) and not ShareAnAttribute(s, t) and HaveInCommon(s, t) by ground P2
+  step exception_to_p2_a: some t: Thing, Substance(c) and Substance(t) and Other(c, t) and not ShareAnAttribute(c, t) and HaveInCommon(c, t) by someIntro apart_yet_in_common with g
+  step exception_to_p2: some s: Thing, some t: Thing, Substance(s) and Substance(t) and Other(s, t) and not ShareAnAttribute(s, t) and HaveInCommon(s, t) by someIntro exception_to_p2_a with c
+  step nothing_in_common: not HaveInCommon(c, g) by notIntro suppose_something_in_common, exception_to_p2, p2
+  step no_power_without_common: every c1: Thing, every x: Thing, not HaveInCommon(c1, x) implies not Prevents(c1, x) by ground no_power_without_common
+  step no_power_without_common_c: every x: Thing, not HaveInCommon(c, x) implies not Prevents(c, x) by everyElim no_power_without_common with c
+  step no_power_without_common_c_g: not HaveInCommon(c, g) implies not Prevents(c, g) by everyElim no_power_without_common_c with g
+  step c_does_not_prevent: not Prevents(c, g) by impliesElim no_power_without_common_c_g, nothing_in_common
+  step reason_absurd: not some c1: Thing, Other(c1, g) and Prevents(c1, g) by notIntro suppose_from_outside, c_prevents, c_does_not_prevent
+  step reason_absurd_for_any_c: not some c1: Thing, Other(c1, g) and Prevents(c1, g) by someElim suppose_from_outside, reason, reason_absurd with c
+  step not_from_outside: not some c1: Thing, Other(c1, g) and Prevents(c1, g) by notIntro suppose_from_outside, suppose_from_outside, reason_absurd_for_any_c
+  step no_reason: not OwnNaturePrevents(g) and not some c1: Thing, Other(c1, g) and Prevents(c1, g) by andIntro not_from_his_nature, not_from_outside
+  step absurd: not some g1: Thing, God(g1) and not NecessarilyExists(g1) by notIntro contrary, no_reason, some_reason
+  step absurd_for_any_g: not some g1: Thing, God(g1) and not NecessarilyExists(g1) by someElim contrary, case, absurd with g
+  step conclusion: not some g1: Thing, God(g1) and not NecessarilyExists(g1) by notIntro contrary, contrary, absurd_for_any_g
+
+derivation P11_dem3 of P11
+  adds P11_we_exist, P11_power, contingent_is_conceivable_as_not, A7, P4_dem_what_exists
+  note "The third proof. If God did not necessarily exist, nothing would. But we exist, and by A1 are either a substance or a mode of one, and by P7 that substance necessarily exists. The use of A1 goes through P4_dem_what_exists."
+  witness g: Thing
+  witness x: Thing
+  witness s: Thing
+  step contrary: some g1: Thing, God(g1) and not NecessarilyExists(g1) by suppose
+  step case: God(g) and not NecessarilyExists(g) by suppose
+  step g_is_god: God(g) by andElimLeft case
+  step not_necessary: not NecessarilyExists(g) by andElimRight case
+  step god_not_necessary: God(g) and not NecessarilyExists(g) by andIntro g_is_god, not_necessary
+  step p11_we_exist: some x1: Thing, Exists(x1) by ground P11_we_exist
+  step suppose_something_exists: some x1: Thing, Exists(x1) by suppose
+  step existing: Exists(x) by suppose
+  step p11_power: every g1: Thing, every n: Thing, God(g1) and not NecessarilyExists(g1) implies not NecessarilyExists(n) by ground P11_power
+  step p11_power_g: every n: Thing, God(g) and not NecessarilyExists(g) implies not NecessarilyExists(n) by everyElim p11_power with g
+  step p11_power_g_x: God(g) and not NecessarilyExists(g) implies not NecessarilyExists(x) by everyElim p11_power_g with x
+  step x_not_necessary: not NecessarilyExists(x) by impliesElim p11_power_g_x, god_not_necessary
+  step suppose_x_substance: Substance(x) by suppose
+  step contingent_is_conceivable_as_not: every x1: Thing, not NecessarilyExists(x1) implies ConceivableAsNonExisting(x1) by ground contingent_is_conceivable_as_not
+  step contingent_is_conceivable_as_not_x: not NecessarilyExists(x) implies ConceivableAsNonExisting(x) by everyElim contingent_is_conceivable_as_not with x
+  step x_conceivable_as_not: ConceivableAsNonExisting(x) by impliesElim contingent_is_conceivable_as_not_x, x_not_necessary
+  step a7: every x1: Thing, ConceivableAsNonExisting(x1) implies not EssenceInvolvesExistence(x1) by ground A7
+  step a7_x: ConceivableAsNonExisting(x) implies not EssenceInvolvesExistence(x) by everyElim a7 with x
+  step x_existence_not_involved: not EssenceInvolvesExistence(x) by impliesElim a7_x, x_conceivable_as_not
+  step x_without_existence: Substance(x) and not EssenceInvolvesExistence(x) by andIntro suppose_x_substance, x_existence_not_involved
+  step p7: not some s1: Thing, Substance(s1) and not EssenceInvolvesExistence(s1) by ground P7
+  step exception_to_p7: some s1: Thing, Substance(s1) and not EssenceInvolvesExistence(s1) by someIntro x_without_existence with x
+  step x_not_substance: not Substance(x) by notIntro suppose_x_substance, exception_to_p7, p7
+  step suppose_x_mode: some s1: Thing, ModeOf(x, s1) by suppose
+  step mode: Substance(s) and DependsOn(x, s) by suppose
+  step s_is_substance: Substance(s) by andElimLeft mode
+  step p11_power_g_s: God(g) and not NecessarilyExists(g) implies not NecessarilyExists(s) by everyElim p11_power_g with s
+  step s_not_necessary: not NecessarilyExists(s) by impliesElim p11_power_g_s, god_not_necessary
+  step contingent_is_conceivable_as_not_s: not NecessarilyExists(s) implies ConceivableAsNonExisting(s) by everyElim contingent_is_conceivable_as_not with s
+  step s_conceivable_as_not: ConceivableAsNonExisting(s) by impliesElim contingent_is_conceivable_as_not_s, s_not_necessary
+  step a7_s: ConceivableAsNonExisting(s) implies not EssenceInvolvesExistence(s) by everyElim a7 with s
+  step s_existence_not_involved: not EssenceInvolvesExistence(s) by impliesElim a7_s, s_conceivable_as_not
+  step s_without_existence: Substance(s) and not EssenceInvolvesExistence(s) by andIntro s_is_substance, s_existence_not_involved
+  step exception_to_p7_2: some s1: Thing, Substance(s1) and not EssenceInvolvesExistence(s1) by someIntro s_without_existence with s
+  step mode_absurd: not some s1: Thing, ModeOf(x, s1) by notIntro suppose_x_mode, exception_to_p7_2, p7
+  step mode_absurd_for_any_s: not some s1: Thing, ModeOf(x, s1) by someElim suppose_x_mode, mode, mode_absurd with s
+  step x_not_mode: not some s1: Thing, ModeOf(x, s1) by notIntro suppose_x_mode, suppose_x_mode, mode_absurd_for_any_s
+  step x_is_neither_a: Exists(x) and not Substance(x) by andIntro existing, x_not_substance
+  step x_is_neither: Exists(x) and not Substance(x) and not some s1: Thing, ModeOf(x, s1) by andIntro x_is_neither_a, x_not_mode
+  step p4_dem_what_exists: not some x1: Thing, Exists(x1) and not Substance(x1) and not some s1: Thing, ModeOf(x1, s1) by ground P4_dem_what_exists
+  step exception_to_p4_dem_what_exists: some x1: Thing, Exists(x1) and not Substance(x1) and not some s1: Thing, ModeOf(x1, s1) by someIntro x_is_neither with x
+  step existing_absurd: not some x1: Thing, Exists(x1) by notIntro suppose_something_exists, exception_to_p4_dem_what_exists, p4_dem_what_exists
+  step existing_absurd_for_any_x: not some x1: Thing, Exists(x1) by someElim suppose_something_exists, existing, existing_absurd with x
+  step nothing_exists: not some x1: Thing, Exists(x1) by notIntro suppose_something_exists, suppose_something_exists, existing_absurd_for_any_x
+  step absurd: not some g1: Thing, God(g1) and not NecessarilyExists(g1) by notIntro contrary, p11_we_exist, nothing_exists
+  step absurd_for_any_g: not some g1: Thing, God(g1) and not NecessarilyExists(g1) by someElim contrary, case, absurd with g
+  step conclusion: not some g1: Thing, God(g1) and not NecessarilyExists(g1) by notIntro contrary, contrary, absurd_for_any_g

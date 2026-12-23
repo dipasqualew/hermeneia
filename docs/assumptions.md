@@ -16,7 +16,7 @@ Find a decision by ID with `rg '^\| AS-54 ' docs/assumptions.md docs/assumptions
 | [Rust reconstructions and proof paths](assumptions/reconstruction.md) | 18, 29–38 |
 | [Translation and review](assumptions/review.md#translation-and-review) | 39–41, 61–65 |
 | [Offline reader](assumptions/review.md#offline-reader) | 42, 51, 57–60 |
-| [Typed modules and Lean](assumptions/lean.md) | 43–50, 52–56 |
+| [Typed modules and Lean](assumptions/lean.md) | 43–50, 52–56, 70 |
 
 | ID | Assumption | Reversible? | Where it applies |
 | - | - | - | - |

@@ -2,7 +2,7 @@
 
 Hermeneia is a language and compiler for computational hermeneutics. Write a reading in `.hn`, check its steps against the grounds and rules you supply, then open the result as a self-contained HTML page.
 
-**Current work** · [Read Spinoza’s *Ethics* Part I through Lean](docs/issues/pending/E19-ethics-in-lean.md). [P1–P3](fixtures/ethics-lean/README.md) have a worked example. The earlier [Rust reading](fixtures/ethics/README.md) covers P1–P15.
+**Current work** · [Read Spinoza’s *Ethics* Part I through Lean](docs/issues/pending/E19-ethics-in-lean.md). [P1–P15](fixtures/ethics-lean/README.md) are translated. The earlier [Rust reading](fixtures/ethics/README.md) covers the same propositions.
 
 [Project brief](brief.md) · [Backlog](docs/issues/README.md) · [Past experiments](docs/issues/history.md)
 
@@ -19,11 +19,11 @@ After setup you can work offline. Optionally run `make link` to put an optimised
 
 ## Usage
 
-From the repository root, check the quotations and run the first three propositions through Lean.
+From the repository root, check the quotations and run the first fifteen propositions through Lean.
 
 ```sh
-cargo run -- check-sources fixtures/ethics-lean/P1toP3.hn --edition Elwes=fixtures/ethics/source/part-1.txt
-cargo run -- verify fixtures/ethics-lean/P1toP3.hn -o target/ethics.json --html target/ethics.html --obligations target/ethics-lean
+cargo run -- check-sources fixtures/ethics-lean/P1toP15.hn -I library --edition Elwes=fixtures/ethics/source/part-1.txt
+cargo run -- verify fixtures/ethics-lean/P1toP15.hn -I library -o target/ethics.json --html target/ethics.html --obligations target/ethics-lean
 ```
 
 Open `target/ethics.html` and [follow P3 into the generated Lean](fixtures/ethics-lean/README.md#see-it). For an example using Rust alone, run `cargo run -- compile fixtures/backward-glance/program.hn --hermeneutic orpheus`.

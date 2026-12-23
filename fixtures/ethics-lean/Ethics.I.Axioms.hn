@@ -1,5 +1,28 @@
 typed module Ethics.I.Axioms
+import Std.Things
+import Std.Causation
 import Ethics.I.Definitions
+
+primitive FollowsFrom(effect: Thing, cause: Thing)
+  source "an effect necessarily follows" at 2299..2328 in Elwes "I A3"
+
+type Idea
+
+primitive TrueIdeaOf(idea: Idea, object: Thing)
+  source "A true idea" at 2702..2713 in Elwes "I A6"
+
+primitive CorrespondsWith(idea: Idea, object: Thing)
+  source "correspond with its ideate or object" at 2719..2755 in Elwes "I A6"
+
+premise A1: every x: Thing, Exists(x) implies not (not In(x, x) and not some y: Thing, Other(x, y) and In(x, y))
+  source "Everything which exists, exists either in itself or in something else." at 2088..2158 in Elwes "I A1"
+  note "`Either p or q` is written `not (not p and not q)`, because the language has no `or`."
+
+premise A2: every x: Thing, not (some y: Thing, Other(x, y) and ConceivedThrough(x, y)) implies ConceivedThrough(x, x)
+  source "That which cannot be conceived through anything else must be conceived through itself." at 2171..2257 in Elwes "I A2"
+
+premise A3: every e: Thing, (every c: Thing, CauseOf(c, e) implies FollowsFrom(e, c)) and (not (some c: Thing, CauseOf(c, e)) implies not some c: Thing, FollowsFrom(e, c))
+  source "From a given definite cause an effect necessarily follows ; and, on the other hand, if no definite cause be granted, it is impossible that an effect can follow." at 2271..2431 in Elwes "I A3"
 
 premise A4: every c: Thing, every e: Thing, CauseOf(c, e) implies ConceivedThrough(e, c)
   source "The knowledge of an effect depends on and involves the knowledge of a cause." at 2444..2520 in Elwes "I A4"
@@ -8,3 +31,9 @@ premise A4: every c: Thing, every e: Thing, CauseOf(c, e) implies ConceivedThrou
 premise A5: every x: Thing, every y: Thing, not HaveInCommon(x, y) implies not ConceivedThrough(x, y) and not ConceivedThrough(y, x)
   source "Things which have nothing in common cannot be understood, the one by means of the other ; the conception of one does not involve the conception of the other." at 2532..2689 in Elwes "I A5"
   note "`The one by means of the other` is read in both directions."
+
+premise A6: every i: Idea, every x: Thing, TrueIdeaOf(i, x) implies CorrespondsWith(i, x)
+  source "A true idea must correspond with its ideate or object." at 2702..2756 in Elwes "I A6"
+
+premise A7: every x: Thing, ConceivableAsNonExisting(x) implies not EssenceInvolvesExistence(x)
+  source "If a thing can be conceived as non-existing, its essence does not involve existence." at 2770..2854 in Elwes "I A7"

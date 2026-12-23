@@ -110,6 +110,8 @@ pub(super) struct Move {
     pub rests_on: Vec<String>,
     pub not_considered: Vec<String>,
     pub evidence: Vec<Evidence>,
+    /// Of a move that no evidence has a file for. Missing from reports saved before E19-02.
+    pub open_target: Option<Obligation>,
 }
 
 #[derive(Debug, Deserialize)]

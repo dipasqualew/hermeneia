@@ -4502,7 +4502,82 @@
         "Mill.Argument.only_reason",
         "Mill.Argument.each_desires_own"
       ],
-      "evidence": []
+      "evidence": [],
+      "open_target": {
+        "file": "open-Mill.Argument.happiness_is_end.lean",
+        "map": [
+          {
+            "line": 13,
+            "item": "ground",
+            "id": "Mill.Argument.each_own_good",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 30,
+              "column": 1,
+              "end_line": 34,
+              "end_column": 272
+            },
+            "sources": [
+              {
+                "words": "each person's happiness is a good to that person",
+                "start": 843,
+                "end": 891,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "chapter IV, paragraph 3, sentence 6"
+              },
+              {
+                "words": "happiness is a good",
+                "start": 817,
+                "end": 836,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "chapter IV, paragraph 3, sentence 6"
+              }
+            ]
+          },
+          {
+            "line": 15,
+            "item": "ground",
+            "id": "Mill.Argument.general_good",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 36,
+              "column": 1,
+              "end_line": 39,
+              "end_column": 70
+            },
+            "sources": [
+              {
+                "words": "the general happiness, therefore, a good to the aggregate of all persons",
+                "start": 897,
+                "end": 969,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "chapter IV, paragraph 3, sentence 6"
+              }
+            ]
+          },
+          {
+            "line": 19,
+            "item": "target",
+            "id": "Mill.Argument.happiness_is_end",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 41,
+              "column": 1,
+              "end_line": 44,
+              "end_column": 96
+            },
+            "sources": [
+              {
+                "words": "Happiness has made out its title as one of the ends of conduct",
+                "start": 971,
+                "end": 1033,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "chapter IV, paragraph 3, sentence 7"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "claim": "Mill.Argument.happiness_is_criterion",
@@ -4527,7 +4602,54 @@
         "Mill.Argument.only_reason",
         "Mill.Argument.each_desires_own"
       ],
-      "evidence": []
+      "evidence": [],
+      "open_target": {
+        "file": "open-Mill.Argument.happiness_is_criterion.lean",
+        "map": [
+          {
+            "line": 13,
+            "item": "ground",
+            "id": "Mill.Argument.happiness_is_end",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 41,
+              "column": 1,
+              "end_line": 44,
+              "end_column": 96
+            },
+            "sources": [
+              {
+                "words": "Happiness has made out its title as one of the ends of conduct",
+                "start": 971,
+                "end": 1033,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "chapter IV, paragraph 3, sentence 7"
+              }
+            ]
+          },
+          {
+            "line": 17,
+            "item": "target",
+            "id": "Mill.Argument.happiness_is_criterion",
+            "module": "Mill.Argument",
+            "span": {
+              "line": 46,
+              "column": 1,
+              "end_line": 49,
+              "end_column": 83
+            },
+            "sources": [
+              {
+                "words": "and consequently one of the criteria of morality",
+                "start": 1035,
+                "end": 1083,
+                "edition": "Mill.Terms.Utilitarianism",
+                "locator": "chapter IV, paragraph 3, sentence 7"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

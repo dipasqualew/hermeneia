@@ -1629,7 +1629,61 @@
         "Hao.Argument.hui_asked_how_he_knew",
         "Hao.Argument.chuang_knew_by_feeling"
       ],
-      "evidence": []
+      "evidence": [],
+      "open_target": {
+        "file": "open-Hao.Argument.hui_cannot_know_that.lean",
+        "map": [
+          {
+            "line": 13,
+            "item": "ground",
+            "id": "Hao.Argument.hui_is_not_chuang",
+            "module": "Hao.Argument",
+            "span": {
+              "line": 23,
+              "column": 1,
+              "end_line": 26,
+              "end_column": 53
+            },
+            "sources": [
+              {
+                "words": "you not being I",
+                "start": 289,
+                "end": 304,
+                "edition": "Hao.Terms.Giles",
+                "locator": "paragraph 3"
+              },
+              {
+                "words": "I, not being you",
+                "start": 372,
+                "end": 388,
+                "edition": "Hao.Terms.Giles",
+                "locator": "paragraph 4"
+              }
+            ]
+          },
+          {
+            "line": 17,
+            "item": "target",
+            "id": "Hao.Argument.hui_cannot_know_that",
+            "module": "Hao.Argument",
+            "span": {
+              "line": 28,
+              "column": 1,
+              "end_line": 31,
+              "end_column": 261
+            },
+            "sources": [
+              {
+                "words": "how can you know that I do not know?",
+                "start": 329,
+                "end": 365,
+                "edition": "Hao.Terms.Giles",
+                "locator": "paragraph 3"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "claim": "Hao.Argument.same_holds_for_fish",
@@ -1658,7 +1712,96 @@
         "Hao.Argument.hui_asked_how_he_knew",
         "Hao.Argument.chuang_knew_by_feeling"
       ],
-      "evidence": []
+      "evidence": [],
+      "open_target": {
+        "file": "open-Hao.Argument.same_holds_for_fish.lean",
+        "map": [
+          {
+            "line": 13,
+            "item": "ground",
+            "id": "Hao.Argument.hui_is_not_chuang",
+            "module": "Hao.Argument",
+            "span": {
+              "line": 23,
+              "column": 1,
+              "end_line": 26,
+              "end_column": 53
+            },
+            "sources": [
+              {
+                "words": "you not being I",
+                "start": 289,
+                "end": 304,
+                "edition": "Hao.Terms.Giles",
+                "locator": "paragraph 3"
+              },
+              {
+                "words": "I, not being you",
+                "start": 372,
+                "end": 388,
+                "edition": "Hao.Terms.Giles",
+                "locator": "paragraph 4"
+              }
+            ]
+          },
+          {
+            "line": 15,
+            "item": "ground",
+            "id": "Hao.Argument.chuang_is_no_fish",
+            "module": "Hao.Argument",
+            "span": {
+              "line": 13,
+              "column": 1,
+              "end_line": 16,
+              "end_column": 58
+            },
+            "sources": [
+              {
+                "words": "You not being a fish yourself",
+                "start": 168,
+                "end": 197,
+                "edition": "Hao.Terms.Giles",
+                "locator": "paragraph 2"
+              },
+              {
+                "words": "you, not being a fish",
+                "start": 450,
+                "end": 471,
+                "edition": "Hao.Terms.Giles",
+                "locator": "paragraph 4"
+              }
+            ]
+          },
+          {
+            "line": 19,
+            "item": "target",
+            "id": "Hao.Argument.same_holds_for_fish",
+            "module": "Hao.Argument",
+            "span": {
+              "line": 33,
+              "column": 1,
+              "end_line": 37,
+              "end_column": 286
+            },
+            "sources": [
+              {
+                "words": "If I, not being you, cannot know what you know",
+                "start": 369,
+                "end": 415,
+                "edition": "Hao.Terms.Giles",
+                "locator": "paragraph 4"
+              },
+              {
+                "words": "it follows that you, not being a fish, cannot know in what consists the pleasure of fishes.",
+                "start": 434,
+                "end": 525,
+                "edition": "Hao.Terms.Giles",
+                "locator": "paragraph 4"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "claim": "Hao.Argument.hui_knew_he_knew",
@@ -1683,7 +1826,54 @@
         "Hao.Argument.hui_asked_how_possible",
         "Hao.Argument.chuang_knew_by_feeling"
       ],
-      "evidence": []
+      "evidence": [],
+      "open_target": {
+        "file": "open-Hao.Argument.hui_knew_he_knew.lean",
+        "map": [
+          {
+            "line": 13,
+            "item": "ground",
+            "id": "Hao.Argument.hui_asked_how_he_knew",
+            "module": "Hao.Argument",
+            "span": {
+              "line": 43,
+              "column": 1,
+              "end_line": 45,
+              "end_column": 163
+            },
+            "sources": [
+              {
+                "words": "You asked me how I knew in what consists the pleasure of fishes.",
+                "start": 591,
+                "end": 655,
+                "edition": "Hao.Terms.Giles",
+                "locator": "paragraph 5"
+              }
+            ]
+          },
+          {
+            "line": 17,
+            "item": "target",
+            "id": "Hao.Argument.hui_knew_he_knew",
+            "module": "Hao.Argument",
+            "span": {
+              "line": 47,
+              "column": 1,
+              "end_line": 50,
+              "end_column": 117
+            },
+            "sources": [
+              {
+                "words": "Your very question shows that you knew I knew.",
+                "start": 656,
+                "end": 702,
+                "edition": "Hao.Terms.Giles",
+                "locator": "paragraph 5"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

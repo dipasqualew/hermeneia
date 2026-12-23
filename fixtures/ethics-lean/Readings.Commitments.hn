@@ -1,8 +1,85 @@
 typed module Readings.Commitments
+import Std.Things
+import Std.Causation
+import Std.Parts
 import Ethics.I.Definitions
+import Ethics.I.Existence
+import Ethics.I.Unity
 
 commitment ground_is_prior: every m: Thing, every s: Thing, DependsOn(m, s) implies PriorByNature(s, m)
   note "Added for P1. What a thing exists in and is conceived through is prior to it by nature. D3 and D5 do not say what priority is."
 
 commitment nothing_else_shared: every s: Thing, every t: Thing, Substance(s) and Substance(t) and not ShareAnAttribute(s, t) and not ConceivedThrough(s, t) implies not HaveInCommon(s, t)
   note "Added for P2. Substances that share no attribute, the first conceived without the second, have nothing in common. The text goes from separate conceptions to this without a ground. A5 says only the converse."
+
+commitment other_both_ways: every x: Thing, every y: Thing, Other(x, y) implies Other(y, x)
+  note "Added for the corollary to P6. What is other than a thing has that thing as another. A law of identity, which the calculus lacks."
+
+commitment in_itself_is_substance: every x: Thing, In(x, x) implies Substance(x)
+  note "Added for P4. D3 also asks that a substance be conceived through itself, independently of anything else. A1 speaks only of being in itself."
+
+commitment in_another_is_mode: every x: Thing, (some y: Thing, Other(x, y) and In(x, y)) implies some s: Thing, ModeOf(x, s)
+  note "Added for P4. What is in something else is a modification of some substance, and is conceived through it. A1 says neither."
+
+commitment distinguished_by_something: every x: Thing, every y: Thing, Other(x, y) implies some d: Thing, Exists(d) and Distinguishes(d, x, y)
+  note "Added for P4. Whatever is distinct is distinguished by something that exists."
+
+commitment attributes_differ_entirely: every s: Thing, every t: Thing, Substance(s) and Substance(t) and DistinguishedByAttributes(s, t) implies not ShareAnAttribute(s, t)
+  note "Added for P5. Substances distinguished by their attributes share none. The text says that this `will be granted`. Two substances that shared one attribute and differed in another would be a counterexample."
+
+commitment modes_set_aside: (not some m: Thing, some s: Thing, ModeOf(m, s) and not PriorByNature(s, m)) implies every s: Thing, every t: Thing, Substance(s) and Substance(t) implies not DistinguishedByModes(s, t)
+  note "Added for P5. If substance is prior to its modifications (P1), modifications do not distinguish substances."
+
+commitment uncaused_is_self_caused: every x: Thing, not CausedFromOutside(x) implies SelfCaused(x)
+  note "Added for P7. What nothing else causes is its own cause. The text says `therefore`, and leaves out that there might be no cause at all."
+
+commitment same_nature_as_substance: every s: Thing, every y: Thing, Substance(s) and SameNature(s, y) implies Substance(y) and ShareAnAttribute(s, y)
+  note "Added for P8 and P13. What has the nature of a substance is a substance with an attribute of it. P5 says `the same nature or attribute`."
+
+commitment no_partial_negation: every x: Thing, EssenceInvolvesExistence(x) implies not FiniteAfterItsKind(x)
+  note "Added for the first note to P8. If a nature affirms existence, it does so without limit."
+
+commitment attribute_conceived_as_substance: every s: Thing, every a: Attribute, AttributeOf(a, s) and ConceivedThrough(s, s) implies ConceivedThroughItself(a)
+  note "Added for P10. An attribute constitutes the essence of its substance, so it is conceived through itself if the substance is."
+
+commitment contingent_is_conceivable_as_not: every x: Thing, not NecessarilyExists(x) implies ConceivableAsNonExisting(x)
+  note "Added for the first and third proofs of P11. The first supposes only that God does not exist, but concludes that he necessarily does."
+
+commitment preventer_is_apart: every g: Thing, every c: Thing, God(g) and Other(c, g) and Prevents(c, g) implies Substance(c) and not ShareAnAttribute(c, g)
+  note "Added for the second proof of P11, which takes an outside reason to be `drawn from another substance of another nature`."
+
+commitment no_power_without_common: every c: Thing, every x: Thing, not HaveInCommon(c, x) implies not Prevents(c, x)
+  note "Added for the second proof of P11. P3 says this of causing existence. The text extends it to destroying it."
+
+commitment part_formed_from_whole: every s: Thing, every p: Thing, Substance(s) and Substance(p) and Other(s, p) and PartOf(p, s) implies CauseOf(s, p)
+  note "Added for P12. If a substance were divided into substances, it would produce them."
+
+commitment dissolved_substance_can_cease: every s: Thing, every p: Thing, Substance(s) and Other(s, p) and PartOf(p, s) and not Substance(p) implies ConceivableAsNonExisting(s)
+  note "Added for P12. A substance with parts that are not substances could lose its nature and cease to exist."
+
+commitment dissolved_god_can_cease: every g: Thing, every p: Thing, God(g) and Other(g, p) and PartOf(p, g) and not SameNature(g, p) implies not NecessarilyExists(g)
+  note "Added for P13. The same for God, with parts that do not keep his nature."
+
+commitment part_is_finite_substance: every s: Thing, every p: Thing, Substance(s) and Other(s, p) and PartOf(p, s) implies Substance(p) and FiniteAfterItsKind(p)
+  note "Added for the note to P13, which says that nothing else can be understood by a part of substance."
+
+commitment conceived_as_existent: every s: Thing, Substance(s) and Conceivable(s) implies Exists(s)
+  note "Added for the second half of P14. The text says that such a substance must be conceived as existent. This says that it exists."
+
+commitment something_is_god: some g: Thing, God(g)
+  note "Added for the first corollary to P14 and for P15. D6 describes something that can be spoken of. That it exists is left to P11."
+
+commitment not_other_than_both: every x: Thing, every y: Thing, every z: Thing, Other(x, y) implies not (not Other(z, x) and not Other(z, y))
+  note "Added for the first corollary to P14. Nothing is the same as each of two distinct things. A law of identity."
+
+commitment mode_needs_existing_substance: every m: Thing, every s: Thing, Exists(m) and ModeOf(m, s) implies Exists(s)
+  note "Added for P15. An existing mode is a mode of an existing substance."
+
+commitment in_the_same: every x: Thing, every y: Thing, every z: Thing, not Other(y, z) and In(x, z) implies In(x, y)
+  note "Added for P15. If y is not other than z, what is in z is in y. A law of identity."
+
+commitment conceived_through_the_same: every x: Thing, every y: Thing, every z: Thing, not Other(y, z) and ConceivedThrough(x, z) implies ConceivedThrough(x, y)
+  note "Added for P15. The same for being conceived through."
+
+commitment some_substance_is_extended: some s: Thing, Substance(s) and AttributeOf(Extension, s)
+  note "Added for the note to P15. Extension is an attribute of some substance, as the opponents also grant."

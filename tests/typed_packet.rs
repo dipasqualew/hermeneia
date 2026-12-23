@@ -294,7 +294,7 @@ fn the_senses_can_be_used_as_listed() {
     let count = |key| used.iter().filter(|k| **k == key).count();
     assert_eq!(
         ["import", "type", "primitive", "definition"].map(count),
-        [3, 1, 2, 1]
+        [6, 2, 5, 3]
     );
 }
 
