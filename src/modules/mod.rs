@@ -8,6 +8,7 @@ pub use check::{Assessment, Report};
 mod parse;
 mod reading;
 mod resolve;
+pub mod typed;
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -182,55 +183,111 @@ impl Library {
     /// Returns a located diagnostic if parsing, imports or declaration checks fail, after those for
     /// any cycles already found. There is always at least one.
     pub fn load(path: &Path, library: Option<&Path>) -> Result<Self, Vec<Diagnostic>> {
-        let root = path.parent().unwrap_or(Path::new("."));
-        let file = path.file_name().unwrap_or_default().to_string_lossy();
-        let source = std::fs::read_to_string(path)
-            .map_err(|e| parse::start(&file).error("read_error", e.to_string()))?;
-        Self::from_source(&file, &source, |name| {
-            let filename = format!("{name}.hn");
-            match std::fs::read_to_string(root.join(&filename)) {
-                Err(e) if e.kind() == std::io::ErrorKind::NotFound && library.is_some() => {
-                    std::fs::read_to_string(library.unwrap_or(root).join(filename))
-                }
-                result => result,
-            }
-        })
+        let (file, source) = open(path)?;
+        Self::from_source(&file, &source, reader(path, library))
     }
 
     pub(crate) fn from_source(
         file: &str,
         text: &str,
-        mut read: impl FnMut(&str) -> std::io::Result<String>,
+        read: impl FnMut(&str) -> std::io::Result<String>,
     ) -> Result<Self, Vec<Diagnostic>> {
-        let first = parse::module(file, text)?;
-        let entry = first.name.clone();
-        let mut pending = vec![first];
-        let mut modules = BTreeMap::new();
-        let mut seen = std::collections::BTreeSet::from([entry.clone()]);
-        while let Some(module) = pending.pop() {
-            for import in &module.imports {
-                let name = &import.name;
-                if !seen.insert(name.clone()) {
-                    continue;
-                }
-                let at = Location {
-                    module: module.name.clone(),
-                    span: import.span,
-                };
-                let source = read(name).map_err(|e| {
-                    at.error("missing_import", format!("cannot read {name}.hn: {e}"))
-                })?;
-                let loaded = parse::module(name, &source)?;
-                if loaded.name != *name {
-                    let message = format!("expected {name}, found {}", loaded.name);
-                    return Err(at.error("wrong_module", message).into());
-                }
-                pending.push(loaded);
-            }
-            modules.insert(module.name.clone(), module);
-        }
+        let (entry, modules) = closure(file, text, read, parse::module)?;
         resolve::library(entry, modules)
     }
+}
+
+/// A parsed module, whichever grammar it has.
+trait Source {
+    fn name(&self) -> &str;
+    fn imports(&self) -> &[Reference];
+}
+
+impl Source for Module {
+    fn name(&self) -> &str {
+        &self.name
+    }
+
+    fn imports(&self) -> &[Reference] {
+        &self.imports
+    }
+}
+
+/// The name and text of an entry file.
+fn open(path: &Path) -> Result<(String, String), Diagnostic> {
+    let file = path.file_name().unwrap_or_default().to_string_lossy();
+    match std::fs::read_to_string(path) {
+        Ok(text) => Ok((file.into_owned(), text)),
+        Err(e) => Err(parse::start(&file).error("read_error", e.to_string())),
+    }
+}
+
+/// Reads a module by name, next to the entry file and then in the library directory.
+fn reader(path: &Path, library: Option<&Path>) -> impl Fn(&str) -> std::io::Result<String> {
+    let root = path.parent().unwrap_or(Path::new("."));
+    move |name| {
+        let filename = format!("{name}.hn");
+        match std::fs::read_to_string(root.join(&filename)) {
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound && library.is_some() => {
+                std::fs::read_to_string(library.unwrap_or(root).join(filename))
+            }
+            result => result,
+        }
+    }
+}
+
+/// Parses the entry module and everything it imports, each once. Returns the entry's name too.
+fn closure<M: Source>(
+    file: &str,
+    text: &str,
+    mut read: impl FnMut(&str) -> std::io::Result<String>,
+    parse: impl Fn(&str, &str) -> Result<M, Diagnostic>,
+) -> Result<(String, BTreeMap<String, M>), Diagnostic> {
+    let first = parse(file, text)?;
+    let entry = first.name().to_owned();
+    let mut pending = vec![first];
+    let mut modules = BTreeMap::new();
+    let mut seen = std::collections::BTreeSet::from([entry.clone()]);
+    while let Some(module) = pending.pop() {
+        for import in module.imports() {
+            let name = &import.name;
+            if !seen.insert(name.clone()) {
+                continue;
+            }
+            let at = Location {
+                module: module.name().to_owned(),
+                span: import.span,
+            };
+            let source = read(name)
+                .map_err(|e| at.error("missing_import", format!("cannot read {name}.hn: {e}")))?;
+            let loaded = parse(name, &source)?;
+            if loaded.name() != name {
+                let message = format!("expected {name}, found {}", loaded.name());
+                return Err(at.error("wrong_module", message));
+            }
+            pending.push(loaded);
+        }
+        modules.insert(module.name().to_owned(), module);
+    }
+    Ok((entry, modules))
+}
+
+/// The links between modules, for finding circular imports.
+fn import_graph<M: Source>(modules: &BTreeMap<String, M>) -> cycles::Graph {
+    let edges = |name: &String, m: &M| {
+        let edge = |r: &Reference| {
+            let at = Location {
+                module: name.clone(),
+                span: r.span,
+            };
+            (r.name.clone(), at)
+        };
+        m.imports().iter().map(edge).collect()
+    };
+    modules
+        .iter()
+        .map(|(name, m)| (name.clone(), edges(name, m)))
+        .collect()
 }
 
 #[cfg(test)]

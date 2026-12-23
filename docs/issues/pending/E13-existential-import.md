@@ -42,5 +42,5 @@ Which words express Aristotle's inference and which existence commitments belong
 | - | - |
 | E13-01 | [Establish the source and independent Lean pair](../completed/E13-01-reference-pair.md) |
 | E13-02 | [Check permitted derivations and countermodels in Lean](../completed/E13-02-classical-checker.md) |
-| E13-03 | [Resolve a typed reconstruction in Hermeneia](E13-03-typed-reconstruction.md) |
+| E13-03 | [Resolve a typed reconstruction in Hermeneia](../completed/E13-03-typed-reconstruction.md) |
 | E13-04 | [Run the pair from source to report](E13-04-paired-runs.md) |

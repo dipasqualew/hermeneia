@@ -1,12 +1,15 @@
 # Aristotle's conversion of the universal affirmative
 
-One inference, checked twice under one classical logic. "Every B is A" yields "some A is B" when some B exists. Without that commitment there is a countermodel. The Lean checker accepts evidence for both runs, written by hand in [`tests/lean/`](../../tests/lean). Hermeneia does not produce that evidence from `.hn` yet: these files say what [E13](../../docs/issues/pending/E13-existential-import.md) should find.
+One inference, checked twice under one classical logic. "Every B is A" yields "some A is B" when some B exists. Without that commitment there is a countermodel. The Lean checker accepts evidence for both runs, written by hand in [`tests/lean/`](../../tests/lean). The pair is also written in `.hn`, but Hermeneia does not send that to Lean yet: `expected.json` says what [E13](../../docs/issues/pending/E13-existential-import.md) should find.
 
 | File | Contents | Kind |
 | - | - | - |
 | `passage.txt` | *Prior Analytics* I.2, complete | Source |
 | `source.json` | The edition, and the exact spans used | Source |
 | This page | How the words are modelled, and why | Editorial decisions |
+| `Aristotle.Terms.hn`, `Aristotle.Conversion.hn` | The vocabulary, the premise and the claim | Reconstruction |
+| `Aristotle.Commitments.hn` | "Some B exists" | Reconstruction |
+| `WithExistence.hn`, `WithoutExistence.hn` | What each run selects, and its evidence | Reconstruction |
 | `expected.json` | The two runs and the result expected of each | Expected results |
 | `reference/Conversion.lean` | Proofs of both results, written by hand | Independent reference |
 
@@ -21,6 +24,15 @@ lean -DwarningAsError=true fixtures/aristotle/reference/Conversion.lean
 ```
 
 No output and exit code `0` mean that both proofs check. `cargo test --offline --test aristotle_reference` runs the same check, and also that a damaged proof fails.
+
+## Resolve the reconstructions
+
+```sh
+cargo run -- resolve fixtures/aristotle/WithExistence.hn
+cargo run -- resolve fixtures/aristotle/WithoutExistence.hn
+```
+
+[Typed modules](../../docs/typed-modules.md) explains the syntax and the result. Both runs have the same shared modules, claim, premise and rules. The first also has `assume some_B_exists` and offers a derivation, where the second offers a countermodel. Neither command says whether the evidence is right.
 
 ## Source
 

@@ -1,6 +1,6 @@
 # Modules
 
-A module is a `.hn` file that declares vocabulary, principles, narrative rules or claims. A new story or system needs only modules: no Rust, and no rebuild. [Narration programs](language.md) are a separate kind of `.hn` file with their own grammar.
+A module is a `.hn` file that declares vocabulary, principles, narrative rules or claims. A new story or system needs only modules: no Rust, and no rebuild. [Narration programs](language.md) are a separate kind of `.hn` file with their own grammar, and so are [typed modules](typed-modules.md), for arguments to be checked in Lean.
 
 | Command | What it does with the entry module |
 | - | - |

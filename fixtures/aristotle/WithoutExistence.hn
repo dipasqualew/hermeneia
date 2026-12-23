@@ -1,0 +1,18 @@
+typed module WithoutExistence
+import Aristotle.Terms
+import Aristotle.Conversion
+import Aristotle.Commitments
+
+hermeneutic classical
+enable andIntro
+enable impliesElim
+enable everyElim
+enable someIntro
+enable someElim
+
+assume every_B_is_A
+
+countermodel nothing_is_B of some_A_is_B
+  note "One thing, which is A and not B. Every B is A, because there are none."
+  thing a: Thing
+  fact A(a)

@@ -2,7 +2,9 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::cycles::{Cycles, Graph, reject};
-use super::{Declaration, Diagnostic, Library, Literal, Location, Module, Operation, Role};
+use super::{
+    Declaration, Diagnostic, Library, Literal, Location, Module, Operation, Role, import_graph,
+};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Kind {
@@ -275,26 +277,7 @@ pub(super) fn library(
     entry: String,
     mut modules: BTreeMap<String, Module>,
 ) -> Result<Library, Vec<Diagnostic>> {
-    let imports = modules
-        .iter()
-        .map(|(name, m)| {
-            let edges = m
-                .imports
-                .iter()
-                .map(|r| {
-                    (
-                        r.name.clone(),
-                        Location {
-                            module: name.clone(),
-                            span: r.span,
-                        },
-                    )
-                })
-                .collect();
-            (name.clone(), edges)
-        })
-        .collect();
-    let mut imports = Cycles::find(&imports, "circular_import");
+    let mut imports = Cycles::find(&import_graph(&modules), "circular_import");
     let mut diagnostics = std::mem::take(&mut imports.diagnostics);
     let resolved = symbols(&mut modules)
         .and_then(|all| names(&imports.order, &all, &mut modules).map(|found| (all, found)));

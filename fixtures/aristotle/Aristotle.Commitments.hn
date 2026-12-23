@@ -1,0 +1,5 @@
+typed module Aristotle.Commitments
+import Aristotle.Terms
+
+commitment some_B_exists: some x: Thing, B(x)
+  note "Nothing in the passage says this. A reading on which every B is A already implies it would not need it."

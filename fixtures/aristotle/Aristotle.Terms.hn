@@ -1,0 +1,19 @@
+typed module Aristotle.Terms
+
+edition Jenkinson
+  work "Prior Analytics, Book I"
+  translator "A. J. Jenkinson"
+  url "https://classics.mit.edu/Aristotle/prior.1.i.html"
+  passage "passage.txt"
+  note "source.json has the checksum of the page and the spans. The Bekker numbers come from Wikisource."
+
+type Thing
+  note "Whatever the terms can be true of. There is always at least one thing, but it need not be A or B."
+
+primitive A(x: Thing)
+  source "every B is A" at 1069..1081 in Jenkinson "I.2 25a17"
+  note "The letter of the text. It is the predicate of the premise."
+
+primitive B(x: Thing)
+  source "every B is A" at 1069..1081 in Jenkinson "I.2 25a17"
+  note "The letter of the text. It is the subject of the premise."

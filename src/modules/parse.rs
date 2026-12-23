@@ -8,7 +8,7 @@ pub(super) fn start(file: &str) -> Location {
     location(file, 1, "")
 }
 
-fn location(module: &str, line: usize, raw: &str) -> Location {
+pub(super) fn location(module: &str, line: usize, raw: &str) -> Location {
     Location {
         module: module.to_owned(),
         span: Span {
@@ -27,7 +27,7 @@ const RESERVED_KINDS: [&str; 3] = [
     "unassessed",
 ];
 
-fn ident(name: &str) -> Result<String, &'static str> {
+pub(super) fn ident(name: &str) -> Result<String, &'static str> {
     if name.starts_with(|c: char| c.is_ascii_alphabetic())
         && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
     {
@@ -37,7 +37,7 @@ fn ident(name: &str) -> Result<String, &'static str> {
     }
 }
 
-fn qualified(name: &str) -> Result<String, &'static str> {
+pub(super) fn qualified(name: &str) -> Result<String, &'static str> {
     for part in name.split('.') {
         ident(part)?;
     }
@@ -71,7 +71,7 @@ fn conjunction(text: &str) -> Result<Vec<Literal>, &'static str> {
     text.split(" and ").map(literal).collect()
 }
 
-fn word(text: &str) -> (&str, &str) {
+pub(super) fn word(text: &str) -> (&str, &str) {
     text.split_once(char::is_whitespace)
         .map_or((text, ""), |(a, b)| (a, b.trim()))
 }
@@ -166,7 +166,7 @@ fn new(
     }
 }
 
-fn quoted(text: &str) -> Result<String, &'static str> {
+pub(super) fn quoted(text: &str) -> Result<String, &'static str> {
     serde_json::from_str(text).map_err(|_| "expected a quoted string")
 }
 
@@ -263,6 +263,10 @@ pub(super) fn module(file: &str, text: &str) -> Result<Module, Diagnostic> {
         .ok_or_else(|| start(file).error("syntax_error", "expected module header"))?;
     let header = location(file, i + 1, first);
     let (key, value) = word(first.trim());
+    if key == "typed" {
+        let message = "this is a typed module, which `hermeneia resolve` reads";
+        return Err(header.error("syntax_error", message));
+    }
     if key != "module" {
         return Err(header.error("syntax_error", "expected module header"));
     }

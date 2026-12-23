@@ -1,0 +1,12 @@
+typed module Aristotle.Conversion
+import Aristotle.Terms
+
+premise every_B_is_A: every x: Thing, B(x) implies A(x)
+  source "every B is A" at 1069..1081 in Jenkinson "I.2 25a17"
+  note "The modern reading, which does not assert that there is a B."
+
+claim some_A_is_B: some x: Thing, A(x) and B(x)
+  source "if every B is A then some A is B" at 1066..1098 in Jenkinson "I.2 25a17-18"
+  source "some A is B" at 1087..1098 in Jenkinson "I.2 25a17-18"
+  from every_B_is_A
+  note "The text gives no other ground here. Its own argument follows at 25a18-19 and is not reconstructed."

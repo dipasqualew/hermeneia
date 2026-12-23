@@ -1,6 +1,6 @@
 # 002 · Check derivability in one declared classical fragment
 
-Planning decision for [E13](../issues/pending/E13-existential-import.md) and [E14](../issues/pending/E14-ancient-corpus.md). The Lean checker is [implemented](#the-fragment-as-implemented). Lowering from `.hn` is pending. [Decision 001](001-reconstructions.md) still describes the Rust reconstruction checker.
+Planning decision for [E13](../issues/pending/E13-existential-import.md) and [E14](../issues/pending/E14-ancient-corpus.md). The Lean checker is [implemented](#the-fragment-as-implemented). [Typed modules](../typed-modules.md) express a reconstruction in `.hn`. Lowering them to Lean is pending. [Decision 001](001-reconstructions.md) still describes the Rust reconstruction checker.
 
 ## Why change the checker?
 

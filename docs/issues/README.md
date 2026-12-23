@@ -42,7 +42,7 @@ Each issue states its **goal**, **tasks**, **acceptance criteria** and **notes**
 
 ## Index
 
-**Next issue · [E13-03 — Resolve a typed reconstruction in Hermeneia](pending/E13-03-typed-reconstruction.md).** The [source and independent references](../../fixtures/aristotle/README.md) and the [Lean checker](../decisions/002-lean-derivability.md#the-fragment-as-implemented) are ready. Finish both runs from `.hn` through Lean before extending the same pipeline to all seven checks.
+**Next issue · [E13-04 — Run the pair from source to report](pending/E13-04-paired-runs.md).** Both runs of the [pair](../../fixtures/aristotle/README.md) now resolve from [typed modules](../typed-modules.md), and the [Lean checker](../decisions/002-lean-derivability.md#the-fragment-as-implemented) is ready. Connect the two and report the verdicts before extending the same pipeline to all seven checks.
 
 Delivery follows priority, independent of ID. E1, E2, E3, E5, E7, E8, E9 and E10 are complete. [Decision 002](../decisions/002-lean-derivability.md) sets the [next milestone](../../brief.md#milestone-requirements). [Decision 001](../decisions/001-reconstructions.md) explains the existing reconstruction path.
 

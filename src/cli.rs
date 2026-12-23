@@ -7,10 +7,13 @@ use std::io::Write;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::Path;
 
+use serde::Serialize;
+
 use crate::VERSION;
 use crate::compile::{self, AdjacentForward, check_header, compile};
 use crate::hermeneutic::{Hermeneutic, registry};
 use crate::modules::compare::{Saved, compare};
+use crate::modules::typed::Reconstruction;
 use crate::modules::{Diagnostic, Library, catalogue};
 use crate::report::{
     Reading, SourceCheck, check_sources, internal_error_report, mismatch_report, one_line, packet,
@@ -41,6 +44,7 @@ usage: hermeneia [-h] [--version]
        hermeneia compile PROGRAM.hn --hermeneutic ID|READING.hn [-I LIBRARY]
                          [--disable-rule NAME]... [-o REPORT.json]
        hermeneia check ENTRY.hn [-I LIBRARY] [-o REPORT.json]
+       hermeneia resolve ENTRY.hn [-I LIBRARY] [-o RESOLVED.json]
        hermeneia compare BEFORE.json AFTER.json [-o COMPARISON.json]
        hermeneia hermeneutics list [-I DIR]
        hermeneia hermeneutics show ID|READING.hn [-I LIBRARY]
@@ -62,6 +66,8 @@ commands:
   hermeneutics show    show the vocabulary and rules of one reading
   packet               print Markdown instructions that ask a model to translate a passage into
                        a narration program for one reading
+  resolve              resolve the names, types and grounds of a typed reconstruction, without
+                       judging its claims
   view                 turn a saved report from compile or check into a page to read in a browser
 
 options:
@@ -75,7 +81,7 @@ compile options:
   --disable-rule NAME  switch off one of its rules, for control experiments and tests;
                        can be repeated, and the report records it
 
-options of compile and check:
+options of compile, check and resolve:
   -I LIBRARY           a second directory for imports, after the entry module's own
   -o REPORT.json       write the report to a file instead of stdout
 
@@ -128,6 +134,7 @@ pub fn run(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
                 Err(message) => usage_error(&message, err),
             }
         }
+        Some("resolve") => run_resolve(&args[1..], out, err),
         Some("check-translation") => run_check_translation(&args[1..], out, err),
         Some("compare") => run_compare(&args[1..], out, err),
         Some("hermeneutics") => run_hermeneutics(&args[1..], out, err),
@@ -151,7 +158,7 @@ fn usage_error(message: &str, err: &mut impl Write) -> u8 {
     EXIT_USAGE
 }
 
-/// The arguments of `hermeneia compile`.
+/// The arguments of `hermeneia compile`, `check` and `resolve`.
 #[derive(Debug, PartialEq, Eq)]
 struct CompileArgs {
     program: String,
@@ -756,26 +763,69 @@ fn check_file(args: &CompileArgs) -> Outcome {
             ),
             message: module_messages(&library.diagnostics),
         },
-        Err(errors) => {
-            // Cycles come first, and the error that stopped the run last.
-            let status = match errors.last().expect("a failure has a diagnostic").code {
-                "syntax_error" => "syntax_error",
-                "read_error" => "read_error",
-                _ => "declaration_error",
-            };
-            Outcome {
-                code: if status == "read_error" {
-                    EXIT_USAGE
-                } else {
-                    EXIT_SYNTAX
-                },
-                report: format!(
-                    "{:#}\n",
-                    serde_json::json!({"status":status,"claims":[],"diagnostics":errors})
-                ),
-                message: module_messages(&errors),
-            }
-        }
+        Err(errors) => failure(
+            &errors,
+            |status| serde_json::json!({"status":status,"claims":[],"diagnostics":errors}),
+        ),
+    }
+}
+
+fn run_resolve(args: &[String], out: &mut impl Write, err: &mut impl Write) -> u8 {
+    if args.iter().any(|arg| arg == "-h" || arg == "--help") {
+        return print_help(out);
+    }
+    let result = CompileArgs::parse(args, true).and_then(|args| {
+        let outcome = catch_internal_errors(|| Ok(resolve_file(&args)))?;
+        Ok((args, outcome))
+    });
+    match result {
+        Ok((args, outcome)) => deliver(&outcome, args.output.as_deref(), out, err),
+        Err(message) => usage_error(&message, err),
+    }
+}
+
+/// A resolved reconstruction. The status says that it is well formed, never that a claim holds.
+#[derive(Serialize)]
+struct Resolved {
+    status: &'static str,
+    #[serde(flatten)]
+    reconstruction: Reconstruction,
+}
+
+fn resolve_file(args: &CompileArgs) -> Outcome {
+    let library = args.library.as_deref().map(Path::new);
+    match Reconstruction::load(Path::new(&args.program), library) {
+        Ok(reconstruction) => Outcome {
+            code: EXIT_OK,
+            report: to_json(&Resolved {
+                status: "resolved",
+                reconstruction,
+            }),
+            message: None,
+        },
+        Err(errors) => failure(
+            &errors,
+            |status| serde_json::json!({"status":status,"diagnostics":errors}),
+        ),
+    }
+}
+
+/// The outcome when modules cannot be used. `report` gets the status.
+fn failure(errors: &[Diagnostic], report: impl FnOnce(&str) -> serde_json::Value) -> Outcome {
+    // Cycles come first, and the error that stopped the run last.
+    let status = match errors.last().expect("a failure has a diagnostic").code {
+        "syntax_error" => "syntax_error",
+        "read_error" => "read_error",
+        _ => "declaration_error",
+    };
+    Outcome {
+        code: if status == "read_error" {
+            EXIT_USAGE
+        } else {
+            EXIT_SYNTAX
+        },
+        report: format!("{:#}\n", report(status)),
+        message: module_messages(errors),
     }
 }
 
