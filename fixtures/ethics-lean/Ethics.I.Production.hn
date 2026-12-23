@@ -1,0 +1,197 @@
+typed module Ethics.I.Production
+import Std.Things
+import Std.Causation
+import Ethics.I.Definitions
+import Ethics.I.Axioms
+import Ethics.I.Propositions
+import Ethics.I.Existence
+import Ethics.I.Unity
+
+primitive WithinInfiniteIntellect(x: Thing)
+  source "all things which can fall within the sphere of infinite intellect" at 31371..31436 in Elwes "I P16"
+
+primitive FollowsFromNatureOf(x: Thing, y: Thing)
+  source "From the necessity of the divine nature must follow" at 31264..31315 in Elwes "I P16"
+  note "x follows from the necessity of y's nature. Kept apart from `FollowsFrom`, which A3 says of a given cause."
+
+primitive PropertyOf(p: Thing, x: Thing)
+  source "from the given definition of any thing the intellect infers several properties" at 31521..31599 in Elwes "I P16 dem"
+
+premise P16_dem_properties: every x: Thing, every p: Thing, PropertyOf(p, x) implies FollowsFromNatureOf(p, x)
+  source "from the given definition of any thing the intellect infers several properties, which really necessarily follow therefrom" at 31521..31642 in Elwes "I P16 dem"
+
+claim P16: not some g: Thing, some x: Thing, God(g) and WithinInfiniteIntellect(x) and not FollowsFromNatureOf(x, g)
+  source "From the necessity of the divine nature must follow an infinite number of things in infinite ways-that is, all things which can fall within the sphere of infinite intellect." at 31264..31437 in Elwes "I P16"
+  source "as the divine nature has absolutely infinite attributes (by Def. vi.), of which each expresses infinite essence after its kind, it follows that from the necessity of its nature an infinite number of things (that is, everything which can fall within the sphere of an infinite intellect) must necessarily follow" at 31887..32196 in Elwes "I P16 dem"
+  from P16_dem_properties
+  note "Keeps the `all things` and leaves out the infinite number and the infinite ways, which the formulas cannot count."
+
+claim P16_C1: not some g: Thing, some x: Thing, God(g) and WithinInfiniteIntellect(x) and not CauseOf(g, x)
+  source "God is the efficient cause of all that can fall within the sphere of an infinite intellect" at 32253..32343 in Elwes "I P16 C1"
+  from P16
+
+primitive CausesByAccident(c: Thing, x: Thing)
+  source "through an accident of his nature" at 32427..32460 in Elwes "I P16 C2"
+
+claim P16_C2: not some g: Thing, some x: Thing, God(g) and WithinInfiniteIntellect(x) and CausesByAccident(g, x)
+  source "God is a cause in himself, and not through an accident of his nature" at 32392..32460 in Elwes "I P16 C2"
+  from P16
+
+claim P16_C3: not some g: Thing, God(g) and CausedFromOutside(g)
+  source "God is the absolutely first cause" at 32515..32548 in Elwes "I P16 C3"
+  from P16
+  note "First is read as having no cause outside him. The derivation uses the corollary to P6, and not P16."
+
+claim P17_dem_in_god: not some g: Thing, some x: Thing, God(g) and Exists(x) and not In(x, g)
+  source "without God nothing can be nor be conceived ; but that all things are in God" at 32939..33015 in Elwes "I P17 dem"
+  from P15
+  note "P15 says that things are in something that is God. This says it of whatever is God, so that later proofs can keep to one God."
+
+claim P17: not some g: Thing, God(g) and not (DeterminedBy(g, g) and not Constrained(g))
+  source "God acts solely by the laws of his own nature, and is not constrained by anyone." at 32571..32651 in Elwes "I P17"
+  source "Wherefore nothing can exist outside himself, whereby he can be conditioned or constrained to act." at 33017..33114 in Elwes "I P17 dem"
+  from P16, P15, P17_dem_in_god
+  note "To act by the laws of one's own nature is read as to be determined by oneself, as in D7."
+
+primitive MovesToAct(c: Thing, x: Thing)
+  source "moves God to act" at 33369..33385 in Elwes "I P17 C1"
+
+claim P17_C1: not some g: Thing, some c: Thing, God(g) and Other(c, g) and MovesToAct(c, g)
+  source "there can be no cause which, either extrinsically or intrinsically, besides the perfection of his own nature, moves God to act" at 33259..33385 in Elwes "I P17 C1"
+  from P17
+
+claim P17_C2_free: not some g: Thing, God(g) and not Free(g)
+  source "wherefore God is (by Def. vii.) the sole free cause" at 33612..33663 in Elwes "I P17 C2"
+  from P11, P17
+
+claim P17_C2: not some g: Thing, some x: Thing, God(g) and Exists(x) and Other(g, x) and Free(x)
+  source "God is the sole free cause" at 33434..33460 in Elwes "I P17 C2"
+  source "For God alone exists by the sole necessity of his nature (by Prop. xi. and Prop. xiv., Coroll. i.)" at 33462..33560 in Elwes "I P17 C2"
+  from P11, P14_C1, P14
+  note "The other half, that nothing besides God is free."
+
+primitive CanWithhold(c: Thing, x: Thing)
+  source "bring it about, that those things which we have said follow from his nature—that is, which are in his power, should not come to pass" at 33759..33891 in Elwes "I P17 n"
+
+claim P17_n_withhold: not some g: Thing, some x: Thing, God(g) and FollowsFromNatureOf(x, g) and CanWithhold(g, x)
+  source "But this is the same as if they said, that God could bring it about, that it should follow from the nature of a triangle that its three interior angles should not be equal to two right angles ; or that from a given cause no effect should follow, which is absurd." at 33927..34189 in Elwes "I P17 n"
+  from A3
+  note "Against those who call God free because he could withhold what follows from him."
+
+primitive UnableToCreate(c: Thing, x: Thing)
+  source "which he will never be able to create" at 35929..35966 in Elwes "I P17 n"
+
+claim P17_n_omnipotence: not some g: Thing, some x: Thing, God(g) and WithinInfiniteIntellect(x) and UnableToCreate(g, x)
+  source "otherwise, we are compelled to confess that God understands an infinite number of creatable things, which he will never be able to create" at 35829..35966 in Elwes "I P17 n"
+  source "from God's supreme power, or infinite nature, an infinite number of things-that is, all things have necessarily flowed forth in an infinite number of ways" at 35234..35388 in Elwes "I P17 n"
+  from P16
+
+primitive ConstitutesEssenceOf(i: Thing, g: Thing)
+  source "intellect and will, which should constitute the essence of God" at 36622..36684 in Elwes "I P17 n"
+
+primitive DivineIntellectOf(i: Thing, g: Thing)
+  source "the intellect of God" at 37377..37397 in Elwes "I P17 n"
+
+primitive HumanIntellect(i: Thing)
+  source "our intellect" at 38743..38756 in Elwes "I P17 n"
+
+primitive CauseOfEssence(c: Thing, x: Thing)
+  source "the cause of things, both of their essence and of their existence" at 37505..37570 in Elwes "I P17 n"
+  note "c is the cause of the essence of x. A man is not this of another man."
+
+primitive DifferInEssence(x: Thing, y: Thing)
+  source "differ from them in respect to its essence" at 37833..37875 in Elwes "I P17 n"
+
+primitive DifferInExistence(x: Thing, y: Thing)
+  source "must be different in existence" at 38209..38239 in Elwes "I P17 n"
+
+premise P17_n_differ: every c: Thing, every x: Thing, (CauseOf(c, x) implies DifferInExistence(c, x)) and (CauseOfEssence(c, x) implies DifferInEssence(c, x))
+  source "For a cause differs from a thing it causes, precisely in the quality which the latter gains from the former." at 37910..38018 in Elwes "I P17 n"
+  note "The example of the two men has only the first half: one causes the existence of the other, and not the essence."
+
+claim P17_n_cause: not some g: Thing, some i: Thing, some x: Thing, God(g) and DivineIntellectOf(i, g) and ConstitutesEssenceOf(i, g) and WithinInfiniteIntellect(x) and not (CauseOf(i, x) and CauseOfEssence(i, x))
+  source "Wherefore the intellect of God, in so far as it is conceived to constitute God's essence, is, in reality, the cause of things, both of their essence and of their existence." at 37399..37571 in Elwes "I P17 n"
+  from P16_C1
+  note "Open. The text goes from what God causes to what his intellect causes, on the hypothesis that the intellect is his essence. The formulas have no such identity."
+
+premise P17_n_ours: every g: Thing, every i: Thing, every h: Thing, God(g) and DivineIntellectOf(i, g) and ConstitutesEssenceOf(i, g) and HumanIntellect(h) implies CauseOf(i, h) and CauseOfEssence(i, h)
+  source "Now the intellect of God is the cause both of the essence and the existence of our intellect" at 38664..38756 in Elwes "I P17 n"
+  note "Taken as stated. The text draws it from P17_n_cause, which is open."
+
+claim P17_n_intellect: not some g: Thing, some i: Thing, some h: Thing, God(g) and DivineIntellectOf(i, g) and ConstitutesEssenceOf(i, g) and HumanIntellect(h) and not (DifferInEssence(i, h) and DifferInExistence(i, h))
+  source "therefore, the intellect of God in so far as it is conceived to constitute the divine essence, differs from our intellect both in respect to essence and in respect to existence" at 38759..38935 in Elwes "I P17 n"
+  from P17_n_differ, P17_n_ours
+  note "`The reasoning would be identical in the case of the will.`"
+
+define IndwellingCauseOf(c: Thing, x: Thing) := CauseOf(c, x) and In(x, c)
+  source "the indwelling and not the transient cause" at 39121..39163 in Elwes "I P18"
+  note "A transient cause is read as a cause of what is not in it."
+
+claim P18_dem_through_god: not some g: Thing, some x: Thing, God(g) and Exists(x) and not ConceivedThrough(x, g)
+  source "All things which are, are in God, and must be conceived through God (by Prop. xv.)" at 39199..39281 in Elwes "I P18 dem"
+  from P15_conceived
+  note "As P17_dem_in_god, for being conceived."
+
+claim P18: not some g: Thing, some x: Thing, God(g) and Exists(x) and not IndwellingCauseOf(g, x)
+  source "God is the indwelling and not the transient cause of all things." at 39114..39178 in Elwes "I P18"
+  source "God is the cause of those things which are in him" at 39321..39370 in Elwes "I P18 dem"
+  from P15, P16_C1, P14, P17_dem_in_god
+
+claim P19: not some g: Thing, God(g) and not Eternal(g)
+  source "God, and all the attributes of God, are eternal." at 39634..39682 in Elwes "I P19"
+  source "existence appertains to its nature, or (what is the same thing) follows from its definition ; therefore, God is eternal (by Def. viii.)" at 39800..39935 in Elwes "I P19 dem"
+  from P11, P7
+  note "The first half. The derivation does without P11."
+
+primitive EternalAttribute(a: Attribute)
+  source "all the attributes of God, are eternal" at 39643..39681 in Elwes "I P19"
+  note "`Eternal` is said of things."
+
+claim P19_attributes: not some g: Thing, some a: Attribute, God(g) and AttributeOf(a, g) and not EternalAttribute(a)
+  source "Now eternity appertains to the nature of substance (as I have already shown in Prop. vii.) ; therefore, eternity must appertain to each of the attributes, and thus all are eternal." at 40178..40358 in Elwes "I P19 dem"
+  from P7, P19
+
+primitive ExistenceIsEternalTruth(x: Thing)
+  source "the existence of God, like his essence, is an eternal truth" at 40541..40600 in Elwes "I P19 n"
+
+claim P19_n: not some g: Thing, God(g) and not ExistenceIsEternalTruth(g)
+  source "it is evident, I repeat, from that proof, that the existence of God, like his essence, is an eternal truth" at 40494..40600 in Elwes "I P19 n"
+  from P11
+
+primitive ExplainsExistence(a: Attribute, x: Thing)
+  source "explain at the same time his eternal existence" at 41056..41102 in Elwes "I P20 dem"
+
+primitive ExistenceIsEssence(x: Thing)
+  source "The existence of God and his essence are one and the same." at 40777..40835 in Elwes "I P20"
+
+claim P20: not some g: Thing, God(g) and not ExistenceIsEssence(g)
+  source "The existence of God and his essence are one and the same." at 40777..40835 in Elwes "I P20"
+  source "that which constitutes God's essence constitutes at the same time his existence" at 41119..41198 in Elwes "I P20 dem"
+  from P19_attributes
+  note "By D4 an attribute already constitutes the essence, so the proof only has to show that it also explains the existence."
+
+claim P20_C1: not some g: Thing, God(g) and not ExistenceIsEternalTruth(g)
+  source "God's existence, like his essence, is an eternal truth" at 41320..41374 in Elwes "I P20 C1"
+  from P20
+  note "Says the same as P19_n, by another route."
+
+primitive ChangeableInExistence(x: Thing)
+  source "changed in respect to existence" at 41503..41534 in Elwes "I P20 C2"
+
+primitive ChangeableInEssence(x: Thing)
+  source "changed in respect to essence" at 41565..41594 in Elwes "I P20 C2"
+
+primitive ChangeableAttribute(a: Attribute)
+  source "all the attributes of God, are unchangeable" at 41437..41480 in Elwes "I P20 C2"
+
+premise P20_C2_essence: every x: Thing, not ChangeableInEssence(x)
+  source "changed in respect to essence—that is, obviously, be changed from true to false, which is absurd" at 41565..41661 in Elwes "I P20 C2"
+
+claim P20_C2: not some g: Thing, God(g) and ChangeableInExistence(g)
+  source "God, and all the attributes of God, are unchangeable" at 41428..41480 in Elwes "I P20 C2"
+  source "if they could be changed in respect to existence, they must also be able to be changed in respect to essence" at 41486..41594 in Elwes "I P20 C2"
+  from P20, P20_C2_essence
+
+claim P20_C2_attributes: not some g: Thing, some a: Attribute, God(g) and AttributeOf(a, g) and ChangeableAttribute(a)
+  source "God, and all the attributes of God, are unchangeable" at 41428..41480 in Elwes "I P20 C2"
+  from P20, P20_C2_essence

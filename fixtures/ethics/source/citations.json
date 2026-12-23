@@ -464,6 +464,537 @@
         {"printed": "Props. viii., v., xii.", "to": ["I P8", "I P5", "I P12"]},
         {"printed": "Prop. xiv.", "to": ["I P14"]}
       ]
+    },
+    {
+      "locator": "I P16",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P16 dem",
+      "kind": "demonstration",
+      "of": "I P16",
+      "citations": [
+        {"printed": "Def. vi.", "to": ["I D6"]}
+      ]
+    },
+    {
+      "locator": "I P16 C1",
+      "kind": "corollary",
+      "of": "I P16",
+      "citations": []
+    },
+    {
+      "locator": "I P16 C2",
+      "kind": "corollary",
+      "of": "I P16",
+      "citations": []
+    },
+    {
+      "locator": "I P16 C3",
+      "kind": "corollary",
+      "of": "I P16",
+      "citations": []
+    },
+    {
+      "locator": "I P17",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P17 dem",
+      "kind": "demonstration",
+      "of": "I P17",
+      "citations": [
+        {"printed": "Prop. xvi.", "to": ["I P16"]},
+        {"printed": "Prop. xv.", "to": ["I P15"]}
+      ]
+    },
+    {
+      "locator": "I P17 C1",
+      "kind": "corollary",
+      "of": "I P17",
+      "citations": []
+    },
+    {
+      "locator": "I P17 C2",
+      "kind": "corollary",
+      "of": "I P17",
+      "citations": [
+        {"printed": "Prop. xi.", "to": ["I P11"]},
+        {"printed": "Prop. xiv., Coroll. i.", "to": ["I P14 C1"]},
+        {"printed": "Def. vii.", "to": ["I D7"]}
+      ]
+    },
+    {
+      "locator": "I P17 n",
+      "kind": "note",
+      "of": "I P17",
+      "citations": [
+        {"printed": "Prop. xvi.", "to": ["I P16"]},
+        {"printed": "Prop. xvi., Coroll. i.", "to": ["I P16 C1"]}
+      ]
+    },
+    {
+      "locator": "I P18",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P18 dem",
+      "kind": "demonstration",
+      "of": "I P18",
+      "citations": [
+        {"printed": "Prop. xv.", "to": ["I P15"]},
+        {"printed": "Prop. xvi., Coroll. i.", "to": ["I P16 C1"]},
+        {"printed": "Prop. xiv.", "to": ["I P14"]}
+      ]
+    },
+    {
+      "locator": "I P19",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P19 dem",
+      "kind": "demonstration",
+      "of": "I P19",
+      "citations": [
+        {"printed": "Def. vi.", "to": ["I D6"]},
+        {"printed": "Prop. xi.", "to": ["I P11"]},
+        {"printed": "Prop. vii.", "to": ["I P7"]},
+        {"printed": "Def. viii.", "to": ["I D8"]},
+        {"printed": "Def. iv.", "to": ["I D4"]},
+        {"printed": "Prop. vii.", "to": ["I P7"]}
+      ]
+    },
+    {
+      "locator": "I P19 n",
+      "kind": "note",
+      "of": "I P19",
+      "citations": [
+        {"printed": "Prop. xi.", "to": ["I P11"]},
+        {"printed": "Prop. xix. of my \"Principles of the Cartesian Philosophy\"", "to": [], "elsewhere": "Principles of the Cartesian Philosophy, I P19"}
+      ]
+    },
+    {
+      "locator": "I P20",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P20 dem",
+      "kind": "demonstration",
+      "of": "I P20",
+      "citations": [
+        {"printed": "last Prop.", "to": ["I P19"]},
+        {"printed": "Def. viii.", "to": ["I D8"]}
+      ]
+    },
+    {
+      "locator": "I P20 C1",
+      "kind": "corollary",
+      "of": "I P20",
+      "citations": []
+    },
+    {
+      "locator": "I P20 C2",
+      "kind": "corollary",
+      "of": "I P20",
+      "citations": []
+    },
+    {
+      "locator": "I P21",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P21 dem",
+      "kind": "demonstration",
+      "of": "I P21",
+      "citations": [
+        {"printed": "Prop. xi.", "to": ["I P11"]},
+        {"printed": "Def. ii.", "to": ["I D2"]},
+        {"printed": "Prop. xi.", "to": ["I P11"]},
+        {"printed": "Prop. xi.", "to": ["I P11"]},
+        {"printed": "Prop. xx., Coroll. ii.", "to": ["I P20 C2"]}
+      ]
+    },
+    {
+      "locator": "I P22",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P22 dem",
+      "kind": "demonstration",
+      "of": "I P22",
+      "citations": [
+        {"printed": "the preceding one", "to": ["I P21 dem"]}
+      ]
+    },
+    {
+      "locator": "I P23",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P23 dem",
+      "kind": "demonstration",
+      "of": "I P23",
+      "citations": [
+        {"printed": "Def. v.", "to": ["I D5"]},
+        {"printed": "Prop. xv.", "to": ["I P15"]},
+        {"printed": "Def. viii.", "to": ["I D8"]},
+        {"printed": "Prop. xxi.", "to": ["I P21"]},
+        {"printed": "Prop. xxii.", "to": ["I P22"]}
+      ]
+    },
+    {
+      "locator": "I P24",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P24 dem",
+      "kind": "demonstration",
+      "of": "I P24",
+      "citations": [
+        {"printed": "Def. i.", "to": ["I D1"]}
+      ]
+    },
+    {
+      "locator": "I P24 C",
+      "kind": "corollary",
+      "of": "I P24",
+      "citations": [
+        {"printed": "Prop. xiv. Coroll. i.", "to": ["I P14 C1"]}
+      ]
+    },
+    {
+      "locator": "I P25",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P25 dem",
+      "kind": "demonstration",
+      "of": "I P25",
+      "citations": [
+        {"printed": "Ax. iv.", "to": ["I A4"]},
+        {"printed": "Prop. xv.", "to": ["I P15"]}
+      ]
+    },
+    {
+      "locator": "I P25 n",
+      "kind": "note",
+      "of": "I P25",
+      "citations": [
+        {"printed": "Prop. xvi.", "to": ["I P16"]}
+      ]
+    },
+    {
+      "locator": "I P25 C",
+      "kind": "corollary",
+      "of": "I P25",
+      "citations": [
+        {"printed": "Prop. xv.", "to": ["I P15"]},
+        {"printed": "Def. v.", "to": ["I D5"]}
+      ]
+    },
+    {
+      "locator": "I P26",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P26 dem",
+      "kind": "demonstration",
+      "of": "I P26",
+      "citations": [
+        {"printed": "Props. xxv. and xvi.", "to": ["I P25", "I P16"]}
+      ]
+    },
+    {
+      "locator": "I P27",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P27 dem",
+      "kind": "demonstration",
+      "of": "I P27",
+      "citations": [
+        {"printed": "third axiom", "to": ["I A3"]}
+      ]
+    },
+    {
+      "locator": "I P28",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P28 dem",
+      "kind": "demonstration",
+      "of": "I P28",
+      "citations": [
+        {"printed": "Prop. xxvi.", "to": ["I P26"]},
+        {"printed": "Prop. xxiv., Coroll.", "to": ["I P24 C"]},
+        {"printed": "Prop. xxi.", "to": ["I P21"]},
+        {"printed": "Ax. i.", "to": ["I A1"]},
+        {"printed": "Def. iii., v.", "to": ["I D3", "I D5"]}
+      ]
+    },
+    {
+      "locator": "I P28 n",
+      "kind": "note",
+      "of": "I P28",
+      "citations": [
+        {"printed": "Prop. xv.", "to": ["I P15"]},
+        {"printed": "Prop. xxiv. Coroll.", "to": ["I P24 C"]}
+      ]
+    },
+    {
+      "locator": "I P29",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P29 dem",
+      "kind": "demonstration",
+      "of": "I P29",
+      "citations": [
+        {"printed": "Prop. xv.", "to": ["I P15"]},
+        {"printed": "Prop. xi.", "to": ["I P11"]},
+        {"printed": "Prop. xvi.", "to": ["I P16"]},
+        {"printed": "Prop. xxvii.", "to": ["I P27"]},
+        {"printed": "Prop. xxiv, Coroll.", "to": ["I P24 C"]},
+        {"printed": "Prop. xxvi.", "to": ["I P26"]},
+        {"printed": "Prop. xxvi.", "to": ["I P26"]}
+      ]
+    },
+    {
+      "locator": "I P29 n",
+      "kind": "note",
+      "of": "I P29",
+      "citations": [
+        {"printed": "Prop. xiv., Coroll. i.", "to": ["I P14 C1"]},
+        {"printed": "Prop. xvii., Coroll. ii", "to": ["I P17 C2"]}
+      ]
+    },
+    {
+      "locator": "I P30",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P30 dem",
+      "kind": "demonstration",
+      "of": "I P30",
+      "citations": [
+        {"printed": "Ax. vi.", "to": ["I A6"]},
+        {"printed": "Prop. xiv., Coroll. i.", "to": ["I P14 C1"]},
+        {"printed": "Prop. xv.", "to": ["I P15"]}
+      ]
+    },
+    {
+      "locator": "I P31",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P31 dem",
+      "kind": "demonstration",
+      "of": "I P31",
+      "citations": [
+        {"printed": "Def. v.", "to": ["I D5"]},
+        {"printed": "Prop. xv.", "to": ["I P15"]},
+        {"printed": "Def. vi.", "to": ["I D6"]}
+      ]
+    },
+    {
+      "locator": "I P31 n",
+      "kind": "note",
+      "of": "I P31",
+      "citations": []
+    },
+    {
+      "locator": "I P32",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P32 dem",
+      "kind": "demonstration",
+      "of": "I P32",
+      "citations": [
+        {"printed": "Prop. xxviii.", "to": ["I P28"]},
+        {"printed": "Prop. xxiii.", "to": ["I P23"]},
+        {"printed": "Def. vii.", "to": ["I D7"]}
+      ]
+    },
+    {
+      "locator": "I P32 C1",
+      "kind": "corollary",
+      "of": "I P32",
+      "citations": []
+    },
+    {
+      "locator": "I P32 C2",
+      "kind": "corollary",
+      "of": "I P32",
+      "citations": [
+        {"printed": "Prop. xxix.", "to": ["I P29"]}
+      ]
+    },
+    {
+      "locator": "I P33",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P33 dem",
+      "kind": "demonstration",
+      "of": "I P33",
+      "citations": [
+        {"printed": "Prop. xvi.", "to": ["I P16"]},
+        {"printed": "Prop. xxix.", "to": ["I P29"]},
+        {"printed": "Prop. xi.", "to": ["I P11"]},
+        {"printed": "Prop. xiv., Coroll. i.", "to": ["I P14 C1"]}
+      ]
+    },
+    {
+      "locator": "I P33 n1",
+      "kind": "note",
+      "of": "I P33",
+      "citations": []
+    },
+    {
+      "locator": "I P33 n2",
+      "kind": "note",
+      "of": "I P33",
+      "citations": [
+        {"printed": "Def. vii.", "to": ["I D7"]},
+        {"printed": "note to Prop. xvii.", "to": ["I P17 n"]}
+      ]
+    },
+    {
+      "locator": "I P34",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P34 dem",
+      "kind": "demonstration",
+      "of": "I P34",
+      "citations": [
+        {"printed": "Prop. xi.", "to": ["I P11"]},
+        {"printed": "Prop. xvi. and Coroll.", "to": ["I P16", "I P16 C2"]}
+      ]
+    },
+    {
+      "locator": "I P35",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P35 dem",
+      "kind": "demonstration",
+      "of": "I P35",
+      "citations": [
+        {"printed": "last Prop.", "to": ["I P34"]}
+      ]
+    },
+    {
+      "locator": "I P36",
+      "kind": "proposition",
+      "citations": []
+    },
+    {
+      "locator": "I P36 dem",
+      "kind": "demonstration",
+      "of": "I P36",
+      "citations": [
+        {"printed": "Prop. xxv., Coroll.", "to": ["I P25 C"]},
+        {"printed": "Prop. xxxiv.", "to": ["I P34"]},
+        {"printed": "Prop. xvi.", "to": ["I P16"]}
+      ]
+    },
+    {
+      "locator": "I App 1",
+      "kind": "appendix",
+      "citations": []
+    },
+    {
+      "locator": "I App 2",
+      "kind": "appendix",
+      "citations": []
+    },
+    {
+      "locator": "I App 3",
+      "kind": "appendix",
+      "citations": []
+    },
+    {
+      "locator": "I App 4",
+      "kind": "appendix",
+      "citations": []
+    },
+    {
+      "locator": "I App 5",
+      "kind": "appendix",
+      "citations": []
+    },
+    {
+      "locator": "I App 6",
+      "kind": "appendix",
+      "citations": [
+        {"printed": "Prop. xvi.", "to": ["I P16"]},
+        {"printed": "Corollary of Prop. xxxii.", "to": ["I P32 C2"]},
+        {"printed": "Props. xxi., xxii., xxiii.", "to": ["I P21", "I P22", "I P23"]}
+      ]
+    },
+    {
+      "locator": "I App 7",
+      "kind": "appendix",
+      "citations": []
+    },
+    {
+      "locator": "I App 8",
+      "kind": "appendix",
+      "citations": []
+    },
+    {
+      "locator": "I App 9",
+      "kind": "appendix",
+      "citations": []
+    },
+    {
+      "locator": "I App 10",
+      "kind": "appendix",
+      "citations": []
+    },
+    {
+      "locator": "I App 11",
+      "kind": "appendix",
+      "citations": []
+    },
+    {
+      "locator": "I App 12",
+      "kind": "appendix",
+      "citations": []
+    },
+    {
+      "locator": "I App 13",
+      "kind": "appendix",
+      "citations": []
+    },
+    {
+      "locator": "I App 14",
+      "kind": "appendix",
+      "citations": [
+        {"printed": "Prop. xvi.", "to": ["I P16"]}
+      ]
     }
   ]
 }

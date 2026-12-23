@@ -1,0 +1,229 @@
+typed module Ethics.I.Necessity
+import Std.Things
+import Std.Causation
+import Ethics.I.Definitions
+import Ethics.I.Axioms
+import Ethics.I.Propositions
+import Ethics.I.Existence
+import Ethics.I.Unity
+import Ethics.I.Production
+import Ethics.I.Modes
+
+primitive IntellectInFunction(i: Thing)
+  source "Intellect, in function (actu) finite, or in function infinite" at 53856..53917 in Elwes "I P30"
+
+primitive Comprehends(i: Thing, x: Thing)
+  source "must comprehend the attributes of God and the modifications of God" at 53919..53985 in Elwes "I P30"
+
+primitive ComprehendsAttribute(i: Thing, a: Attribute)
+  source "must comprehend the attributes of God" at 53919..53956 in Elwes "I P30"
+
+premise P30_dem_granted: every i: Thing, every x: Thing, IntellectInFunction(i) and Comprehends(i, x) implies Exists(x)
+  source "that which is contained in the intellect in representation must necessarily be granted in nature" at 54104..54200 in Elwes "I P30 dem"
+  note "The text offers this as A6 in other words. A6 is about true ideas, so it is a premise of its own here."
+
+claim P30: not some g: Thing, some i: Thing, some x: Thing, God(g) and IntellectInFunction(i) and Comprehends(i, x) and Other(g, x) and not ModeOf(x, g)
+  source "Intellect, in function (actu) finite, or in function infinite, must comprehend the attributes of God and the modifications of God, and nothing else." at 53856..54004 in Elwes "I P30"
+  source "But in nature (by Prop. xiv., Coroll. i.) there is no substance save God, nor any modifications save those (Prop. xv.) which are in God" at 54202..54337 in Elwes "I P30 dem"
+  from A6, P30_dem_granted, P14_C1, P15, P25_C
+  note "The `nothing else`: besides God, an intellect comprehends only modes of God."
+
+claim P30_attributes: not some g: Thing, some i: Thing, some a: Attribute, God(g) and IntellectInFunction(i) and AttributeOf(a, g) and not ComprehendsAttribute(i, a)
+  source "must comprehend the attributes of God and the modifications of God" at 54459..54525 in Elwes "I P30 dem"
+  from A6, P14_C1, P15
+  note "Open. The proof shows that an intellect comprehends nothing else. It does not show that it comprehends these."
+
+primitive ModeOfThinking(x: Thing)
+  source "a certain mode of thinking, differing from other modes, such as love, desire, &c." at 54810..54891 in Elwes "I P31 dem"
+
+premise P31_dem_intellect: every i: Thing, IntellectInFunction(i) implies ModeOfThinking(i)
+  source "By the intellect we do not (obviously) mean absolute thought, but only a certain mode of thinking" at 54739..54836 in Elwes "I P31 dem"
+
+claim P31_modes: not some g: Thing, some x: Thing, God(g) and Exists(x) and ModeOfThinking(x) and not PassiveNature(x)
+  source "It must therefore be referred to nature passive rather than to nature active, as must also the other modes of thinking." at 55180..55299 in Elwes "I P31 dem"
+  source "through some attribute of God which expresses the eternal and infinite essence of thought, be so conceived, that without such attribute it could neither be nor be conceived" at 55006..55178 in Elwes "I P31 dem"
+  from P15, P29_n_passive
+  note "Covers will, desire and love. The derivation leaves out the attribute of thought."
+
+claim P31: not some g: Thing, some i: Thing, God(g) and Exists(i) and IntellectInFunction(i) and not PassiveNature(i)
+  source "The intellect in function, whether finite or infinite, as will, desire, love, &c., should be referred to passive nature and not to active nature." at 54573..54718 in Elwes "I P31"
+  from P31_dem_intellect, P31_modes
+
+primitive ActOfUnderstanding(u: Thing)
+  source "the very act of understanding" at 55553..55582 in Elwes "I P31 n"
+
+primitive PerceivedMoreClearly(x: Thing, y: Thing)
+  source "than which nothing is more clearly perceived" at 55584..55628 in Elwes "I P31 n"
+
+claim P31_n: not some u: Thing, some x: Thing, ActOfUnderstanding(u) and PerceivedMoreClearly(x, u)
+  source "the very act of understanding, than which nothing is more clearly perceived. For we cannot perceive anything without adding to our knowledge of the act of understanding." at 55553..55722 in Elwes "I P31 n"
+  note "Open. That every perception adds to our knowledge of understanding does not compare how clear the two are."
+
+primitive Will(w: Thing)
+  source "Will cannot be called a free cause" at 55745..55779 in Elwes "I P32"
+
+premise P32_dem_will: every w: Thing, Will(w) implies ModeOfThinking(w)
+  source "Will is only a particular mode of thinking, like intellect" at 55829..55887 in Elwes "I P32 dem"
+
+claim P32_dem_finite: not some g: Thing, some w: Thing, God(g) and Exists(w) and Will(w) and FiniteThing(w) and not Constrained(w)
+  source "no volition can exist, nor be conditioned to act, unless it be conditioned by some cause other than itself" at 55919..56025 in Elwes "I P32 dem"
+  from P28
+
+claim P32_dem_infinite: not some g: Thing, some w: Thing, God(g) and Exists(w) and Will(w) and NecessaryAndInfinite(w) and not Constrained(w)
+  source "But if will be supposed infinite, it must also be conditioned to exist and act by God, not by virtue of his being substance absolutely infinite, but by virtue of his possessing an attribute which expresses the infinite and eternal essence of thought (by Prop. xxiii.)." at 56095..56363 in Elwes "I P32 dem"
+  from P23, P32_dem_will, P25_C
+
+claim P32: not some g: Thing, some w: Thing, God(g) and Exists(w) and Will(w) and not (not Free(w) and Constrained(w))
+  source "Will cannot be called a free cause, but only a necessary cause." at 55745..55808 in Elwes "I P32"
+  source "Thus, however it be conceived, whether as finite or infinite, it requires a cause by which it should be conditioned to exist and act. Thus (Def. vii.) it cannot be called a free cause, but only a necessary or constrained cause." at 56364..56591 in Elwes "I P32 dem"
+  from P32_dem_finite, P32_dem_infinite
+
+primitive ActsBy(x: Thing, w: Thing)
+  source "act according to freedom of the will" at 56667..56703 in Elwes "I P32 C1"
+
+define ActsFromFreeWill(x: Thing) := some w: Thing, Exists(w) and Will(w) and Free(w) and ActsBy(x, w)
+  source "act according to freedom of the will" at 56667..56703 in Elwes "I P32 C1"
+
+claim P32_C1: not some g: Thing, God(g) and ActsFromFreeWill(g)
+  source "God does not act according to freedom of the will" at 56654..56703 in Elwes "I P32 C1"
+  from P32
+
+primitive MotionOrRest(x: Thing)
+  source "motion, and rest, and absolutely all natural phenomena" at 56831..56885 in Elwes "I P32 C2"
+
+claim P32_C2: not some g: Thing, some w: Thing, some m: Thing, God(g) and Will(w) and ConditionedToAct(w) and MotionOrRest(m) and ConditionedToAct(m) and not (DeterminedBy(w, g) and DeterminedBy(m, g))
+  source "will and intellect stand in the same relation to the nature of God as do motion, and rest, and absolutely all natural phenomena, which must be conditioned by God (Prop. xxix.) to exist and act in a particular manner" at 56758..56973 in Elwes "I P32 C2"
+  from P29_conditioned, P26
+  note "The derivation uses P26, which P29 repeats."
+
+primitive CouldHaveBeenOtherwise(x: Thing)
+  source "If things, therefore, could have been of a different nature, or have been conditioned to act in a different way" at 58009..58120 in Elwes "I P33 dem"
+
+primitive CouldHaveAnotherNature(g: Thing)
+  source "God's nature would also have been able to be different from what it now is" at 58177..58251 in Elwes "I P33 dem"
+
+premise P33_dem_two_gods: every g: Thing, God(g) and CouldHaveAnotherNature(g) implies some h: Thing, God(h) and Exists(h) and Other(g, h)
+  source "that different nature also would have perforce existed, and consequently there would have been able to be two or more Gods" at 58283..58405 in Elwes "I P33 dem"
+  note "The text says that there could have been two Gods. The calculus has no `could`, so this says that there are."
+
+claim P33_dem_nature: not some g: Thing, God(g) and CouldHaveAnotherNature(g)
+  source "consequently there would have been able to be two or more Gods. This (by Prop. xiv., Coroll. i.) is absurd." at 58343..58450 in Elwes "I P33 dem"
+  from P33_dem_two_gods, P11, P14_C1, P14
+
+claim P33: not some g: Thing, some x: Thing, God(g) and Exists(x) and CouldHaveBeenOtherwise(x)
+  source "Things could not have been brought into being by God in any manner or in any order different from that which has in fact obtained." at 57699..57829 in Elwes "I P33"
+  source "All things necessarily follow from the nature of God (Prop. xvi.), and by the nature of God are conditioned to exist and act in a particular way (Prop. xxix.)." at 57849..58008 in Elwes "I P33 dem"
+  from P16, P29, P33_dem_nature
+
+define NecessaryThing(x: Thing) := not (not EssenceInvolvesExistence(x) and not some c: Thing, CauseOf(c, x))
+  source "A thing is called necessary either in respect to its essence or in respect to its cause" at 58834..58921 in Elwes "I P33 n1"
+
+claim P33_n1_necessary: not some g: Thing, some x: Thing, God(g) and Exists(x) and not NecessaryThing(x)
+  source "the existence of a thing necessarily follows, either from its essence and definition, or from a given efficient cause" at 58928..59045 in Elwes "I P33 n1"
+  from P18
+  note "By this definition everything that exists is necessary, since God is its cause."
+
+primitive EssenceDoubtful(x: Thing)
+  source "A thing of which we do not know whether the essence does or does not involve a contradiction" at 59372..59464 in Elwes "I P33 n1"
+
+primitive ExistenceDoubtful(x: Thing)
+  source "we are still in doubt concerning the existence, because the order of causes escapes us" at 59529..59615 in Elwes "I P33 n1"
+
+define CalledContingent(x: Thing) := not (not EssenceDoubtful(x) and not ExistenceDoubtful(x))
+  source "Wherefore we call it contingent or possible." at 59690..59734 in Elwes "I P33 n1"
+  note "Contingent in relation to our knowledge. `Contingent` in P29 is said of the thing itself."
+
+primitive AppearsNecessaryOrImpossible(x: Thing)
+  source "cannot appear to us either necessary or impossible" at 59638..59688 in Elwes "I P33 n1"
+
+claim P33_n1_contingent: not some x: Thing, CalledContingent(x) and AppearsNecessaryOrImpossible(x)
+  source "such a thing, I say, cannot appear to us either necessary or impossible. Wherefore we call it contingent or possible." at 59617..59734 in Elwes "I P33 n1"
+  note "Open. It needs an account of what appears to someone who does not know the causes."
+
+primitive InHighestPerfection(x: Thing)
+  source "in the highest perfection" at 59847..59872 in Elwes "I P33 n2"
+
+claim P33_n2_perfection: not some g: Thing, some x: Thing, God(g) and Exists(x) and not InHighestPerfection(x)
+  source "things have been brought into being by God in the highest perfection, inasmuch as they have necessarily followed from a most perfect nature" at 59804..59943 in Elwes "I P33 n2"
+  from P16
+
+primitive CouldHaveDecreedOtherwise(g: Thing)
+  source "if God had ordained any decrees concerning nature and her order, different from those which he has ordained" at 62223..62330 in Elwes "I P33 n2"
+
+primitive CouldHaveAnotherIntellectAndWill(g: Thing)
+  source "he would perforce have had a different intellect from that which he has, and also a different will" at 62416..62514 in Elwes "I P33 n2"
+
+premise P33_n2_decrees: every g: Thing, God(g) and CouldHaveDecreedOtherwise(g) implies CouldHaveAnotherIntellectAndWill(g)
+  source "if he had willed and conceived something different concerning nature—he would perforce have had a different intellect from that which he has, and also a different will" at 62347..62514 in Elwes "I P33 n2"
+
+premise P33_n2_identical: every g: Thing, God(g) and CouldHaveAnotherIntellectAndWill(g) implies CouldHaveAnotherNature(g)
+  source "as they also admit that God's intellect, and God's will, and God's essence are identical, it follows that, if God had had a different actual intellect and a different will, his essence would also have been different" at 63066..63281 in Elwes "I P33 n2"
+  note "Granted by the opponents. Spinoza argues from it for their sake, since he has denied in P31 that intellect and will belong to God's essence."
+
+claim P33_n2_decreed: not some g: Thing, God(g) and CouldHaveDecreedOtherwise(g)
+  source "God never can decree, or never could have decreed anything but what is" at 61795..61865 in Elwes "I P33 n2"
+  source "his essence would perforce have been different, which is absurd" at 63464..63527 in Elwes "I P33 n2"
+  from P33_n2_decrees, P33_n2_identical, P33_dem_nature
+  note "The text also argues from eternity, in which there is no before or after. That argument has no formula here."
+
+premise P33_n2_will: every g: Thing, every x: Thing, God(g) and Exists(x) and CouldHaveBeenOtherwise(x) implies CouldHaveDecreedOtherwise(g)
+  source "In order that things should be different from what they are, God's will would necessarily have to be different." at 64676..64787 in Elwes "I P33 n2"
+
+claim P33_n2_otherwise: not some g: Thing, some x: Thing, God(g) and Exists(x) and CouldHaveBeenOtherwise(x)
+  source "But God's will cannot be different (as we have just most clearly demonstrated) from God's perfection. Therefore neither can things be different." at 64788..64932 in Elwes "I P33 n2"
+  from P33_n2_will, P33_n2_decreed
+  note "The conclusion of P33, on the opponents' own hypothesis that things depend on God's will."
+
+primitive CouldReversePerfection(g: Thing)
+  source "he might have brought it about that what is now perfection should be extreme imperfection, and vice versâ" at 64165..64270 in Elwes "I P33 n2"
+
+premise P33_n2_understands: every g: Thing, God(g) and CouldReversePerfection(g) implies CouldHaveAnotherIntellectAndWill(g)
+  source "God, who necessarily understands that which he wishes, might bring it about by his will, that he should understand things differently from the way in which he does understand them" at 64328..64507 in Elwes "I P33 n2"
+
+claim P33_n2_good_by_will: not some g: Thing, God(g) and CouldReversePerfection(g)
+  source "This (as we have just shown) is the height of absurdity." at 64509..64565 in Elwes "I P33 n2"
+  from P33_n2_understands, P33_n2_identical, P33_dem_nature
+  note "Against those who hold that what is good or perfect depends on God's will alone."
+
+primitive ActsForTheSakeOf(x: Thing, e: Thing)
+  source "which God in acting looks to as an exemplar, or which he aims at as a definite goal" at 65305..65388 in Elwes "I P33 n2"
+  note "e is the end that x has in view. The Appendix returns to it."
+
+premise P33_n2_destiny: every g: Thing, every e: Thing, God(g) and Other(e, g) and ActsForTheSakeOf(g, e) implies DeterminedBy(g, e)
+  source "This is only another name for subjecting God to the dominion of destiny" at 65390..65461 in Elwes "I P33 n2"
+
+claim P33_n2_goal: not some g: Thing, some e: Thing, God(g) and Other(e, g) and ActsForTheSakeOf(g, e)
+  source "For these latter persons seem to set up something beyond God, which does not depend on God, but which God in acting looks to as an exemplar, or which he aims at as a definite goal." at 65209..65389 in Elwes "I P33 n2"
+  source "an utter absurdity in respect to God, whom we have shown to be the first and only free cause of the essence of all things and also of their existence" at 65463..65612 in Elwes "I P33 n2"
+  from P33_n2_destiny, P17
+
+primitive PowerIsEssence(g: Thing)
+  source "God's power is identical with his essence." at 65701..65743 in Elwes "I P34"
+
+claim P34: not some g: Thing, God(g) and not PowerIsEssence(g)
+  source "God's power is identical with his essence." at 65701..65743 in Elwes "I P34"
+  source "From the sole necessity of the essence of God it follows that God is the cause of himself (Prop. xi.) and of all things (Prop. xvi. and Coroll.). Wherefore the power of God, by which he and all things are and act, is identical with his essence." at 65764..66008 in Elwes "I P34 dem"
+  from P11, P16, P7
+  note "That God is the cause of himself is P7 with D1. The text cites P11."
+
+primitive InPowerOf(x: Thing, g: Thing)
+  source "Whatsoever we conceive to be in the power of God" at 66037..66085 in Elwes "I P35"
+
+premise P35_dem_comprehended: every g: Thing, every x: Thing, PowerIsEssence(g) and InPowerOf(x, g) implies FollowsFromNatureOf(x, g)
+  source "must (by the last Prop.) be comprehended in his essence in such a manner, that it necessarily follows therefrom" at 66157..66268 in Elwes "I P35 dem"
+
+claim P35: not some g: Thing, some x: Thing, God(g) and InPowerOf(x, g) and not NecessarilyExists(x)
+  source "Whatsoever we conceive to be in the power of God, necessarily exists." at 66037..66106 in Elwes "I P35"
+  from P34, P35_dem_comprehended
+
+primitive ExpressesNatureOf(x: Thing, g: Thing)
+  source "expresses God's nature or essence in a given conditioned manner" at 66436..66499 in Elwes "I P36 dem"
+
+primitive ExpressesPowerOf(x: Thing, g: Thing)
+  source "expresses in a given conditioned manner God's power" at 66574..66625 in Elwes "I P36 dem"
+
+claim P36: not some g: Thing, some x: Thing, God(g) and Exists(x) and Other(g, x) and not some e: Thing, FollowsFromNatureOf(e, x)
+  source "There is no cause from whose nature some effect does not follow." at 66333..66397 in Elwes "I P36"
+  source "whatsoever exists, expresses in a given conditioned manner God's power, which is the cause of all things, therefore an effect must (by Prop. xvi.) necessarily follow" at 66555..66720 in Elwes "I P36 dem"
+  from P25_C, P34, P16
+  note "Read, with the proof, of whatever exists, and here of things other than God. That things follow from God is P16."

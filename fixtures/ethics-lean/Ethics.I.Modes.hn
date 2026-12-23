@@ -1,0 +1,200 @@
+typed module Ethics.I.Modes
+import Std.Things
+import Std.Causation
+import Ethics.I.Definitions
+import Ethics.I.Axioms
+import Ethics.I.Propositions
+import Ethics.I.Existence
+import Ethics.I.Unity
+import Ethics.I.Production
+
+primitive FollowsFromAttribute(x: Thing, a: Attribute)
+  source "follow from the absolute nature of any attribute of God" at 41700..41755 in Elwes "I P21"
+
+primitive LimitedDuration(x: Thing)
+  source "a conditioned existence or duration" at 42101..42136 in Elwes "I P21 dem"
+  note "x at some time did not exist, or will not."
+
+primitive GivenWithout(a: Attribute, x: Thing)
+  source "thought would perforce have existed without the idea of God" at 44077..44136 in Elwes "I P21 dem"
+  note "The attribute a is given and x does not follow."
+
+premise P21_dem_hypothesis: every a: Attribute, every x: Thing, FollowsFromAttribute(x, a) implies not GivenWithout(a, x)
+  source "contrary to our hypothesis, for we supposed that, thought being given, the idea of God necessarily flowed therefrom" at 44147..44262 in Elwes "I P21 dem"
+
+claim P21_infinite: not some g: Thing, some a: Attribute, some x: Thing, God(g) and AttributeOf(a, g) and FollowsFromAttribute(x, a) and FiniteAfterItsKind(x)
+  source "the said thing must necessarily be infinite, which was our first point" at 43337..43407 in Elwes "I P21 dem"
+  source "therefore, it is limited by thought, in so far as it has not constituted the idea of God, which nevertheless (by Prop. xi.) must necessarily exist" at 42622..42768 in Elwes "I P21 dem"
+  from P21_dem_hypothesis, P11
+  note "The proof takes the idea of God as its example, and says that it holds of anything."
+
+claim P21_always: not some g: Thing, some a: Attribute, some x: Thing, God(g) and AttributeOf(a, g) and FollowsFromAttribute(x, a) and LimitedDuration(x)
+  source "cannot have a limited duration, but through the said attribute is eternal, which is our second point" at 44401..44501 in Elwes "I P21 dem"
+  source "Now thought being an attribute of God, must necessarily exist unchanged (by Prop. xi., and Prop. xx., Coroll. ii.)" at 43818..43932 in Elwes "I P21 dem"
+  from P21_dem_hypothesis, P11, P20_C2_attributes
+
+claim P21: not some g: Thing, some a: Attribute, some x: Thing, God(g) and AttributeOf(a, g) and FollowsFromAttribute(x, a) and not (not FiniteAfterItsKind(x) and not LimitedDuration(x))
+  source "All things which follow from the absolute nature of any attribute of God must always exist and be infinite, or, in other words, are eternal and infinite through the said attribute." at 41683..41863 in Elwes "I P21"
+  from P21_infinite, P21_always
+  note "To always exist is read as to have no limited duration. `Eternal` is kept for D8, where existence follows from the definition of the thing itself."
+
+define NecessaryAndInfinite(x: Thing) := NecessarilyExists(x) and not FiniteAfterItsKind(x)
+  source "exists necessarily and as infinite" at 44762..44796 in Elwes "I P22"
+
+primitive FollowsThrough(x: Thing, a: Attribute, m: Thing)
+  source "follows from any attribute of God, in so far as it is modified by a modification" at 44674..44754 in Elwes "I P22"
+  note "x follows from the attribute a as modified by m."
+
+primitive GivenModifiedWithout(a: Attribute, m: Thing, x: Thing)
+  note "The attribute a is given, modified by m, and x does not follow. The counterpart of GivenWithout, since the proof is said to be similar."
+
+claim P22: not some g: Thing, some a: Attribute, some m: Thing, some x: Thing, God(g) and AttributeOf(a, g) and NecessaryAndInfinite(m) and FollowsThrough(x, a, m) and not NecessaryAndInfinite(x)
+  source "Whatsoever follows from any attribute of God, in so far as it is modified by a modification, which exists necessarily and as infinite, through the said attribute, must also exist necessarily and as infinite." at 44663..44870 in Elwes "I P22"
+  source "The proof of this proposition is similar to that of the preceding one." at 44891..44961 in Elwes "I P22 dem"
+  note "The text gives no proof of its own. The derivation repeats the shape of P21, with two added principles."
+
+primitive ConceivedAbsolutelyThrough(x: Thing, a: Attribute)
+  source "inferred or perceived through some attribute of God, in so far as such attribute is conceived as expressing the infinity and necessity of existence" at 45496..45643 in Elwes "I P23 dem"
+
+premise P23_dem_either: every x: Thing, every a: Attribute, ConceivedAbsolutelyThrough(x, a) implies not (not FollowsFromAttribute(x, a) and not some m: Thing, FollowsFromAttribute(m, a) and FollowsThrough(x, a, m))
+  source "must follow from the absolute nature of some attribute of God, either immediately (Prop. xxi.) or through the means of some modification, which follows from the absolute nature of the said attribute" at 45792..45990 in Elwes "I P23 dem"
+
+claim P23: not some g: Thing, some x: Thing, God(g) and ModeOf(x, g) and NecessaryAndInfinite(x) and not (some a: Attribute, AttributeOf(a, g) and FollowsFromAttribute(x, a)) and not some a: Attribute, some m: Thing, AttributeOf(a, g) and NecessaryAndInfinite(m) and FollowsThrough(x, a, m)
+  source "Every mode, which exists both necessarily and as infinite, must necessarily follow either from the absolute nature of some attribute of God, or from an attribute modified by a modification which exists necessarily, and as infinite." at 44984..45215 in Elwes "I P23"
+  source "If therefore a mode is conceived as necessarily existing and infinite, it must necessarily be inferred or perceived through some attribute of God" at 45402..45547 in Elwes "I P23 dem"
+  from P15, P21_infinite, P21_always, P22, P23_dem_either
+
+premise P24_dem_nature: every x: Thing, EssenceInvolvesExistence(x) implies SelfCaused(x) and ExistsByItsNatureAlone(x)
+  source "For that of which the nature (considered in itself) involves existence is self-caused, and exists by the sole necessity of its own nature." at 46209..46347 in Elwes "I P24 dem"
+
+claim P24: not some g: Thing, some x: Thing, God(g) and Other(g, x) and CauseOf(g, x) and EssenceInvolvesExistence(x)
+  source "The essence of things produced by God does not involve existence." at 46082..46147 in Elwes "I P24"
+  from P24_dem_nature
+
+primitive KeepsInExistence(c: Thing, x: Thing)
+  source "but also of their continuing in existence" at 46451..46492 in Elwes "I P24 C"
+
+premise P24_C_sole_cause: every g: Thing, every x: Thing, God(g) and Exists(x) and not EssenceInvolvesExistence(x) implies KeepsInExistence(g, x)
+  source "consequently, it cannot be the cause of either the one or the other. God must be the sole cause, inasmuch as to him alone does existence appertain." at 46722..46869 in Elwes "I P24 C"
+  note "The edition prints the reference to P14 C1 after these words."
+
+claim P24_C: not some g: Thing, some x: Thing, God(g) and Exists(x) and Other(g, x) and not (CauseOf(g, x) and KeepsInExistence(g, x))
+  source "God is not only the cause of things coming into existence, but also of their continuing in existence" at 46392..46492 in Elwes "I P24 C"
+  source "whenever we contemplate their essence, we see that it involves neither existence nor duration" at 46626..46719 in Elwes "I P24 C"
+  from P24, P14_C1, P24_C_sole_cause
+
+claim P25: not some g: Thing, some x: Thing, God(g) and Exists(x) and not CauseOfEssence(g, x)
+  source "God is the efficient cause not only of the existence of things, but also of their essence." at 46921..47011 in Elwes "I P25"
+  source "If this be denied, then God is not the cause of the essence of things ; and therefore the essence of things can (by Ax. iv.) be conceived without God. This (by Prop. xv.) is absurd." at 47032..47213 in Elwes "I P25 dem"
+  from A4, P15, P18_dem_through_god
+
+claim P25_n: not some g: Thing, some x: Thing, God(g) and WithinInfiniteIntellect(x) and not CauseOfEssence(g, x)
+  source "given the divine nature, the essence of things must be inferred from it, no less than their existence" at 47378..47479 in Elwes "I P25 n"
+  from P16
+  note "The shorter route. That God is the cause of things `in the same sense as he is called the cause of himself` has no formula."
+
+claim P25_C: not some g: Thing, some x: Thing, God(g) and Exists(x) and Other(g, x) and not ModeOf(x, g)
+  source "Individual things are nothing but modifications of the attributes of God, or modes by which the attributes of God are expressed in a fixed and definite manner." at 47673..47832 in Elwes "I P25 C"
+  from P15, P17_dem_in_god, P18_dem_through_god
+  note "An individual thing is read as anything that exists and is other than God. The attribute through which it is a mode is left out."
+
+primitive ConditionOf(d: Thing, x: Thing)
+  source "That by which things are said to be conditioned to act in a particular manner" at 48105..48182 in Elwes "I P26 dem"
+  note "d is that in x by which it is conditioned to act."
+
+define ConditionedToAct(x: Thing) := some d: Thing, Exists(d) and ConditionOf(d, x)
+  source "That by which things are said to be conditioned to act in a particular manner is necessarily something positive" at 48105..48216 in Elwes "I P26 dem"
+  note "`Something positive` is read as something that exists. To be conditioned by something is `DeterminedBy`, from D7: the Latin has one word for both."
+
+claim P26: not some g: Thing, some x: Thing, God(g) and ConditionedToAct(x) and not DeterminedBy(x, g)
+  source "A thing which is conditioned to act in a particular manner, has necessarily been thus conditioned by God" at 47899..48003 in Elwes "I P26"
+  source "therefore both of its essence and of its existence God by the necessity of his nature is the efficient cause (Props. xxv. and xvi.)" at 48237..48368 in Elwes "I P26 dem"
+  from P25, P16, P18
+
+claim P26_itself: not some g: Thing, some x: Thing, God(g) and DeterminedBy(x, x) and not DeterminedBy(x, g)
+  source "that which has not been conditioned by God cannot condition itself to act" at 48010..48083 in Elwes "I P26"
+  source "if a thing, which has not been conditioned by God, could condition itself, the first part of our proof would be false" at 48454..48571 in Elwes "I P26 dem"
+  from P26
+
+primitive CanUnconditionItself(x: Thing)
+  source "render itself unconditioned" at 48711..48738 in Elwes "I P27"
+
+claim P27: not some g: Thing, some x: Thing, God(g) and DeterminedBy(x, g) and CanUnconditionItself(x)
+  source "A thing, which has been conditioned by God to act in a particular way, cannot render itself unconditioned." at 48633..48739 in Elwes "I P27"
+  source "This proposition is evident from the third axiom." at 48760..48809 in Elwes "I P27 dem"
+  from A3
+
+define FiniteThing(x: Thing) := FiniteAfterItsKind(x) and LimitedDuration(x)
+  source "everything which is finite and has a conditioned existence" at 48860..48918 in Elwes "I P28"
+
+claim P28_dem_absolute: not some g: Thing, some a: Attribute, some x: Thing, God(g) and AttributeOf(a, g) and FiniteThing(x) and FollowsFromAttribute(x, a)
+  source "But that which is finite, and has a conditioned existence, cannot be produced by the absolute nature of any attribute of God" at 49458..49582 in Elwes "I P28 dem"
+  from P21
+
+claim P28_dem_infinite: not some g: Thing, some a: Attribute, some m: Thing, some x: Thing, God(g) and AttributeOf(a, g) and NecessaryAndInfinite(m) and FiniteThing(x) and FollowsThrough(x, a, m)
+  source "But from God, or from any of his attributes, in so far as the latter is modified by a modification infinite and eternal, a conditioned thing cannot follow." at 49978..50133 in Elwes "I P28 dem"
+  from P22
+  note "No proposition is cited for this. P22 gives it."
+
+premise P28_dem_modified: every g: Thing, every x: Thing, God(g) and Exists(x) and FiniteThing(x) implies some a: Attribute, AttributeOf(a, g) and not (not FollowsFromAttribute(x, a) and not some m: Thing, Exists(m) and FollowsThrough(x, a, m))
+  source "It must, therefore, follow from some attribute of God, in so far as the said attribute is considered as in some way modified ; for substance and modes make up the sum total of existence" at 49698..49883 in Elwes "I P28 dem"
+  note "What is finite follows from an attribute, absolutely or as modified by something that exists. P28_dem_absolute then excludes the first."
+
+claim P28: not some g: Thing, some x: Thing, God(g) and Exists(x) and FiniteThing(x) and not some y: Thing, Exists(y) and FiniteThing(y) and Other(y, x) and DeterminedBy(x, y)
+  source "Every individual thing, or everything which is finite and has a conditioned existence, cannot exist or be conditioned to act, unless it be conditioned for existence and action by a cause other than itself, which also is finite, and has a conditioned existence" at 48833..49092 in Elwes "I P28"
+  source "Wherefore it must follow from, or be conditioned for, existence and action by God or one of his attributes, in so far as the latter are modified by some modification which is finite, and has a conditioned existence." at 50134..50349 in Elwes "I P28 dem"
+  from P26, P24_C, P28_dem_absolute, P28_dem_infinite, P28_dem_modified, A1
+
+claim P28_regress: not some g: Thing, some x: Thing, some y: Thing, God(g) and Exists(y) and FiniteThing(y) and DeterminedBy(x, y) and not some z: Thing, Exists(z) and FiniteThing(z) and Other(z, y) and DeterminedBy(y, z)
+  source "this cause or this modification (for the reason by which we established the first part of this proof) must in its turn be conditioned by another cause, which also is finite, and has a conditioned existence, and, again, this last by another (for the same reason) ; and so on (for the same reason) to infinity" at 50382..50689 in Elwes "I P28 dem"
+  from P28
+  note "One turn of the regress, which can be repeated for z. That the series never comes back to an earlier cause is not shown, and the text does not raise it."
+
+primitive ProximateCauseOf(c: Thing, x: Thing)
+  source "God is absolutely the proximate cause of those things immediately produced by him" at 50978..51059 in Elwes "I P28 n"
+
+claim P28_n_proximate: not some g: Thing, some a: Attribute, some x: Thing, God(g) and AttributeOf(a, g) and FollowsFromAttribute(x, a) and not ProximateCauseOf(g, x)
+  source "God is absolutely the proximate cause of those things immediately produced by him" at 50978..51059 in Elwes "I P28 n"
+  from P15, P24_C
+  note "Open. The grounds cited say that nothing is without God. They do not say what makes a cause proximate."
+
+primitive ConjoinedTo(c: Thing, x: Thing)
+  source "in no way conjoined to the effect" at 51498..51531 in Elwes "I P28 n"
+
+define RemoteCauseOf(c: Thing, x: Thing) := CauseOf(c, x) and not ConjoinedTo(c, x)
+  source "by a remote cause, we understand a cause which is in no way conjoined to the effect" at 51448..51531 in Elwes "I P28 n"
+
+claim P28_n_remote: not some g: Thing, some x: Thing, God(g) and Exists(x) and RemoteCauseOf(g, x)
+  source "God cannot properly be styled the remote cause of individual things" at 51241..51308 in Elwes "I P28 n"
+  source "But all things which are, are in God, and so depend on God, that without him they can neither be nor be conceived." at 51533..51647 in Elwes "I P28 n"
+  from P17_dem_in_god
+
+primitive Contingent(x: Thing)
+  source "Nothing in the universe is contingent" at 51669..51706 in Elwes "I P29"
+
+claim P29: not some g: Thing, some x: Thing, God(g) and Exists(x) and Contingent(x)
+  source "Nothing in the universe is contingent, but all things are conditioned to exist and operate in a particular manner by the necessity of the divine nature." at 51669..51821 in Elwes "I P29"
+  source "the modes of the divine nature follow therefrom necessarily, and not contingently (Prop. xvi.)" at 51998..52092 in Elwes "I P29 dem"
+  from P15, P11, P16
+  note "The first half. P16 covers God and his modes alike, so the derivation does not treat God apart as the text does."
+
+claim P29_conditioned: not some g: Thing, some x: Thing, God(g) and Exists(x) and Other(g, x) and ConditionedToAct(x) and not (KeepsInExistence(g, x) and DeterminedBy(x, g) and not CanUnconditionItself(x))
+  source "Wherefore all things are conditioned by the necessity of the divine nature, not only to exist, but also to exist and operate in a particular manner" at 52719..52866 in Elwes "I P29 dem"
+  from P24_C, P26, P27
+  note "The second half."
+
+define ActiveNature(x: Thing) := In(x, x) and ConceivedThrough(x, x)
+  source "by nature viewed as active we should understand that which is in itself, and is conceived through itself" at 53227..53331 in Elwes "I P29 n"
+
+define PassiveNature(x: Thing) := some g: Thing, God(g) and FollowsFromNatureOf(x, g) and ModeOf(x, g)
+  source "By nature viewed as passive I understand all that which follows from the necessity of the nature of God, or of any of the attributes of God, that is, all the modes of the attributes of God" at 53533..53721 in Elwes "I P29 n"
+
+claim P29_n_active: not some g: Thing, some x: Thing, God(g) and Exists(x) and Other(g, x) and ActiveNature(x)
+  source "in other words (Prop. xiv., Coroll. i., and Prop. xvii., Coroll. ii) God, in so far as he is considered as a free cause" at 53411..53530 in Elwes "I P29 n"
+  from P14_C1, P17_C2, P14
+  note "Active nature is God alone."
+
+claim P29_n_passive: not some g: Thing, some x: Thing, God(g) and Exists(x) and Other(g, x) and not PassiveNature(x)
+  source "all that which follows from the necessity of the nature of God, or of any of the attributes of God, that is, all the modes of the attributes of God, in so far as they are considered as things which are in God, and which without God cannot exist or be conceived" at 53574..53834 in Elwes "I P29 n"
+  from P16, P25_C
+  note "Everything else is passive nature. The text gives a definition. That it covers all other things follows from what came before."

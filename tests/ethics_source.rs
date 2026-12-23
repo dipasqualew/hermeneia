@@ -1,11 +1,13 @@
-//! Checks the saved text of Ethics I, P1–P15 and its citations (E9-01).
+//! Checks the saved text of Ethics I and its citations (E9-01).
 use serde_json::{Value, json};
 use std::{collections::HashSet, process::Command};
 
 const TEXT: &str = include_str!("../fixtures/ethics/source/part-1.txt");
 const CITATIONS: &str = include_str!("../fixtures/ethics/source/citations.json");
-const ROMAN: [&str; 15] = [
+const ROMAN: [&str; 36] = [
     "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV",
+    "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII",
+    "XXVIII", "XXIX", "XXX", "XXXI", "XXXII", "XXXIII", "XXXIV", "XXXV", "XXXVI",
 ];
 
 struct Passage<'a> {
@@ -89,7 +91,7 @@ fn problems(text: &str, index: &Value) -> Vec<String> {
                     .is_some_and(|n| n.parse::<u8>().is_ok())
             })
             .collect();
-        for n in 1..=15 {
+        for n in 1..=36 {
             let name = format!("I P{n}");
             if !propositions.contains(&name.as_str()) {
                 problems.push(format!("missing proposition in the {file}: {name}"));
@@ -136,7 +138,7 @@ fn problems(text: &str, index: &Value) -> Vec<String> {
                 problems.push(format!("{locator}: unaccounted-for reference: {word}"));
             }
             rest = after;
-            if list(citation, "to").is_empty() {
+            if list(citation, "to").is_empty() && !citation["elsewhere"].is_string() {
                 problems.push(format!("{locator}: \"{words}\" leads nowhere"));
             }
             for target in list(citation, "to").iter().filter(|t| !known(t)) {
@@ -271,7 +273,7 @@ fn an_unaccounted_for_reference_is_detected() {
     let complete = index();
     for (p, passage) in list(&complete, "passages").iter().enumerate() {
         for (c, citation) in list(passage, "citations").iter().enumerate() {
-            if citation["printed"] == "the first part of this proof" {
+            if references(citation["printed"].as_str().unwrap()).is_empty() {
                 continue;
             }
             let mut index = complete.clone();

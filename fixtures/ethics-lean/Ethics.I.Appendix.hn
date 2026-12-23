@@ -1,0 +1,346 @@
+typed module Ethics.I.Appendix
+import Std.Things
+import Std.Causation
+import Ethics.I.Definitions
+import Ethics.I.Axioms
+import Ethics.I.Propositions
+import Ethics.I.Existence
+import Ethics.I.Unity
+import Ethics.I.Production
+import Ethics.I.Modes
+import Ethics.I.Necessity
+
+claim App1_summary: not some g: Thing, some x: Thing, God(g) and Exists(x) and not (NecessarilyExists(g) and Free(g) and IndwellingCauseOf(g, x) and FollowsFromNatureOf(x, g) and not ActsFromFreeWill(g))
+  source "I have shown that he necessarily exists, that he is one : that he is, and acts solely by the necessity of his own nature ; that he is the free cause of all things, and how he is so ; that all things are in God, and so depend on him, that without him they could neither exist nor be conceived ; lastly, that all things are predetermined by God, not through his free will or absolute fiat, but from the very nature of God or infinite power." at 66817..67255 in Elwes "I App 1"
+  from P11, P17_C2_free, P18, P16, P32_C1
+  note "What Part I has shown, in one formula. That God is one is P14_C1."
+
+primitive ActsWithAnEnd(x: Thing)
+  source "act as men themselves act, namely, with an end in view" at 67769..67823 in Elwes "I App 2"
+
+premise App2_opinion: every x: Thing, Exists(x) implies ActsWithAnEnd(x)
+  source "all things in nature act as men themselves act, namely, with an end in view" at 67748..67823 in Elwes "I App 2"
+  note "The opinion that the Appendix sets out to explain and refute. Spinoza rejects it, so the entry does not assume it."
+
+claim App2_goal: not some g: Thing, God(g) and not ActsWithAnEnd(g)
+  source "It is accepted as certain, that God himself directs all things to a definite goal" at 67825..67906 in Elwes "I App 2"
+  from App2_opinion
+  note "The opponents' conclusion, open by design: its ground is not assumed."
+
+primitive Man(m: Thing)
+  source "all men are born ignorant of the causes of things" at 68569..68618 in Elwes "I App 3"
+
+primitive IgnorantOfCauses(m: Thing)
+  source "ignorant of the causes of things" at 68586..68618 in Elwes "I App 3"
+
+primitive SeeksTheUseful(m: Thing)
+  source "the desire to seek for what is useful to them" at 68634..68679 in Elwes "I App 3"
+
+primitive ConsciousOfDesire(m: Thing)
+  source "they are conscious of such desire" at 68690..68723 in Elwes "I App 3"
+
+premise App3_men: every m: Thing, Man(m) implies IgnorantOfCauses(m) and SeeksTheUseful(m) and ConsciousOfDesire(m)
+  source "all men are born ignorant of the causes of things, that all have the desire to seek for what is useful to them, and that they are conscious of such desire" at 68569..68723 in Elwes "I App 3"
+  note "The starting point of the Appendix, `what ought to be universally admitted`."
+
+primitive ThinksItselfFree(m: Thing)
+  source "men think themselves free" at 68758..68783 in Elwes "I App 3"
+
+claim App3_free: not some m: Thing, Man(m) and not ThinksItselfFree(m)
+  source "men think themselves free inasmuch as they are conscious of their volitions and desires, and never even dream, in their ignorance, of the causes which have disposed them so to wish and desire" at 68758..68949 in Elwes "I App 3"
+  from App3_men
+
+claim App3_ends: not some m: Thing, Man(m) and not ActsWithAnEnd(m)
+  source "men do all things for an end, namely, for that which is useful to them, and which they seek" at 68966..69057 in Elwes "I App 3"
+  from App3_men
+
+primitive LooksForFinalCauses(m: Thing)
+  source "they only look for a knowledge of the final causes of events" at 69086..69146 in Elwes "I App 3"
+
+claim App3_final_causes: not some m: Thing, Man(m) and not LooksForFinalCauses(m)
+  source "Thus it comes to pass that they only look for a knowledge of the final causes of events" at 69059..69146 in Elwes "I App 3"
+  from App3_ends
+
+primitive JudgesOthersByItself(m: Thing)
+  source "they necessarily judge other natures by their own" at 69442..69491 in Elwes "I App 3"
+
+claim App3_judge: not some m: Thing, Man(m) and not JudgesOthersByItself(m)
+  source "If they cannot learn such causes from external sources, they are compelled to turn to considering themselves, and reflecting what end would have induced them personally to bring about the given event, and thus they necessarily judge other natures by their own." at 69232..69492 in Elwes "I App 3"
+  from App3_final_causes, App3_men
+
+primitive ViewsNatureAsMeans(m: Thing)
+  source "they come to look on the whole of nature as a means for obtaining such conveniences" at 69784..69867 in Elwes "I App 4"
+
+premise App4_means: every m: Thing, Man(m) and SeeksTheUseful(m) implies ViewsNatureAsMeans(m)
+  source "as they find in themselves and outside themselves many means which assist them not a little in the search for what is useful" at 69513..69637 in Elwes "I App 4"
+  source "they come to look on the whole of nature as a means for obtaining such conveniences" at 69784..69867 in Elwes "I App 4"
+
+primitive BelievesInRulers(m: Thing)
+  source "they are bound to believe in some ruler or rulers of the universe endowed with human freedom" at 70205..70297 in Elwes "I App 4"
+
+claim App4_rulers: not some m: Thing, Man(m) and not BelievesInRulers(m)
+  source "As they look upon things as means, they cannot believe them to be self-created ; but, judging from the means which they are accustomed to prepare for themselves, they are bound to believe in some ruler or rulers of the universe endowed with human freedom, who have arranged and adapted everything for human use." at 70043..70354 in Elwes "I App 4"
+  from App3_men, App4_means, App3_judge
+
+primitive BelievesAllMadeForMan(m: Thing)
+  source "they assert that the gods ordained everything for the use of man" at 70498..70562 in Elwes "I App 4"
+
+claim App4_for_man: not some m: Thing, Man(m) and not BelievesAllMadeForMan(m)
+  source "They are bound to estimate the nature of such rulers (having no information on the subject) in accordance with their own nature, and therefore they assert that the gods ordained everything for the use of man" at 70355..70562 in Elwes "I App 4"
+  from App4_rulers, App3_judge
+  note "Where the prejudice comes from. That men believe it does not make it true, and no claim here says so."
+
+primitive Pious(p: Thing)
+  source "pious and impious alike" at 71727..71750 in Elwes "I App 5"
+
+primitive MeetsMisfortune(p: Thing)
+  source "good and evil fortunes fall to the lot of pious and impious alike" at 71685..71750 in Elwes "I App 5"
+
+premise App5_alike: some p: Thing, Pious(p) and MeetsMisfortune(p)
+  source "Experience day by day protested and showed by infinite examples, that good and evil fortunes fall to the lot of pious and impious alike" at 71615..71750 in Elwes "I App 5"
+
+claim App5_not_from_anger: not every p: Thing, MeetsMisfortune(p) implies not Pious(p)
+  source "they declared that such things happen, because the gods are angry at some wrong done to them by men, or at some fault committed in their worship" at 71469..71613 in Elwes "I App 5"
+  from App5_alike
+  note "The denial of the explanation quoted, read as: misfortune falls only on the impious."
+
+primitive MadeForTheSakeOf(x: Thing, e: Thing)
+  source "for the sake of which the first were made" at 73864..73905 in Elwes "I App 6"
+
+claim App6_no_end: not some g: Thing, some x: Thing, some e: Thing, God(g) and Exists(x) and MadeForTheSakeOf(x, e)
+  source "nature has no particular goal in view, and that final causes are mere human figments" at 72726..72810 in Elwes "I App 6"
+  source "everything in nature proceeds from a sort of necessity, and with the utmost perfection" at 73067..73153 in Elwes "I App 6"
+  from P16, P32_C1, P32_C2
+
+primitive TurnsCauseIntoEffect(x: Thing)
+  source "That which is really a cause it considers as an effect, and vice versâ" at 73252..73322 in Elwes "I App 6"
+
+claim App6_reversal: not some x: Thing, some e: Thing, MadeForTheSakeOf(x, e) and not TurnsCauseIntoEffect(x)
+  source "That which is really a cause it considers as an effect, and vice versâ : it makes that which is by nature first to be last" at 73252..73374 in Elwes "I App 6"
+  note "Open. The text passes over `the questions of cause and priority as self-evident`."
+
+primitive ImmediatelyProducedBy(x: Thing, g: Thing)
+  source "the effect is most perfect which is produced immediately by God" at 73556..73619 in Elwes "I App 6"
+
+primitive ProducedThroughOthersBy(x: Thing, g: Thing)
+  source "the effect which requires for its production several intermediate causes" at 73622..73694 in Elwes "I App 6"
+
+primitive MorePerfect(x: Thing, y: Thing)
+  source "is, in that respect, more imperfect" at 73695..73730 in Elwes "I App 6"
+
+premise App6_immediate: every g: Thing, every x: Thing, every y: Thing, God(g) and ImmediatelyProducedBy(x, g) and ProducedThroughOthersBy(y, g) implies MorePerfect(x, y)
+  source "it is plain from Props. xxi., xxii., xxiii. that the effect is most perfect which is produced immediately by God ; the effect which requires for its production several intermediate causes is, in that respect, more imperfect" at 73507..73730 in Elwes "I App 6"
+  note "Taken as stated. P21–P23 are about what is infinite and necessary, and do not speak of perfection."
+
+premise App6_most_excellent: every x: Thing, every y: Thing, MadeForTheSakeOf(x, y) implies MorePerfect(y, x)
+  source "then the things which come after, for the sake of which the first were made, are necessarily the most excellent of all" at 73830..73948 in Elwes "I App 6"
+  note "What the doctrine of final causes implies."
+
+claim App6_perfection: not some g: Thing, some x: Thing, some y: Thing, God(g) and ImmediatelyProducedBy(x, g) and ProducedThroughOthersBy(y, g) and MadeForTheSakeOf(x, y)
+  source "if those things which were made immediately by God were made to enable him to attain his end, then the things which come after, for the sake of which the first were made, are necessarily the most excellent of all" at 73736..73948 in Elwes "I App 6"
+  from App6_immediate, App6_most_excellent
+  note "The doctrine makes `that which is highest and most perfect to be most imperfect`."
+
+primitive Lacks(x: Thing, e: Thing)
+  source "he necessarily desires something which he lacks" at 74055..74102 in Elwes "I App 7"
+
+premise App7_desire: every g: Thing, every e: Thing, ActsForTheSakeOf(g, e) implies Lacks(g, e)
+  source "if God acts for an object, he necessarily desires something which he lacks" at 74028..74102 in Elwes "I App 7"
+
+claim App7_perfection: not some g: Thing, some e: Thing, God(g) and ActsForTheSakeOf(g, e)
+  source "Further, this doctrine does away with the perfection of God" at 73961..74020 in Elwes "I App 7"
+  from App7_desire
+  note "Stronger than P33_n2_goal: God does not act for his own sake either."
+
+primitive CreatedMeansFor(g: Thing, e: Thing)
+  source "those things for whose attainment he created means" at 74513..74563 in Elwes "I App 7"
+
+claim App7_admission: not some g: Thing, some e: Thing, God(g) and CreatedMeansFor(g, e) and not Lacks(g, e)
+  source "are therefore driven to admit (as they clearly must), that God lacked those things for whose attainment he created means, and further that he desired them" at 74443..74597 in Elwes "I App 7"
+  from App7_desire
+  note "What the opponents have to admit. The distinction between the object of want and of assimilation is left in the text."
+
+primitive CauseUnknown(x: Thing)
+  source "being ignorant of the causes of so great a work of art" at 76032..76086 in Elwes "I App 8"
+
+claim App8_stone: not some x: Thing, CauseUnknown(x) and not some e: Thing, MadeForTheSakeOf(x, e)
+  source "if it had not by God's will fallen with that object, how could so many circumstances (and there are often many concurrent circumstances) have all happened together by chance" at 75108..75281 in Elwes "I App 8"
+  note "The `reduction, not to the impossible, but to ignorance`: what has no known cause happened for an end. Spinoza rejects the inference, and the countermodel agrees with him."
+
+primitive MadeByDivineSkill(x: Thing)
+  source "fashioned, not mechanically, but by divine and supernatural skill" at 76114..76179 in Elwes "I App 8"
+
+claim App8_body: not some x: Thing, CauseUnknown(x) and not MadeByDivineSkill(x)
+  source "being ignorant of the causes of so great a work of art, conclude that it has been fashioned, not mechanically, but by divine and supernatural skill" at 76032..76179 in Elwes "I App 8"
+  note "The same inference, about the human body."
+
+primitive AdoredInterpreter(p: Thing)
+  source "those, whom the masses adore as the interpreters of nature and the gods" at 76472..76543 in Elwes "I App 9"
+
+primitive IgnoranceRemoved(p: Thing)
+  source "with the removal of ignorance" at 76569..76598 in Elwes "I App 9"
+  note "Said of the interpreter whose followers are no longer ignorant."
+
+primitive WonderRemains(p: Thing)
+  source "the wonder which forms their only available means" at 76600..76649 in Elwes "I App 9"
+
+primitive KeepsAuthority(p: Thing)
+  source "proving and preserving their authority" at 76654..76692 in Elwes "I App 9"
+
+premise App9_only_means: every p: Thing, AdoredInterpreter(p) and KeepsAuthority(p) implies WonderRemains(p)
+  source "the wonder which forms their only available means for proving and preserving their authority" at 76600..76692 in Elwes "I App 9"
+
+premise App9_vanish: every p: Thing, IgnoranceRemoved(p) implies not WonderRemains(p)
+  source "with the removal of ignorance, the wonder which forms their only available means for proving and preserving their authority would vanish also" at 76569..76710 in Elwes "I App 9"
+
+claim App9_authority: not some p: Thing, AdoredInterpreter(p) and IgnoranceRemoved(p) and KeepsAuthority(p)
+  source "Hence anyone who seeks for the true causes of miracles, and strives to understand natural phenomena as an intelligent being, and not to gaze at them like a fool, is set down and denounced as an impious heretic" at 76259..76468 in Elwes "I App 9"
+  from App9_only_means, App9_vanish
+  note "Why such people denounce inquiry: their authority would not survive it. The denouncing itself is left in the text."
+
+primitive UsefulTo(x: Thing, m: Thing)
+  source "that which is most useful to themselves" at 76939..76978 in Elwes "I App 10"
+
+primitive AccountsBest(m: Thing, x: Thing)
+  source "to account those things the best of all which have the most beneficial effect on mankind" at 76984..77072 in Elwes "I App 10"
+
+claim App10_best: not some m: Thing, some x: Thing, Man(m) and UsefulTo(x, m) and not AccountsBest(m, x)
+  source "After men persuaded themselves, that everything which is created is created for their sake, they were bound to consider as the chief quality in everything that which is most useful to themselves" at 76784..76978 in Elwes "I App 10"
+  from App4_for_man
+
+primitive HasNotionsOfPraiseAndBlame(m: Thing)
+  source "the further notions of praise and blame, sin and merit" at 77311..77365 in Elwes "I App 10"
+
+claim App10_praise: not some m: Thing, Man(m) and not HasNotionsOfPraiseAndBlame(m)
+  source "from the belief that they are free agents arose the further notions of praise and blame, sin and merit" at 77263..77365 in Elwes "I App 10"
+  from App3_free
+
+primitive CallsGood(m: Thing, x: Thing)
+  source "they have called good" at 77550..77571 in Elwes "I App 11"
+
+primitive CallsBad(m: Thing, x: Thing)
+  source "they have styled bad" at 77612..77632 in Elwes "I App 11"
+
+primitive ConducesToHealthOrWorship(x: Thing)
+  source "Everything which conduces to health and the worship of God" at 77491..77549 in Elwes "I App 11"
+
+premise App11_good: every m: Thing, every x: Thing, Man(m) and ConducesToHealthOrWorship(x) implies CallsGood(m, x)
+  source "Everything which conduces to health and the worship of God they have called good" at 77491..77571 in Elwes "I App 11"
+
+primitive GoodInItself(x: Thing)
+  source "the chief attributes of things" at 79043..79073 in Elwes "I App 12"
+  note "Goodness taken as an attribute of the thing, as `the ignorant` take it."
+
+claim App11_good_in_itself: not some m: Thing, some x: Thing, Man(m) and CallsGood(m, x) and not GoodInItself(x)
+  source "mistake their imagination for understanding" at 77781..77824 in Elwes "I App 11"
+  from App11_good
+  note "The mistake itself: what men call good is good in itself. The countermodel shows that the origin of the notion does not support it."
+
+primitive EasilyImagined(x: Thing)
+  source "can consequently be easily remembered" at 78069..78106 in Elwes "I App 11"
+
+primitive CallsOrdered(m: Thing, x: Thing)
+  source "we say that they are well-ordered" at 78108..78141 in Elwes "I App 11"
+
+primitive OrderedInNature(x: Thing)
+  source "as though there were any order in nature, except in relation to our imagination" at 78300..78379 in Elwes "I App 11"
+
+premise App11_easy: every m: Thing, every x: Thing, Man(m) and EasilyImagined(x) implies CallsOrdered(m, x)
+  source "When phenomena are of such a kind, that the impression they make on our senses requires little effort of imagination, and can consequently be easily remembered, we say that they are well-ordered" at 77947..78141 in Elwes "I App 11"
+
+claim App11_order: not some m: Thing, some x: Thing, Man(m) and CallsOrdered(m, x) and not OrderedInNature(x)
+  source "such persons firmly believe that there is an order in things, being really ignorant both of things and their own nature" at 77826..77945 in Elwes "I App 11"
+  from App11_easy
+  note "The same mistake about order. Spinoza rejects it."
+
+primitive CreatedInOrder(g: Thing, x: Thing)
+  source "say that God has created all things in order" at 78384..78428 in Elwes "I App 11"
+
+primitive Imagines(g: Thing)
+  source "attributing imagination to God" at 78457..78487 in Elwes "I App 11"
+
+primitive ArrangedForImagination(g: Thing, x: Thing)
+  source "God foresaw human imagination, and arranged everything, so that it should be most easily imagined" at 78529..78626 in Elwes "I App 11"
+
+claim App11_imagination: not some g: Thing, some x: Thing, God(g) and CreatedInOrder(g, x) and not Imagines(g) and not ArrangedForImagination(g, x)
+  source "thus, without knowing it, attributing imagination to God, unless, indeed, they would have it that God foresaw human imagination, and arranged everything, so that it should be most easily imagined" at 78431..78626 in Elwes "I App 11"
+
+primitive SurpassesImagination(x: Thing)
+  source "far surpassing our imagination" at 78747..78777 in Elwes "I App 11"
+
+premise App11_surpass: some x: Thing, Exists(x) and SurpassesImagination(x)
+  source "we find an infinite number of phenomena, far surpassing our imagination, and very many others which confound its weakness" at 78706..78827 in Elwes "I App 11"
+
+claim App11_not_arranged: not every x: Thing, Exists(x) implies EasilyImagined(x)
+  source "they would not, perhaps, be daunted by the fact that we find an infinite number of phenomena, far surpassing our imagination" at 78653..78777 in Elwes "I App 11"
+  from App11_surpass
+  note "The answer to the way out in App11_imagination."
+
+premise App12_differ: some m: Thing, some n: Thing, some x: Thing, Man(m) and Man(n) and CallsGood(m, x) and CallsBad(n, x)
+  source "what seems good to one seems bad to another" at 80356..80399 in Elwes "I App 12"
+  note "The text says the same of order, pleasure, beauty, smells, tastes and sounds."
+
+primitive BadInItself(x: Thing)
+  source "style it good or bad, healthy or rotten and corrupt" at 79200..79251 in Elwes "I App 12"
+
+claim App12_not_in_things: not ((every m: Thing, every x: Thing, CallsGood(m, x) implies GoodInItself(x)) and every m: Thing, every x: Thing, CallsBad(m, x) implies BadInItself(x))
+  source "everyone judges of things according to the state of his brain, or rather mistakes for things the forms of his imagination" at 80022..80143 in Elwes "I App 12"
+  from App12_differ
+  note "Men's judgments of good and bad cannot all be true of the things."
+
+primitive Understands(m: Thing)
+  source "if they understood phenomena" at 80923..80951 in Elwes "I App 12"
+
+primitive ConvincedByReasons(m: Thing)
+  source "be convinced, if not attracted, by what I have urged" at 80991..81043 in Elwes "I App 12"
+
+premise App12_convinced: every m: Thing, Man(m) and Understands(m) implies ConvincedByReasons(m)
+  source "if they understood phenomena, they would, as mathematicians attest, be convinced, if not attracted, by what I have urged" at 80923..81043 in Elwes "I App 12"
+
+claim App12_imagine: some m: Thing, Man(m) and not Understands(m)
+  source "men judge of things according to their mental disposition, and rather imagine than understand" at 80822..80915 in Elwes "I App 12"
+  from App12_convinced
+  note "Said of some men. The text says it of men in general."
+
+primitive CommonNotion(n: Thing)
+  source "all the explanations commonly given of nature" at 81085..81130 in Elwes "I App 13"
+
+primitive IndicatesTrueNature(n: Thing)
+  source "do not indicate the true nature of anything, but only the constitution of the imagination" at 81164..81253 in Elwes "I App 13"
+
+primitive ArguedFrom(k: Thing, n: Thing)
+  source "all arguments against us drawn from such abstractions" at 81423..81476 in Elwes "I App 13"
+
+primitive HoldsAgainstSpinoza(k: Thing)
+  source "all arguments against us" at 81423..81447 in Elwes "I App 13"
+
+premise App13_imaginary: every n: Thing, CommonNotion(n) implies not IndicatesTrueNature(n)
+  source "all the explanations commonly given of nature are mere modes of imagining, and do not indicate the true nature of anything, but only the constitution of the imagination" at 81085..81253 in Elwes "I App 13"
+  note "Offered as the result of what came before."
+
+claim App13_rebutted: not some k: Thing, some n: Thing, CommonNotion(n) and ArguedFrom(k, n) and HoldsAgainstSpinoza(k)
+  source "I call them entities imaginary rather than real ; and, therefore, all arguments against us drawn from such abstractions are easily rebutted" at 81357..81496 in Elwes "I App 13"
+  from App13_imaginary
+
+primitive OffendsHumanSenses(x: Thing)
+  source "things corrupt to the point of putridity, loathsome deformity, confusion, evil, sin, &c." at 81683..81771 in Elwes "I App 14"
+
+primitive Imperfect(x: Thing)
+  source "why are there so many imperfections in nature" at 81613..81658 in Elwes "I App 14"
+
+claim App14_imperfections: not some x: Thing, OffendsHumanSenses(x) and not Imperfect(x)
+  source "If all things follow from a necessity of the absolutely perfect nature of God, why are there so many imperfections in nature" at 81534..81658 in Elwes "I App 14"
+  note "The inference behind the objection. The answer is that `things are not more or less perfect, according as they delight or offend human senses`, and the countermodel agrees."
+
+claim App14_reply: not some g: Thing, some x: Thing, God(g) and Exists(x) and OffendsHumanSenses(x) and not InHighestPerfection(x)
+  source "But these reasoners are, as I have said, easily confuted, for the perfection of things is to be reckoned only from their own nature and power" at 81772..81913 in Elwes "I App 14"
+  from P33_n2_perfection
+  note "What offends us was still brought into being in the highest perfection. The text cites only what was said before."
+
+primitive DegreeOfPerfection(x: Thing)
+  source "every degree of perfection from highest to lowest" at 82248..82297 in Elwes "I App 14"
+
+claim App14_degrees: not some g: Thing, some x: Thing, God(g) and DegreeOfPerfection(x) and not FollowsFromNatureOf(x, g)
+  source "because matter was not lacking to him for the creation of every degree of perfection from highest to lowest ; or, more strictly, because the laws of his nature are so vast, as to suffice for the production of everything conceivable by an infinite intelligence, as I have shown in Prop. xvi." at 82190..82480 in Elwes "I App 14"
+  from P16
+  note "Why God did not create all men to be governed by reason alone."
