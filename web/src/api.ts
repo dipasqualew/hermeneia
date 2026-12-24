@@ -1,8 +1,57 @@
 /** What the local server and the page say to each other. */
 
-export type Example = { id: string; title: string; args: string[] };
+export const commands = [
+  "compile",
+  "check",
+  "resolve",
+  "verify",
+  "check-translation",
+  "check-sources",
+] as const;
+export type Command = (typeof commands)[number];
+
+/** The paths are relative to the workspace. An empty string means that nothing is chosen. */
+export type Settings = {
+  command: Command;
+  entry: string;
+  hermeneutic: string;
+  disabledRules: string[];
+  library: string;
+  passage: string;
+  editions: { name: string; path: string }[];
+};
+
+/** The settings that a command has besides its entry. */
+export const applicable: Record<Command, (keyof Settings)[]> = {
+  compile: ["hermeneutic", "disabledRules", "library"],
+  check: ["library"],
+  resolve: ["library"],
+  verify: ["library"],
+  "check-translation": ["passage"],
+  "check-sources": ["library", "editions"],
+};
+
+export type Example = { id: string; title: string; folders: string[]; settings: Settings };
 
 export type RunResult =
   | { kind: "finished"; exitCode: number; stdout: string; stderr: string }
   | { kind: "not_started"; message: string }
   | { kind: "not_finished"; message: string; stdout: string; stderr: string };
+
+export type Run = {
+  id: string;
+  settings: Settings;
+  args: string[];
+  /** Each input with the checksum of the copy that the run read. */
+  inputs: Record<string, string>;
+  /** Absent while the run is going. */
+  result?: RunResult;
+};
+
+export type RunSummary = Pick<Run, "id" | "args"> & {
+  state: string;
+  /** The inputs that differ in the workspace now, including files that a new run would add. */
+  changed: string[];
+};
+
+export type RunDetail = Run & Pick<RunSummary, "changed"> & { outputs: string[] };

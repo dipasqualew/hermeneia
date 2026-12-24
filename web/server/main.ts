@@ -1,13 +1,15 @@
 import { join } from "node:path";
 import { createApp } from "./server.ts";
+import { Workspace } from "./workspace.ts";
 
 const web = join(import.meta.dirname, "..");
 const root = join(web, "..");
 const port = Number(process.env.PORT ?? 4518);
 
-createApp(join(web, "dist"), {
+const workspace = new Workspace(process.env.HERMENEIA_WORKSPACE ?? join(root, "workspace"));
+
+createApp(join(web, "dist"), root, workspace, {
   binary: join(root, "target/debug/hermeneia"),
-  root,
   // Every run asks Lean afresh rather than reusing a saved finding.
   env: { ...process.env, HERMENEIA_NO_CACHE: "1" },
   timeoutMs: 120_000,

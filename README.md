@@ -35,6 +35,8 @@ With [Node](https://nodejs.org/) 24 or newer, install the page's packages once w
 make web
 ```
 
+Open a copy of an example or import your own files, then edit them, choose a checker and press Run. Your files are kept in `workspace/files`, and each run with its inputs and reports in `workspace/runs`. Set `HERMENEIA_WORKSPACE` to use another folder.
+
 ### Choose a workflow
 
 | Input | Commands | Guide |

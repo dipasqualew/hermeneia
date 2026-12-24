@@ -1,32 +1,17 @@
 import { spawn } from "node:child_process";
-import type { Example, RunResult } from "../src/api.ts";
-
-/** The only invocations the page can start. A request names one by its id. */
-export const examples: Example[] = [
-  {
-    id: "backward-glance",
-    title: "The backward glance (narration)",
-    args: ["compile", "fixtures/backward-glance/program.hn", "--hermeneutic", "orpheus"],
-  },
-  {
-    id: "your-father",
-    title: "Euthydemus: he is your father (Lean)",
-    args: ["verify", "fixtures/euthydemus/YourFather.hn", "-I", "library"],
-  },
-];
+import type { RunResult } from "../src/api.ts";
 
 export type RunOptions = {
   binary: string;
-  root: string;
   env: NodeJS.ProcessEnv;
   timeoutMs: number;
 };
 
-export function run(args: string[], options: RunOptions): Promise<RunResult> {
+export function run(args: string[], cwd: string, options: RunOptions): Promise<RunResult> {
   return new Promise((resolve) => {
     // In a process group of its own, so that a timeout also stops Lean.
     const child = spawn(options.binary, args, {
-      cwd: options.root,
+      cwd,
       env: options.env,
       stdio: ["ignore", "pipe", "pipe"],
       detached: true,

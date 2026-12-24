@@ -1,0 +1,48 @@
+import type { Example, Settings } from "../src/api.ts";
+
+const none: Omit<Settings, "command" | "entry"> = {
+  hermeneutic: "",
+  disabledRules: [],
+  library: "",
+  passage: "",
+  editions: [],
+};
+
+/** Folders of the repository that can be copied into the workspace, each with a first run. */
+export const examples: Example[] = [
+  {
+    id: "backward-glance",
+    title: "The backward glance (narration)",
+    folders: ["fixtures/backward-glance"],
+    settings: {
+      ...none,
+      command: "compile",
+      entry: "fixtures/backward-glance/program.hn",
+      hermeneutic: "orpheus",
+      passage: "fixtures/backward-glance/passage.txt",
+    },
+  },
+  {
+    id: "your-father",
+    title: "Euthydemus: he is your father (Lean)",
+    folders: ["fixtures/euthydemus", "library"],
+    settings: {
+      ...none,
+      command: "verify",
+      entry: "fixtures/euthydemus/YourFather.hn",
+      library: "library",
+      editions: [{ name: "Jowett", path: "fixtures/euthydemus/passage.txt" }],
+    },
+  },
+  {
+    id: "ethics",
+    title: "Spinoza’s Ethics: priority of substance (Rust)",
+    folders: ["fixtures/ethics", "library"],
+    settings: {
+      ...none,
+      command: "check",
+      entry: "fixtures/ethics/WithPriority.hn",
+      library: "library",
+    },
+  },
+];

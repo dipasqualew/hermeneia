@@ -1,6 +1,6 @@
 # Backlog
 
-**Next issue · [E18-02 — Edit local inputs and rerun the checkers](pending/E18-02-workspace.md)**
+**Next issue · [E18-03 — Read the original passage alongside its formalisation](pending/E18-03-passage.md)**
 
 ## Epic index
 
