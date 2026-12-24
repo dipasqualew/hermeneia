@@ -50,7 +50,7 @@ When several inferences share a sentence, which links should stay visible while 
 | E18-01 | [Run Hermeneia from a local web page](../completed/E18-01-local-runner.md) |
 | E18-02 | [Edit local inputs and rerun the checkers](../completed/E18-02-workspace.md) |
 | E18-03 | [Read the original passage alongside its formalisation](../completed/E18-03-passage.md) |
-| E18-04 | [Trace an inference from one sentence to another](E18-04-inferences.md) |
+| E18-04 | [Trace an inference from one sentence to another](../completed/E18-04-inferences.md) |
 | E18-05 | [Inspect the steps and Lean evidence for a move](E18-05-lean-evidence.md) |
 | E18-06 | [Choose a reading and prepare a translation](E18-06-translation.md) |
 | E18-07 | [Replay entries and compare saved readings](E18-07-replay.md) |

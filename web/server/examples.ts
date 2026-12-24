@@ -23,6 +23,18 @@ export const examples: Example[] = [
     },
   },
   {
+    id: "climb",
+    title: "The climb: why he looked back (narration)",
+    folders: ["fixtures/three-readings"],
+    settings: {
+      ...none,
+      command: "compile",
+      entry: "fixtures/three-readings/program.hn",
+      hermeneutic: "fixtures/three-readings/Readings.Motive.hn",
+      passage: "fixtures/three-readings/passage.txt",
+    },
+  },
+  {
     id: "your-father",
     title: "Euthydemus: he is your father (Lean)",
     folders: ["fixtures/euthydemus", "library"],

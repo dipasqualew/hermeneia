@@ -1,5 +1,7 @@
 /** Joins a source check with a report on the same inputs. It only arranges what the two say. */
 
+import { narrated, reconstructed, shorten, type Inferences } from "./inferences.ts";
+
 /** Unicode scalar values from 0, with an exclusive end, as in every passage offset. */
 export type Range = { start: number; end: number };
 
@@ -52,12 +54,10 @@ export type Edition = {
   url?: string;
 };
 
-export type Review = { editions: Edition[]; items: Item[] };
+export type Review = { editions: Edition[]; items: Item[]; inferences: Inferences };
 
 // Reports are read loosely, because each command has its own shape.
 type Json = any;
-
-const shorten = (name: string) => name.split(".").at(-1)!;
 
 function settle(occurrences: Range[], given?: Range): Pick<Quote, "state" | "at" | "candidates"> {
   if (given) {
@@ -97,6 +97,7 @@ function narration(report: Json, check: Json, passage: string): Review {
   const senses = new Map(vocabulary.map(({ name, module }) => [name, `${module}.${name}`]));
   const atoms: Json[] = report?.atoms ?? checked;
   return {
+    inferences: narrated(report),
     editions: [{ name: passage, file: passage, status: check?.atoms ? "read" : "not read", attribution: [] }],
     items: [
       ...atoms.map((atom): Item => {
@@ -114,7 +115,9 @@ function narration(report: Json, check: Json, passage: string): Review {
           role: "atom",
           module: "",
           place: atom.span,
-          notes: [],
+          notes: (atom.markers ?? []).map(
+            (marker: string) => `Marker: “${marker}”. It is evidence of a claimed inference, not a warrant.`,
+          ),
           uncertainties: (atom.uncertainties ?? []).map(
             (doubt: Json) => `${doubt.about}: ${doubt.note}`,
           ),
@@ -185,6 +188,7 @@ function reconstruction(report: Json, check: Json): Review {
   };
 
   return {
+    inferences: reconstructed(report, declared),
     editions: [...names].map((name) => {
       const about = cited.find((edition) => edition.name === name);
       return {

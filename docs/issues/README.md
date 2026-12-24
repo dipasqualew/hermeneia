@@ -1,6 +1,6 @@
 # Backlog
 
-**Next issue · [E18-04 — Trace an inference from one sentence to another](pending/E18-04-inferences.md)**
+**Next issue · [E18-05 — Inspect the steps and Lean evidence for a move](pending/E18-05-lean-evidence.md)**
 
 ## Epic index
 

@@ -23,7 +23,7 @@ test("reads the dialogue beside what was made of it", async ({ page }) => {
   await selection.getByRole("button", { name: "Back" }).click();
   await expect(passage.locator("mark")).toHaveText("ergo, he is your father");
 
-  await selection.getByRole("button", { name: "dog_is_yours" }).click();
+  await selection.getByRole("button", { name: "dog_is_yours" }).first().click();
   await expect(passage.locator("mark")).toHaveText([
     "You say that you have a dog.",
     "And is he not yours?",
@@ -37,10 +37,20 @@ test("reads the dialogue beside what was made of it", async ({ page }) => {
   const words = passage.getByText("ergo, he is your father", { exact: true });
   // Away from the edge of the box, where a browser scrolls during a drag.
   await words.evaluate((element) => element.scrollIntoView({ block: "center" }));
-  const box = (await words.boundingBox())!;
-  await page.mouse.move(box.x + 1, box.y + box.height / 2);
+  // The words themselves, since a label before them can wrap onto a line of its own.
+  const [from, to] = await words.evaluate((element) => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    const lines = [...range.getClientRects()];
+    const [first, last] = [lines[0]!, lines.at(-1)!];
+    return [
+      { x: first.left + 1, y: first.top + first.height / 2 },
+      { x: last.right - 1, y: last.top + last.height / 2 },
+    ] as const;
+  });
+  await page.mouse.move(from.x, from.y);
   await page.mouse.down();
-  await page.mouse.move(box.x + box.width - 1, box.y + box.height / 2, { steps: 5 });
+  await page.mouse.move(to.x, to.y, { steps: 5 });
   await page.mouse.up();
   await expect(passage.locator("mark")).toHaveText("ergo, he is your father");
   await expect(selection.locator("button", { hasText: /^your_father$/ })).toBeVisible();

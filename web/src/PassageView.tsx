@@ -13,6 +13,8 @@ import {
   Typography,
 } from "@mui/material";
 import { Fragment, useMemo, useState } from "react";
+import { colours, InferenceList } from "./InferenceList.tsx";
+import { relying, supporting, type Link as Inference } from "./inferences.ts";
 import {
   cut,
   overlap,
@@ -40,7 +42,7 @@ type Props = {
 const additions = ["commitment", "derivation", "countermodel"];
 
 export function PassageView({ review, texts, fileOf, onOpen }: Props) {
-  const { editions, items } = review;
+  const { editions, items, inferences } = review;
   const [mode, setMode] = useState<Mode>("marked");
   // Every selection so far, so that going back restores the one before.
   const [trail, setTrail] = useState<Selection[]>([
@@ -61,6 +63,38 @@ export function PassageView({ review, texts, fileOf, onOpen }: Props) {
   const unsettled = quotesHere(items).flatMap(({ candidates }) => candidates);
   const chosen = item ? quotesHere([item]).flatMap(({ at }) => at ?? []) : range ? [range] : [];
   const maybe = item ? quotesHere([item]).flatMap(({ candidates }) => candidates) : [];
+
+  const selected = item ? [item] : range ? quoting(items, editionName, range).certain : [];
+  const nameOf = (id: string) => items.find((candidate) => candidate.id === id)?.short ?? id;
+  /** The words at the other end of each link, with what to write before them. */
+  const ends = (side: "support" | "reliance") => {
+    // By the item at the other end, then by the pair, such as `A3 → A4`.
+    const labels = new Map<string, Map<string, string[]>>();
+    const add = (end: string, pair: string, { kind, label, outcome }: Inference) => {
+      const pairs = labels.get(end) ?? new Map<string, string[]>();
+      const words = kind === "cited" && outcome ? `${label} (${outcome})` : label;
+      labels.set(end, pairs.set(pair, [...(pairs.get(pair) ?? []), words]));
+    };
+    for (const { id, short } of mode === "plain" ? [] : selected) {
+      if (side === "support") {
+        for (const link of supporting(inferences.links, id)) {
+          for (const ground of link.from) add(ground, `${nameOf(ground)} → ${short}`, link);
+        }
+      } else {
+        for (const link of relying(inferences.links, id)) {
+          add(link.to, `${short} → ${nameOf(link.to)}`, link);
+        }
+      }
+    }
+    return items.flatMap((end) => {
+      const pairs = [...(labels.get(end.id) ?? [])];
+      const spans = pairs.length ? quotesHere([end]).flatMap(({ at }) => at ?? []) : [];
+      const label = pairs.map(([pair, words]) => `${pair}: ${words.join(", ")}`).join("; ");
+      return spans.map((at, index) => ({ at, label: index ? "" : `[${label}]` }));
+    });
+  };
+  const supports = ends("support");
+  const reliances = ends("reliance");
 
   /** Stays in the edition being read if the item is quoted from it. */
   function openItem(id: string) {
@@ -102,16 +136,37 @@ export function PassageView({ review, texts, fileOf, onOpen }: Props) {
       {cut(part, [...settled, ...unsettled, ...chosen]).map((piece) => {
         const isChosen = inAny(piece, chosen);
         const isMaybe = inAny(piece, maybe) || (mode !== "plain" && inAny(piece, unsettled));
+        const isSupport = inAny(piece, supports.map(({ at }) => at));
+        const isReliance = inAny(piece, reliances.map(({ at }) => at));
+        const label = [...supports, ...reliances]
+          .filter(({ at, label }) => label && at.start === piece.start)
+          .map(({ label }) => label)
+          .join(" ");
         const isMarked = mode !== "plain" && inAny(piece, settled);
         return (
           <Box
             component={isChosen ? "mark" : "span"}
             key={piece.start}
             data-start={piece.start}
+            data-link={label || undefined}
             sx={{
               color: "inherit",
-              bgcolor: isChosen ? "#ffe082" : isMarked ? "#e3f2fd" : "transparent",
+              bgcolor: isChosen
+                ? "#ffe082"
+                : isSupport
+                  ? colours.support
+                  : isReliance
+                    ? colours.reliance
+                    : isMarked
+                      ? "#e3f2fd"
+                      : "transparent",
               borderBottom: isMaybe ? "2px dashed #ed6c02" : "none",
+              // Generated content is no part of the passage, so offsets and selections skip it.
+              "&[data-link]::before": {
+                content: 'attr(data-link) " "',
+                fontSize: 11,
+                color: "text.secondary",
+              },
             }}
           >
             {chars.slice(piece.start, piece.end).join("")}
@@ -127,7 +182,7 @@ export function PassageView({ review, texts, fileOf, onOpen }: Props) {
         key={id}
         size="small"
         title={id}
-        label={items.find((candidate) => candidate.id === id)?.short ?? id}
+        label={nameOf(id)}
         onClick={() => openItem(id)}
       />
     ));
@@ -337,6 +392,13 @@ export function PassageView({ review, texts, fileOf, onOpen }: Props) {
               <Typography variant="body2">It has no source words.</Typography>
             )}
             <Remarks item={item} />
+            <InferenceList
+              key={item.id}
+              item={item}
+              items={items}
+              inferences={inferences}
+              links={links}
+            />
             {source && (
               <>
                 <Box component="pre" sx={{ m: 0, fontSize: 13, whiteSpace: "pre-wrap" }}>
