@@ -19,13 +19,13 @@ R1–R3 cover choosing and editing readings, compiling narrations and reviewing 
 
 ## Dependencies
 
-[E11](../completed/E11-reader.md) supplies the offline reader and comparisons. [E15](../completed/E15-typed-translation.md) supplies typed translation and source checks. Start after [E19](../completed/E19-ethics-in-lean.md). Reuse its complete reading, rule map and vocabulary index when opening the Ethics in the app. Use the [E4 contract](E4-report-and-acceptance.md) when available.
+[E11](E11-reader.md) supplies the offline reader and comparisons. [E15](E15-typed-translation.md) supplies typed translation and source checks. Start after [E19](E19-ethics-in-lean.md). Reuse its complete reading, rule map and vocabulary index when opening the Ethics in the app. Use the [E4 contract](../pending/E4-report-and-acceptance.md) when available.
 
 ## Frontend and testing
 
 Build the frontend with Vite, TypeScript and React. Use Material UI components throughout the app.
 
-Require Playwright end-to-end tests for happy paths through critical user journeys (CUJs) only. Start with running an example in [E18-01](../completed/E18-01-local-runner.md). Cover passage review and comparing readings as those journeys become available. Use unit, component and integration tests for the remaining CLI options, edge cases and failures.
+Require Playwright end-to-end tests for happy paths through critical user journeys (CUJs) only. Start with running an example in [E18-01](E18-01-local-runner.md). Cover passage review and comparing readings as those journeys become available. Use unit, component and integration tests for the remaining CLI options, edge cases and failures.
 
 ## Acceptance tests
 
@@ -41,17 +41,17 @@ Hosting, a graphical proof editor, contacting a model, guessing an author's inte
 
 ## Open questions
 
-When several inferences share a sentence, which links should stay visible while reading? Try the dialogue with each layer hidden and shown in the walkthrough.
+When several inferences share a sentence, which links should stay visible while reading? For now, those of the selected item. See [what remained difficult](../../demo/E18.md#what-remained-difficult-to-find).
 
 ## Issues
 
 | ID | Title |
 | - | - |
-| E18-01 | [Run Hermeneia from a local web page](../completed/E18-01-local-runner.md) |
-| E18-02 | [Edit local inputs and rerun the checkers](../completed/E18-02-workspace.md) |
-| E18-03 | [Read the original passage alongside its formalisation](../completed/E18-03-passage.md) |
-| E18-04 | [Trace an inference from one sentence to another](../completed/E18-04-inferences.md) |
-| E18-05 | [Inspect the steps and Lean evidence for a move](../completed/E18-05-lean-evidence.md) |
-| E18-06 | [Choose a reading and prepare a translation](../completed/E18-06-translation.md) |
-| E18-07 | [Replay entries and compare saved readings](../completed/E18-07-replay.md) |
+| E18-01 | [Run Hermeneia from a local web page](E18-01-local-runner.md) |
+| E18-02 | [Edit local inputs and rerun the checkers](E18-02-workspace.md) |
+| E18-03 | [Read the original passage alongside its formalisation](E18-03-passage.md) |
+| E18-04 | [Trace an inference from one sentence to another](E18-04-inferences.md) |
+| E18-05 | [Inspect the steps and Lean evidence for a move](E18-05-lean-evidence.md) |
+| E18-06 | [Choose a reading and prepare a translation](E18-06-translation.md) |
+| E18-07 | [Replay entries and compare saved readings](E18-07-replay.md) |
 | E18-08 | [Test the browser workflows against the CLI](E18-08-acceptance.md) |

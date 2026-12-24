@@ -107,6 +107,8 @@ const lookups: Lookup["command"][] = [
   "hermeneutics show",
   "vocabulary",
   "packet",
+  "--help",
+  "--version",
 ];
 
 function readLookup(body: Buffer): Required<Lookup> {

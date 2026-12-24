@@ -21,6 +21,27 @@ export function passage(page: Page) {
     expectInspected: (text: string | string[]) => expect(inspected).toHaveText(text),
     expectList: (name: string, text: string) => expect(list(name)).toContainText(text),
 
+    /** Moves with Tab alone, as far as the control, and presses Enter. */
+    async pressOn(name: string | RegExp, within?: "Where it is used" | "Grounds available" | "Lean") {
+      const place =
+        within === "Lean"
+          ? evidence
+          : within === "Where it is used"
+            ? list(within)
+            : within
+              ? selection.getByRole("group", { name: within, exact: true })
+              : page;
+      const target = place.getByRole("button", { name, exact: true }).first();
+      await expect(target).toBeVisible();
+      for (let presses = 0; presses < 400; presses++) {
+        if (await target.evaluate((element) => element === document.activeElement)) {
+          return page.keyboard.press("Enter");
+        }
+        await page.keyboard.press("Tab");
+      }
+      throw new Error(`Tab never reaches ${name}`);
+    },
+
     async openInGroup(group: RegExp, name: string) {
       await page.getByRole("button", { name: group }).click();
       await page

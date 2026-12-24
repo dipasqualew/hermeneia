@@ -112,7 +112,11 @@ export function Vocabulary({ files, step, onOpen }: Props) {
           <Button onClick={() => setForm(form === "text" ? undefined : "text")}>Text</Button>
           <Button onClick={() => setForm(form === "json" ? undefined : "json")}>JSON</Button>
           {form && (
-            <Output label={`hermeneia ${found[form].args.join(" ")}`} text={found[form].stdout} />
+            <Output
+              label={`hermeneia ${found[form].args.join(" ")}`}
+              text={found[form].stdout}
+              saveAs={form === "json" ? "vocabulary.json" : "vocabulary.txt"}
+            />
           )}
         </section>
       )}

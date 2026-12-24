@@ -1,7 +1,7 @@
 BIN := $(CURDIR)/target/release/hermeneia
 LINK := $(HOME)/.local/bin/hermeneia
 
-.PHONY: build link ethics web
+.PHONY: build link ethics web web-test
 
 ETHICS := fixtures/ethics-lean/PartOne.hn -I library
 
@@ -19,6 +19,12 @@ web:
 	cargo build --locked
 	npm --prefix web run build
 	npm --prefix web start
+
+# Test the page against the CLI, offline once Lean, the packages and Chromium are installed.
+web-test:
+	cargo build --locked --offline
+	npm --prefix web test
+	npm --prefix web run e2e
 
 # Build the optimised binary.
 build:

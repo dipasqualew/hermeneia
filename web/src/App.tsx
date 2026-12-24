@@ -28,6 +28,7 @@ import {
 import * as client from "./client.ts";
 import { Editor, type Opened } from "./Editor.tsx";
 import { Files } from "./Files.tsx";
+import { Help } from "./Help.tsx";
 import { carry, Passages, type Shown } from "./Passages.tsx";
 import { startOf } from "./PassageView.tsx";
 import { Readings } from "./Readings.tsx";
@@ -157,7 +158,8 @@ export function App() {
       setShownId(next.id);
     } catch (cause) {
       setShownId(shownId);
-      throw cause;
+      if (!before) throw cause;
+      throw new Error(`${(cause as Error).message}. The passage below still shows an earlier reading.`);
     } finally {
       setRunning(false);
     }
@@ -206,6 +208,7 @@ export function App() {
         }}
       />
     ),
+    "Help and version": <Help step={step} />,
   };
 
   // A run lists its changed inputs anew each time that the workspace is loaded.

@@ -35,7 +35,9 @@ With [Node](https://nodejs.org/) 24 or newer, install the page's packages once w
 make web
 ```
 
-Open a copy of an example or import your own files, then edit them, choose a checker and press Run. **Read the passage** also runs the source check, and shows the text beside what was made of it. Select a claim or an atom there to follow its grounds and what uses it. After `verify`, a claim also shows its derivation or countermodel, step by step, with the lines of the Lean file. Above the checker, **Choose a reading**, **Look up a sense** and **Prepare a translation** cover `hermeneutics`, `vocabulary` and `packet`. The last also takes in a reply, keeps the original and makes a copy to review. Choose `replay` to check several entries at once, and `view` or `compare` to open saved reports. After reading a passage twice, switch between the readings at the same words. Your files are kept in `workspace/files`, and each run with its inputs and reports in `workspace/runs`. Set `HERMENEIA_WORKSPACE` to use another folder.
+Open a copy of an example or import your own files, then edit them, choose a checker and press Run. **Read the passage** also runs the source check, and shows the text beside what was made of it. Select a claim or an atom there to follow its grounds and what uses it. After `verify`, a claim also shows its derivation or countermodel, step by step, with the lines of the Lean file. Above the checker, **Choose a reading**, **Look up a sense** and **Prepare a translation** cover `hermeneutics`, `vocabulary` and `packet`. The last also takes in a reply, keeps the original and makes a copy to review. Choose `replay` to check several entries at once, and `view` or `compare` to open saved reports. After reading a passage twice, switch between the readings at the same words. Your files are kept in `workspace/files`, and each run with its inputs and reports in `workspace/runs`. Set `HERMENEIA_WORKSPACE` to use another folder. Press Ctrl-C in the terminal to stop the server.
+
+[Walk through a complete review in the browser](docs/demo/E18.md), from the words of a passage to Lean and back.
 
 ### Choose a workflow
 
@@ -70,7 +72,7 @@ cargo clippy --all-targets -- -D warnings   # lint
 cargo fmt                                   # format
 ```
 
-The web page has its own checks. Run them from `web/`, after `cargo build`.
+The web page has its own checks. After setup, `make web-test` runs them all offline. To run them apart, use these from `web/`, after `cargo build`.
 
 ```sh
 npm test                                          # component and server tests, needs Lean

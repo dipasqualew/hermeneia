@@ -16,10 +16,10 @@ Demonstrate that a reader can do a complete review in the browser and reproduce 
 
 ## Tasks
 
-- [ ] Map each public command and option in `hermeneia --help` to a browser action and a component or integration test. Make help and version visible. Cover repeatable arguments, supported output formats, saving and reopening files. Flag missing coverage when the CLI grows.
-- [ ] Keep Playwright end-to-end tests limited to happy paths through the critical user journeys below. Use the real local server, binary and pinned Lean where required.
-- [ ] Compare outputs, diagnostics, exit codes and saved artefacts with direct CLI runs on identical inputs in integration tests.
-- [ ] Document setup, startup, shutdown, file locations and one offline test command. Link a walkthrough from the README that follows the [epic's examples](E18-webapp.md#acceptance-tests). Record what remained difficult to find.
+- [x] Map each public command and option in `hermeneia --help` to a browser action and a component or integration test. Make help and version visible. Cover repeatable arguments, supported output formats, saving and reopening files. Flag missing coverage when the CLI grows.
+- [x] Keep Playwright end-to-end tests limited to happy paths through the critical user journeys below. Use the real local server, binary and pinned Lean where required.
+- [x] Compare outputs, diagnostics, exit codes and saved artefacts with direct CLI runs on identical inputs in integration tests.
+- [x] Document setup, startup, shutdown, file locations and one offline test command. Link a walkthrough from the README that follows the [epic's examples](E18-webapp.md#acceptance-tests). Record what remained difficult to find.
 
 ## Acceptance criteria
 
@@ -31,3 +31,8 @@ Demonstrate that a reader can do a complete review in the browser and reproduce 
 ## Notes
 
 Finding a leap or inspecting a checked countermodel is a successful review. Use the [CLI exit codes](../../../README.md#usage) and existing offline acceptance cases as references. Keep the offline reader and direct CLI tests runnable independently.
+
+- `web/tests/cli.test.ts` holds the map from commands and options to controls. It reads the usage lines of `--help`, so a new option fails the test until it has a place.
+- The same file compares exit codes, stdout, stderr and saved files with direct runs for exits 0, 1, 2, 3 and 70. The number of the thread in a panic is left out, since it differs between runs.
+- Playwright gained one step, which goes from Plato's clause to its premise, into Lean and back by keyboard.
+- `make web-test` runs everything offline. The [walkthrough](../../demo/E18.md) records what remained difficult to find.

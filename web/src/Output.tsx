@@ -1,6 +1,13 @@
-import { Paper, Typography } from "@mui/material";
+import { Link, Paper, Typography } from "@mui/material";
 
-export function Output({ label, text }: { label: string; text: string }) {
+type Props = {
+  label: string;
+  text: string;
+  /** Offers the text as a file with this name. */
+  saveAs?: string;
+};
+
+export function Output({ label, text, saveAs }: Props) {
   return (
     <section aria-label={label}>
       <Typography variant="overline">{label}</Typography>
@@ -12,6 +19,11 @@ export function Output({ label, text }: { label: string; text: string }) {
       >
         {text || "(empty)"}
       </Paper>
+      {saveAs && (
+        <Link href={`data:text/plain;charset=utf-8,${encodeURIComponent(text)}`} download={saveAs}>
+          Download {saveAs}
+        </Link>
+      )}
     </section>
   );
 }

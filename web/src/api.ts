@@ -62,7 +62,13 @@ export type Run = {
 
 /** A question to the catalogue. It reads the workspace, and no run is kept. */
 export type Lookup = {
-  command: "hermeneutics list" | "hermeneutics show" | "vocabulary" | "packet";
+  command:
+    | "hermeneutics list"
+    | "hermeneutics show"
+    | "vocabulary"
+    | "packet"
+    | "--help"
+    | "--version";
   /** Where to look for modules (`-I`). Only `vocabulary` takes several. */
   folders: string[];
   hermeneutic?: string;

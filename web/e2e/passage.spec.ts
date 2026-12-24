@@ -61,6 +61,21 @@ test("reads Plato’s two clauses and follows each outcome to Lean and back", as
     await review.expectPassage("claim your_father: FatherOf(the_dog, ctesippus)");
   });
 
+  await test.step("Go from the clause to its premise, into Lean and back by keyboard", async () => {
+    await review.pressOn(sentence);
+    await review.pressOn("a_father_and_yours");
+    await review.expectEvidence("Evidence · verified");
+    await review.pressOn("dog_is_yours", "Grounds available");
+    await review.expectSelected(ownership);
+    await review.pressOn("a_father_and_yours", "Where it is used");
+    await review.pressOn(/^step yours:/, "Lean");
+    await review.pressOn(/^Show 1-YourFather.*by_a_puppy\.lean/, "Lean");
+    await review.pressOn("Lean line 19", "Lean");
+    await review.expectInspected("Then he is a father, and he is yours");
+    for (let back = 0; back < 5; back++) await review.pressOn("Back");
+    await review.expectSelection("“, and the puppies are your brothers.”");
+  });
+
   await test.step("Look up both senses of the possessive and open their uses", async () => {
     const { translation } = app;
     await translation.lookUp("possessive", ["library", "fixtures/euthydemus"]);

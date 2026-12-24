@@ -3,6 +3,8 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import type { RunDetail, RunResult, Settings } from "../src/api.ts";
 import { App } from "../src/App.tsx";
+import type { Review } from "../src/passage.ts";
+import { PassageView } from "../src/PassageView.tsx";
 import { findInput, summarise } from "../src/RunView.tsx";
 
 const settings: Settings = {
@@ -56,7 +58,11 @@ afterEach(() => {
 });
 
 test.each<[RunResult, string]>([
+  [{ kind: "finished", exitCode: 0, stdout: "{}", stderr: "" }, "Exit code 0: the run completed"],
+  [{ kind: "finished", exitCode: 1, stdout: "{}", stderr: "" }, "Exit code 1: faults found"],
+  [{ kind: "finished", exitCode: 2, stdout: "", stderr: "" }, "Exit code 2: usage error"],
   [{ kind: "finished", exitCode: 3, stdout: "{}", stderr: "no lean" }, "Exit code 3: backend error"],
+  [{ kind: "finished", exitCode: 70, stdout: "{}", stderr: "" }, "Exit code 70: internal compiler"],
   [{ kind: "not_started", message: "ENOENT" }, "did not start: ENOENT"],
   [{ kind: "not_finished", message: "too slow", stdout: "", stderr: "" }, "did not finish: too slow"],
 ])("shows %o", async (result, expected) => {
@@ -73,6 +79,42 @@ test("shows output as text, never as markup", async () => {
   press();
   expect(await screen.findByText(stdout)).toBeTruthy();
   expect(document.querySelector("img")).toBeNull();
+});
+
+test("shows markup in a quotation as text", () => {
+  const passage = '<img src=x onerror="alert(1)"> he said.';
+  render(
+    <PassageView
+      review={{
+        editions: [{ name: "One", status: "passed", attribution: [], file: "p.txt" }],
+        items: [],
+        inferences: { links: [], unassessed: [], basis: "" },
+      } satisfies Review}
+      trail={[{ edition: "One" }]}
+      onTrail={() => {}}
+      report={undefined}
+      run={detail({ kind: "not_started", message: "" })}
+      texts={{ "p.txt": passage }}
+      fileOf={() => undefined}
+      onOpen={() => {}}
+    />,
+  );
+  expect(screen.getByRole("group", { name: "Passage" }).textContent).toBe(passage);
+  expect(document.querySelector("img")).toBeNull();
+});
+
+test("a failure to run takes the earlier result away", async () => {
+  const run = vi.fn(async () =>
+    Response.json(detail({ kind: "finished", exitCode: 0, stdout: "{}", stderr: "" })),
+  );
+  serve(run);
+  await openCopy();
+  press();
+  await screen.findByText(/Exit code 0/);
+  run.mockRejectedValue(new Error("connection lost"));
+  press();
+  await screen.findByText("connection lost");
+  expect(screen.queryByText(/Exit code 0/)).toBeNull();
 });
 
 test("shows a running state, and can run again after a failure", async () => {
