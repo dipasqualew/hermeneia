@@ -35,7 +35,7 @@ With [Node](https://nodejs.org/) 24 or newer, install the page's packages once w
 make web
 ```
 
-Open a copy of an example or import your own files, then edit them, choose a checker and press Run. **Read the passage** also runs the source check, and shows the text beside what was made of it. Select a claim or an atom there to follow its grounds and what uses it. Your files are kept in `workspace/files`, and each run with its inputs and reports in `workspace/runs`. Set `HERMENEIA_WORKSPACE` to use another folder.
+Open a copy of an example or import your own files, then edit them, choose a checker and press Run. **Read the passage** also runs the source check, and shows the text beside what was made of it. Select a claim or an atom there to follow its grounds and what uses it. After `verify`, a claim also shows its derivation or countermodel, step by step, with the lines of the Lean file. Your files are kept in `workspace/files`, and each run with its inputs and reports in `workspace/runs`. Set `HERMENEIA_WORKSPACE` to use another folder.
 
 ### Choose a workflow
 
@@ -75,7 +75,7 @@ The web page has its own checks. Run them from `web/`, after `cargo build`.
 ```sh
 npm test                                          # component and server tests, needs Lean
 npx playwright install chromium --only-shell      # once, fetches the browser
-npm run e2e                                       # the happy path in a browser, works without Lean
+npm run e2e                                       # the happy paths in a browser, needs Lean
 ```
 
 `verify` and `replay` keep what Lean found for each generated file in

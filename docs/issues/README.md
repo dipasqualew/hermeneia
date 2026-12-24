@@ -1,6 +1,6 @@
 # Backlog
 
-**Next issue · [E18-05 — Inspect the steps and Lean evidence for a move](pending/E18-05-lean-evidence.md)**
+**Next issue · [E18-06 — Choose a reading and prepare a translation](pending/E18-06-translation.md)**
 
 ## Epic index
 

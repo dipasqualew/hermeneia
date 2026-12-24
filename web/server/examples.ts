@@ -47,6 +47,12 @@ export const examples: Example[] = [
     },
   },
   {
+    id: "voyage",
+    title: "Voyage: tracing a broken step (Lean)",
+    folders: ["fixtures/broken-steps"],
+    settings: { ...none, command: "verify", entry: "fixtures/broken-steps/Voyage.hn" },
+  },
+  {
     id: "ethics",
     title: "Spinoza’s Ethics: priority of substance (Rust)",
     folders: ["fixtures/ethics", "library"],

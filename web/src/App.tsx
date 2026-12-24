@@ -241,6 +241,8 @@ export function App() {
             <PassageView
               key={reading.runs[0]!.id}
               review={reading.review}
+              report={reading.report}
+              run={reading.runs[0]!}
               texts={reading.texts}
               fileOf={(module) => findModule(module, reading.runs[0]!)}
               onOpen={(path, line) => openInput(reading.runs[0]!, path, line)}

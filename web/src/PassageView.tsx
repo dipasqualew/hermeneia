@@ -13,6 +13,9 @@ import {
   Typography,
 } from "@mui/material";
 import { Fragment, useMemo, useState } from "react";
+import type { RunDetail } from "./api.ts";
+import { evidenceFor } from "./evidence.ts";
+import { EvidenceView, type Focus } from "./EvidenceView.tsx";
 import { colours, InferenceList } from "./InferenceList.tsx";
 import { relying, supporting, type Link as Inference } from "./inferences.ts";
 import {
@@ -22,16 +25,20 @@ import {
   sentences,
   unquoted,
   type Item,
+  type Place,
   type Quote,
   type Range,
   type Review,
 } from "./passage.ts";
 
-type Selection = { edition: string; item?: string; range?: Range };
+type Selection = { edition: string; item?: string; range?: Range; focus?: Focus };
 type Mode = "plain" | "marked" | "beside";
 
 type Props = {
   review: Review;
+  /** The report behind the review, and the run that made it. */
+  report: unknown;
+  run: RunDetail;
   /** The files that the two runs read. */
   texts: Record<string, string>;
   /** The file of a module, or of the entry when the name is empty. */
@@ -41,14 +48,14 @@ type Props = {
 
 const additions = ["commitment", "derivation", "countermodel"];
 
-export function PassageView({ review, texts, fileOf, onOpen }: Props) {
+export function PassageView({ review, report, run, texts, fileOf, onOpen }: Props) {
   const { editions, items, inferences } = review;
   const [mode, setMode] = useState<Mode>("marked");
   // Every selection so far, so that going back restores the one before.
   const [trail, setTrail] = useState<Selection[]>([
     { edition: (editions.find(({ file }) => file) ?? editions[0])?.name ?? "" },
   ]);
-  const { edition: editionName, item: itemId, range } = trail.at(-1)!;
+  const { edition: editionName, item: itemId, range, focus } = trail.at(-1)!;
   const select = (selection: Selection) => setTrail([...trail, selection]);
 
   const edition = editions.find(({ name }) => name === editionName);
@@ -63,6 +70,15 @@ export function PassageView({ review, texts, fileOf, onOpen }: Props) {
   const unsettled = quotesHere(items).flatMap(({ candidates }) => candidates);
   const chosen = item ? quotesHere([item]).flatMap(({ at }) => at ?? []) : range ? [range] : [];
   const maybe = item ? quotesHere([item]).flatMap(({ candidates }) => candidates) : [];
+
+  const evidence = item && evidenceFor(report, item.id);
+  // The words behind the step, or other part of the evidence, that is being inspected.
+  const attempt = evidence?.attempts.find(({ name }) => name === focus?.attempt);
+  const entries = (focus?.attempt === "" ? evidence?.open : attempt)?.entries ?? [];
+  const behind = entries.find(({ key }) => key === focus?.key)?.items ?? [];
+  const inspected = quotesHere(items.filter(({ id }) => behind.includes(id))).flatMap(
+    ({ at }) => at ?? [],
+  );
 
   const selected = item ? [item] : range ? quoting(items, editionName, range).certain : [];
   const nameOf = (id: string) => items.find((candidate) => candidate.id === id)?.short ?? id;
@@ -136,6 +152,7 @@ export function PassageView({ review, texts, fileOf, onOpen }: Props) {
       {cut(part, [...settled, ...unsettled, ...chosen]).map((piece) => {
         const isChosen = inAny(piece, chosen);
         const isMaybe = inAny(piece, maybe) || (mode !== "plain" && inAny(piece, unsettled));
+        const isInspected = inAny(piece, inspected);
         const isSupport = inAny(piece, supports.map(({ at }) => at));
         const isReliance = inAny(piece, reliances.map(({ at }) => at));
         const label = [...supports, ...reliances]
@@ -149,6 +166,7 @@ export function PassageView({ review, texts, fileOf, onOpen }: Props) {
             key={piece.start}
             data-start={piece.start}
             data-link={label || undefined}
+            data-inspected={isInspected || undefined}
             sx={{
               color: "inherit",
               bgcolor: isChosen
@@ -160,6 +178,7 @@ export function PassageView({ review, texts, fileOf, onOpen }: Props) {
                     : isMarked
                       ? "#e3f2fd"
                       : "transparent",
+              outline: isInspected ? "2px solid #ef6c00" : "none",
               borderBottom: isMaybe ? "2px dashed #ed6c02" : "none",
               // Generated content is no part of the passage, so offsets and selections skip it.
               "&[data-link]::before": {
@@ -188,7 +207,7 @@ export function PassageView({ review, texts, fileOf, onOpen }: Props) {
     ));
 
   /** The declaration as it stands in its file. */
-  function lines({ module, place }: Item) {
+  function lines({ module, place }: { module: string; place?: Place }) {
     const path = fileOf(module);
     const source = path === undefined ? undefined : texts[path];
     if (!place || path === undefined || source === undefined) return undefined;
@@ -399,6 +418,18 @@ export function PassageView({ review, texts, fileOf, onOpen }: Props) {
               inferences={inferences}
               links={links}
             />
+            {evidence && (
+              <EvidenceView
+                key={`evidence ${item.id}`}
+                evidence={evidence}
+                run={run}
+                focus={focus}
+                onFocus={(focus) => select({ edition: editionName, item: item.id, focus })}
+                links={links}
+                sourceOf={(module, place) => lines({ module, place })}
+                onOpen={onOpen}
+              />
+            )}
             {source && (
               <>
                 <Box component="pre" sx={{ m: 0, fontSize: 13, whiteSpace: "pre-wrap" }}>
@@ -423,6 +454,10 @@ export function PassageView({ review, texts, fileOf, onOpen }: Props) {
         )}
       </Paper>
 
+      {group(
+        "Claims",
+        items.filter(({ role }) => role === "claim"),
+      )}
       {group(
         "Quotations without a settled place",
         items.filter(({ quotes }) => quotes.some(({ at, state }) => !at && state !== "no edition")),

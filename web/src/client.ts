@@ -35,7 +35,12 @@ export const createFile = (path: string, body: BodyInit) =>
   send(`${fileUrl(path)}&create`, { method: "PUT", body });
 
 /** The report comes first, then the source check, which `check` does not have. */
-export type Reading = { runs: RunDetail[]; review: Review; texts: Record<string, string> };
+export type Reading = {
+  runs: RunDetail[];
+  review: Review;
+  report: unknown;
+  texts: Record<string, string>;
+};
 
 /** Runs the source check beside the chosen report, and joins them if they read the same files. */
 export async function readPassage(settings: Settings): Promise<Reading> {
@@ -66,5 +71,5 @@ export async function readPassage(settings: Settings): Promise<Reading> {
       return undefined;
     }
   });
-  return { runs, texts, review: buildReview(report, check, narrated ? passage : undefined) };
+  return { runs, texts, report, review: buildReview(report, check, narrated ? passage : undefined) };
 }
