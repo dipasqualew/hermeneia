@@ -13,7 +13,7 @@ export function Faults({ found, fileOf, onOpen }: Props) {
   const lines = found.stderr.split("\n").filter(Boolean);
   if (lines.length === 0) return null;
   return (
-    <Alert severity="warning">
+    <Alert severity="warning" aria-label="Lookup warnings">
       {lines.map((text, index) => {
         // Either `path.hn: Module:line:column: …` or `Module:line:column: …`.
         const [, file, module, line] = /^(?:(\S.*?\.hn): )?(\S+?):(\d+):\d+: /.exec(text) ?? [];

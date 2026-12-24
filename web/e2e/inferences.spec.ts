@@ -1,28 +1,34 @@
-import { expect, test } from "@playwright/test";
+import { test } from "./fixtures.ts";
 
-test("follows both warrants between two sentences, and back", async ({ page }) => {
-  await page.goto("/");
-  await page.getByLabel("Example").click();
-  await page.getByRole("option", { name: /The climb/ }).click();
-  await page.getByRole("button", { name: "Open a copy" }).click();
-  await expect(page.getByLabel("File text")).toHaveValue(/stops_hearing/);
-  await page.getByRole("button", { name: "Read the passage" }).click();
+test("follows both warrants on the climb and disables one warrant for a packet and run", async ({ app }) => {
+  await app.openCopy(/The climb/, /stops_hearing/);
+  const review = await app.readPassage();
 
-  const passage = page.getByRole("group", { name: "Passage" });
-  const selection = page.getByRole("region", { name: "Selection" });
-  await passage.getByRole("button", { name: /^He looked back/ }).click({ timeout: 60_000 });
-  await selection.getByRole("button", { name: "A4", exact: true }).click();
-  const support = selection.getByRole("list", { name: "Grounds and evidence" });
-  await expect(support).toContainText("fear_of_loss");
-  await expect(support).toContainText("need_to_see");
-  await expect(passage.locator("[data-link*=fear_of_loss]")).toHaveText(/could no longer hear/);
+  await test.step("Follow the grounds of A4 and return", async () => {
+    await review.selectSentence(/^He looked back/);
+    await review.openCard("A4");
+    await review.expectList("Grounds and evidence", "fear_of_loss");
+    await review.expectList("Grounds and evidence", "need_to_see");
+    await review.expectLink(/fear_of_loss/, /could no longer hear/);
+    await review.followGround("fear_of_loss", "A3");
+    await review.expectSelected(/could no longer hear/);
+    await review.expectList("Where it is used", "need_to_see");
+    await review.inspectPair(/^A1/);
+    await review.expectList("Pair", "A1 → A3: unassessed");
+    await review.openItem("Back");
+    await review.expectSelected(/He looked back/);
+  });
 
-  await support.getByRole("button", { name: "A3", exact: true }).first().press("Enter");
-  await expect(passage.locator("mark")).toHaveText(/could no longer hear/);
-  await expect(selection.getByRole("list", { name: "Where it is used" })).toContainText("need_to_see");
-  await selection.getByLabel("Inspect a pair with").click();
-  await page.getByRole("option", { name: /^A1/ }).click();
-  await expect(selection.getByRole("list", { name: "Pair" })).toContainText("A1 → A3: unassessed");
-  await selection.getByRole("button", { name: "Back", exact: true }).click();
-  await expect(passage.locator("mark")).toHaveText(/He looked back/);
+  await test.step("Carry the changed reading into the packet and command", async () => {
+    const { translation } = app;
+    await translation.listReadings("fixtures/three-readings");
+    await translation.expectReadings([/^orpheus/, /^cause/, /^motive/, /^symbol/]);
+    await translation.expectWarning("Limits.JointPremises.hn");
+    await translation.chooseReading(/^motive/, "need_to_see");
+    const args = "--hermeneutic fixtures/three-readings/Readings.Motive.hn --disable-rule need_to_see";
+    await translation.makePacket();
+    await translation.expectPacket(args, "hermeneutic motive 1");
+    await app.run();
+    await app.expectCommand(args);
+  });
 });

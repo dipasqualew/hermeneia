@@ -37,7 +37,13 @@ export function InferenceList({ item, items, inferences, links }: Props) {
   const outside = unassessed.find(isPair);
 
   const show = (link: Link, index: number) => (
-    <Paper key={index} variant="outlined" sx={{ p: 1, mb: 1 }} role="listitem">
+    <Paper
+      key={index}
+      variant="outlined"
+      sx={{ p: 1, mb: 1 }}
+      role="listitem"
+      aria-label={link.label}
+    >
       <Typography variant="body2">
         <strong>{titles[link.kind]}</strong>
         {link.label !== "cited" && ` · ${link.label}`}

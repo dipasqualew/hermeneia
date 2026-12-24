@@ -67,7 +67,14 @@ export function EvidenceView(props: Props) {
 
 function Row({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <Stack direction="row" spacing={0.5} useFlexGap sx={{ flexWrap: "wrap", alignItems: "center" }}>
+    <Stack
+      role="group"
+      aria-label={title}
+      direction="row"
+      spacing={0.5}
+      useFlexGap
+      sx={{ flexWrap: "wrap", alignItems: "center" }}
+    >
       <Typography variant="body2">{title}</Typography>
       {children}
     </Stack>
@@ -261,6 +268,7 @@ function LeanFile({ run, focus, onFocus, attempt, file, entries }: FileProps) {
                 key={line}
                 role="listitem"
                 aria-current={lit || undefined}
+                aria-label={lit ? `Current Lean line ${line}` : undefined}
                 sx={{ display: "flex", bgcolor: lit ? focusColour : undefined }}
               >
                 <Box sx={{ width: 40, flexShrink: 0 }}>

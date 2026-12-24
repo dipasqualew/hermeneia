@@ -1,44 +1,27 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./fixtures.ts";
 
-test("runs a copy of the backward glance, breaks it and repairs it", async ({ page }) => {
-  await page.goto("/");
-  await page.getByLabel("Example").click();
-  await page.getByRole("option", { name: /backward glance/ }).click();
-  await page.getByRole("button", { name: "Open a copy" }).click();
-  const text = page.getByLabel("File text");
-  await expect(text).toHaveValue(/loses_again/);
+test("runs a copy of the backward glance, breaks it and repairs it", async ({ app }) => {
+  await app.openCopy(/backward glance/, /loses_again/);
+  await app.run();
+  await app.expectCommand("hermeneia compile fixtures/backward-glance/program.hn --hermeneutic orpheus");
+  const first = await app.runId();
+  const report = await app.report();
+  expect(report.atoms).toHaveLength(3);
+  expect(report.kinds).toEqual(["narrative_consequence", "hermeneutical_leap"]);
 
-  const run = page.getByRole("button", { name: "Run", exact: true });
-  const alert = page.getByRole("region", { name: "Run", exact: true }).getByRole("alert");
-  await run.click();
-  await expect(alert).toContainText("Exit code 0");
-  await expect(page.getByRole("region", { name: "Command" })).toContainText(
-    "hermeneia compile fixtures/backward-glance/program.hn --hermeneutic orpheus",
-  );
-  const stdout = page.getByRole("region", { name: "stdout" }).locator("pre");
-  const kinds = async () =>
-    JSON.parse((await stdout.textContent())!).relationships.map(
-      ({ kind }: { kind: string }) => kind,
-    );
-  expect(JSON.parse((await stdout.textContent())!).atoms).toHaveLength(3);
-  expect(await kinds()).toEqual(["narrative_consequence", "hermeneutical_leap"]);
+  const good = await app.text();
+  await app.edit(good.replace("Eurydice)", "Eurydice"));
+  await app.run(1);
+  await app.openDiagnostic();
+  await app.expectSource(/program\.hn, line \d+/);
 
-  // A syntax error opens at its line, and the repaired file runs again.
-  const good = await text.inputValue();
-  await text.fill(good.replace("Eurydice)", "Eurydice"));
-  await run.click();
-  await expect(alert).toContainText("Exit code 1");
-  await page.getByRole("list", { name: "Diagnostics" }).getByRole("button").first().click();
-  await expect(page.getByRole("heading", { name: /program\.hn, line \d+/ })).toBeVisible();
-  await text.fill(good);
-  await page.getByLabel("Disabled rules").fill("return_condition");
-  await run.click();
-  await expect(alert).toContainText("Exit code 0");
-  expect(await kinds()).toEqual(["hermeneutical_leap", "hermeneutical_leap"]);
+  await app.edit(good);
+  await app.disableRules("return_condition");
+  await app.run();
+  expect((await app.report()).kinds).toEqual(["hermeneutical_leap", "hermeneutical_leap"]);
 
-  // The first result can still be opened.
-  const runs = page.getByRole("list", { name: "Runs" }).getByRole("button");
-  await runs.nth(2).click();
-  await expect(page.getByRole("region", { name: "Command" })).not.toContainText("--disable-rule");
-  expect(await kinds()).toEqual(["narrative_consequence", "hermeneutical_leap"]);
+  await app.reopenRun(first);
+  await app.expectCommandWithout("--disable-rule");
+  expect((await app.report()).kinds).toEqual(report.kinds);
 });

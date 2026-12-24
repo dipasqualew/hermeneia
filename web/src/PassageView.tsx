@@ -145,6 +145,7 @@ export function PassageView(props: Props) {
   const sentence = (part: Range, index: number) => (
     <span
       role="button"
+      aria-label={chars.slice(part.start, part.end).join("")}
       tabIndex={0}
       data-sentence={index}
       style={{ cursor: "pointer" }}
@@ -165,13 +166,18 @@ export function PassageView(props: Props) {
           .map(({ label }) => label)
           .join(" ");
         const isMarked = mode !== "plain" && inAny(piece, settled);
+        const words = chars.slice(piece.start, piece.end).join("");
+        const annotation = [isChosen && "Selected", isInspected && "Inspected", label]
+          .filter(Boolean)
+          .join(", ");
         return (
           <Box
             component={isChosen ? "mark" : "span"}
             key={piece.start}
             data-start={piece.start}
             data-link={label || undefined}
-            data-inspected={isInspected || undefined}
+            role={annotation || isMarked ? "group" : undefined}
+            aria-label={annotation ? `${annotation}: ${words}` : isMarked ? words : undefined}
             sx={{
               color: "inherit",
               bgcolor: isChosen
@@ -193,7 +199,7 @@ export function PassageView(props: Props) {
               },
             }}
           >
-            {chars.slice(piece.start, piece.end).join("")}
+            {words}
           </Box>
         );
       })}
@@ -220,7 +226,7 @@ export function PassageView(props: Props) {
   }
 
   const card = (shown: Item, quote?: Quote, brief = false) => (
-    <Box key={shown.id} sx={{ mb: 1 }}>
+    <Box component="article" aria-label={shown.short} key={shown.id} sx={{ mb: 1 }}>
       <Link component="button" sx={{ textAlign: "left" }} onClick={() => openItem(shown.id)}>
         {shown.short}
       </Link>{" "}
@@ -450,7 +456,14 @@ export function PassageView(props: Props) {
               </>
             )}
             {item.uses.length > 0 && (
-              <Stack direction="row" spacing={0.5} useFlexGap sx={{ flexWrap: "wrap" }}>
+              <Stack
+                role="group"
+                aria-label="Uses"
+                direction="row"
+                spacing={0.5}
+                useFlexGap
+                sx={{ flexWrap: "wrap" }}
+              >
                 <Typography variant="body2">Uses</Typography>
                 {links(item.uses)}
               </Stack>

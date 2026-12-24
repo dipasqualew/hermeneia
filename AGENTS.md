@@ -18,6 +18,7 @@ epic-wide globs, whole fixture directories, saved reports and history unless nee
 | Rust reconstruction (`check`, `module`) | `docs/modules.md`, `fixtures/ethics/WithPriority.hn` |
 | Narration (`compile`) | `docs/language.md`, `fixtures/backward-glance/program.hn` |
 | Offline reader | `src/view/`, matching `tests/view*.rs` |
+| Web app E2E tests | Follow [the Playwright standards](web/e2e/README.md) |
 
 - Work one issue at a time. Tick tasks as you go and meet its acceptance criteria.
 - Record decisions in Notes and lasting assumptions in `docs/assumptions.md`.
