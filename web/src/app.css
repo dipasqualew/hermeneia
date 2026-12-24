@@ -19,7 +19,7 @@
   color: #153d34;
 }
 .top h1 svg { width: 30px; height: 30px; color: var(--accent); }
-.top nav button, .toolbar button[aria-expanded] { color: #40524e; padding: 8px 13px; }
+.top nav button, .top nav a, .toolbar button[aria-expanded] { color: #40524e; padding: 8px 13px; }
 .shell button[aria-expanded=true] { color: var(--accent); background: #e3efea; }
 main.shell { padding: 26px 0 42px; }
 .toolbar { margin-bottom: 18px; }
@@ -141,3 +141,4 @@ summary { font-size: 14px; font-weight: 550; color: var(--muted); cursor: pointe
 .result-body details { border-top: 1px solid var(--border); }
 
 .result-body section[aria-label="Reports"] > div { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.top h1 a { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }

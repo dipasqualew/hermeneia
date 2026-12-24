@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import type { RunDetail, RunResult, Settings } from "../src/api.ts";
-import { App } from "../src/App.tsx";
+import { Workbench } from "../src/Workbench.tsx";
 import type { Review } from "../src/passage.ts";
 import { PassageView } from "../src/PassageView.tsx";
 import { findInput, summarise } from "../src/RunView.tsx";
@@ -41,7 +41,7 @@ function serve(run: () => Promise<Response>) {
     if (path.startsWith("/api/file?") && init?.method === "PUT") saved(init.body);
     return path.startsWith("/api/file?") ? new Response(text) : Response.json({});
   });
-  render(<App />);
+  render(<Workbench onRead={() => {}} />);
   return saved;
 }
 

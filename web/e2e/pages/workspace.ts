@@ -33,7 +33,7 @@ export function workspace(page: Page) {
     },
 
     async importFile(path: string) {
-      await page.goto("/");
+      await page.goto("/#/workbench");
       const chooser = page.waitForEvent("filechooser");
       await page.getByRole("button", { name: "Import file", exact: true }).click();
       await (await chooser).setFiles(path);
@@ -42,7 +42,7 @@ export function workspace(page: Page) {
       expect(page.getByRole("region", { name: "Results" })).toContainText("Cached result"),
 
     async openCopy(example: RegExp, contents: RegExp) {
-      await page.goto("/");
+      await page.goto("/#/workbench");
       await page.getByRole("button", { name: "Examples" }).click();
       await page
         .getByRole("list", { name: "Examples" })

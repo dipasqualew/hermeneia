@@ -43,7 +43,14 @@ export const applicable: Record<Command, (keyof Settings)[]> = {
 /** Whether a command reads saved reports instead of modules. It never starts Lean. */
 export const readsReports = (command: Command) => command === "view" || command === "compare";
 
-export type Example = { id: string; title: string; folders: string[]; settings: Settings };
+export type Example = {
+  id: string;
+  title: string;
+  folders: string[];
+  settings: Settings;
+  /** How the library presents it to a reader. */
+  book?: { title: string; author: string; about: string };
+};
 
 export type RunResult =
   | { kind: "finished"; exitCode: number; stdout: string; stderr: string }

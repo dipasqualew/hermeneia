@@ -14,6 +14,11 @@ export const examples: Example[] = [
   {
     id: "backward-glance",
     title: "The backward glance (narration)",
+    book: {
+      title: "The Backward Glance",
+      author: "After the myth of Orpheus",
+      about: "Three sentences. One follows, one leaps.",
+    },
     folders: ["fixtures/backward-glance"],
     settings: {
       ...none,
@@ -26,6 +31,11 @@ export const examples: Example[] = [
   {
     id: "climb",
     title: "The climb: why he looked back (narration)",
+    book: {
+      title: "The Climb",
+      author: "After the myth of Orpheus",
+      about: "Why did he look back? Two reasons for one step.",
+    },
     folders: ["fixtures/three-readings"],
     settings: {
       ...none,
@@ -38,6 +48,11 @@ export const examples: Example[] = [
   {
     id: "your-father",
     title: "Euthydemus: he is your father (Lean)",
+    book: {
+      title: "Euthydemus",
+      author: "Plato",
+      about: "A dog is a father, and he is yours. Is he your father?",
+    },
     folders: ["fixtures/euthydemus", "library"],
     settings: {
       ...none,
@@ -50,6 +65,11 @@ export const examples: Example[] = [
   {
     id: "seven-checks",
     title: "Aristotle and Plato: replay seven checks (Lean)",
+    book: {
+      title: "Prior Analytics I.2",
+      author: "Aristotle",
+      about: "Which statements can be turned around, and what that takes for granted.",
+    },
     folders: ["fixtures/aristotle", "fixtures/euthydemus", "library"],
     settings: {
       ...none,
@@ -69,6 +89,11 @@ export const examples: Example[] = [
   {
     id: "encheiridion",
     title: "Epictetus: a first translation and its review (Lean)",
+    book: {
+      title: "Encheiridion 5",
+      author: "Epictetus",
+      about: "What disturbs us, with Socrates as the example.",
+    },
     folders: [
       "fixtures/typed-translations/encheiridion",
       "fixtures/translations/encheiridion",
@@ -86,12 +111,22 @@ export const examples: Example[] = [
   {
     id: "voyage",
     title: "Voyage: tracing a broken step (Lean)",
+    book: {
+      title: "The Voyage",
+      author: "A worked example",
+      about: "One step breaks, and others wait on it. No source text.",
+    },
     folders: ["fixtures/broken-steps"],
     settings: { ...none, command: "verify", entry: "fixtures/broken-steps/Voyage.hn" },
   },
   {
     id: "part-one",
     title: "Spinoza’s Part I (Lean)",
+    book: {
+      title: "Ethics, Part I",
+      author: "Spinoza",
+      about: "The whole of Concerning God, from the definitions to the Appendix.",
+    },
     folders: ["fixtures/ethics-lean", "fixtures/ethics/source", "library"],
     settings: {
       ...none,
@@ -104,6 +139,11 @@ export const examples: Example[] = [
   {
     id: "ethics",
     title: "Spinoza’s Ethics: priority of substance (Rust)",
+    book: {
+      title: "Ethics: the priority of substance",
+      author: "Spinoza",
+      about: "The first proposition alone, with the definitions behind it.",
+    },
     folders: ["fixtures/ethics", "library"],
     settings: {
       ...none,

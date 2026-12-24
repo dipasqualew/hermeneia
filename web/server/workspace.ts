@@ -258,7 +258,17 @@ export class Workspace {
     if (posix.basename(name) !== name || !name.endsWith(".hn")) return null;
     const declaration = (text: Buffer) => text.toString().match(/^(?:typed\s+)?module\s+\S+/m)?.[0];
     const header = declaration(body);
-    if (!header) return null;
+    if (!header) {
+      // A narration does not name itself, so only an exact copy of an example is recognised.
+      const example = examples.find(({ settings }) => {
+        const { command, entry } = settings;
+        if (command !== "compile" || posix.basename(entry) !== name) return false;
+        const copy = locate(this.files, entry);
+        return read(root, entry).equals(body) && (!stat(copy) || readFileSync(copy).equals(body));
+      });
+      if (example) this.copy(example, root);
+      return example?.settings.entry ?? null;
+    }
     for (const example of examples) {
       const folder = posix.dirname(example.settings.entry);
       // Only read names from the example, never a client-supplied path outside it.
@@ -283,6 +293,26 @@ export class Workspace {
       return target;
     }
     return null;
+  }
+
+  /** Adds the editions that nobody chose a file for, if the modules name one that is here. */
+  private withEditions(settings: Settings): Settings {
+    if (settings.command !== "check-sources") return settings;
+    const editions = [...settings.editions];
+    for (const [path, body] of this.inputs(settings)) {
+      if (!path.endsWith(".hn")) continue;
+      const declared = /^edition\s+(\S+)[^\n]*\n(?:[ \t]+[^\n]*\n)*?[ \t]+passage\s+"([^"\n]+)"/gm;
+      for (const [, name, passage] of body.toString().matchAll(declared)) {
+        const known = editions.some((edition) => edition.name.split(".").at(-1) === name);
+        if (known || !/^[\p{L}\p{N}_]+$/u.test(name!)) continue;
+        // A file picked in the browser arrives without the folders around it.
+        const place = [passage!, posix.basename(passage!)]
+          .map((file) => posix.join(posix.dirname(path), file))
+          .find((file) => !file.startsWith("..") && this.list().includes(file));
+        if (place) editions.push({ name: name!, path: place });
+      }
+    }
+    return { ...settings, editions };
   }
 
   /** The files named by the settings and, for modules, everything that they import. */
@@ -355,7 +385,7 @@ export class Workspace {
 
   /** Runs on a copy of the inputs, so that later edits cannot reach the run. */
   async start(body: Buffer, options: RunOptions): Promise<RunDetail> {
-    const settings = readSettings(body);
+    const settings = this.withEditions(readSettings(body));
     for (const path of chosen(settings)) this.read(path);
     const { command, library } = settings;
     if (library && library !== "." && !stat(locate(this.files, library))?.isDirectory()) {

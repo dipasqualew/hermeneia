@@ -9,6 +9,11 @@ const paths = {
   play: "M6 4v16l13-8Z",
   results: "M4 5h16M4 12h8m-8 7h6m4-3 3 3 5-7",
   down: "m6 9 6 6 6-6",
+  back: "m14 6-6 6 6 6",
+  close: "m6 6 12 12M18 6 6 18",
+  contents: "M4 6h2m3 0h11M4 12h2m3 0h11M4 18h2m3 0h11",
+  notes: "M3 4h18v16H3ZM15 4v16",
+  marks: "M4 20h16M7 15 15 4l3 2-8 11-4 1Z",
 };
 
 export function Icon({ name }: { name: keyof typeof paths }) {

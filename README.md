@@ -35,7 +35,9 @@ With [Node](https://nodejs.org/) 24 or newer, install the page's packages once w
 make web
 ```
 
-Choose **Import file** or drop a `.hn` file into the editor. You can also paste a program or open **Examples**. Edit the text and press **Run**. Hermeneia saves the workspace copy and shows results beside the editor. Select a diagnostic to edit the line that caused it.
+Import a `.hn` file, with its original text if you have it, and press **Compile**. The text opens as a book. Underlined words carry a note. Select them to see what they rest on and where they lead. The panel on the right follows the page, with counts and details for the whole text. The library keeps your place.
+
+To edit a program or use the other commands, open the **Workbench**. Choose **Import file** or drop a `.hn` file into the editor. You can also paste a program or open **Examples**. Edit the text and press **Run**. Hermeneia saves the workspace copy and shows results beside the editor. Select a diagnostic to edit the line that caused it.
 
 Try either [Rust](fixtures/ethics/Ethics.I.Propositions.hn) or [Lean](fixtures/ethics-lean/Ethics.I.Propositions.hn) version of `Ethics.I.Propositions.hn`. The app brings in the matching example and library. The Lean version checks `PartOne.hn` and shows the nine outcomes for this file first. For your own multi-file project, use **Files → Import folder**. The button beside **Run** opens the checker and entry settings. Use **More tools → Prepare a translation** for prose.
 

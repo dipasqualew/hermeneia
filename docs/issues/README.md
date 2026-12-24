@@ -4,7 +4,7 @@
 
 ## Epic index
 
-Choose the lowest priority number whose dependencies are complete, first for the epic and then for its issues. Each epic lists its own issues. [Completed epics and examples](history.md) are indexed separately. The [E18 web app follow-up](completed/E18-09-simple-run.md) covers importing and running a single file.
+Choose the lowest priority number whose dependencies are complete, first for the epic and then for its issues. Each epic lists its own issues. [Completed epics and examples](history.md) are indexed separately. The E18 web app follow-ups cover [running a single file](completed/E18-09-simple-run.md) and [reading a text as a book](completed/E18-10-read-as-a-book.md).
 
 | Priority | Epic | Requirements |
 | - | - | - |

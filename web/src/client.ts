@@ -81,7 +81,9 @@ export async function readPassage(settings: Settings): Promise<Reading> {
   const { command, passage } = settings;
   const narrated = command === "compile" || command === "check-translation";
   const commands: Command[] = narrated
-    ? ["compile", "check-translation"]
+    ? passage
+      ? ["compile", "check-translation"]
+      : ["compile"]
     : command === "check"
       ? ["check"]
       : [command === "verify" || command === "replay" ? "verify" : "resolve", "check-sources"];

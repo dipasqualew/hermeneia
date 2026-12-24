@@ -372,3 +372,19 @@ test("skips binary Finder metadata when copying an example", () => {
   workspace.copy({ ...examples[0]!, folders: ["fixtures"] }, folder);
   expect(workspace.list()).toEqual(["fixtures/ethics/Test.hn"]);
 });
+
+test("finds the text that an edition names, and the text of a bundled narration", async () => {
+  await start();
+  await send("POST", "/api/examples/part-one");
+  const settings = { ...example("part-one"), command: "check-sources", editions: [] };
+  const run: RunDetail = JSON.parse((await send("POST", "/api/runs", JSON.stringify(settings))).body);
+  expect(run.settings.editions).toEqual([{ name: "Elwes", path: "fixtures/ethics/source/part-1.txt" }]);
+  expect(run.result).toMatchObject({ kind: "finished", exitCode: 0 });
+
+  const program = readFileSync(join(root, narration.entry), "utf8");
+  const found = await send("POST", "/api/module?path=program.hn", program);
+  expect(JSON.parse(found.body)).toBe(narration.entry);
+  expect(JSON.parse((await send("GET", "/api/files")).body)).toContain(narration.passage);
+  const other = await send("POST", "/api/module?path=program.hn", `${program}# mine\n`);
+  expect(JSON.parse(other.body)).toBeNull();
+});

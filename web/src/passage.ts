@@ -51,6 +51,8 @@ export type Edition = {
   file?: string;
   status: string;
   attribution: string[];
+  work?: string;
+  translator?: string;
   url?: string;
 };
 
@@ -200,6 +202,8 @@ function reconstruction(report: Json, check: Json): Review {
           about?.translator && `translated by ${about.translator}`,
           about?.note,
         ].filter(Boolean),
+        work: about?.work ?? undefined,
+        translator: about?.translator ?? undefined,
         url: /^https?:\/\//.test(about?.url) ? about.url : undefined,
       };
     }),
