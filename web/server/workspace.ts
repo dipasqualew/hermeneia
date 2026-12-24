@@ -5,13 +5,25 @@ import {
   existsSync,
   lstatSync,
   mkdirSync,
+  mkdtempSync,
   readdirSync,
   readFileSync,
+  rmSync,
   writeFileSync,
 } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join, posix } from "node:path";
-import { applicable, commands } from "../src/api.ts";
-import type { Command, Example, Run, RunDetail, RunSummary, Settings } from "../src/api.ts";
+import { applicable, commands, isOriginal } from "../src/api.ts";
+import type {
+  Command,
+  Example,
+  Lookup,
+  LookupAnswer,
+  Run,
+  RunDetail,
+  RunSummary,
+  Settings,
+} from "../src/api.ts";
 import { run, type RunOptions } from "./run.ts";
 
 /** A request that the server will not carry out. */
@@ -75,14 +87,59 @@ function list(base: string): string[] {
     .sort();
 }
 
-/** Checks the settings, and keeps only those that the command has. */
-function readSettings(body: Buffer): Settings {
-  let given: Partial<Record<keyof Settings, unknown>>;
+function parse(body: Buffer): Record<string, unknown> {
   try {
-    given = Object(JSON.parse(body.toString()));
+    return Object(JSON.parse(body.toString()));
   } catch {
     throw new Refusal("the settings are not JSON");
   }
+}
+
+function checkName(value: unknown, what: string): string {
+  if (typeof value !== "string" || !/^[\p{L}\p{N}_][\p{L}\p{N}_.' -]*$/u.test(value)) {
+    throw new Refusal(`not the name of ${what}: ${value}`);
+  }
+  return value;
+}
+
+const lookups: Lookup["command"][] = [
+  "hermeneutics list",
+  "hermeneutics show",
+  "vocabulary",
+  "packet",
+];
+
+function readLookup(body: Buffer): Required<Lookup> {
+  const given = parse(body);
+  const command = given.command as Lookup["command"];
+  if (!lookups.includes(command)) throw new Refusal("unknown command");
+  const texts = (key: keyof Lookup): string[] => {
+    const value = given[key] ?? [];
+    if (!Array.isArray(value) || value.some((item) => typeof item !== "string")) {
+      throw new Refusal(`${key} must be a list of text`);
+    }
+    return value;
+  };
+  const words = texts("words");
+  if (words.some((word) => word.startsWith("-"))) throw new Refusal("a word starts with a dash");
+  const hermeneutic = given.hermeneutic ?? "";
+  if (typeof hermeneutic !== "string") throw new Refusal("hermeneutic must be text");
+  const selects = command === "hermeneutics show" || command === "packet";
+  if (selects && !hermeneutic.endsWith(".hn")) checkName(hermeneutic, "a reading");
+  return {
+    command,
+    folders: texts("folders"),
+    hermeneutic: selects ? hermeneutic : "",
+    disabledRules: selects ? texts("disabledRules").map((rule) => checkName(rule, "a rule")) : [],
+    words: command === "vocabulary" ? words : [],
+    json: given.json === true && (command === "hermeneutics show" || command === "vocabulary"),
+    typed: given.typed === true && command === "packet",
+  };
+}
+
+/** Checks the settings, and keeps only those that the command has. */
+function readSettings(body: Buffer): Settings {
+  const given = parse(body);
   const command = given.command as Command;
   if (!commands.includes(command)) throw new Refusal("unknown command");
   const has = (key: keyof Settings) => applicable[command].includes(key);
@@ -96,27 +153,21 @@ function readSettings(body: Buffer): Settings {
     if (!Array.isArray(value)) throw new Refusal(`${key} must be a list`);
     return value;
   };
-  const name = (value: unknown, what: string) => {
-    if (typeof value !== "string" || !/^[\p{L}\p{N}_][\p{L}\p{N}_.' -]*$/u.test(value)) {
-      throw new Refusal(`not the name of ${what}: ${value}`);
-    }
-    return value;
-  };
 
   const settings: Settings = {
     command,
     entry: text("entry"),
     hermeneutic: text("hermeneutic"),
-    disabledRules: items("disabledRules").map((rule) => name(rule, "a rule")),
+    disabledRules: items("disabledRules").map((rule) => checkName(rule, "a rule")),
     library: text("library"),
     passage: text("passage"),
     editions: items("editions").map((item) => {
       const edition = Object(item);
-      return { name: name(edition.name, "an edition"), path: edition.path };
+      return { name: checkName(edition.name, "an edition"), path: edition.path };
     }),
   };
   if (has("hermeneutic") && !settings.hermeneutic.endsWith(".hn")) {
-    name(settings.hermeneutic, "a reading");
+    checkName(settings.hermeneutic, "a reading");
   }
   return settings;
 }
@@ -171,6 +222,9 @@ export class Workspace {
 
   write(path: string, body: Buffer, create: boolean) {
     if (!isUtf8(body)) throw new Refusal(`${path} is not UTF-8 text`);
+    if (!create && isOriginal(path)) {
+      throw new Refusal(`${path} is part of an original. Edit a copy of it.`, 403);
+    }
     write(this.files, path, body, create);
   }
 
@@ -211,6 +265,39 @@ export class Workspace {
       }
     }
     return found;
+  }
+
+  /** Answers from a copy of the modules in the chosen folders, which leaves out links. */
+  async lookup(body: Buffer, options: RunOptions): Promise<LookupAnswer> {
+    const { command, folders, hermeneutic, disabledRules, words, json, typed } = readLookup(body);
+    const cwd = mkdtempSync(join(tmpdir(), "hermeneia-lookup-"));
+    try {
+      if (hermeneutic.endsWith(".hn")) this.read(hermeneutic);
+      const beside = hermeneutic.endsWith(".hn") ? [posix.dirname(hermeneutic)] : [];
+      const all = this.list();
+      for (const folder of new Set([...beside, ...folders])) {
+        const place = folder === "." ? this.files : locate(this.files, folder);
+        if (!stat(place)?.isDirectory()) throw new Refusal(`no such folder: ${folder}`, 404);
+        mkdirSync(join(cwd, folder), { recursive: true });
+        for (const path of all) {
+          if (posix.dirname(path) !== folder || !path.endsWith(".hn")) continue;
+          write(cwd, path, this.read(path), false);
+        }
+      }
+      const args = [
+        ...command.split(" "),
+        ...(command === "hermeneutics show" ? [hermeneutic] : []),
+        ...words,
+        ...(typed ? ["--typed"] : []),
+        ...(command === "packet" ? ["--hermeneutic", hermeneutic] : []),
+        ...folders.flatMap((folder) => ["-I", folder]),
+        ...disabledRules.flatMap((rule) => ["--disable-rule", rule]),
+        ...(json ? ["--json"] : []),
+      ];
+      return { args, result: await run(args, cwd, options) };
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
   }
 
   /** Runs on a copy of the inputs, so that later edits cannot reach the run. */

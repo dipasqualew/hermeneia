@@ -19,7 +19,7 @@ import { examples } from "../server/examples.ts";
 import type { RunOptions } from "../server/run.ts";
 import { createApp } from "../server/server.ts";
 import { Workspace } from "../server/workspace.ts";
-import type { RunDetail, Settings } from "../src/api.ts";
+import type { Lookup, RunDetail, Settings } from "../src/api.ts";
 
 const root = join(import.meta.dirname, "../..");
 const binary = join(root, "target/debug/hermeneia");
@@ -267,4 +267,34 @@ test("reads and writes only inside the workspace", async () => {
   expect(await ok("GET", file(narration.entry))).toBe("mine");
   expect((await send("PUT", `${file(narration.entry)}&create`, "other")).status).toBe(409);
   expect(readFileSync(original, "utf8")).toBe(text);
+});
+
+test("looks things up without a run, and leaves an original alone", async () => {
+  await start();
+  await copy("climb");
+  const ask = async (question: Lookup) =>
+    JSON.parse(await ok("POST", "/api/lookup", JSON.stringify(question)));
+  const folders = ["fixtures/three-readings"];
+  const { result } = await ask({ command: "hermeneutics list", folders });
+  expect(result).toMatchObject({ exitCode: 1 });
+  expect(result.stdout).toContain("motive 1");
+  expect(result.stderr).toContain("Limits.JointPremises.hn");
+  const hermeneutic = "fixtures/three-readings/Readings.Motive.hn";
+  const packet = await ask({ command: "packet", folders: [], hermeneutic, disabledRules: ["grief"] });
+  expect(packet.args).toEqual(["packet", "--hermeneutic", hermeneutic, "--disable-rule", "grief"]);
+  expect(packet.result).toMatchObject({ exitCode: 0 });
+  expect(JSON.parse(await ok("GET", "/api/runs"))).toEqual([]);
+
+  for (const bad of [
+    { command: "replay", folders: [] },
+    { command: "vocabulary", folders: ["../.."] },
+    { command: "vocabulary", folders, words: ["-o"] },
+    { command: "packet", folders: [], hermeneutic: "--typed" },
+  ]) {
+    expect((await send("POST", "/api/lookup", JSON.stringify(bad))).status).toBe(400);
+  }
+
+  await ok("PUT", `${file("work/original/a.hn")}&create`, "as it arrived");
+  expect((await send("PUT", file("work/original/a.hn"), "changed")).status).toBe(403);
+  expect(await ok("GET", file("work/original/a.hn"))).toBe("as it arrived");
 });

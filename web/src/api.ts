@@ -48,6 +48,22 @@ export type Run = {
   result?: RunResult;
 };
 
+/** A question to the catalogue. It reads the workspace, and no run is kept. */
+export type Lookup = {
+  command: "hermeneutics list" | "hermeneutics show" | "vocabulary" | "packet";
+  /** Where to look for modules (`-I`). Only `vocabulary` takes several. */
+  folders: string[];
+  hermeneutic?: string;
+  disabledRules?: string[];
+  words?: string[];
+  json?: boolean;
+  typed?: boolean;
+};
+export type LookupAnswer = { args: string[]; result: RunResult };
+
+/** Whether a file is part of a reply as it arrived, which is never overwritten. */
+export const isOriginal = (path: string) => path.split("/").slice(0, -1).includes("original");
+
 export type RunSummary = Pick<Run, "id" | "args"> & {
   state: string;
   /** The inputs that differ in the workspace now, including files that a new run would add. */

@@ -47,6 +47,23 @@ export const examples: Example[] = [
     },
   },
   {
+    id: "encheiridion",
+    title: "Epictetus: a first translation and its review (Lean)",
+    folders: [
+      "fixtures/typed-translations/encheiridion",
+      "fixtures/translations/encheiridion",
+      "library",
+    ],
+    settings: {
+      ...none,
+      command: "check-sources",
+      entry: "fixtures/typed-translations/encheiridion/reviewed/Encheiridion5.WithSocrates.hn",
+      library: "library",
+      passage: "fixtures/translations/encheiridion/passage.txt",
+      editions: [{ name: "Long", path: "fixtures/translations/encheiridion/passage.txt" }],
+    },
+  },
+  {
     id: "voyage",
     title: "Voyage: tracing a broken step (Lean)",
     folders: ["fixtures/broken-steps"],

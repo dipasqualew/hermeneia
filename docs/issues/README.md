@@ -1,6 +1,6 @@
 # Backlog
 
-**Next issue · [E18-06 — Choose a reading and prepare a translation](pending/E18-06-translation.md)**
+**Next issue · [E18-07 — Replay entries and compare saved readings](pending/E18-07-replay.md)**
 
 ## Epic index
 

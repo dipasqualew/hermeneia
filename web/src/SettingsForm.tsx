@@ -4,7 +4,7 @@ import { applicable, commands, type Command, type Settings } from "./api.ts";
 type Props = { settings: Settings; files: string[]; onChange: (settings: Settings) => void };
 
 /** The folders that hold modules, as choices for `-I`. */
-function moduleFolders(files: string[]): string[] {
+export function moduleFolders(files: string[]): string[] {
   const modules = files.filter((path) => path.endsWith(".hn"));
   return [...new Set(modules.map((path) => path.split("/").slice(0, -1).join("/") || "."))];
 }

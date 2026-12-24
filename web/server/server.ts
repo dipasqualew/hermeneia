@@ -107,6 +107,8 @@ export function createApp(
         case "PUT file":
           workspace.write(file ?? "", await readBody(request), url.searchParams.has("create"));
           return json(200, {});
+        case "POST lookup":
+          return json(200, await workspace.lookup(await readBody(request), options));
         case "GET runs":
           return json(200, workspace.history());
         case "POST runs":

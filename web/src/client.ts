@@ -1,4 +1,12 @@
-import type { Command, Example, RunDetail, RunSummary, Settings } from "./api.ts";
+import type {
+  Command,
+  Example,
+  Lookup,
+  LookupAnswer,
+  RunDetail,
+  RunSummary,
+  Settings,
+} from "./api.ts";
 import { buildReview, type Review } from "./passage.ts";
 
 async function send(path: string, init?: RequestInit): Promise<Response> {
@@ -22,6 +30,20 @@ export const loadRuns = () => json<RunSummary[]>("/api/runs");
 export const loadRun = (id: string) => json<RunDetail>(`/api/runs/${id}`);
 export const startRun = (settings: Settings) =>
   json<RunDetail>("/api/runs", { method: "POST", body: JSON.stringify(settings) });
+
+/** A command that finished, even if it found faults. */
+export type Found = { args: string[]; exitCode: number; stdout: string; stderr: string };
+
+export async function lookup(question: Lookup): Promise<Found> {
+  const init = { method: "POST", body: JSON.stringify(question) };
+  const { args, result } = await json<LookupAnswer>("/api/lookup", init);
+  if (result.kind !== "finished") throw new Error(`Hermeneia did not finish: ${result.message}`);
+  // Faults leave the valid entries on stdout. Without any output there is nothing to show.
+  if (result.exitCode !== 0 && !result.stdout) {
+    throw new Error(result.stderr.trim().split("\n").at(-1) || `exit code ${result.exitCode}`);
+  }
+  return { args, ...result };
+}
 
 /** Keeps a byte order mark, since `Response.text` would drop it. */
 export async function loadText(url: string): Promise<string> {

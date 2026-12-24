@@ -1,5 +1,6 @@
 import { Button, Link, Stack, Typography } from "@mui/material";
 import { useEffect, useRef } from "react";
+import { isOriginal } from "./api.ts";
 
 /** A file of the workspace, or the copy of one that a run read. */
 export type Opened = {
@@ -36,7 +37,11 @@ export function Editor({ file, onChange, onSave }: Props) {
     <Stack spacing={1}>
       <Typography variant="subtitle1" component="h3">
         {path}
-        {readOnly ? " (as the run read it)" : text === saved ? "" : " (not saved)"}
+        {readOnly
+          ? isOriginal(path) && url.startsWith("/api/file")
+            ? " (original, kept as it arrived)"
+            : " (as the run read it)"
+          : text === saved ? "" : " (not saved)"}
         {line && `, line ${line}`}
       </Typography>
       <textarea

@@ -35,7 +35,7 @@ With [Node](https://nodejs.org/) 24 or newer, install the page's packages once w
 make web
 ```
 
-Open a copy of an example or import your own files, then edit them, choose a checker and press Run. **Read the passage** also runs the source check, and shows the text beside what was made of it. Select a claim or an atom there to follow its grounds and what uses it. After `verify`, a claim also shows its derivation or countermodel, step by step, with the lines of the Lean file. Your files are kept in `workspace/files`, and each run with its inputs and reports in `workspace/runs`. Set `HERMENEIA_WORKSPACE` to use another folder.
+Open a copy of an example or import your own files, then edit them, choose a checker and press Run. **Read the passage** also runs the source check, and shows the text beside what was made of it. Select a claim or an atom there to follow its grounds and what uses it. After `verify`, a claim also shows its derivation or countermodel, step by step, with the lines of the Lean file. Above the checker, **Choose a reading**, **Look up a sense** and **Prepare a translation** cover `hermeneutics`, `vocabulary` and `packet`. The last also takes in a reply, keeps the original and makes a copy to review. Your files are kept in `workspace/files`, and each run with its inputs and reports in `workspace/runs`. Set `HERMENEIA_WORKSPACE` to use another folder.
 
 ### Choose a workflow
 

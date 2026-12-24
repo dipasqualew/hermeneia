@@ -1,4 +1,7 @@
 import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
   Alert,
   Button,
   Container,
@@ -14,13 +17,23 @@ import {
   Typography,
 } from "@mui/material";
 import { useEffect, useState } from "react";
-import { applicable, type Example, type RunDetail, type RunSummary, type Settings } from "./api.ts";
+import {
+  applicable,
+  isOriginal,
+  type Example,
+  type RunDetail,
+  type RunSummary,
+  type Settings,
+} from "./api.ts";
 import * as client from "./client.ts";
 import { Editor, type Opened } from "./Editor.tsx";
 import { Files } from "./Files.tsx";
 import { PassageView } from "./PassageView.tsx";
+import { Readings } from "./Readings.tsx";
 import { findModule, RunView, summarise } from "./RunView.tsx";
 import { SettingsForm } from "./SettingsForm.tsx";
+import { Translation } from "./Translation.tsx";
+import { Vocabulary } from "./Vocabulary.tsx";
 
 const blank: Settings = {
   command: "compile",
@@ -95,7 +108,7 @@ export function App() {
     await save();
     const url = runId ? client.runFileUrl(runId, `inputs/${path}`) : client.fileUrl(path);
     const text = await client.loadText(url);
-    const readOnly = runId !== undefined;
+    const readOnly = runId !== undefined || isOriginal(path);
     setOpened({ opening: Date.now(), path, text, saved: text, url, readOnly, line });
   }
 
@@ -139,6 +152,39 @@ export function App() {
     }
     await refresh();
   }
+
+  /** For the panels, which read the workspace: first saves the file being edited. */
+  const step = (work: () => Promise<void>) =>
+    attempt(async () => {
+      await save();
+      await work();
+    });
+  const openFile = (path: string, line?: number) => attempt(() => open(path, line));
+  const panels = {
+    "Choose a reading": (
+      <Readings
+        files={files}
+        settings={settings}
+        onChange={setSettings}
+        step={step}
+        onOpen={openFile}
+      />
+    ),
+    "Look up a sense": <Vocabulary files={files} step={step} onOpen={openFile} />,
+    "Prepare a translation": (
+      <Translation
+        files={files}
+        settings={settings}
+        onChange={setSettings}
+        step={step}
+        onOpen={openFile}
+        onAdded={async (message) => {
+          await refresh();
+          setNotice(message);
+        }}
+      />
+    ),
+  };
 
   // A run lists its changed inputs anew each time that the workspace is loaded.
   const changedIn = ({ id, changed }: RunDetail) =>
@@ -192,6 +238,15 @@ export function App() {
             onSave={() => attempt(save)}
           />
         )}
+
+        <div>
+          {Object.entries(panels).map(([title, panel]) => (
+            <Accordion key={title} variant="outlined" disableGutters>
+              <AccordionSummary>{title}</AccordionSummary>
+              <AccordionDetails>{panel}</AccordionDetails>
+            </Accordion>
+          ))}
+        </div>
 
         <SettingsForm settings={settings} files={files} onChange={setSettings} />
         <Stack direction="row" spacing={2}>
