@@ -292,7 +292,7 @@ export function App() {
           </Button>
         </Stack>
         {running && <LinearProgress aria-label="Running" />}
-        {notice && <Alert severity="info">{notice}</Alert>}
+        {notice && <Alert severity="info" role="status" aria-label="Workspace notice">{notice}</Alert>}
         {error && <Alert severity="error">{error}</Alert>}
 
         {shownId && (

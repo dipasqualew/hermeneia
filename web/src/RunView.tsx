@@ -167,6 +167,7 @@ function Page({ id, path }: { id: string; path: string }) {
   return (
     <iframe
       title={`Page ${path}`}
+      aria-label={`Page ${path}`}
       sandbox=""
       srcDoc={html}
       style={{ width: "100%", height: 640, border: "1px solid #ccc" }}

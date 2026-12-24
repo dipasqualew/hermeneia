@@ -8,6 +8,7 @@ export function passage(page: Page) {
   const list = (name: string) => selection.getByRole("list", { name, exact: true });
   const selected = words.getByRole("group", { name: /^Selected/ });
   const inspected = words.getByRole("group", { name: /\bInspected[,:]/ });
+  const readings = page.getByRole("list", { name: "Readings of the passage" });
 
   return {
     expectReady: () => expect(selection).toBeVisible({ timeout: 60_000 }),
@@ -20,6 +21,10 @@ export function passage(page: Page) {
     expectSelected: (text: string | RegExp | string[]) => expect(selected).toHaveText(text),
     expectInspected: (text: string | string[]) => expect(inspected).toHaveText(text),
     expectList: (name: string, text: string) => expect(list(name)).toContainText(text),
+
+    expectReadings: (text: string) => expect(readings).toContainText(text),
+    switchTo: (name: string) => readings.getByRole("button", { name, exact: true }).click(),
+    compareWith: (name: string) => readings.getByRole("button", { name: `Compare with ${name}` }).click(),
 
     /** Moves with Tab alone, as far as the control, and presses Enter. */
     async pressOn(name: string | RegExp, within?: "Where it is used" | "Grounds available" | "Lean") {

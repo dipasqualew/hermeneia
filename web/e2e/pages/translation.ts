@@ -53,7 +53,7 @@ export function translation(page: Page) {
 
     async savePacket(path: string) {
       await button("Save packet").click();
-      await expect(page.getByRole("alert")).toContainText(`Saved ${path}.`);
+      await expect(page.getByRole("status", { name: "Workspace notice" })).toContainText(`Saved ${path}.`);
     },
 
     async importReply(path: string) {

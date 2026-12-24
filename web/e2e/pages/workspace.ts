@@ -1,5 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 import { passage } from "./passage.ts";
+import { reports } from "./readings.ts";
 import { translation } from "./translation.ts";
 
 export function workspace(page: Page) {
@@ -15,6 +16,9 @@ export function workspace(page: Page) {
 
   return {
     translation: translation(page),
+    reports: reports(page),
+    choose,
+    setReading: (path: string) => page.getByRole("combobox", { name: "Reading", exact: true }).fill(path),
 
     async openCopy(example: RegExp, contents: RegExp) {
       await page.goto("/");

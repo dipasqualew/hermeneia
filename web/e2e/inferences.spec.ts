@@ -1,6 +1,6 @@
 import { test } from "./fixtures.ts";
 
-test("follows both warrants on the climb and disables one warrant for a packet and run", async ({ app }) => {
+test("compares readings of the climb and disables one warrant for a packet and run", async ({ app }) => {
   await app.openCopy(/The climb/, /stops_hearing/);
   const review = await app.readPassage();
 
@@ -17,6 +17,15 @@ test("follows both warrants on the climb and disables one warrant for a packet a
     await review.expectList("Pair", "A1 → A3: unassessed");
     await review.openItem("Back");
     await review.expectSelected(/He looked back/);
+  });
+
+  await test.step("Keep A3 → A4 in view between readings", async () => {
+    await app.setReading("fixtures/three-readings/Readings.Cause.hn");
+    await app.readPassage();
+    await review.expectReadings("A3 → A4: fear_of_loss");
+    await review.expectSelection("No matching rule in cause v1");
+    await review.switchTo("program under Readings.Motive");
+    await review.expectSelection("fear_of_loss");
   });
 
   await test.step("Carry the changed reading into the packet and command", async () => {
