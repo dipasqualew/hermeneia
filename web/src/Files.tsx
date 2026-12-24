@@ -1,50 +1,74 @@
-import { Button, List, ListItemButton, Paper, Stack, TextField } from "@mui/material";
-import { useState } from "react";
-import { createFile } from "./client.ts";
+import { Button, List, ListItemButton, Stack, TextField } from "@mui/material";
+import { useRef, useState } from "react";
+import { createFile, fileUrl, importModule, loadText } from "./client.ts";
+import { isMetadata } from "./api.ts";
+import { Icon } from "./Icon.tsx";
 
-type Props = {
-  files: string[];
-  selected?: string;
-  onOpen: (path: string) => void;
-  /** Reports what happened, once the workspace has changed. */
-  onAdded: (message: string) => void;
-  onError: (cause: unknown) => void;
-};
+export function availableName(name: string, files: string[]) {
+  const dot = name.lastIndexOf(".");
+  const base = dot > 0 ? name.slice(0, dot) : name;
+  let path = name;
+  for (let n = 2; files.includes(path); n++) path = `${base} (${n})${name.slice(base.length)}`;
+  return path;
+}
 
-export function Files({ files, selected, onOpen, onAdded, onError }: Props) {
-  const [name, setName] = useState("");
-
-  async function create() {
+/** Preserve existing copies, including edits made since the previous import. */
+export async function importFiles(chosen: File[], files: string[]) {
+  chosen = chosen.filter((file) => !isMetadata(file.name));
+  const imported: string[] = [];
+  const refused: string[] = [];
+  for (const file of chosen) {
+    let path = file.webkitRelativePath || file.name;
     try {
-      await createFile(name, "");
-      onAdded(`Created ${name}.`);
-      onOpen(name);
-      setName("");
-    } catch (cause) {
-      onError(cause);
-    }
-  }
-
-  /** Imports each file that is new. An existing one stays, so nothing is lost. */
-  async function add(chosen: File[]) {
-    const refused: string[] = [];
-    for (const file of chosen) {
-      const path = file.webkitRelativePath || file.name;
-      try {
-        await createFile(path, file);
-      } catch (cause) {
-        refused.push((cause as Error).message);
+      if (chosen.length === 1 && !file.webkitRelativePath && path.endsWith(".hn")) {
+        const bundled = await importModule(file);
+        if (bundled) return { imported: [bundled], refused };
       }
+      if (files.includes(path)) {
+        const text = new TextDecoder("utf-8", { ignoreBOM: true, fatal: true }).decode(
+          await file.arrayBuffer(),
+        );
+        if (text === (await loadText(fileUrl(path)))) {
+          imported.push(path);
+          continue;
+        }
+        if (file.webkitRelativePath)
+          throw new Error(`${path} already exists. Kept the workspace copy.`);
+        path = availableName(path, [...files, ...imported]);
+      }
+      await createFile(path, file);
+      imported.push(path);
+    } catch (cause) {
+      refused.push((cause as Error).message);
     }
-    const count = chosen.length - refused.length;
-    onAdded([`Imported ${count} of ${chosen.length} files.`, ...refused].join(" · "));
   }
+  return { imported, refused };
+}
 
-  const picker = (label: string, folder: boolean) => (
-    <Button component="label" variant="outlined">
-      {label}
+export function ImportButton({
+  folder,
+  onImport,
+  disabled,
+}: {
+  folder?: boolean;
+  onImport: (files: File[]) => void;
+  disabled?: boolean;
+}) {
+  const input = useRef<HTMLInputElement>(null);
+  const label = folder ? "Import folder" : "Import file";
+  return (
+    <>
+      <Button
+        variant="outlined"
+        disabled={disabled}
+        startIcon={<Icon name="upload" />}
+        onClick={() => input.current?.click()}
+      >
+        {label}
+      </Button>
       <input
         type="file"
+        ref={input}
         hidden
         multiple
         aria-label={label}
@@ -52,17 +76,27 @@ export function Files({ files, selected, onOpen, onAdded, onError }: Props) {
         onChange={(event) => {
           const chosen = [...(event.target.files ?? [])];
           event.target.value = "";
-          void add(chosen);
+          if (chosen.length) onImport(chosen);
         }}
       />
-    </Button>
+    </>
   );
+}
 
+type Props = {
+  files: string[];
+  selected?: string;
+  onOpen: (path: string) => void;
+  onCreate: (path: string) => void;
+  onImport: (files: File[]) => void;
+};
+
+export function Files({ files, selected, onOpen, onCreate, onImport }: Props) {
+  const [name, setName] = useState("");
   return (
     <Stack spacing={2}>
-      <Stack direction="row" spacing={2}>
-        {picker("Import files", false)}
-        {picker("Import folder", true)}
+      <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
+        <ImportButton folder onImport={onImport} />
         <TextField
           size="small"
           label="New file"
@@ -70,19 +104,18 @@ export function Files({ files, selected, onOpen, onAdded, onError }: Props) {
           value={name}
           onChange={(event) => setName(event.target.value)}
         />
-        <Button disabled={!name} onClick={create}>
+        <Button disabled={!name} onClick={() => onCreate(name)}>
           Create
         </Button>
       </Stack>
-      <Paper variant="outlined" sx={{ maxHeight: 240, overflow: "auto" }}>
-        <List dense disablePadding aria-label="Workspace files">
-          {files.map((path) => (
-            <ListItemButton key={path} selected={path === selected} onClick={() => onOpen(path)}>
-              {path}
-            </ListItemButton>
-          ))}
-        </List>
-      </Paper>
+      {files.length === 0 && <span>Your imported and saved files will appear here.</span>}
+      <List dense disablePadding aria-label="Workspace files">
+        {files.map((path) => (
+          <ListItemButton key={path} selected={path === selected} onClick={() => onOpen(path)}>
+            {path}
+          </ListItemButton>
+        ))}
+      </List>
     </Stack>
   );
 }

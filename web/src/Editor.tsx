@@ -1,11 +1,13 @@
-import { Button, Link, Stack, Typography } from "@mui/material";
+import { Button, Link, Typography } from "@mui/material";
 import { useEffect, useRef } from "react";
+import { Icon } from "./Icon.tsx";
 import { isOriginal } from "./api.ts";
 
 /** A file of the workspace, or the copy of one that a run read. */
 export type Opened = {
   /** Differs each time that a file is opened. */
   opening: number;
+  draft?: boolean;
   path: string;
   text: string;
   saved: string;
@@ -15,13 +17,24 @@ export type Opened = {
   line?: number;
 };
 
-const lineHeight = 20;
+const lineHeight = 24;
 
-type Props = { file: Opened; onChange: (text: string) => void; onSave: () => void };
+type Props = {
+  file: Opened;
+  loading: boolean;
+  onChange: (text: string) => void;
+  onSave: () => void;
+};
 
-export function Editor({ file, onChange, onSave }: Props) {
+export function Editor({ file, loading, onChange, onSave }: Props) {
   const area = useRef<HTMLTextAreaElement>(null);
+  const gutter = useRef<HTMLDivElement>(null);
   const { path, text, saved, url, readOnly, line } = file;
+
+  const lines = text.split(/\r?\n/);
+  const count = lines.length;
+  // A mirror keeps line numbers aligned with wrapped text. Avoid a large DOM for long files.
+  const numbered = count <= 2000;
 
   // Select the faulty line when a file is opened at one, but not on each key.
   useEffect(() => {
@@ -30,45 +43,65 @@ export function Editor({ file, onChange, onSave }: Props) {
     const start = lines.slice(0, line - 1).join("\n").length + (line > 1 ? 1 : 0);
     area.current.focus();
     area.current.setSelectionRange(start, start + (lines[line - 1] ?? "").length);
-    area.current.scrollTop = (line - 4) * lineHeight;
+    const row = gutter.current?.children[line - 1] as HTMLElement | undefined;
+    if (row) area.current.scrollTop = row.offsetTop - 3 * lineHeight;
   }, []);
 
   return (
-    <Stack spacing={1}>
-      <Typography variant="subtitle1" component="h3">
-        {path}
-        {readOnly
-          ? isOriginal(path) && url.startsWith("/api/file")
-            ? " (original, kept as it arrived)"
-            : " (as the run read it)"
-          : text === saved ? "" : " (not saved)"}
-        {line && `, line ${line}`}
-      </Typography>
-      <textarea
-        ref={area}
-        aria-label="File text"
-        value={text}
-        readOnly={readOnly}
-        spellCheck={false}
-        wrap="off"
-        rows={20}
-        style={{ font: `13px/${lineHeight}px monospace`, padding: 8 }}
-        onChange={(event) => {
-          // A text area drops carriage returns, which would move every offset in a passage.
-          const edited = event.target.value;
-          onChange(saved.includes("\r\n") ? edited.replaceAll("\n", "\r\n") : edited);
-        }}
-      />
-      <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
+    <section className="pane editor" aria-label="Editor">
+      <div className="pane-head">
+        <Icon name="file" />
+        <Typography variant="subtitle2" component="h2" title={path} noWrap>
+          {path}
+          {line && `, line ${line}`}
+        </Typography>
+        {readOnly && (
+          <small>{isOriginal(path) && url.startsWith("/api/file") ? "Original" : "Run copy"}</small>
+        )}
+        {text !== saved && <small>Unsaved</small>}
+      </div>
+      <div className="source">
+        {numbered && (
+          <div aria-hidden="true" ref={gutter} className="lines">
+            {lines.map((line, index) => (
+              <div key={index} data-line={index + 1}>
+                {line || " "}
+              </div>
+            ))}
+          </div>
+        )}
+        <textarea
+          ref={area}
+          aria-label="File text"
+          value={text}
+          readOnly={readOnly || loading}
+          spellCheck={false}
+          placeholder="Paste a .hn program or drop a file here…"
+          onScroll={(event) => {
+            if (gutter.current) gutter.current.scrollTop = event.currentTarget.scrollTop;
+          }}
+          onChange={(event) => {
+            // A text area drops carriage returns, which would move every offset in a passage.
+            const edited = event.target.value;
+            onChange(saved.includes("\r\n") ? edited.replaceAll("\n", "\r\n") : edited);
+          }}
+        />
+      </div>
+      <div className="pane-foot">
+        <span>
+          {count} {count === 1 ? "line" : "lines"}
+        </span>
         {!readOnly && (
-          <Button variant="outlined" disabled={text === saved} onClick={onSave}>
+          <Button size="small" disabled={text === saved} onClick={onSave}>
             Save
           </Button>
         )}
-        <Link href={url} download>
-          {readOnly ? "Download this copy" : "Export the saved file"}
-        </Link>
-      </Stack>
-    </Stack>
+        {!file.draft && (
+          <Link href={url} download underline="hover">
+            {readOnly ? "Download copy" : "Export saved file"}
+          </Link>
+        )}
+      </div>
+    </section>
   );
 }

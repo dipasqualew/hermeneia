@@ -55,3 +55,4 @@ When several inferences share a sentence, which links should stay visible while 
 | E18-06 | [Choose a reading and prepare a translation](E18-06-translation.md) |
 | E18-07 | [Replay entries and compare saved readings](E18-07-replay.md) |
 | E18-08 | [Test the browser workflows against the CLI](E18-08-acceptance.md) |
+| E18-09 | [Import, edit and run a file in one place](E18-09-simple-run.md) |

@@ -35,7 +35,13 @@ With [Node](https://nodejs.org/) 24 or newer, install the page's packages once w
 make web
 ```
 
-Open a copy of an example or import your own files, then edit them, choose a checker and press Run. **Read the passage** also runs the source check, and shows the text beside what was made of it. Select a claim or an atom there to follow its grounds and what uses it. After `verify`, a claim also shows its derivation or countermodel, step by step, with the lines of the Lean file. Above the checker, **Choose a reading**, **Look up a sense** and **Prepare a translation** cover `hermeneutics`, `vocabulary` and `packet`. The last also takes in a reply, keeps the original and makes a copy to review. Choose `replay` to check several entries at once, and `view` or `compare` to open saved reports. After reading a passage twice, switch between the readings at the same words. Your files are kept in `workspace/files`, and each run with its inputs and reports in `workspace/runs`. Set `HERMENEIA_WORKSPACE` to use another folder. Press Ctrl-C in the terminal to stop the server.
+Choose **Import file** or drop a `.hn` file into the editor. You can also paste a program or open **Examples**. Edit the text and press **Run**. Hermeneia saves the workspace copy and shows results beside the editor. Select a diagnostic to edit the line that caused it.
+
+Try either [Rust](fixtures/ethics/Ethics.I.Propositions.hn) or [Lean](fixtures/ethics-lean/Ethics.I.Propositions.hn) version of `Ethics.I.Propositions.hn`. The app brings in the matching example and library. The Lean version checks `PartOne.hn` and shows the nine outcomes for this file first. For your own multi-file project, use **Files → Import folder**. The button beside **Run** opens the checker and entry settings. Use **More tools → Prepare a translation** for prose.
+
+**History** reopens earlier results. The server reuses successful runs while the checker, settings and all input files match. Lean also caches individual checks across restarts. Start with `HERMENEIA_NO_CACHE=1 make web` to bypass both caches.
+
+The [browser walkthrough](docs/demo/E18.md) covers reading a passage, following the evidence and comparing results. Your files are kept in `workspace/files` and each run with its inputs and reports in `workspace/runs`. Set `HERMENEIA_WORKSPACE` to use another folder. Press Ctrl-C in the terminal to stop the server.
 
 [Walk through a complete review in the browser](docs/demo/E18.md), from the words of a passage to Lean and back.
 

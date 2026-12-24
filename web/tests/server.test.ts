@@ -344,3 +344,31 @@ test("compares saved reports without Lean, and passes on why a pair is refused",
   expect(refused.result).toMatchObject({ exitCode: 2, stderr: expect.stringContaining("cannot compare") });
   expect(refused.outputs).toEqual([]);
 });
+
+test("reuses successful runs until a setting or an imported module changes", async () => {
+  await start({ env: { ...env, HERMENEIA_NO_CACHE: undefined } });
+  await copy("ethics");
+  const entry = example("ethics");
+  const first = await run(entry);
+  expect((await run(entry))).toMatchObject({ id: first.id, cached: true, outputs: first.outputs });
+  expect(JSON.parse(await ok("GET", "/api/runs"))).toHaveLength(1);
+  const other = await run({ ...entry, library: "" });
+  expect(other.id).not.toBe(first.id);
+  expect((await run(entry)).id).toBe(first.id);
+  await ok("PUT", file("library/Std.Identity.hn"), "invalid");
+  const broken = await run(entry);
+  expect(broken.id).not.toBe(first.id);
+  expect(broken.result).toMatchObject({ exitCode: 1 });
+  expect((await run(entry)).id).not.toBe(broken.id);
+});
+
+test("skips binary Finder metadata when copying an example", () => {
+  const workspace = new Workspace(join(folder, "workspace"));
+  const source = join(folder, "fixtures/ethics");
+  mkdirSync(source, { recursive: true });
+  writeFileSync(join(source, ".DS_Store"), Buffer.from([255]));
+  writeFileSync(join(source, "._Test.hn"), Buffer.from([255]));
+  writeFileSync(join(source, "Test.hn"), "module Test");
+  workspace.copy({ ...examples[0]!, folders: ["fixtures"] }, folder);
+  expect(workspace.list()).toEqual(["fixtures/ethics/Test.hn"]);
+});

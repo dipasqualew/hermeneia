@@ -13,7 +13,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, posix } from "node:path";
-import { applicable, commands, isOriginal } from "../src/api.ts";
+import { applicable, commands, isMetadata, isOriginal } from "../src/api.ts";
 import type {
   Command,
   Example,
@@ -80,6 +80,7 @@ function list(base: string): string[] {
   if (!existsSync(base)) return [];
   return readdirSync(base, { withFileTypes: true })
     .flatMap((entry) => {
+      if (isMetadata(entry.name)) return [];
       if (entry.isFile()) return [entry.name];
       if (!entry.isDirectory()) return [];
       return list(join(base, entry.name)).map((path) => `${entry.name}/${path}`);
@@ -220,6 +221,7 @@ const checksum = (body: Buffer) => createHash("sha256").update(body).digest("hex
 export class Workspace {
   private files: string;
   private runs: string;
+  private cachedRuns = new Map<string, string>();
   private going = new Set<string>();
 
   constructor(folder: string) {
@@ -248,6 +250,39 @@ export class Workspace {
         if (!stat(locate(this.files, path))) this.write(path, read(root, path), true);
       }
     }
+  }
+
+  /** A browser sends only the selected file. Find its siblings among the bundled examples.
+   * The two Ethics readings use the same filenames but different module declarations. */
+  importModule(name: string, body: Buffer, root: string, examples: Example[]): string | null {
+    if (posix.basename(name) !== name || !name.endsWith(".hn")) return null;
+    const declaration = (text: Buffer) => text.toString().match(/^(?:typed\s+)?module\s+\S+/m)?.[0];
+    const header = declaration(body);
+    if (!header) return null;
+    for (const example of examples) {
+      const folder = posix.dirname(example.settings.entry);
+      // Only read names from the example, never a client-supplied path outside it.
+      if (!list(join(root, folder)).includes(name)) continue;
+      const path = posix.join(folder, name);
+      if (declaration(read(root, path)) !== header) continue;
+
+      // Keep the basename so another module can import it. Never replace a previous edit.
+      let target = path;
+      for (let n = 2; stat(locate(this.files, target)); n++) {
+        if (this.read(target).equals(body)) break;
+        target = `imports/${n}/${path}`;
+      }
+      if (!stat(locate(this.files, target))) this.write(target, body, true);
+      this.copy(example, root);
+      if (target !== path) {
+        for (const sibling of list(join(root, folder)).filter((file) => file.endsWith(".hn"))) {
+          const copy = posix.join(posix.dirname(target), sibling);
+          if (!stat(locate(this.files, copy))) this.write(copy, read(root, posix.join(folder, sibling)), true);
+        }
+      }
+      return target;
+    }
+    return null;
   }
 
   /** The files named by the settings and, for modules, everything that they import. */
@@ -319,7 +354,7 @@ export class Workspace {
   }
 
   /** Runs on a copy of the inputs, so that later edits cannot reach the run. */
-  async start(body: Buffer, options: RunOptions): Promise<string> {
+  async start(body: Buffer, options: RunOptions): Promise<RunDetail> {
     const settings = readSettings(body);
     for (const path of chosen(settings)) this.read(path);
     const { command, library } = settings;
@@ -327,19 +362,30 @@ export class Workspace {
       throw new Refusal(`no such folder: ${library}`, 404);
     }
 
+    // Reuse the immutable snapshot, including its downloads, for this server session.
+    const inputs = this.inputs(settings);
+    const hashes = Object.fromEntries([...inputs].map(([path, copy]) => [path, checksum(copy)]));
+    const binary = stat(options.binary);
+    const key = binary && options.env.HERMENEIA_NO_CACHE === undefined
+      ? JSON.stringify([options.binary, binary.mtimeMs, settings, hashes])
+      : undefined;
+    const hit = key && this.cachedRuns.get(key);
+    if (hit && existsSync(join(this.runs, hit, "run.json"))) {
+      return { ...this.detail(hit), cached: true };
+    }
+
     const id = `${new Date().toISOString().replace(/\D/g, "-")}${randomBytes(3).toString("hex")}`;
     const folder = join(this.runs, id);
     const cwd = join(folder, "inputs");
     mkdirSync(join(cwd, library), { recursive: true });
     mkdirSync(join(folder, "outputs"));
-    const inputs = this.inputs(settings);
     for (const [path, copy] of inputs) write(cwd, path, copy, true);
 
     const record: Run = {
       id,
       settings,
       args: buildArgs(settings),
-      inputs: Object.fromEntries([...inputs].map(([path, copy]) => [path, checksum(copy)])),
+      inputs: hashes,
     };
     const save = () => writeFileSync(join(folder, "run.json"), JSON.stringify(record, null, 2));
     save();
@@ -353,10 +399,13 @@ export class Workspace {
         writeFileSync(join(folder, "outputs", name), record.result.stdout);
       }
       save();
+      if (key && record.result.kind === "finished" && record.result.exitCode === 0) {
+        this.cachedRuns.set(key, id);
+      }
     } finally {
       this.going.delete(id);
     }
-    return id;
+    return this.detail(id);
   }
 
   private changed({ settings, inputs }: Run): string[] {

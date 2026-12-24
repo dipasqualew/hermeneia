@@ -1,7 +1,8 @@
 import { Alert, Button, Link, List, ListItem, Stack, Typography } from "@mui/material";
-import { useEffect, useState, type ReactNode } from "react";
+import { memo, useEffect, useState, type ReactNode } from "react";
 import type { RunDetail, RunResult } from "./api.ts";
 import { loadText, runFileUrl } from "./client.ts";
+import { narrated } from "./inferences.ts";
 import { Output } from "./Output.tsx";
 
 const exitMeanings: Record<number, string> = {
@@ -65,6 +66,7 @@ export function summarise(command: string, { exitCode, stdout }: Finished): [str
 }
 
 type Props = {
+  file: string;
   run: RunDetail;
   onOpen: (path: string, line?: number) => void;
   onReuse: () => void;
@@ -72,20 +74,18 @@ type Props = {
   onKeep: (output: string) => void;
 };
 
-export function RunView({ run, onOpen, onReuse, onKeep }: Props) {
+export function RunView({ file, run, onOpen, onReuse, onKeep }: Props) {
   const { id, settings, args, inputs, outputs, changed, result } = run;
-  const [page, setPage] = useState<string | undefined>(outputs.find((path) => path === "page.html"));
+  const [page, setPage] = useState<string | undefined>(
+    outputs.find((path) => path === "page.html"),
+  );
   return (
     <Stack spacing={2} component="section" aria-label="Run">
-      <Typography variant="h6" component="h2">
-        Run {id}
-      </Typography>
       {changed.length > 0 && (
         <Alert severity="warning">
           Older result. These inputs have changed since: {changed.join(", ")}
         </Alert>
       )}
-      <Output label="Command" text={["hermeneia", ...args].join(" ")} />
       {!result && <Alert severity="info">Still running</Alert>}
       {result?.kind === "not_started" && (
         <Alert severity="error">Hermeneia did not start: {result.message}</Alert>
@@ -98,18 +98,15 @@ export function RunView({ run, onOpen, onReuse, onKeep }: Props) {
           <Alert severity={result.exitCode === 0 ? "success" : "error"}>
             Exit code {result.exitCode}: {exitMeanings[result.exitCode] ?? "unknown"}
           </Alert>
-          {summarise(settings.command, result).map(([name, value]) => (
-            <Typography key={name}>
-              <strong>{name}:</strong> {value}
-            </Typography>
-          ))}
+          <Findings command={settings.command} result={result} file={file} />
         </>
       )}
       {result && result.kind !== "not_started" && (
         <>
           <Diagnostics run={run} text={result.stderr} onOpen={onOpen} />
-          <Output label="stderr" text={result.stderr} />
-          <Output label="stdout" text={result.stdout} />
+          {result.stderr && !/^(.+?):(\d+):(\d+): /m.test(result.stderr) && (
+            <Output label="Messages" text={result.stderr} />
+          )}
         </>
       )}
       <FileLinks title="Reports" id={id} folder="outputs" paths={outputs}>
@@ -129,11 +126,107 @@ export function RunView({ run, onOpen, onReuse, onKeep }: Props) {
         )}
       </FileLinks>
       {page && <Page key={page} id={id} path={page} />}
-      <FileLinks title="Inputs of this run" id={id} folder="inputs" paths={Object.keys(inputs)} />
-      <Button onClick={onReuse}>Use these settings again</Button>
+      <details>
+        <summary role="button">Run details</summary>
+        <Typography variant="body2" component="h3">
+          Run {id}
+        </Typography>
+        <Output label="Command" text={["hermeneia", ...args].join(" ")} />
+        {result && result.kind !== "not_started" && (
+          <>
+            <Output label="stderr" text={result.stderr} />
+            <Output label="stdout" text={result.stdout} />
+          </>
+        )}
+        <FileLinks title="Inputs of this run" id={id} folder="inputs" paths={Object.keys(inputs)} />
+        <Button onClick={onReuse}>Use these settings again</Button>
+      </details>
     </Stack>
   );
 }
+
+const Findings = memo(function Findings({
+  command,
+  result,
+  file,
+}: {
+  command: string;
+  result: Finished;
+  file: string;
+}) {
+  if (command === "view") return null;
+  if (command === "replay" || command === "compare") {
+    return result.stdout && <Output label="Summary" text={result.stdout} />;
+  }
+  let report;
+  try {
+    report = JSON.parse(result.stdout);
+  } catch {
+    return null;
+  }
+  if (command === "compile" && Array.isArray(report?.atoms)) {
+    const { links, basis } = narrated(report);
+    const count = report.atoms.length;
+    return (
+      <div className="findings">
+        <strong>
+          {count} {count === 1 ? "atom" : "atoms"} · {links.length}{" "}
+          {links.length === 1 ? "move" : "moves"}
+        </strong>
+        <p>{basis.replaceAll("_", " ")}</p>
+        {links.map(({ from, to, outcome, details, kind }, i) => (
+          <div className="finding" key={i}>
+            <b>
+              {from.join(", ")} → {to}
+            </b>
+            <span className={kind}>{outcome?.replaceAll("_", " ")}</span>
+            {details[0] && <p>{details[0]}</p>}
+          </div>
+        ))}
+      </div>
+    );
+  }
+  const claims: { claim: string; outcome: string; reason?: string; rests_on?: string[] }[] =
+    command === "verify"
+      ? (report?.moves ?? [])
+      : command === "check"
+        ? (report?.claims ?? [])
+        : [];
+  const module = file.split("/").at(-1)!.replace(/\.hn$/, "");
+  const local = claims.filter(({ claim }) => claim.startsWith(`${module}.`));
+  const rows = (items: typeof claims) =>
+    items.map(({ claim, outcome, reason, rests_on }) => (
+      <div key={claim} className="finding">
+        <b>{claim}</b>
+        <span className={outcome}>{outcome.replaceAll("_", " ")}</span>
+        {reason && outcome !== "verified" && <p>{reason}</p>}
+        {!!rests_on?.length && <p>Uses {rests_on.join(", ")}</p>}
+      </div>
+    ));
+  return (
+    <div className="findings">
+      {local.length > 0 && local.length < claims.length ? (
+        <>
+          <strong>{local.length} outcomes in this file</strong>
+          {rows(local)}
+          <details>
+            <summary>All {claims.length} outcomes in the project</summary>
+            {rows(claims)}
+          </details>
+        </>
+      ) : (
+        <>
+          {summarise(command, result).map(([name, value]) => (
+            <div key={name}>
+              <strong>{name}:</strong> {value.replaceAll("_", " ")}
+            </div>
+          ))}
+          {rows(claims)}
+        </>
+      )}
+    </div>
+  );
+});
 
 function Diagnostics({ run, text, onOpen }: Pick<Props, "run" | "onOpen"> & { text: string }) {
   const located = [...text.matchAll(/^(.+?):(\d+):(\d+): (.*)$/gm)];

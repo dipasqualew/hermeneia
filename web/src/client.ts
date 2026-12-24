@@ -25,6 +25,8 @@ export const runFileUrl = (id: string, path: string) => `/api/runs/${id}/file${q
 
 export const loadExamples = () => json<Example[]>("/api/examples");
 export const copyExample = (id: string) => json(`/api/examples/${id}`, { method: "POST" });
+export const importModule = (file: File) =>
+  json<string | null>(`/api/module${query(file.name)}`, { method: "POST", body: file });
 export const loadFiles = () => json<string[]>("/api/files");
 export const loadRuns = () => json<RunSummary[]>("/api/runs");
 export const loadRun = (id: string) => json<RunDetail>(`/api/runs/${id}`);

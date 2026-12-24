@@ -231,7 +231,7 @@ const cases: Case[] = [
 test.each(cases)("exits $exit like `$args`", async ({ args, exit, settings, saves, env }) => {
   const options = { binary, env: env ?? environment, timeoutMs: 60_000 };
   const body = Buffer.from(JSON.stringify({ ...none, ...settings }));
-  const { id, result } = workspace.detail(await workspace.start(body, options));
+  const { id, result } = await workspace.start(body, options);
 
   const outputs = join(folder, "outputs");
   rmSync(outputs, { recursive: true, force: true });

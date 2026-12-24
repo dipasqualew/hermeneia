@@ -90,6 +90,18 @@ export const examples: Example[] = [
     settings: { ...none, command: "verify", entry: "fixtures/broken-steps/Voyage.hn" },
   },
   {
+    id: "part-one",
+    title: "Spinoza’s Part I (Lean)",
+    folders: ["fixtures/ethics-lean", "fixtures/ethics/source", "library"],
+    settings: {
+      ...none,
+      command: "verify",
+      entry: "fixtures/ethics-lean/PartOne.hn",
+      library: "library",
+      editions: [{ name: "Elwes", path: "fixtures/ethics/source/part-1.txt" }],
+    },
+  },
+  {
     id: "ethics",
     title: "Spinoza’s Ethics: priority of substance (Rust)",
     folders: ["fixtures/ethics", "library"],

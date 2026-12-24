@@ -88,4 +88,7 @@ export type RunSummary = Pick<Run, "id" | "args"> & {
   changed: string[];
 };
 
-export type RunDetail = Run & Pick<RunSummary, "changed"> & { outputs: string[] };
+export type RunDetail = Run & Pick<RunSummary, "changed"> & { outputs: string[]; cached?: boolean };
+
+/** Finder metadata can appear anywhere in a picked folder or a local example. */
+export const isMetadata = (name: string) => name === ".DS_Store" || name.startsWith("._");

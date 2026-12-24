@@ -46,9 +46,9 @@ function serve(run: () => Promise<Response>) {
 }
 
 async function openCopy() {
-  await screen.findByText("work/One.hn");
-  fireEvent.click(screen.getByRole("button", { name: "Open a copy" }));
-  return (await screen.findByLabelText("File text")) as HTMLTextAreaElement;
+  fireEvent.click(await screen.findByRole("button", { name: /Try an example/ }));
+  await screen.findByRole("heading", { name: "work/One.hn" });
+  return screen.getByLabelText("File text") as HTMLTextAreaElement;
 }
 const press = () => fireEvent.click(screen.getByRole("button", { name: "Run" }));
 
@@ -170,4 +170,13 @@ test("keeps sources, form and judgements apart", () => {
     ["Well-formedness", "no fault reported"],
     ["Logical outcomes", "1 verified, 1 unwarranted_in_scope"],
   ]);
+});
+
+test("ignores Finder files before uploading a folder", async () => {
+  const { importFiles } = await import("../src/Files.tsx");
+  const send = vi.fn(async () => Response.json({}));
+  vi.stubGlobal("fetch", send);
+  const chosen = [".DS_Store", "._One.hn", "One.txt"].map((name) => new File(["test"], name));
+  expect(await importFiles(chosen, [])).toEqual({ imported: ["One.txt"], refused: [] });
+  expect(send).toHaveBeenCalledTimes(1);
 });

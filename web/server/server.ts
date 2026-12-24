@@ -100,6 +100,8 @@ export function createApp(
           workspace.copy(example, root);
           return json(200, {});
         }
+        case "POST module":
+          return json(200, workspace.importModule(file ?? "", await readBody(request), root, examples));
         case "GET files":
           return json(200, workspace.list());
         case "GET file":
@@ -112,7 +114,7 @@ export function createApp(
         case "GET runs":
           return json(200, workspace.history());
         case "POST runs":
-          return json(200, workspace.detail(await workspace.start(await readBody(request), options)));
+          return json(200, await workspace.start(await readBody(request), options));
         case "GET runs/ID":
           return json(200, workspace.detail(id!));
         case "GET runs/ID/file":

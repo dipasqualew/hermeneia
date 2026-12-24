@@ -6,7 +6,7 @@ import type { Item } from "./passage.ts";
 import { PassageView, startOf, type Selection } from "./PassageView.tsx";
 import { findModule, summarise } from "./RunView.tsx";
 
-/** A reading of a passage, by the ID of its first run, with what was selected in it. */
+/** A reading of a passage, by the IDs of its runs, with what was selected in it. */
 export type Shown = {
   id: string;
   reading: Reading;
@@ -135,7 +135,7 @@ export function Passages(props: Props) {
                       Compare
                     </Button>
                   )}
-                  <Typography variant="caption">{other.id}</Typography>
+                  <Typography variant="caption">{other.reading.runs[0]!.id}</Typography>
                 </Stack>
                 {atom && !twin && (
                   <Typography variant="body2">No atom {atom.short} with the same words</Typography>

@@ -4,8 +4,13 @@ export function translation(page: Page) {
   const readings = page.getByRole("list", { name: "Readings found" });
   const button = (name: string) => page.getByRole("button", { name, exact: true });
 
+  async function tools() {
+    if (!(await button("Prepare a translation").isVisible())) await button("More tools").click();
+  }
+
   return {
     async listReadings(folder: string) {
+      await tools();
       await button("Choose a reading").click();
       await page.getByLabel("Folder to search").click();
       await page.getByRole("option", { name: folder, exact: true }).click();
@@ -13,7 +18,8 @@ export function translation(page: Page) {
     },
 
     expectReadings: (names: RegExp[]) => expect(readings.getByRole("button")).toHaveText(names),
-    expectWarning: (text: string) => expect(page.getByRole("alert", { name: "Lookup warnings" })).toContainText(text),
+    expectWarning: (text: string) =>
+      expect(page.getByRole("alert", { name: "Lookup warnings" })).toContainText(text),
 
     async chooseReading(name: RegExp, disable: string) {
       await readings.getByRole("button", { name }).click();
@@ -22,10 +28,13 @@ export function translation(page: Page) {
       await expect(rule).toBeChecked();
       await rule.click();
       await expect(rule).not.toBeChecked();
+      const settings = button("Run settings");
+      if ((await settings.getAttribute("aria-expanded")) !== "true") await settings.click();
       await expect(page.getByLabel("Disabled rules")).toHaveValue(disable);
     },
 
     async lookUp(words: string, folders: string[]) {
+      await tools();
       await button("Look up a sense").click();
       for (const folder of folders) {
         await page.getByLabel("Folders of modules").click();
@@ -36,11 +45,14 @@ export function translation(page: Page) {
     },
 
     async openUse(sense: string, use: string) {
-      await page.getByRole("article", { name: sense })
-        .getByRole("button", { name: use, exact: true }).click();
+      await page
+        .getByRole("article", { name: sense })
+        .getByRole("button", { name: use, exact: true })
+        .click();
     },
 
     async makePacket({ typed = false } = {}) {
+      await tools();
       await button("Prepare a translation").click();
       if (typed) await page.getByRole("checkbox", { name: "Ask for typed modules" }).check();
       await button("Make the packet").click();
@@ -53,7 +65,9 @@ export function translation(page: Page) {
 
     async savePacket(path: string) {
       await button("Save packet").click();
-      await expect(page.getByRole("status", { name: "Workspace notice" })).toContainText(`Saved ${path}.`);
+      await expect(page.getByRole("status", { name: "Workspace notice" })).toContainText(
+        `Saved ${path}.`,
+      );
     },
 
     async importReply(path: string) {
@@ -63,13 +77,17 @@ export function translation(page: Page) {
     },
 
     async chooseCheck(name: string) {
-      await page.getByRole("list", { name: "Checks" })
-        .getByRole("button", { name, exact: true }).click();
+      await page
+        .getByRole("list", { name: "Checks" })
+        .getByRole("button", { name, exact: true })
+        .click();
     },
 
     async openReview(name: string) {
-      await page.getByRole("list", { name: "Copy to review" })
-        .getByRole("button", { name, exact: true }).click();
+      await page
+        .getByRole("list", { name: "Copy to review" })
+        .getByRole("button", { name, exact: true })
+        .click();
       await expect(page.getByRole("heading", { name: `reviewed/${name}` })).toBeVisible();
     },
   };
