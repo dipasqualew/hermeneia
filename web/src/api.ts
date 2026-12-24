@@ -7,13 +7,19 @@ export const commands = [
   "verify",
   "check-translation",
   "check-sources",
+  "replay",
+  "view",
+  "compare",
 ] as const;
 export type Command = (typeof commands)[number];
 
 /** The paths are relative to the workspace. An empty string means that nothing is chosen. */
 export type Settings = {
   command: Command;
+  /** The program or module, or the report for `view` and `compare`. */
   entry: string;
+  /** More entries to replay, or the report to compare with. */
+  others: string[];
   hermeneutic: string;
   disabledRules: string[];
   library: string;
@@ -29,7 +35,13 @@ export const applicable: Record<Command, (keyof Settings)[]> = {
   verify: ["library"],
   "check-translation": ["passage"],
   "check-sources": ["library", "editions"],
+  replay: ["others", "library"],
+  view: ["others"],
+  compare: ["others"],
 };
+
+/** Whether a command reads saved reports instead of modules. It never starts Lean. */
+export const readsReports = (command: Command) => command === "view" || command === "compare";
 
 export type Example = { id: string; title: string; folders: string[]; settings: Settings };
 
@@ -61,7 +73,7 @@ export type Lookup = {
 };
 export type LookupAnswer = { args: string[]; result: RunResult };
 
-/** Whether a file is part of a reply as it arrived, which is never overwritten. */
+/** Whether a file is part of a reply as it arrived, or a saved report. It is never overwritten. */
 export const isOriginal = (path: string) => path.split("/").slice(0, -1).includes("original");
 
 export type RunSummary = Pick<Run, "id" | "args"> & {

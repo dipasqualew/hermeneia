@@ -157,6 +157,10 @@ function readSettings(body: Buffer): Settings {
   const settings: Settings = {
     command,
     entry: text("entry"),
+    others: items("others").map((path) => {
+      if (typeof path !== "string") throw new Refusal("others must be a list of text");
+      return path;
+    }),
     hermeneutic: text("hermeneutic"),
     disabledRules: items("disabledRules").map((rule) => checkName(rule, "a rule")),
     library: text("library"),
@@ -173,9 +177,10 @@ function readSettings(body: Buffer): Settings {
 }
 
 /** The files that the settings name. */
-function chosen({ command, entry, hermeneutic, passage, editions }: Settings): string[] {
+function chosen({ command, entry, others, hermeneutic, passage, editions }: Settings): string[] {
   return [
     entry,
+    ...others,
     ...(hermeneutic.endsWith(".hn") ? [hermeneutic] : []),
     ...(command === "check-translation" ? [passage] : []),
     ...editions.map(({ path }) => path),
@@ -183,10 +188,12 @@ function chosen({ command, entry, hermeneutic, passage, editions }: Settings): s
 }
 
 function buildArgs(settings: Settings): string[] {
-  const { command, entry, hermeneutic, disabledRules, library, passage, editions } = settings;
+  const { command, entry, others, hermeneutic, disabledRules, library, passage, editions } =
+    settings;
   return [
     command,
     entry,
+    ...others,
     ...(hermeneutic ? ["--hermeneutic", hermeneutic] : []),
     ...disabledRules.flatMap((rule) => ["--disable-rule", rule]),
     ...(library ? ["-I", library] : []),
@@ -199,6 +206,9 @@ function buildArgs(settings: Settings): string[] {
           ...["--obligations", "../outputs/lean"],
         ]
       : []),
+    // The folder of a new run is empty, as `replay` requires.
+    ...(command === "replay" ? ["-o", "../outputs"] : []),
+    ...(command === "view" ? ["-o", "../outputs/page.html"] : []),
   ];
 }
 
@@ -240,6 +250,12 @@ export class Workspace {
 
   /** The files named by the settings and, for modules, everything that they import. */
   private inputs(settings: Settings): Map<string, Buffer> {
+    if (settings.command === "replay") {
+      // Each entry has its own folder to import from.
+      const { entry, others } = settings;
+      const alone = { ...settings, command: "verify" as const, others: [] };
+      return new Map([entry, ...others].flatMap((path) => [...this.inputs({ ...alone, entry: path })]));
+    }
     const found = new Map<string, Buffer>();
     const { command, entry, hermeneutic, library } = settings;
     // Like Hermeneia, look beside the module that starts the imports, then in the library.
@@ -304,7 +320,7 @@ export class Workspace {
   async start(body: Buffer, options: RunOptions): Promise<string> {
     const settings = readSettings(body);
     for (const path of chosen(settings)) this.read(path);
-    const { library } = settings;
+    const { command, library } = settings;
     if (library && library !== "." && !stat(locate(this.files, library))?.isDirectory()) {
       throw new Refusal(`no such folder: ${library}`, 404);
     }
@@ -327,9 +343,12 @@ export class Workspace {
     save();
     this.going.add(id);
     try {
-      record.result = await run(record.args, cwd, options);
-      if (record.result.kind === "finished" && record.result.stdout) {
-        writeFileSync(join(folder, "outputs/report.json"), record.result.stdout);
+      const timeoutMs = options.timeoutMs * (command === "replay" ? 1 + settings.others.length : 1);
+      record.result = await run(record.args, cwd, { ...options, timeoutMs });
+      // The others write their own files.
+      if (command !== "replay" && record.result.kind === "finished" && record.result.stdout) {
+        const name = command === "compare" ? "comparison.json" : "report.json";
+        writeFileSync(join(folder, "outputs", name), record.result.stdout);
       }
       save();
     } finally {
@@ -348,6 +367,8 @@ export class Workspace {
 
   private record(id: string): Run {
     const record: Run = JSON.parse(read(this.runs, `${id}/run.json`).toString());
+    // Runs from before `replay` could be started here have no such list.
+    record.settings.others ??= [];
     if (!record.result && !this.going.has(id)) {
       const message = "the server stopped during the run";
       record.result = { kind: "not_finished", message, stdout: "", stderr: "" };

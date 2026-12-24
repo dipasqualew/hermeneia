@@ -211,7 +211,7 @@ test("starts nothing for a refused request", async () => {
     expect((await send("PUT", file("new.hn"), "", headers)).status).toBe(403);
   }
   const refused: Partial<Record<keyof Settings, unknown>>[] = [
-    { command: "view" },
+    { command: "vocabulary" },
     { entry: "--help" },
     { entry: "../../outside.hn" },
     { entry: join(root, narration.entry) },
@@ -297,4 +297,50 @@ test("looks things up without a run, and leaves an original alone", async () => 
   await ok("PUT", `${file("work/original/a.hn")}&create`, "as it arrived");
   expect((await send("PUT", file("work/original/a.hn"), "changed")).status).toBe(403);
   expect(await ok("GET", file("work/original/a.hn"))).toBe("as it arrived");
+});
+
+test("replays entries in a fresh folder, and keeps the others when one is faulty", async () => {
+  await start();
+  await copy("seven-checks");
+  const settings = {
+    ...example("seven-checks"),
+    others: ["fixtures/aristotle/WithoutExistence.hn", "fixtures/euthydemus/YourFather.hn"],
+  };
+  await edit("fixtures/euthydemus/YourFather.hn", "typed module", "faulty module");
+  const first = await run(settings);
+  expect(first.result).toMatchObject({ kind: "finished", exitCode: 1 });
+  expect(first.outputs).toEqual(
+    expect.arrayContaining(["summary.txt", "WithExistence/report.html", "WithoutExistence/report.json"]),
+  );
+  // Each entry finds the imports beside it.
+  expect(Object.keys(first.inputs)).toContain("fixtures/aristotle/Aristotle.Terms.hn");
+  const second = await run({ ...settings, others: [] });
+  expect(second.result).toMatchObject({ exitCode: 0 });
+  expect(second.outputs).not.toContain("WithoutExistence/report.json");
+});
+
+test("compares saved reports without Lean, and passes on why a pair is refused", async () => {
+  await start({ env: { ...env, PATH: "/nonexistent" } });
+  await copy("ethics");
+  const ethics = example("ethics");
+  const keep = async (entry: string, path: string) => {
+    const { result } = await run({ ...ethics, entry });
+    await ok("PUT", `${file(path)}&create`, (result as { stdout: string }).stdout);
+    return path;
+  };
+  const before = await keep("fixtures/ethics/WithPriority.hn", "before.json");
+  const after = await keep("fixtures/ethics/ReplacePriority.hn", "after.json");
+  const pair = { ...ethics, entry: before, others: [after] };
+
+  const difference = await run({ ...pair, command: "compare" });
+  expect(difference.outputs).toEqual(["comparison.json"]);
+  const expected = readFileSync(join(root, "fixtures/ethics/expected.replace-priority.comparison.json"));
+  expect((difference.result as { stdout: string }).stdout).toBe(expected.toString());
+  expect((await run({ ...pair, command: "view" })).outputs).toEqual(["page.html"]);
+
+  await copy("climb");
+  const narrated = "fixtures/three-readings/expected.motive.report.json";
+  const refused = await run({ ...pair, command: "view", others: [narrated] });
+  expect(refused.result).toMatchObject({ exitCode: 2, stderr: expect.stringContaining("cannot compare") });
+  expect(refused.outputs).toEqual([]);
 });

@@ -1,5 +1,5 @@
 import { Autocomplete, Button, MenuItem, Stack, TextField } from "@mui/material";
-import { applicable, commands, type Command, type Settings } from "./api.ts";
+import { applicable, commands, readsReports, type Command, type Settings } from "./api.ts";
 
 type Props = { settings: Settings; files: string[]; onChange: (settings: Settings) => void };
 
@@ -13,6 +13,8 @@ export function SettingsForm({ settings, files, onChange }: Props) {
   const set = (change: Partial<Settings>) => onChange({ ...settings, ...change });
   const has = (key: keyof Settings) => applicable[settings.command].includes(key);
   const modules = files.filter((path) => path.endsWith(".hn"));
+  const reports = files.filter((path) => path.endsWith(".json"));
+  const saved = readsReports(settings.command);
   const texts = files.filter((path) => !path.endsWith(".hn"));
   const { editions } = settings;
   const setEdition = (index: number, change: Partial<Settings["editions"][number]>) =>
@@ -44,10 +46,34 @@ export function SettingsForm({ settings, files, onChange }: Props) {
 
   return (
     <Stack spacing={2}>
-      {choice("Checker", settings.command, [...commands], (value) =>
-        set({ command: value as Command }),
+      {choice("Checker", settings.command, [...commands], (value) => {
+        const command = value as Command;
+        const same = readsReports(command) === saved;
+        set(same ? { command } : { command, entry: "", others: [] });
+      })}
+      {choice(
+        saved ? "Report" : "Program or entry",
+        settings.entry,
+        saved ? reports : modules,
+        (entry) => set({ entry }),
       )}
-      {choice("Program or entry", settings.entry, modules, (entry) => set({ entry }))}
+      {saved &&
+        choice(
+          "Compare with",
+          settings.others[0] ?? "",
+          reports,
+          (path) => set({ others: path ? [path] : [] }),
+          true,
+        )}
+      {settings.command === "replay" && (
+        <Autocomplete
+          multiple
+          options={modules}
+          value={settings.others}
+          onChange={(_, others) => set({ others })}
+          renderInput={(props) => <TextField {...props} label="More entries" />}
+        />
+      )}
       {has("hermeneutic") && (
         <Autocomplete
           freeSolo

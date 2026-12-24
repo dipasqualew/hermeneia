@@ -7,7 +7,6 @@ import {
   Container,
   CssBaseline,
   LinearProgress,
-  Link,
   List,
   ListItemButton,
   MenuItem,
@@ -20,6 +19,7 @@ import { useEffect, useState } from "react";
 import {
   applicable,
   isOriginal,
+  readsReports,
   type Example,
   type RunDetail,
   type RunSummary,
@@ -28,9 +28,10 @@ import {
 import * as client from "./client.ts";
 import { Editor, type Opened } from "./Editor.tsx";
 import { Files } from "./Files.tsx";
-import { PassageView } from "./PassageView.tsx";
+import { carry, Passages, type Shown } from "./Passages.tsx";
+import { startOf } from "./PassageView.tsx";
 import { Readings } from "./Readings.tsx";
-import { findModule, RunView, summarise } from "./RunView.tsx";
+import { RunView } from "./RunView.tsx";
 import { SettingsForm } from "./SettingsForm.tsx";
 import { Translation } from "./Translation.tsx";
 import { Vocabulary } from "./Vocabulary.tsx";
@@ -38,6 +39,7 @@ import { Vocabulary } from "./Vocabulary.tsx";
 const blank: Settings = {
   command: "compile",
   entry: "",
+  others: [],
   hermeneutic: "orpheus",
   disabledRules: [],
   library: "",
@@ -53,7 +55,8 @@ export function App() {
   const [settings, setSettings] = useState(blank);
   const [runs, setRuns] = useState<RunSummary[]>([]);
   const [run, setRun] = useState<RunDetail>();
-  const [reading, setReading] = useState<client.Reading>();
+  const [readings, setReadings] = useState<Shown[]>([]);
+  const [shownId, setShownId] = useState<string>();
   const [running, setRunning] = useState(false);
   const [notice, setNotice] = useState<string>();
   const [error, setError] = useState<string>();
@@ -142,14 +145,33 @@ export function App() {
 
   async function read() {
     setRunning(true);
-    setReading(undefined);
+    setShownId(undefined);
+    const before = readings.find(({ id }) => id === shownId);
     try {
       await save();
       const disabledRules = settings.disabledRules.filter(Boolean);
-      setReading(await client.readPassage({ ...settings, disabledRules }));
+      const reading = await client.readPassage({ ...settings, disabledRules });
+      const added = { id: reading.runs[0]!.id, reading, trail: [startOf(reading.review)] };
+      const next = before ? carry(before, added) : added;
+      setReadings([...readings, next]);
+      setShownId(next.id);
+    } catch (cause) {
+      setShownId(shownId);
+      throw cause;
     } finally {
       setRunning(false);
     }
+    await refresh();
+  }
+
+  /** Keeps the reports of two readings, the earlier one first, and opens the reader's comparison. */
+  async function compare(ids: string[]) {
+    const pair = readings.filter(({ id }) => ids.includes(id));
+    const paths: string[] = [];
+    for (const { id } of pair) paths.push(await client.keepReport(id, "report.json"));
+    const next: Settings = { ...settings, command: "view", entry: paths[0]!, others: paths.slice(1) };
+    setSettings(next);
+    setRun(await client.startRun(next));
     await refresh();
   }
 
@@ -192,7 +214,6 @@ export function App() {
   /** Opens a line as the run read it, since it is only right in that text. */
   const openInput = (from: RunDetail, path: string, line?: number) =>
     attempt(() => open(path, line, changedIn(from).includes(path) ? from.id : undefined));
-  const outdated = [...new Set(reading?.runs.flatMap(changedIn))];
 
   return (
     <Container maxWidth="md" sx={{ py: 4 }}>
@@ -261,7 +282,7 @@ export function App() {
           <Button
             fullWidth
             variant="outlined"
-            disabled={!settings.entry || running}
+            disabled={!settings.entry || running || readsReports(settings.command)}
             onClick={() => attempt(read)}
           >
             Read the passage
@@ -271,42 +292,31 @@ export function App() {
         {notice && <Alert severity="info">{notice}</Alert>}
         {error && <Alert severity="error">{error}</Alert>}
 
-        {reading && (
-          <section>
-            <Typography variant="h6" component="h2">
-              Passage
-            </Typography>
-            {reading.runs.map((from) => (
-              <Typography key={from.id} variant="body2">
-                <Link component="button" onClick={() => setRun(from)}>
-                  {from.args[0]}
-                </Link>
-                {from.result?.kind === "finished"
-                  ? summarise(from.settings.command, from.result).map(
-                      ([name, value]) => ` · ${name}: ${value}`,
-                    )
-                  : ` · ${from.result?.message}`}
-              </Typography>
-            ))}
-            {outdated.length > 0 && (
-              <Alert severity="warning">
-                Older reading. These inputs have changed since: {outdated.join(", ")}
-              </Alert>
-            )}
-            <PassageView
-              key={reading.runs[0]!.id}
-              review={reading.review}
-              report={reading.report}
-              run={reading.runs[0]!}
-              texts={reading.texts}
-              fileOf={(module) => findModule(module, reading.runs[0]!)}
-              onOpen={(path, line) => openInput(reading.runs[0]!, path, line)}
-            />
-          </section>
+        {shownId && (
+          <Passages
+            readings={readings}
+            shownId={shownId}
+            onChange={(next) => {
+              setReadings(readings.map((old) => (old.id === next.id ? next : old)));
+              setShownId(next.id);
+            }}
+            changedIn={changedIn}
+            onRun={setRun}
+            onCompare={(ids) => attempt(() => compare(ids))}
+            onOpen={openInput}
+          />
         )}
         {run && (
           <RunView
+            key={run.id}
             run={run}
+            onKeep={(output) =>
+              attempt(async () => {
+                const path = await client.keepReport(run.id, output);
+                await refresh();
+                setNotice(`Kept ${path}. Choose it under view or compare.`);
+              })
+            }
             onOpen={(path, line) => openInput(run, path, line)}
             onReuse={() => reuse(run.settings)}
           />

@@ -1,6 +1,6 @@
 # Backlog
 
-**Next issue · [E18-07 — Replay entries and compare saved readings](pending/E18-07-replay.md)**
+**Next issue · [E18-08 — Test the browser workflows against the CLI](pending/E18-08-acceptance.md)**
 
 ## Epic index
 

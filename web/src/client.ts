@@ -56,6 +56,16 @@ export const saveFile = (path: string, body: BodyInit) =>
 export const createFile = (path: string, body: BodyInit) =>
   send(`${fileUrl(path)}&create`, { method: "PUT", body });
 
+/** Copies a report of a run into the workspace, where `view` and `compare` can read it. */
+export async function keepReport(id: string, output: string): Promise<string> {
+  const path = `reports/original/${id}/${output}`;
+  // A copy that is there already is the same, since neither it nor the run ever changes.
+  if (!(await loadFiles()).includes(path)) {
+    await createFile(path, await loadText(runFileUrl(id, `outputs/${output}`)));
+  }
+  return path;
+}
+
 /** The report comes first, then the source check, which `check` does not have. */
 export type Reading = {
   runs: RunDetail[];
@@ -72,8 +82,8 @@ export async function readPassage(settings: Settings): Promise<Reading> {
     ? ["compile", "check-translation"]
     : command === "check"
       ? ["check"]
-      : [command === "verify" ? "verify" : "resolve", "check-sources"];
-  const runs = await Promise.all(commands.map((command) => startRun({ ...settings, command })));
+      : [command === "verify" || command === "replay" ? "verify" : "resolve", "check-sources"];
+  const runs = await Promise.all(commands.map((command) => startRun({ ...settings, others: [], command })));
   const inputs: Record<string, string> = {};
   const texts: Record<string, string> = {};
   for (const run of runs) {

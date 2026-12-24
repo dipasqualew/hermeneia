@@ -1,6 +1,7 @@
 import { Alert, Button, Link, List, ListItem, Stack, Typography } from "@mui/material";
+import { useEffect, useState, type ReactNode } from "react";
 import type { RunDetail, RunResult } from "./api.ts";
-import { runFileUrl } from "./client.ts";
+import { loadText, runFileUrl } from "./client.ts";
 import { Output } from "./Output.tsx";
 
 const exitMeanings: Record<number, string> = {
@@ -32,6 +33,8 @@ type Finished = Extract<RunResult, { kind: "finished" }>;
 
 /** Reads the report without mixing what each kind of check says. */
 export function summarise(command: string, { exitCode, stdout }: Finished): [string, string][] {
+  // These print a summary, a difference or nothing.
+  if (["replay", "compare", "view"].includes(command)) return [];
   let report;
   try {
     report = JSON.parse(stdout);
@@ -65,10 +68,13 @@ type Props = {
   run: RunDetail;
   onOpen: (path: string, line?: number) => void;
   onReuse: () => void;
+  /** Copies a JSON report into the workspace. */
+  onKeep: (output: string) => void;
 };
 
-export function RunView({ run, onOpen, onReuse }: Props) {
+export function RunView({ run, onOpen, onReuse, onKeep }: Props) {
   const { id, settings, args, inputs, outputs, changed, result } = run;
+  const [page, setPage] = useState<string | undefined>(outputs.find((path) => path === "page.html"));
   return (
     <Stack spacing={2} component="section" aria-label="Run">
       <Typography variant="h6" component="h2">
@@ -106,7 +112,23 @@ export function RunView({ run, onOpen, onReuse }: Props) {
           <Output label="stdout" text={result.stdout} />
         </>
       )}
-      <FileLinks title="Reports" id={id} folder="outputs" paths={outputs} />
+      <FileLinks title="Reports" id={id} folder="outputs" paths={outputs}>
+        {(path) => (
+          <>
+            {path.endsWith(".html") && (
+              <Button size="small" aria-label={`Open ${path}`} onClick={() => setPage(path)}>
+                Open
+              </Button>
+            )}
+            {path.endsWith(".json") && (
+              <Button size="small" aria-label={`Keep ${path}`} onClick={() => onKeep(path)}>
+                Keep in workspace
+              </Button>
+            )}
+          </>
+        )}
+      </FileLinks>
+      {page && <Page key={page} id={id} path={page} />}
       <FileLinks title="Inputs of this run" id={id} folder="inputs" paths={Object.keys(inputs)} />
       <Button onClick={onReuse}>Use these settings again</Button>
     </Stack>
@@ -133,9 +155,34 @@ function Diagnostics({ run, text, onOpen }: Pick<Props, "run" | "onOpen"> & { te
   );
 }
 
-type Links = { title: string; id: string; folder: string; paths: string[] };
+/** A page of the offline reader. It has no scripts, and could not run any here. */
+function Page({ id, path }: { id: string; path: string }) {
+  const [html, setHtml] = useState<string>();
+  const [error, setError] = useState<string>();
+  useEffect(() => {
+    loadText(runFileUrl(id, `outputs/${path}`)).then(setHtml, (cause) => setError(cause.message));
+  }, [id, path]);
+  if (error) return <Alert severity="error">{error}</Alert>;
+  if (html === undefined) return null;
+  return (
+    <iframe
+      title={`Page ${path}`}
+      sandbox=""
+      srcDoc={html}
+      style={{ width: "100%", height: 640, border: "1px solid #ccc" }}
+    />
+  );
+}
 
-function FileLinks({ title, id, folder, paths }: Links) {
+type Links = {
+  title: string;
+  id: string;
+  folder: string;
+  paths: string[];
+  children?: (path: string) => ReactNode;
+};
+
+function FileLinks({ title, id, folder, paths, children }: Links) {
   if (paths.length === 0) return null;
   return (
     <section aria-label={title}>
@@ -145,6 +192,7 @@ function FileLinks({ title, id, folder, paths }: Links) {
           <Link href={runFileUrl(id, `${folder}/${path}`)} download>
             {path}
           </Link>
+          {children?.(path)}
         </div>
       ))}
     </section>

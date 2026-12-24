@@ -1,6 +1,7 @@
 import type { Example, Settings } from "../src/api.ts";
 
 const none: Omit<Settings, "command" | "entry"> = {
+  others: [],
   hermeneutic: "",
   disabledRules: [],
   library: "",
@@ -44,6 +45,25 @@ export const examples: Example[] = [
       entry: "fixtures/euthydemus/YourFather.hn",
       library: "library",
       editions: [{ name: "Jowett", path: "fixtures/euthydemus/passage.txt" }],
+    },
+  },
+  {
+    id: "seven-checks",
+    title: "Aristotle and Plato: replay seven checks (Lean)",
+    folders: ["fixtures/aristotle", "fixtures/euthydemus", "library"],
+    settings: {
+      ...none,
+      command: "replay",
+      entry: "fixtures/aristotle/WithExistence.hn",
+      others: [
+        "fixtures/aristotle/WithoutExistence.hn",
+        "fixtures/aristotle/UniversalNegative.hn",
+        "fixtures/aristotle/ParticularAffirmative.hn",
+        "fixtures/aristotle/ParticularNegative.hn",
+        "fixtures/euthydemus/YourFather.hn",
+      ],
+      library: "library",
+      editions: [{ name: "Jenkinson", path: "fixtures/aristotle/passage.txt" }],
     },
   },
   {

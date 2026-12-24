@@ -10,6 +10,7 @@ const read = (path: string) => readFileSync(join(fixtures, path), "utf8");
 const settings: Settings = {
   command: "compile",
   entry: "",
+  others: [],
   hermeneutic: "orpheus",
   disabledRules: ["return_condition"],
   library: "library",

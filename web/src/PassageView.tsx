@@ -31,11 +31,14 @@ import {
   type Review,
 } from "./passage.ts";
 
-type Selection = { edition: string; item?: string; range?: Range; focus?: Focus };
+export type Selection = { edition: string; item?: string; range?: Range; focus?: Focus };
 type Mode = "plain" | "marked" | "beside";
 
 type Props = {
   review: Review;
+  /** Every selection so far, so that going back restores the one before. */
+  trail: Selection[];
+  onTrail: (trail: Selection[]) => void;
   /** The report behind the review, and the run that made it. */
   report: unknown;
   run: RunDetail;
@@ -48,13 +51,15 @@ type Props = {
 
 const additions = ["commitment", "derivation", "countermodel"];
 
-export function PassageView({ review, report, run, texts, fileOf, onOpen }: Props) {
+/** Where reading starts: the first edition with a text. */
+export const startOf = ({ editions }: Review): Selection => ({
+  edition: (editions.find(({ file }) => file) ?? editions[0])?.name ?? "",
+});
+
+export function PassageView(props: Props) {
+  const { review, trail, onTrail: setTrail, report, run, texts, fileOf, onOpen } = props;
   const { editions, items, inferences } = review;
   const [mode, setMode] = useState<Mode>("marked");
-  // Every selection so far, so that going back restores the one before.
-  const [trail, setTrail] = useState<Selection[]>([
-    { edition: (editions.find(({ file }) => file) ?? editions[0])?.name ?? "" },
-  ]);
   const { edition: editionName, item: itemId, range, focus } = trail.at(-1)!;
   const select = (selection: Selection) => setTrail([...trail, selection]);
 
@@ -259,7 +264,7 @@ export function PassageView({ review, report, run, texts, fileOf, onOpen }: Prop
   const group = (title: string, members: Item[]) =>
     members.length > 0 && (
       <details>
-        <summary>
+        <summary role="button">
           {title} ({members.length})
         </summary>
         <Box sx={{ pl: 2, pt: 1 }}>{members.map((member) => card(member, member.quotes[0]))}</Box>
@@ -420,7 +425,7 @@ export function PassageView({ review, report, run, texts, fileOf, onOpen }: Prop
             />
             {evidence && (
               <EvidenceView
-                key={`evidence ${item.id}`}
+                key={`evidence ${run.id} ${item.id}`}
                 evidence={evidence}
                 run={run}
                 focus={focus}

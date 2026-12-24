@@ -8,6 +8,7 @@ import { findInput, summarise } from "../src/RunView.tsx";
 const settings: Settings = {
   command: "verify",
   entry: "work/One.hn",
+  others: [],
   hermeneutic: "",
   disabledRules: [],
   library: "library",
