@@ -1,6 +1,6 @@
 # Backlog
 
-**Next issue · [E18-03 — Read the original passage alongside its formalisation](pending/E18-03-passage.md)**
+**Next issue · [E18-04 — Trace an inference from one sentence to another](pending/E18-04-inferences.md)**
 
 ## Epic index
 

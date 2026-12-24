@@ -4,6 +4,7 @@ import {
   Container,
   CssBaseline,
   LinearProgress,
+  Link,
   List,
   ListItemButton,
   MenuItem,
@@ -17,7 +18,8 @@ import { applicable, type Example, type RunDetail, type RunSummary, type Setting
 import * as client from "./client.ts";
 import { Editor, type Opened } from "./Editor.tsx";
 import { Files } from "./Files.tsx";
-import { RunView } from "./RunView.tsx";
+import { PassageView } from "./PassageView.tsx";
+import { findModule, RunView, summarise } from "./RunView.tsx";
 import { SettingsForm } from "./SettingsForm.tsx";
 
 const blank: Settings = {
@@ -38,6 +40,7 @@ export function App() {
   const [settings, setSettings] = useState(blank);
   const [runs, setRuns] = useState<RunSummary[]>([]);
   const [run, setRun] = useState<RunDetail>();
+  const [reading, setReading] = useState<client.Reading>();
   const [running, setRunning] = useState(false);
   const [notice, setNotice] = useState<string>();
   const [error, setError] = useState<string>();
@@ -124,6 +127,27 @@ export function App() {
     await refresh();
   }
 
+  async function read() {
+    setRunning(true);
+    setReading(undefined);
+    try {
+      await save();
+      const disabledRules = settings.disabledRules.filter(Boolean);
+      setReading(await client.readPassage({ ...settings, disabledRules }));
+    } finally {
+      setRunning(false);
+    }
+    await refresh();
+  }
+
+  // A run lists its changed inputs anew each time that the workspace is loaded.
+  const changedIn = ({ id, changed }: RunDetail) =>
+    runs.find((summary) => summary.id === id)?.changed ?? changed;
+  /** Opens a line as the run read it, since it is only right in that text. */
+  const openInput = (from: RunDetail, path: string, line?: number) =>
+    attempt(() => open(path, line, changedIn(from).includes(path) ? from.id : undefined));
+  const outdated = [...new Set(reading?.runs.flatMap(changedIn))];
+
   return (
     <Container maxWidth="md" sx={{ py: 4 }}>
       <CssBaseline />
@@ -170,24 +194,63 @@ export function App() {
         )}
 
         <SettingsForm settings={settings} files={files} onChange={setSettings} />
-        <Button
-          variant="contained"
-          disabled={!settings.entry || running}
-          onClick={() => attempt(start)}
-        >
-          {running ? "Running…" : "Run"}
-        </Button>
+        <Stack direction="row" spacing={2}>
+          <Button
+            fullWidth
+            variant="contained"
+            disabled={!settings.entry || running}
+            onClick={() => attempt(start)}
+          >
+            {running ? "Running…" : "Run"}
+          </Button>
+          <Button
+            fullWidth
+            variant="outlined"
+            disabled={!settings.entry || running}
+            onClick={() => attempt(read)}
+          >
+            Read the passage
+          </Button>
+        </Stack>
         {running && <LinearProgress aria-label="Running" />}
         {notice && <Alert severity="info">{notice}</Alert>}
         {error && <Alert severity="error">{error}</Alert>}
 
+        {reading && (
+          <section>
+            <Typography variant="h6" component="h2">
+              Passage
+            </Typography>
+            {reading.runs.map((from) => (
+              <Typography key={from.id} variant="body2">
+                <Link component="button" onClick={() => setRun(from)}>
+                  {from.args[0]}
+                </Link>
+                {from.result?.kind === "finished"
+                  ? summarise(from.settings.command, from.result).map(
+                      ([name, value]) => ` · ${name}: ${value}`,
+                    )
+                  : ` · ${from.result?.message}`}
+              </Typography>
+            ))}
+            {outdated.length > 0 && (
+              <Alert severity="warning">
+                Older reading. These inputs have changed since: {outdated.join(", ")}
+              </Alert>
+            )}
+            <PassageView
+              key={reading.runs[0]!.id}
+              review={reading.review}
+              texts={reading.texts}
+              fileOf={(module) => findModule(module, reading.runs[0]!)}
+              onOpen={(path, line) => openInput(reading.runs[0]!, path, line)}
+            />
+          </section>
+        )}
         {run && (
           <RunView
             run={run}
-            onOpen={(path, line) =>
-              // The line is only right in the text that the run read.
-              attempt(() => open(path, line, run.changed.includes(path) ? run.id : undefined))
-            }
+            onOpen={(path, line) => openInput(run, path, line)}
             onReuse={() => reuse(run.settings)}
           />
         )}

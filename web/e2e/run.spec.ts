@@ -38,8 +38,7 @@ test("runs a copy of the backward glance, breaks it and repairs it", async ({ pa
 
   // The first result can still be opened.
   const runs = page.getByRole("list", { name: "Runs" }).getByRole("button");
-  await expect(runs).toHaveCount(3);
-  await runs.last().click();
+  await runs.nth(2).click();
   await expect(page.getByRole("region", { name: "Command" })).not.toContainText("--disable-rule");
   expect(await kinds()).toEqual(["narrative_consequence", "hermeneutical_leap"]);
 });

@@ -1,0 +1,414 @@
+import {
+  Alert,
+  Box,
+  Button,
+  Chip,
+  Link,
+  MenuItem,
+  Paper,
+  Stack,
+  TextField,
+  ToggleButton,
+  ToggleButtonGroup,
+  Typography,
+} from "@mui/material";
+import { Fragment, useMemo, useState } from "react";
+import {
+  cut,
+  overlap,
+  quoting,
+  sentences,
+  unquoted,
+  type Item,
+  type Quote,
+  type Range,
+  type Review,
+} from "./passage.ts";
+
+type Selection = { edition: string; item?: string; range?: Range };
+type Mode = "plain" | "marked" | "beside";
+
+type Props = {
+  review: Review;
+  /** The files that the two runs read. */
+  texts: Record<string, string>;
+  /** The file of a module, or of the entry when the name is empty. */
+  fileOf: (module: string) => string | undefined;
+  onOpen: (path: string, line: number) => void;
+};
+
+const additions = ["commitment", "derivation", "countermodel"];
+
+export function PassageView({ review, texts, fileOf, onOpen }: Props) {
+  const { editions, items } = review;
+  const [mode, setMode] = useState<Mode>("marked");
+  // Every selection so far, so that going back restores the one before.
+  const [trail, setTrail] = useState<Selection[]>([
+    { edition: (editions.find(({ file }) => file) ?? editions[0])?.name ?? "" },
+  ]);
+  const { edition: editionName, item: itemId, range } = trail.at(-1)!;
+  const select = (selection: Selection) => setTrail([...trail, selection]);
+
+  const edition = editions.find(({ name }) => name === editionName);
+  const text = edition?.file === undefined ? undefined : texts[edition.file];
+  const chars = useMemo(() => [...(text ?? "")], [text]);
+  const parts = useMemo(() => sentences(text ?? ""), [text]);
+  const item = items.find(({ id }) => id === itemId);
+
+  const quotesHere = (of: Item[]) =>
+    of.flatMap(({ quotes }) => quotes).filter((quote) => quote.edition === editionName);
+  const settled = quotesHere(items).flatMap(({ at }) => at ?? []);
+  const unsettled = quotesHere(items).flatMap(({ candidates }) => candidates);
+  const chosen = item ? quotesHere([item]).flatMap(({ at }) => at ?? []) : range ? [range] : [];
+  const maybe = item ? quotesHere([item]).flatMap(({ candidates }) => candidates) : [];
+
+  /** Stays in the edition being read if the item is quoted from it. */
+  function openItem(id: string) {
+    const quotes = items.find((candidate) => candidate.id === id)?.quotes ?? [];
+    const elsewhere = quotes.find((quote) => editions.some(({ name }) => name === quote.edition));
+    const stay = !elsewhere || quotes.some((quote) => quote.edition === editionName);
+    select({ edition: stay ? editionName : elsewhere.edition, item: id });
+  }
+
+  /** The words that are selected in the page, or else the sentence that was clicked. */
+  function selectWords(target: Element) {
+    const selected = window.getSelection();
+    if (selected && !selected.isCollapsed) {
+      const { startContainer, startOffset, endContainer, endOffset } = selected.getRangeAt(0);
+      const start = offsetAt(startContainer, startOffset);
+      const end = offsetAt(endContainer, endOffset);
+      if (start !== undefined && end !== undefined && start < end) {
+        return select({ edition: editionName, range: { start, end } });
+      }
+    }
+    const sentence = target.closest("[data-sentence]")?.getAttribute("data-sentence");
+    if (sentence) select({ edition: editionName, range: parts[Number(sentence)] });
+  }
+
+  const inAny = (piece: Range, ranges: Range[]) => ranges.some((other) => overlap(piece, other));
+
+  const sentence = (part: Range, index: number) => (
+    <span
+      role="button"
+      tabIndex={0}
+      data-sentence={index}
+      style={{ cursor: "pointer" }}
+      onKeyDown={(event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        select({ edition: editionName, range: part });
+      }}
+    >
+      {cut(part, [...settled, ...unsettled, ...chosen]).map((piece) => {
+        const isChosen = inAny(piece, chosen);
+        const isMaybe = inAny(piece, maybe) || (mode !== "plain" && inAny(piece, unsettled));
+        const isMarked = mode !== "plain" && inAny(piece, settled);
+        return (
+          <Box
+            component={isChosen ? "mark" : "span"}
+            key={piece.start}
+            data-start={piece.start}
+            sx={{
+              color: "inherit",
+              bgcolor: isChosen ? "#ffe082" : isMarked ? "#e3f2fd" : "transparent",
+              borderBottom: isMaybe ? "2px dashed #ed6c02" : "none",
+            }}
+          >
+            {chars.slice(piece.start, piece.end).join("")}
+          </Box>
+        );
+      })}
+    </span>
+  );
+
+  const links = (ids: string[]) =>
+    ids.map((id) => (
+      <Chip
+        key={id}
+        size="small"
+        title={id}
+        label={items.find((candidate) => candidate.id === id)?.short ?? id}
+        onClick={() => openItem(id)}
+      />
+    ));
+
+  /** The declaration as it stands in its file. */
+  function lines({ module, place }: Item) {
+    const path = fileOf(module);
+    const source = path === undefined ? undefined : texts[path];
+    if (!place || path === undefined || source === undefined) return undefined;
+    return { path, line: place.line, code: source.split("\n").slice(place.line - 1, place.end_line) };
+  }
+
+  const card = (shown: Item, quote?: Quote, brief = false) => (
+    <Box key={shown.id} sx={{ mb: 1 }}>
+      <Link component="button" sx={{ textAlign: "left" }} onClick={() => openItem(shown.id)}>
+        {shown.short}
+      </Link>{" "}
+      <Typography variant="caption">
+        {shown.role}
+        {quote?.locator && ` · ${quote.locator}`}
+        {quote && quote.state !== "explicit span" && ` · ${quote.state}`}
+        {shown.outcome && ` · ${shown.outcome}`}
+      </Typography>
+      <Box component="code" sx={{ display: "block", fontSize: 13, overflowWrap: "anywhere" }}>
+        {lines(shown)?.code[0]}
+      </Box>
+      {!brief && (
+        <>
+          <Remarks item={shown} />
+          <Stack direction="row" spacing={0.5} useFlexGap sx={{ flexWrap: "wrap" }}>
+            {links(shown.uses)}
+          </Stack>
+        </>
+      )}
+    </Box>
+  );
+
+  const seen = new Set<string>();
+  /** The items that quote a sentence, in the order of their words. Notes come once. */
+  const beside = (part: Range) =>
+    quoting(items, editionName, part)
+      .certain.map((found) => ({
+        found,
+        quote: found.quotes.find(
+          ({ edition, at }) => edition === editionName && at && overlap(at, part),
+        )!,
+      }))
+      .sort((a, b) => a.quote.at!.start - b.quote.at!.start)
+      .map(({ found, quote }) => {
+        const again = seen.has(found.id);
+        seen.add(found.id);
+        return card(found, quote, again);
+      });
+
+  const group = (title: string, members: Item[]) =>
+    members.length > 0 && (
+      <details>
+        <summary>
+          {title} ({members.length})
+        </summary>
+        <Box sx={{ pl: 2, pt: 1 }}>{members.map((member) => card(member, member.quotes[0]))}</Box>
+      </details>
+    );
+
+  const found = range && quoting(items, editionName, range);
+  const omitted = range ? unquoted(chars, items, editionName, range) : [];
+  const source = item && lines(item);
+
+  return (
+    <Stack spacing={2} component="section" aria-label="Passage review">
+      <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
+        {editions.length > 1 && (
+          <TextField
+            select
+            size="small"
+            label="Edition"
+            value={editionName}
+            onChange={(event) => select({ edition: event.target.value })}
+          >
+            {editions.map(({ name }) => (
+              <MenuItem key={name} value={name}>
+                {name}
+              </MenuItem>
+            ))}
+          </TextField>
+        )}
+        <ToggleButtonGroup
+          exclusive
+          size="small"
+          aria-label="Annotations"
+          value={mode}
+          onChange={(_, value: Mode | null) => value && setMode(value)}
+        >
+          <ToggleButton value="plain">Words only</ToggleButton>
+          <ToggleButton value="marked">Annotations</ToggleButton>
+          <ToggleButton value="beside">With formulas</ToggleButton>
+        </ToggleButtonGroup>
+      </Stack>
+      {edition && (
+        <Typography variant="body2">
+          <strong>{edition.name}</strong>
+          {edition.attribution.map((line) => ` · ${line}`)}
+          {edition.url && (
+            <>
+              {" · "}
+              <Link href={edition.url} target="_blank" rel="noreferrer">
+                {edition.url}
+              </Link>
+            </>
+          )}
+        </Typography>
+      )}
+      {text === undefined ? (
+        <Alert severity="info">
+          {edition
+            ? `The text of this edition is ${edition.status.replace("_", " ")}. Choose its file under check-sources or check-translation.`
+            : "These modules name no edition, so there is no passage to show."}
+        </Alert>
+      ) : (
+        <Paper
+          variant="outlined"
+          role="group"
+          aria-label="Passage"
+          sx={{ p: 2, maxHeight: 560, overflow: "auto", whiteSpace: "pre-wrap", lineHeight: 1.8 }}
+          onClick={(event) => {
+            const target = event.target as Element;
+            if (!target.closest("[data-beside]")) selectWords(target);
+          }}
+        >
+          {parts.map((part, index) =>
+            mode === "beside" ? (
+              <Box
+                key={part.start}
+                sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 3 }}
+              >
+                <div>{sentence(part, index)}</div>
+                <Box data-beside sx={{ whiteSpace: "normal", lineHeight: 1.4 }}>
+                  {beside(part)}
+                </Box>
+              </Box>
+            ) : (
+              <Fragment key={part.start}>{sentence(part, index)}</Fragment>
+            ),
+          )}
+        </Paper>
+      )}
+
+      <Paper variant="outlined" component="section" aria-label="Selection" sx={{ p: 2 }}>
+        {trail.length > 1 && (
+          <Button size="small" onClick={() => setTrail(trail.slice(0, -1))}>
+            Back
+          </Button>
+        )}
+        {!range && !item && <Typography>Click a sentence, or select some words.</Typography>}
+        {range && found && (
+          <>
+            <Typography sx={{ fontStyle: "italic", mb: 1 }}>
+              {chars.slice(range.start, range.end).join("").trim()}
+            </Typography>
+            {found.certain.map((one) => card(one))}
+            {found.possible.length > 0 && (
+              <Typography variant="subtitle2">
+                Might quote these words, but its place is not settled
+              </Typography>
+            )}
+            {found.possible.map((one) => card(one))}
+            {omitted.length > 0 && (
+              <>
+                <Typography variant="subtitle2">Quoted by nothing</Typography>
+                {omitted.map((words, index) => (
+                  <Typography key={index}>“{words}”</Typography>
+                ))}
+              </>
+            )}
+          </>
+        )}
+        {item && (
+          <Stack spacing={1}>
+            <Typography variant="h6" component="h3">
+              {item.short}
+            </Typography>
+            <Typography variant="body2">
+              {item.role} · {item.id}
+              {item.outcome && ` · ${item.outcome}`}
+            </Typography>
+            {item.quotes.map((quote, index) => (
+              <Typography key={index} variant="body2">
+                “{quote.words}” {quote.locator && `${quote.locator} · `}
+                {quote.state}
+                {quote.at && ` ${quote.at.start}..${quote.at.end}`}
+                {quote.candidates.length > 0 &&
+                  `, found at ${quote.candidates.map(({ start, end }) => `${start}..${end}`).join(", ")}`}
+                {quote.edition && quote.edition !== editionName && (
+                  <>
+                    {" · "}
+                    <Link
+                      component="button"
+                      onClick={() => select({ edition: quote.edition, item: item.id })}
+                    >
+                      show in {quote.edition}
+                    </Link>
+                  </>
+                )}
+              </Typography>
+            ))}
+            {item.quotes.length === 0 && (
+              <Typography variant="body2">It has no source words.</Typography>
+            )}
+            <Remarks item={item} />
+            {source && (
+              <>
+                <Box component="pre" sx={{ m: 0, fontSize: 13, whiteSpace: "pre-wrap" }}>
+                  {source.code.join("\n")}
+                </Box>
+                <Link
+                  component="button"
+                  sx={{ alignSelf: "start" }}
+                  onClick={() => onOpen(source.path, source.line)}
+                >
+                  {source.path}:{source.line}
+                </Link>
+              </>
+            )}
+            {item.uses.length > 0 && (
+              <Stack direction="row" spacing={0.5} useFlexGap sx={{ flexWrap: "wrap" }}>
+                <Typography variant="body2">Uses</Typography>
+                {links(item.uses)}
+              </Stack>
+            )}
+          </Stack>
+        )}
+      </Paper>
+
+      {group(
+        "Quotations without a settled place",
+        items.filter(({ quotes }) => quotes.some(({ at, state }) => !at && state !== "no edition")),
+      )}
+      {group(
+        "References without a text to compare",
+        items.filter(({ quotes }) => quotes.some(({ state }) => state === "no edition")),
+      )}
+      {group(
+        "Editorial additions",
+        items.filter(({ role, quotes }) => !quotes.length && additions.includes(role)),
+      )}
+      {group(
+        "Other items without source words",
+        items.filter(({ role, quotes }) => !quotes.length && !additions.includes(role)),
+      )}
+    </Stack>
+  );
+}
+
+function Remarks({ item }: { item: Item }) {
+  return (
+    <>
+      {item.notes.map((note) => (
+        <Typography key={note} variant="body2">
+          {note}
+        </Typography>
+      ))}
+      {item.uncertainties.map((doubt) => (
+        <Typography key={doubt} variant="body2">
+          Uncertain {doubt}
+        </Typography>
+      ))}
+      {item.defects.map((defect) => (
+        <Alert key={defect} severity="warning">
+          {defect}
+        </Alert>
+      ))}
+    </>
+  );
+}
+
+/** The passage offset of a point in the page. The page counts UTF-16 units within a piece. */
+function offsetAt(node: Node, offset: number): number | undefined {
+  const inText = node.nodeType === Node.TEXT_NODE;
+  const piece = (inText ? node.parentElement : (node as Element))?.closest("[data-start]");
+  if (!piece) return undefined;
+  // A point beside the text is before or after all of it.
+  const before = inText ? node.textContent!.slice(0, offset) : offset ? piece.textContent! : "";
+  return Number(piece.getAttribute("data-start")) + [...before].length;
+}

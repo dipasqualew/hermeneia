@@ -19,6 +19,15 @@ export function findInput(label: string, { inputs, settings }: RunDetail): strin
   return paths.find((path) => path === label) ?? paths.find(named) ?? settings.entry;
 }
 
+/** The file of a module, if the run read it. A built-in module has none. */
+export function findModule(name: string, run: RunDetail): string | undefined {
+  const { inputs, settings } = run;
+  if (!name) return settings.entry;
+  const file = Object.keys(inputs).find((path) => path.split("/").at(-1) === `${name}.hn`);
+  if (file || settings.command === "compile") return file;
+  return settings.entry;
+}
+
 type Finished = Extract<RunResult, { kind: "finished" }>;
 
 /** Reads the report without mixing what each kind of check says. */

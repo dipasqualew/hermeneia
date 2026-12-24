@@ -1,4 +1,5 @@
-import type { Example, RunDetail, RunSummary, Settings } from "./api.ts";
+import type { Command, Example, RunDetail, RunSummary, Settings } from "./api.ts";
+import { buildReview, type Review } from "./passage.ts";
 
 async function send(path: string, init?: RequestInit): Promise<Response> {
   const response = await fetch(path, init);
@@ -32,3 +33,38 @@ export const saveFile = (path: string, body: BodyInit) =>
   send(fileUrl(path), { method: "PUT", body });
 export const createFile = (path: string, body: BodyInit) =>
   send(`${fileUrl(path)}&create`, { method: "PUT", body });
+
+/** The report comes first, then the source check, which `check` does not have. */
+export type Reading = { runs: RunDetail[]; review: Review; texts: Record<string, string> };
+
+/** Runs the source check beside the chosen report, and joins them if they read the same files. */
+export async function readPassage(settings: Settings): Promise<Reading> {
+  const { command, passage } = settings;
+  const narrated = command === "compile" || command === "check-translation";
+  const commands: Command[] = narrated
+    ? ["compile", "check-translation"]
+    : command === "check"
+      ? ["check"]
+      : [command === "verify" ? "verify" : "resolve", "check-sources"];
+  const runs = await Promise.all(commands.map((command) => startRun({ ...settings, command })));
+  const inputs: Record<string, string> = {};
+  const texts: Record<string, string> = {};
+  for (const run of runs) {
+    for (const [path, checksum] of Object.entries(run.inputs)) {
+      if (inputs[path] && inputs[path] !== checksum) {
+        throw new Error(`${path} changed between the two checks. Read the passage again.`);
+      }
+      if (inputs[path]) continue;
+      inputs[path] = checksum;
+      texts[path] = await loadText(runFileUrl(run.id, `inputs/${path}`));
+    }
+  }
+  const [report, check] = runs.map(({ result }) => {
+    try {
+      return result?.kind === "finished" ? JSON.parse(result.stdout) : undefined;
+    } catch {
+      return undefined;
+    }
+  });
+  return { runs, texts, review: buildReview(report, check, narrated ? passage : undefined) };
+}
